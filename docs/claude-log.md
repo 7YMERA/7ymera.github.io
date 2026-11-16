@@ -7,6 +7,12 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 13 Nov 2026 (bug fixes)
+
+- Top bar stayed visible when scrolling back up to the bare city after using the theme button: the button kept focus and `.top:focus-within` (op-bare) showed the bar. Now `:has(:focus-visible)`, so only keyboard focus brings it back. Cache key `20261114d`.
+- Header logo text is now `\7ymera` (backslash, as the owner asked) on the home page only (was Alif Najmi); other pages, titles, share previews, manifest and feed keep the old name.
+- Added a faint theme switch (`#op-theme`, inside `.op-intro`) top right on the landing screen; it clicks `#theme-btn` and leaves with the intro.
+
 ## Open items (keep this list current)
 
 - **UTP subject descriptions** in `#studied` are drafts written from coursework files. The owner hasn't confirmed the descriptions yet. (The subject *names and counts* were checked against the owner's transcript on 13 Nov 2026: all 42 match.)

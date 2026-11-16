@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&display=swap"></noscript>
-<link rel="stylesheet" href="assets/site.css?v=20261114c">
-<link rel="stylesheet" href="assets/scene.css?v=20261114c">
+<link rel="stylesheet" href="assets/site.css?v=20261114d">
+<link rel="stylesheet" href="assets/scene.css?v=20261114d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Muhammad Alif Najmi", "alternateName": "Alif Najmi", "url": "https://7ymera.github.io/", "jobTitle": "Business Analyst", "worksFor": {"@type": "Organization", "name": "axrail.ai"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universiti Teknologi PETRONAS"}, "address": {"@type": "PostalAddress", "addressLocality": "Kuala Lumpur", "addressCountry": "MY"}, "sameAs": ["https://github.com/7YMERA", "https://www.linkedin.com/in/muhammad-alif-najmi-md-hisamudin"], "image": "https://7ymera.github.io/assets/og-skyline-3.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Alif Najmi", "url": "https://7ymera.github.io/"}</script>
 </head>
@@ -43,7 +43,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Alif Najmi, back to top"><span class="badge av"><img src="/assets/icons/favicon-192.png" alt="" width="32" height="32" decoding="async"></span>Alif Najmi</a>
+    <a class="mark" href="#top" aria-label="\7ymera, back to top"><span class="badge av"><img src="/assets/icons/favicon-192.png" alt="" width="32" height="32" decoding="async"></span>\7ymera</a>
     <nav class="nav" aria-label="Sections">
       <a href="#me">Me</a>
       <a href="#notes">Notes</a>
@@ -66,6 +66,7 @@
 <main id="top">
   <section class="curtain" id="curtain" aria-label="Intro">
     <div class="op-intro" id="op-intro">
+      <button type="button" class="op-theme" id="op-theme" aria-pressed="false" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <p class="op-id" aria-hidden="true">/<i>7</i>ymera</p>
       <button type="button" class="op-cue" id="op-cue" aria-label="Scroll to begin"><svg viewBox="0 0 9 6" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="2"/><rect x="1" y="1" width="1" height="2"/><rect x="2" y="2" width="1" height="2"/><rect x="3" y="3" width="1" height="2"/><rect x="4" y="4" width="1" height="2"/><rect x="5" y="3" width="1" height="2"/><rect x="6" y="2" width="1" height="2"/><rect x="7" y="1" width="1" height="2"/><rect x="8" y="0" width="1" height="2"/></svg></button>
     </div>
@@ -818,7 +819,9 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
   var themeBtn = document.getElementById('theme-btn');
-  function syncTheme() { themeBtn.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark')); }
+  var opTheme = document.getElementById('op-theme');
+  if (opTheme) opTheme.addEventListener('click', function () { themeBtn.click(); });
+  function syncTheme() { var d = String(root.getAttribute('data-theme') === 'dark'); themeBtn.setAttribute('aria-pressed', d); if (opTheme) opTheme.setAttribute('aria-pressed', d); }
   syncTheme();
   new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -985,13 +988,13 @@
   });
 })();
 </script>
-<script src="assets/curved-reel.js?v=20261114c" defer></script>
-<script src="assets/folders.js?v=20261114c" defer></script>
-<script src="assets/coverflow.js?v=20261114c" defer></script>
-<script src="assets/extras.js?v=20261114c" defer></script>
-<script src="assets/pulse.js?v=20261114c" defer></script>
+<script src="assets/curved-reel.js?v=20261114d" defer></script>
+<script src="assets/folders.js?v=20261114d" defer></script>
+<script src="assets/coverflow.js?v=20261114d" defer></script>
+<script src="assets/extras.js?v=20261114d" defer></script>
+<script src="assets/pulse.js?v=20261114d" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
-<script src="assets/scene-glsl.js?v=20261114c" defer></script>
-<script src="assets/scene.js?v=20261114c" defer></script>
+<script src="assets/scene-glsl.js?v=20261114d" defer></script>
+<script src="assets/scene.js?v=20261114d" defer></script>
 </body>
 </html>

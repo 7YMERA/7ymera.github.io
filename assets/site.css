@@ -1491,7 +1491,7 @@ html.gl .cur-frame.lit .cur-spot { opacity: var(--en, 1); }
    Everything returns as soon as the curtain starts to come in. Reduced motion never gets op-bare. */
 html.gl .top { transition: opacity .45s ease, transform .45s ease, visibility 0s; }
 html.gl.op-bare .top { opacity: 0; transform: translate3d(0, -100%, 0); visibility: hidden; pointer-events: none; transition: opacity .45s ease, transform .45s ease, visibility 0s .45s; }
-html.gl.op-bare .top:focus-within { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
+html.gl.op-bare .top:has(:focus-visible) { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
 html.gl .op-cue { width: 64px; min-height: 64px; height: 64px; padding: 0; justify-content: center; gap: 0; }
 html.gl .op-cue svg { width: 30px; height: 30px; }
 @media (max-width: 760px) { html.gl .op-cue { width: 60px; height: 60px; min-height: 60px; } }
@@ -1599,3 +1599,11 @@ html.brief .brief-chip:focus-visible { outline: 3px solid var(--accent); outline
 /* the pixel arrow now sits over buildings on a phone: darker, with a halo of the page colour, so it reads on any of the three blues */
 html.gl .op-cue { color: var(--ink); }
 html.gl .op-cue svg { filter: drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 7px var(--bg)); }
+
+/* the opening: a theme switch top right while the top bar is away. Faint at rest, full on hover or focus. It leaves with the intro. */
+html.gl .op-theme { pointer-events: auto; position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 12px; cursor: pointer; color: var(--ink); background: color-mix(in srgb, var(--bg) 35%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); opacity: .55; transition: opacity .2s ease, background-color .2s ease; }
+html.gl .op-theme:hover, html.gl .op-theme:focus-visible { opacity: 1; background: var(--bg); }
+html.gl .op-theme svg { width: 20px; height: 20px; }
+.op-theme { display: none; }
+html.gl .op-theme { display: inline-flex; }
+
