@@ -7,6 +7,14 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 5 Dec 2026 · Play hero decluttered, portfolio photo becomes an ID card
+
+- `/play/` hero: removed the Pilot Pass card and its Flip/Flight Log buttons (the Flight Log Passport section below has the same pass), the five-score strip (scores already show on each cabinet), the "attract mode" tag, the duplicate "The lab" button (the lab door sits further down) and the scrolling ticker. Applies to phone and laptop.
+- `/portfolio/` hero: the photo and the 3D liquid card are now one static "Portfolio ID" card (photo, name, role, live pill). No flip. The old toggle JS and CSS are gone. The contact-section card still flips.
+- Cache key `20261205a`. Checked at 390 and 1300 px, no page errors. Open: on desktop the Last Train attract runs behind the CTA row, as before.
+
+---
+
 ## 27 Nov 2026 · Header logo swapped to `portfolio-logo.svg`
 
 - Copied `assets/icons/portfolio-logo.svg` from `7YMERA/alif-manifesto` and replaced `/assets/icons/7ymera-glass-logo-256.png` with `/assets/icons/portfolio-logo.svg` across all 21 HTML pages (header mark + skill-tree root badge on `/portfolio/`).

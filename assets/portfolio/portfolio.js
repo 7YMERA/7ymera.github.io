@@ -351,56 +351,6 @@
       }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
-    // Hero Portrait <-> 3D Liquid Card toggle
-    var heroFlipBtn = document.getElementById('pf-hero-flip');
-    var heroPortraitBox = document.getElementById('pf-portrait-box');
-    var heroImg = document.getElementById('pf-portrait-img');
-    var heroWcHost = document.getElementById('pf-hero-wcard');
-    var heroWc = null;
-    if (heroFlipBtn && heroImg && heroWcHost) {
-      heroFlipBtn.addEventListener('click', function () {
-        var showing = heroFlipBtn.getAttribute('aria-pressed') === 'true';
-        var next = !showing;
-        heroFlipBtn.setAttribute('aria-pressed', String(next));
-        heroFlipBtn.textContent = next ? 'Show Photo \u21bb' : '3D Liquid Card \u21bb';
-        if (heroPortraitBox) heroPortraitBox.classList.toggle('is-card', next);
-        heroImg.hidden = next;
-        heroWcHost.hidden = !next;
-        if (next) {
-          if (!heroWc) {
-            var hw = Math.min(310, Math.max(240, (heroWcHost.offsetWidth || 300) - 16));
-            heroWc = LW.WaterCard(heroWcHost, {
-              mode: 'contact',
-              theme: 'sky',
-              kicker: '7YMERA',
-              badge: 'PORTFOLIO PASS',
-              title: 'Muhammad Alif Najmi',
-              subtitle: 'Business Analyst · axrail.ai',
-              metaLeftLabel: 'Base',
-              metaLeftVal: 'Kuala Lumpur, MY',
-              metaRightLabel: 'Skills',
-              metaRightVal: '41 Verified',
-              backHead: '\\7YMERA · QUICK CARD',
-              backRows: [
-                ['Role', 'BA · Solution Architect'],
-                ['Grad', 'BSc CS (Hons) · UTP'],
-                ['Email', 'alifnajmx@gmail.com'],
-                ['Site', '7ymera.github.io']
-              ],
-              backFine: 'CLICK CARD TO FLIP · TILT TO SLOSH',
-              level: 0.48,
-              width: hw,
-              clickFlip: true,
-              onFlip: function () { if (window.SFX && SFX.tick) SFX.tick(); }
-            });
-          } else {
-            heroWc.splash(null, 1.2);
-          }
-        }
-        if (window.SFX && SFX.tick) SFX.tick();
-      });
-    }
-
     // 3D \7ymera Liquid Contact Card in #contact
     var cardHost = document.getElementById('pf-water-card');
     if (cardHost) {

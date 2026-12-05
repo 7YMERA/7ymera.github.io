@@ -409,37 +409,26 @@ html body.pf .contact .pf-btn.primary.pf-roll:hover {
   color: var(--accent-ink, #fff);
 }
 
-/* ---------- Hero Portrait <-> 3D Liquid Card Flip ---------- */
-.pf-portrait figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.pf-portrait.is-card figcaption { position: static; margin-top: 12px; }
-.pf-pass-flip {
-  appearance: none;
-  min-height: 34px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1.5px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font: 600 .72rem var(--f-mono);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color .18s, background-color .18s, color .18s;
-}
-.pf-pass-flip:hover { border-color: var(--accent); color: var(--accent); }
-.pf-pass-flip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
-.pf-hero-wcard {
-  width: 100%;
-  min-height: 256px;
-  display: grid;
-  place-items: center;
-  padding: 24px 10px 28px;
-  border-radius: 24px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  border: 1px solid var(--line);
-}
-.pf-hero-wcard[hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .pf-ticker-tag i::after { animation: none; }
   .pf-ticker-lbl, .pf-roll-fill, .pf-roll-a, .pf-roll-b, .pf-roll-tile svg { transition: none; }
 }
+
+/* ---------- Hero ID card: the photo and the card are one thing, no flip ---------- */
+.pf-portrait.pf-id { display: grid; gap: 12px; padding: 14px 14px 16px; border-radius: 28px; background: var(--pf-panel); border: 1px solid var(--line); box-shadow: var(--pf-shadow); }
+.pf-id-top { display: flex; justify-content: space-between; align-items: center; font: 700 .72rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.pf-id-tag { color: var(--muted, var(--ink)); font-weight: 500; }
+.pf-portrait.pf-id img { border-radius: 18px; box-shadow: none; }
+.pf-portrait.pf-id figcaption { position: static; display: grid; gap: 4px; }
+.pf-id-name { font: 700 1.125rem var(--f-display, var(--f-body)); color: var(--ink); }
+.pf-id-role { font: 500 .8125rem var(--f-body); color: var(--muted, var(--ink)); }
+.pf-id .pf-live { justify-self: start; margin-top: 6px; padding: 6px 12px; font-size: .75rem; background: var(--accent-soft, transparent); }
+@media (max-width: 980px) {
+  .pf-portrait.pf-id { order: -1; justify-self: start; width: min(100%, 22rem); margin: 0 0 -28px 16px; padding: 10px; grid-template-columns: 96px minmax(0, 1fr); align-items: center; column-gap: 14px; row-gap: 6px; border-radius: 22px; }
+  .pf-id-top { grid-column: 1 / -1; }
+  .pf-portrait.pf-id img { grid-row: 2; width: 96px; border-radius: 14px; }
+  .pf-portrait.pf-id figcaption { display: grid; grid-row: 2; align-self: center; }
+  .pf-id-name { font-size: 1rem; }
+  .pf-id-role { font-size: .75rem; }
+}
+@media (max-width: 760px) { .pf-portrait.pf-id { width: min(100% - 32px, 22rem); } }
