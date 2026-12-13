@@ -7,9 +7,10 @@ where the last chat stopped without re-reading everything.
 
 ---
 
-## 13 Dec 2026 · Header logo is now the intro's glass \7
+## 13 Dec 2026 · Header logo and favicons are the intro's glass \7 (the owner's screenshot)
 
-- New `assets/icons/7ymera-glass.svg`: a lightweight SVG take on the intro's liquid-glass tile (same \7 shape as `LOGO` in `assets/home/home.js`: space over an earth limb, orange refraction streak pinching into the mark, glass rim and highlight, slow sheen sweep). Replaces `portfolio-logo.svg` (deleted) in every page, `tools/cv/web.py` included. Favicons unchanged.
+- The owner's screenshot of the intro tile (cropped, rounded-corner alpha mask, edges cleaned) is the logo: `assets/icons/7ymera-glass-{128,256,512}.png`. Header mark on every page (and `tools/cv/web.py`) uses the 128 px file. Favicons (`favicon-32/192/512.png`, `favicon.ico`, `apple-touch-icon.png`) are made from the same image. Replaces the hand-drawn SVG and `portfolio-logo.svg` (both deleted). Image names are new, so caches refresh.
+- Source was a phone screenshot (778 px); the 512 px file is upscaled slightly. A higher-res capture of the intro tile would sharpen it.
 
 ## 13 Dec 2026 · New share thumbnail (day and night city split)
 
