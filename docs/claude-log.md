@@ -7,6 +7,11 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 13 Dec 2026 · New share thumbnail (day and night city split)
+
+- `assets/og-daynight.jpg` (1200x630, name and URL only, no slogan) replaces `og-skyline-3.jpg` in every page's `og:image` and `twitter:image`. New file name so chat apps drop their cached preview.
+- Left half is the light city, right half the dark city, from live screenshots of the 3D scene.
+
 ## 5 Dec 2026 · Play hero decluttered, portfolio photo becomes an ID card
 
 - `/play/` hero: removed the Pilot Pass card and its Flip/Flight Log buttons (the Flight Log Passport section below has the same pass), the five-score strip (scores already show on each cabinet), the "attract mode" tag, the duplicate "The lab" button (the lab door sits further down) and the scrolling ticker. Applies to phone and laptop.
