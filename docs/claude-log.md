@@ -9,7 +9,7 @@ where the last chat stopped without re-reading everything.
 
 ## 13 Dec 2026 · Header logo is now the intro's glass \7
 
-- New `assets/icons/7ymera-glass.svg`: a lightweight SVG take on the intro's liquid-glass tile (same \7 shape as `LOGO` in `assets/home/home.js`, earth-limb glow, refraction streak, top gloss, slow sheen sweep). Replaces `portfolio-logo.svg` (deleted) in every page, `tools/cv/web.py` included. Favicons unchanged.
+- New `assets/icons/7ymera-glass.svg`: a lightweight SVG take on the intro's liquid-glass tile (same \7 shape as `LOGO` in `assets/home/home.js`: space over an earth limb, orange refraction streak pinching into the mark, glass rim and highlight, slow sheen sweep). Replaces `portfolio-logo.svg` (deleted) in every page, `tools/cv/web.py` included. Favicons unchanged.
 
 ## 13 Dec 2026 · New share thumbnail (day and night city split)
 

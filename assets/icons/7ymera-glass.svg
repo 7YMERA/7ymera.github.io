@@ -1,54 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="g-bg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#050b22"/>
-      <stop offset=".5" stop-color="#0b1f4a"/>
-      <stop offset=".78" stop-color="#2459a8"/>
-      <stop offset="1" stop-color="#143a78"/>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#01040f"/>
+      <stop offset=".55" stop-color="#030a26"/>
+      <stop offset=".85" stop-color="#0b2a66"/>
+      <stop offset="1" stop-color="#2f78d6"/>
     </linearGradient>
-    <linearGradient id="g-rim" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
-      <stop offset=".35" stop-color="#9fd0ff" stop-opacity=".35"/>
-      <stop offset=".7" stop-color="#5ea0ff" stop-opacity=".25"/>
-      <stop offset="1" stop-color="#cfe4ff" stop-opacity=".8"/>
+    <linearGradient id="g-earth" x1="0" y1="32" x2="40" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f78d0"/>
+      <stop offset=".5" stop-color="#2a63b4"/>
+      <stop offset="1" stop-color="#1c4a92"/>
     </linearGradient>
-    <linearGradient id="g-gloss" x1="0" y1="2" x2="0" y2="30" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="g-mark" x1="0" y1="14" x2="0" y2="50" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff"/>
-      <stop offset="1" stop-color="#d7e8ff"/>
+    <linearGradient id="g-limb" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6fe0d2" stop-opacity=".2"/>
+      <stop offset=".35" stop-color="#b6f2e4"/>
+      <stop offset=".65" stop-color="#9fe0ff"/>
+      <stop offset="1" stop-color="#6fe0d2" stop-opacity=".2"/>
     </linearGradient>
     <linearGradient id="g-streak" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffb86b" stop-opacity="0"/>
-      <stop offset=".2" stop-color="#ffc98a"/>
-      <stop offset=".5" stop-color="#9fe6ff"/>
-      <stop offset=".8" stop-color="#ffc98a"/>
-      <stop offset="1" stop-color="#ffb86b" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ff9a3c" stop-opacity=".1"/>
+      <stop offset=".2" stop-color="#ffb866"/>
+      <stop offset=".5" stop-color="#fff2dc"/>
+      <stop offset=".8" stop-color="#ffb866"/>
+      <stop offset="1" stop-color="#ff9a3c" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="g-rim" x1="8" y1="0" x2="56" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".3" stop-color="#bcd8ff" stop-opacity=".35"/>
+      <stop offset=".7" stop-color="#7fb4ff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#e3f0ff" stop-opacity=".85"/>
     </linearGradient>
     <linearGradient id="g-sweep" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".4"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="g-clip"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath>
+    <filter id="g-b1" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation=".9"/></filter>
+    <filter id="g-b2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <clipPath id="g-clip"><rect x="1.5" y="1.5" width="61" height="61" rx="17"/></clipPath>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g-bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="17" fill="url(#g-sky)"/>
   <g clip-path="url(#g-clip)">
-    <!-- earth limb glow -->
-    <ellipse cx="32" cy="70" rx="46" ry="22" fill="#4f93ff" opacity=".35"/>
-    <ellipse cx="32" cy="48" rx="44" ry="6" fill="none" stroke="#9fd0ff" stroke-opacity=".55" stroke-width="1"/>
-    <!-- refraction streak through the mark -->
-    <rect x="2" y="25.2" width="60" height="1.4" fill="url(#g-streak)" opacity=".9"><animate attributeName="opacity" values=".55;1;.55" dur="4s" repeatCount="indefinite"/></rect>
-    <!-- the mark: backslash and seven -->
-    <g transform="translate(10.5 16) scale(.27)"><path d="M12 8H40L81 108H53Z M94 8H154V29L122 108H96L127 31H94Z" fill="url(#g-mark)" stroke="url(#g-mark)" stroke-width="4" stroke-linejoin="round"/></g>
-    <!-- top gloss -->
-    <path d="M6 22C6 10 14 4 26 4H40C52 4 58 10 58 22C48 15 16 15 6 22Z" fill="url(#g-gloss)"/>
-    <!-- sheen sweep -->
-    <g><rect x="-30" y="-4" width="16" height="72" fill="url(#g-sweep)" transform="skewX(-20)">
+    <!-- stars -->
+    <g fill="#fff"><circle cx="13" cy="9" r=".5" opacity=".8"/><circle cx="50" cy="12" r=".45" opacity=".6"/><circle cx="55" cy="6" r=".35" opacity=".7"/></g>
+    <!-- earth -->
+    <path d="M0 35.5Q32 28.5 64 35.5V64H0Z" fill="url(#g-earth)"/>
+    <g filter="url(#g-b2)" fill="#dff0ff" opacity=".28"><ellipse cx="24" cy="48" rx="14" ry="3.2"/><ellipse cx="46" cy="56" rx="12" ry="2.6"/><ellipse cx="38" cy="42" rx="9" ry="1.8"/></g>
+    <!-- atmosphere limb -->
+    <path d="M0 35.5Q32 28.5 64 35.5" stroke="url(#g-limb)" stroke-width="2.4" filter="url(#g-b1)"/>
+    <path d="M0 35.5Q32 28.5 64 35.5" stroke="#d6fff2" stroke-opacity=".8" stroke-width=".7"/>
+    <!-- refraction streak that pinches into the mark -->
+    <g><path d="M0 19.2C9 19.2 12 18.6 16 17.9L48 17.9C52 18.6 55 19.2 64 19.2C55 19.8 52 20.4 48 21L16 21C12 20.4 9 19.8 0 19.2Z" fill="url(#g-streak)"><animate attributeName="opacity" values=".75;1;.75" dur="4s" repeatCount="indefinite"/></path></g>
+    <!-- the mark -->
+    <g transform="translate(7.2 12.6) scale(.3)"><path d="M12 8H40L81 108H53Z M94 8H154V29L122 108H96L127 31H94Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+    <!-- sheen -->
+    <rect x="-30" y="-4" width="14" height="72" fill="url(#g-sweep)" transform="skewX(-20)">
       <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 0;120 0;120 0" keyTimes="0;.55;.8;1" dur="6s" repeatCount="indefinite"/>
-    </rect></g>
+    </rect>
   </g>
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.4" stroke="url(#g-rim)" stroke-width="1.5"/>
+  <!-- glass edge: outer rim, inner bevel, top-left highlight -->
+  <rect x="2.25" y="2.25" width="59.5" height="59.5" rx="16.4" stroke="url(#g-rim)" stroke-width="1.5"/>
+  <rect x="5" y="5" width="54" height="54" rx="13.6" stroke="#bcd8ff" stroke-opacity=".12" stroke-width=".8"/>
+  <path d="M9 14C10.5 9 15 6.4 20 6.4" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/>
 </svg>
