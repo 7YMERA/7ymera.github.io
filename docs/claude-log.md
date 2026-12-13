@@ -7,6 +7,10 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 13 Dec 2026 · Header logo is now the intro's glass \7
+
+- New `assets/icons/7ymera-glass.svg`: a lightweight SVG take on the intro's liquid-glass tile (same \7 shape as `LOGO` in `assets/home/home.js`, earth-limb glow, refraction streak, top gloss, slow sheen sweep). Replaces `portfolio-logo.svg` (deleted) in every page, `tools/cv/web.py` included. Favicons unchanged.
+
 ## 13 Dec 2026 · New share thumbnail (day and night city split)
 
 - `assets/og-daynight.jpg` (1200x630, name and URL only, no slogan) replaces `og-skyline-3.jpg` in every page's `og:image` and `twitter:image`. New file name so chat apps drop their cached preview.
