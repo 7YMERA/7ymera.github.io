@@ -7,6 +7,14 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 18 Dec 2026 (latest) · Hypergate launch replaces the 1 s warp
+
+- `assets/home/gate.js` `hyperLaunch()` (was `warpDrive`, about 3.5 s): the dial's ring opens into a gold hypergate around the dial, the view flies through a radial **code tunnel** (falling katakana, hex and `\7YMERA` glyphs growing toward you, data readouts flung outward, gate rings streaming past, hyperspace streaks), captions "HYPERGATE · OPENING" > "ROUTE LOCKED" > "ENTERING KUALA LUMPUR" with a progress line, then a flash at 2.5 s hands the live Earth to the page and the glass `\7` zooms in as the tunnel dissolves (same handoff as before, so nothing cuts).
+- `sfx.js`: new `gate-tunnel` cue (air rush, a tone that keeps climbing from the hold's rise, ring blips, landing boom and ping timed to the flash). `gate-hit` still fires at launch; the music bloom still starts on `gate-open`, which is now the flash. Reduced motion is unchanged (plain fade, old `gate` cue).
+- Cache key `20261218d`. One 2D canvas; about 130 glyph lanes on desktop, 64 on phones. Checked at 1280x760 and 390x844, no page errors. Not heard on real speakers; sound timings are best tuned by ear (`CL = 2500` in gate.js must match `L0 = t + 2.66` in the cue).
+
+---
+
 ## 18 Dec 2026 (later) · Gate loads in the dial, launch audio is one gesture
 
 - **Loading:** the big 000..100 counter and the swap to a circle are gone. The dial is on screen from the start: the segments fill white as the page loads (`CALIBRATING 042%` under it), then flash gold in a sweep, the ring text fades in and it becomes the hold control. The boot log and the bottom progress line are docked from the start (no more flying across the screen).
