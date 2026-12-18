@@ -453,13 +453,13 @@
       else if (name === 'gate-tunnel') {
         // the code tunnel after the gate-hit boom (gate.js hyperLaunch, flash at 2.5 s): a long air rush and a rising tone that keep climbing from where the hold's rise ended, then a landing impact on the flash
         var tw = osc('sawtooth', 180), tw2 = osc('sawtooth', 181.5), tlp2 = flt('lowpass', 400, 1), te2 = g(0);
-        tw.frequency.setValueAtTime(180, t + .2); tw.frequency.exponentialRampToValueAtTime(1100, t + 2.6); tw2.frequency.setValueAtTime(181.5, t + .2); tw2.frequency.exponentialRampToValueAtTime(1106, t + 2.6);
-        tlp2.frequency.setValueAtTime(400, t + .2); tlp2.frequency.exponentialRampToValueAtTime(6000, t + 2.6);
-        te2.gain.setValueAtTime(0, t + .2); te2.gain.linearRampToValueAtTime(.1, t + 2.5); te2.gain.linearRampToValueAtTime(0, t + 2.68);
-        tw.connect(tlp2); tw2.connect(tlp2); tlp2.connect(te2); te2.connect(Cue); tw.start(t + .2); tw2.start(t + .2); tw.stop(t + 2.75); tw2.stop(t + 2.75);
-        sweepNoise(t + .15, 2.5, 500, 9500, .8, .14, .9, 0);
-        [.6, 1.1, 1.5, 1.85, 2.15, 2.4].forEach(function (d0, j) { chirp(t + d0, 1800 + j * 300, 3200 + j * 350, .05, .02 + j * .004); });   // gate rings going past
-        var L0 = t + 2.66;
+        tw.frequency.setValueAtTime(180, t + .2); tw.frequency.exponentialRampToValueAtTime(1100, t + 2.3); tw2.frequency.setValueAtTime(181.5, t + .2); tw2.frequency.exponentialRampToValueAtTime(1106, t + 2.3);
+        tlp2.frequency.setValueAtTime(400, t + .2); tlp2.frequency.exponentialRampToValueAtTime(6000, t + 2.3);
+        te2.gain.setValueAtTime(0, t + .2); te2.gain.linearRampToValueAtTime(.1, t + 2.2); te2.gain.linearRampToValueAtTime(0, t + 2.38);
+        tw.connect(tlp2); tw2.connect(tlp2); tlp2.connect(te2); te2.connect(Cue); tw.start(t + .2); tw2.start(t + .2); tw.stop(t + 2.45); tw2.stop(t + 2.45);
+        sweepNoise(t + .15, 2.2, 500, 9500, .8, .14, .9, 0);
+        [.55, .95, 1.3, 1.6, 1.85, 2.08].forEach(function (d0, j) { chirp(t + d0, 1800 + j * 300, 3200 + j * 350, .05, .02 + j * .004); });   // gate rings going past
+        var L0 = t + 2.36;
         thunk(L0, .36, 82); thunk(L0, .14, 46);
         sweepNoise(L0, 1.8, 9000, 260, .9, .12, .04, 0);
         var lc = osc('sine', 1318.5), lm = osc('sine', 1318.5 * 3.5), lg = g(0), lp3 = cueEnv(L0, .004, .09, 0, 2);

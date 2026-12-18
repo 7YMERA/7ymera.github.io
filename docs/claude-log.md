@@ -7,6 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 19 Dec 2026 · Gate v2: just the button, a glass orb that fills with liquid light
+
+- Removed the `7YMERA` wordmark, the "Alif Najmi · Business Analyst" tag and the four HUD corner labels from the gate (CSS-hidden `.gate-brand`, `.gate-hud`; DOM kept because gate.js writes to the status node). What remains: the dial, its label, the boot log, the KL lock marker, the Earth.
+- Dial redesigned (gate.js `dialSVG`, gate.css "v2"): a glass orb with the `\7`, ringed by 72 dots (white while loading, gold as you hold). Holding raises **liquid light** inside the orb (`translate3d` driven by `--c`, two SVG wave layers sliding). On launch the orb **dives**: it scales up 10x and fades while the hypergate opens from its position (`launchRect`), then the code tunnel.
+- Launch is shorter: 3.1 s total, flash at 2.2 s (`CL`), fewer readouts. `sfx.js` `gate-tunnel` retimed to match (landing at `t + 2.36`; keep it equal to 0.16 s + `CL`).
+- Cache key `20261219a`. Checked at 1280x760 and 390x844, no page errors.
+
+---
+
 ## 18 Dec 2026 (fix) · Gate stuck at 0% and "can't press it"
 
 - **Cause of "the loading ain't loading":** on a slow phone the first animation frame carried a timestamp from before the loader's start time, so progress went negative, `segLd[-1]` threw inside `frame()`, and the loop died for good (dial frozen at 000%). Progress is now clamped and `frame()` wraps its work in try/catch so a bad frame can never stop the loop. Reproduced with Chromium at 4x CPU slowdown + slow 4G (phone profile): it now fills, wakes and reaches READY.

@@ -51,18 +51,16 @@
   /* the launch dial: four stacked layers so the page can spin them (transform only): [A] text ring, [B] 72 segments that light up as you hold,
      [C] inner reticle ring, [D] the \7 mark. */
   function dialSVG() {
-    var i, dim = '', on = '', ld = '', txt = '', ring = 'M160 160m-138 0a138 138 0 1 1 276 0a138 138 0 1 1 -276 0';
+    var i, dim = '', on = '', ld = '';
     for (i = 0; i < SEGS; i++) {
-      var maj = i % 6 === 0, y1 = maj ? 26 : 34, ln = '<line x1="160" y1="' + y1 + '" x2="160" y2="48" transform="rotate(' + (i * 360 / SEGS) + ' 160 160)"';
-      dim += ln + ' style="--i:' + i + '"/>'; on += ln + ' style="--i:' + i + '"/>'; ld += ln + '/>';
+      var an = i * Math.PI * 2 / SEGS, x = (160 + Math.sin(an) * 148).toFixed(2), y = (160 - Math.cos(an) * 148).toFixed(2), r = i % 6 === 0 ? 3.1 : 2;
+      var c = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"';
+      dim += c + ' style="--i:' + i + '"/>'; on += c + ' style="--i:' + i + '"/>'; ld += c + '/>';
     }
-    for (i = 0; i < 4; i++) txt += 'HOLD TO LAUNCH + ';
-    return '<svg class="gd gd-a" viewBox="0 0 320 320" aria-hidden="true"><defs><path id="gate-tp" d="' + ring + '"/></defs>' +
-        '<text class="gd-text"><textPath href="#gate-tp" textLength="860" lengthAdjust="spacing">' + txt + '</textPath></text></svg>' +
-      '<svg class="gd gd-b" viewBox="0 0 320 320" aria-hidden="true"><g class="gd-dim">' + dim + '</g><g class="gd-ld">' + ld + '</g><g class="gd-on">' + on + '</g></svg>' +
-      '<svg class="gd gd-c" viewBox="0 0 320 320" aria-hidden="true"><circle class="gd-r1" cx="160" cy="160" r="102"/><circle class="gd-r2" cx="160" cy="160" r="94"/>' +
-        '<path class="gd-gold" d="M160 62v12M160 258v-12M62 160h12M258 160h-12"/><circle class="gd-glint" cx="160" cy="58" r="3.2"/></svg>' +
-      '<svg class="gd gd-d" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="gate-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfe2ff"/><stop offset="1" stop-color="#7fb0ff"/></linearGradient></defs>' +
+    var wv = '<svg class="gd-wv" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V20H0z"/></svg>';
+    return '<svg class="gd gd-b" viewBox="0 0 320 320" aria-hidden="true"><g class="gd-dim">' + dim + '</g><g class="gd-ld">' + ld + '</g><g class="gd-on">' + on + '</g></svg>' +
+      '<div class="gd-orb" aria-hidden="true"><div class="gd-liq">' + wv + wv.replace('gd-wv', 'gd-wv w2') + '</div><span class="gd-spec"></span></div>' +
+      '<svg class="gd gd-d" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="gate-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e6f0ff"/><stop offset="1" stop-color="#a9c8ff"/></linearGradient></defs>' +
         '<g transform="translate(160 160) scale(.62) translate(-83 -58)"><path class="gm-fill" d="' + MARK + '" fill="url(#gate-lg)"/><path class="gm-line" d="' + MARK + '" pathLength="1"/></g></svg>';
   }
 
@@ -82,13 +80,6 @@
         '<div class="gate-hud bl" aria-hidden="true"><i></i>[ <b class="gate-clock">--:--:--</b> MYT ]</div>' +
         '<div class="gate-hud br" aria-hidden="true">[ ENTRY 001 ]<i></i></div>' +
         '<div class="gate-core">' +
-          '<div class="gate-brand">' +
-            '<div class="gate-glow" aria-hidden="true"></div>' +
-            '<h2 class="gate-word" id="gate-title"><span class="gate-sr">7YMERA</span>' +
-              '7YMERA'.split('').map(function (c, i) { return '<span class="gw" aria-hidden="true" style="--i:' + i + '"><i>' + c + '</i></span>'; }).join('') +
-            '</h2>' +
-            '<p class="gate-tag" aria-hidden="true">[ Alif Najmi &middot; Business Analyst ]</p>' +
-          '</div>' +
           '<div class="gate-stage">' +
             '<div class="gate-boot" aria-hidden="true">' +
               '<div class="gate-lines"><p></p><p></p><p></p></div>' +
@@ -133,8 +124,8 @@
 
     var live = $('.gate-live'), cv = $('.gate-cv'), ctx = cv.getContext('2d'), kl = $('.gate-kl'), E = null, earthDone = false, earthOn = false, handed = null;
     var bar = $('.gate-bar i'), lines = [].slice.call(rootEl.querySelectorAll('.gate-lines p'));
-    var status = $('.gate-status'), clock = $('.gate-clock'), cta = $('.gate-cta'), btn = $('.gate-btn'), dial = $('.gate-dial'), core = $('.gate-core'), readEl = $('.gate-read'), segLd = [].slice.call(rootEl.querySelectorAll('.gd-ld line')), ldLit = 0;
-    var layA = $('.gd-a'), layC = $('.gd-c'), segOn = [].slice.call(rootEl.querySelectorAll('.gd-on line')), word = [].slice.call(rootEl.querySelectorAll('.gw i'));
+    var status = $('.gate-status'), clock = $('.gate-clock'), cta = $('.gate-cta'), btn = $('.gate-btn'), dial = $('.gate-dial'), core = $('.gate-core'), readEl = $('.gate-read'), segLd = [].slice.call(rootEl.querySelectorAll('.gd-ld circle')), ldLit = 0;
+    var layA = $('.gd-a'), layC = $('.gd-c'), segOn = [].slice.call(rootEl.querySelectorAll('.gd-on circle')), word = [].slice.call(rootEl.querySelectorAll('.gw i'));
     var state = 'boot', raf = 0, dead = false, timers = [];
     function later(fn, ms) { var t = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(t); return t; }
 
@@ -282,7 +273,7 @@
     }
 
     /* ---------------- the dial: hold to launch ---------------- */
-    var queued = false, rose = false, rect = null, charge = 0, holding = false, latched = false, holdT = 0, done = false, lit = 0, spin = 0, abortAt = 0, buzz = 0, suppress = false, lastRead = '';
+    var launchRect = null, queued = false, rose = false, rect = null, charge = 0, holding = false, latched = false, holdT = 0, done = false, lit = 0, spin = 0, abortAt = 0, buzz = 0, suppress = false, lastRead = '';
     var AC = w.AudioContext || w.webkitAudioContext, ac = null, rs = null;
     function riseStart() {   // a rising drone while you hold: the pointerdown is the gesture that unlocks audio
       try {
@@ -356,8 +347,8 @@
     function dial_(dt) {   // tilt toward the pointer, spin the rings up as the charge builds
       if (state !== 'ready' && state !== 'leaving') return;
       var e = charge * charge * (3 - 2 * charge);
-      spin += dt * (5 + 330 * e * e);
-      layA.style.transform = 'rotate(' + (-spin * .45).toFixed(2) + 'deg)'; layC.style.transform = 'rotate(' + spin.toFixed(2) + 'deg)';
+      spin += dt * (4 + 240 * e * e);
+      layA.style.transform = 'rotate(' + (spin * .35).toFixed(2) + 'deg)';
       dial.style.transform = 'perspective(760px) rotateX(' + (-py * 8).toFixed(2) + 'deg) rotateY(' + (px * 10).toFixed(2) + 'deg) scale(' + (1 + e * .06).toFixed(3) + ')';
     }
     btn.addEventListener('pointerdown', function (e) { if (e.button > 0) return; e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } grab('ptr'); });
@@ -404,7 +395,7 @@
       if (w.SFX && !w.SFX.on) { try { w.SFX.set(true); } catch (e) {} }
       ss('gate-seen', '1');
       try { if (reduce) d.dispatchEvent(new CustomEvent('sfx-cue', { detail: { name: 'gate' } })); else { d.dispatchEvent(new CustomEvent('sfx-cue', { detail: { name: 'gate-hit' } })); d.dispatchEvent(new CustomEvent('sfx-cue', { detail: { name: 'gate-tunnel' } })); } } catch (e) { /* no sound */ }   // after a held rise only the impact; a plain press keeps the all-in-one cue
-      rootEl.classList.add('leaving'); btn.disabled = true; status.textContent = 'WARP'; core.style.transform = ''; rootEl.style.setProperty('--c', '1');
+      var lr = btn.getBoundingClientRect(); launchRect = { x: lr.left + lr.width / 2, y: lr.top + lr.height / 2, r: lr.width / 2 }; rootEl.classList.add('leaving', 'diving'); btn.disabled = true; status.textContent = 'WARP'; core.style.transform = ''; rootEl.style.setProperty('--c', '1');
       if (reduce) { rootEl.classList.add('fade'); later(function () { opened(); finish(); }, 420); return; }
       ringPulse(); tWarp = 1; kick();
       later(glitchWord, 90);
@@ -420,8 +411,8 @@
       var small = innerWidth <= 820, wdpr = Math.min(w.devicePixelRatio || 1, small ? 1.2 : 1.5);
       var ww = Math.max(1, innerWidth), wh = Math.max(1, innerHeight);
       wc.width = Math.round(ww * wdpr); wc.height = Math.round(wh * wdpr);
-      var g = wc.getContext('2d'), br = btn.getBoundingClientRect(), ox = br.left + br.width / 2, oy = br.top + br.height / 2, dr = Math.max(40, br.width / 2);
-      var cx = ww / 2, cy = wh / 2, maxR = Math.hypot(cx, cy) * 1.1, minD = Math.min(ww, wh), CL = 2500, TOTAL = 3500, i, j;
+      var g = wc.getContext('2d'), lrc = launchRect || { x: innerWidth / 2, y: innerHeight / 2, r: 110 }, ox = lrc.x, oy = lrc.y, dr = Math.max(40, lrc.r);
+      var cx = ww / 2, cy = wh / 2, maxR = Math.hypot(cx, cy) * 1.1, minD = Math.min(ww, wh), CL = 2200, TOTAL = 3100, i, j;
       var MONO = 'ui-monospace, Menlo, Consolas, "Courier New", monospace', TAU = Math.PI * 2;
       var GL = '01\uff71\uff72\uff73\uff74\uff75\uff76\uff77\uff78\uff79\uff7a\uff7b\uff7c\uff7d\uff7e\uff7f7YMERA<>/+#%23456789ABCDEF';
       var FONTS = []; for (i = 0; i < 16; i++) FONTS.push((6 + i * 2) + 'px ' + MONO);
@@ -431,7 +422,7 @@
       for (i = 0; i < NL; i++) { var c = []; for (j = 0; j < K; j++) c.push(ch()); lanes.push({ a: rr(0, TAU), r: rr(0, maxR * .55), sp: rr(.6, 1.5), c: c, gold: Math.random() < .14 }); }
       for (i = 0; i < (small ? 90 : 170); i++) { var tier = Math.random(); streaks.push({ a: rr(0, TAU), r: rr(10, maxR * .7), sp: rr(.55, 2), w: tier > .85 ? 2.4 : tier > .45 ? 1.4 : .8, col: tier > .88 ? '#ffffff' : tier > .7 ? '#bfe4ff' : tier > .16 ? '#3b7cff' : '#ffd27a' }); }
       var TOK = ['ALT 408 KM', 'VEL 7.66 KM/S', 'SEQ 001', 'LAT 3.139\u00b0N', 'LON 101.687\u00b0E', '\\7YMERA', 'HYPERGATE 03', 'MYT 01:43', 'LOCK \u00b7 KUL', '\u0394V +0.42', 'SCORE ARMED', 'ENTRY 001'];
-      for (i = 0; i < (small ? 5 : 9); i++) labels.push({ a: rr(0, TAU), r: rr(30, maxR * .5), t: TOK[i % TOK.length], sp: rr(.8, 1.4) });
+      for (i = 0; i < (small ? 3 : 6); i++) labels.push({ a: rr(0, TAU), r: rr(30, maxR * .5), t: TOK[i % TOK.length], sp: rr(.8, 1.4) });
       function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
       function ringAt(x, y, R, t, a, col, lw, dir, n) {
         if (a < .01 || R < 4) return;
@@ -509,7 +500,7 @@
         // caption and progress line
         var capA = ease((t - .35) / .4) * A;
         if (capA > .01) {
-          var cap = t < 1 ? 'HYPERGATE \u00b7 OPENING' : t < 1.9 ? 'ROUTE LOCKED \u00b7 3.14\u00b0N 101.69\u00b0E' : 'ENTERING KUALA LUMPUR';
+          var cap = t < .9 ? 'HYPERGATE \u00b7 OPENING' : t < 1.7 ? 'ROUTE LOCKED \u00b7 3.14\u00b0N 101.69\u00b0E' : 'ENTERING KUALA LUMPUR';
           g.globalAlpha = capA * (.8 + .2 * Math.sin(t * 22)); g.fillStyle = '#ffd27a'; g.textAlign = 'center'; g.font = '600 ' + (small ? 11 : 13) + 'px ' + MONO;
           try { g.letterSpacing = small ? '3px' : '5px'; } catch (e) { /* no letterSpacing */ }
           g.fillText(cap, cx, wh - Math.max(64, wh * .14));
