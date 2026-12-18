@@ -226,13 +226,15 @@
     }
     function frame(now) {
       raf = 0; if (dead) return;
-      var dt = Math.min(.05, (now - last) / 1000); last = now;
-      px += (tpx - px) * Math.min(1, dt * 3); py += (tpy - py) * Math.min(1, dt * 3);
-      warp += (tWarp - warp) * Math.min(1, dt * 5);
-      if (state === 'boot') counter(now);
-      charging(dt); dial_(dt);
-      drawEarth(dt);
-      draw(dt, now);
+      var dtr = clamp((now - last) / 1000, 0, .3), dt = Math.min(.05, dtr); last = now;   // the hold runs on real time: a slow phone must not stretch it
+      try {   // one bad frame must never stop the loop (that would freeze the loader at 0%)
+        px += (tpx - px) * Math.min(1, dt * 3); py += (tpy - py) * Math.min(1, dt * 3);
+        warp += (tWarp - warp) * Math.min(1, dt * 5);
+        if (state === 'boot') counter(now);
+        charging(dtr); dial_(dt);
+        drawEarth(dt);
+        draw(dt, now);
+      } catch (e) { if (w.console && !frame.warned) { frame.warned = 1; console.warn('gate frame', e); } }
       raf = requestAnimationFrame(frame);
     }
     var ce = 0;   // how far the hold has pulled the Earth up (eases back to 0 once the launch fires)
@@ -249,11 +251,12 @@
     /* ---------------- boot: typed lines, counter, progress ---------------- */
     var loaded = d.readyState === 'complete', cur = 0, bootT = performance.now(), readyAt = 0;
     if (!loaded) w.addEventListener('load', function () { loaded = true; }, { once: true });
-    later(function () { loaded = true; earthDone = true; }, 7500);   // failsafe: never hang the gate on a stuck asset
+    later(function () { loaded = true; earthDone = true; }, 5000);   // failsafe: never hang the gate on a stuck asset
     function counter(now) {
-      var t = Math.min((now - bootT) / DUR, 1), p = 1 - Math.pow(1 - t, 2.4), cap = (loaded && earthDone) ? 1 : .9, target = Math.min(p, cap);
-      cur += (target - cur) * .35; if (target >= 1 && cur > .996) cur = 1;
-      var v = Math.round(cur * 100), k, nl = Math.floor(cur * SEGS); bar.style.transform = 'scaleX(' + cur.toFixed(4) + ')';
+      var t = clamp((now - bootT) / DUR, 0, 1), p = 1 - Math.pow(1 - t, 2.4),   // (a first frame on a slow phone can carry a timestamp from before bootT)
+           cap = earthDone ? 1 : .9 + Math.min(.09, Math.max(0, now - bootT - DUR) / 60000), target = Math.min(p, cap);
+      cur += (target - cur) * .35; if (target >= 1 && cur > .996) cur = 1; cur = clamp(cur, 0, 1);
+      var v = Math.round(cur * 100), k, nl = clamp(Math.floor(cur * SEGS), 0, SEGS); bar.style.transform = 'scaleX(' + cur.toFixed(4) + ')';
       if (nl !== ldLit) { for (k = Math.min(nl, ldLit); k < Math.max(nl, ldLit); k++) segLd[k].classList.toggle('on', k < nl); ldLit = nl; }
       readEl.textContent = 'CALIBRATING ' + ('00' + v).slice(-3) + '%';
       if (cur >= 1 && !readyAt) { readyAt = now; later(ready, 320); }
@@ -275,10 +278,11 @@
       kl.classList.add('lock');
       rootEl.classList.add('ready'); rect = null; segLd.forEach(function (n) { n.classList.remove('on'); }); lastRead = ''; readEl.textContent = 'SEQ 001 \u00b7 CLEARED';
       try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      if (queued) { queued = false; if (reduce) { done = true; enter(); } else { holding = false; latched = true; holdT = performance.now(); riseStart(); riseRetime(HOLD * .6); kick(); } }
     }
 
     /* ---------------- the dial: hold to launch ---------------- */
-    var rose = false, rect = null, charge = 0, holding = false, latched = false, holdT = 0, done = false, lit = 0, spin = 0, abortAt = 0, buzz = 0, suppress = false, lastRead = '';
+    var queued = false, rose = false, rect = null, charge = 0, holding = false, latched = false, holdT = 0, done = false, lit = 0, spin = 0, abortAt = 0, buzz = 0, suppress = false, lastRead = '';
     var AC = w.AudioContext || w.webkitAudioContext, ac = null, rs = null;
     function riseStart() {   // a rising drone while you hold: the pointerdown is the gesture that unlocks audio
       try {
@@ -305,7 +309,11 @@
       try { var t = ac.currentTime, v = Math.max(r.g.gain.value, .0002); r.g.gain.cancelScheduledValues(t); r.g.gain.setValueAtTime(v, t); r.g.gain.exponentialRampToValueAtTime(.0001, t + tail); r.o.stop(t + tail + .05); r.o2.stop(t + tail + .05); } catch (e) { /* ignore */ }
     }
     function buzzNow(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ignore */ } }
+    function unlockAudio() { try { if (AC && !reduce) { if (!ac) ac = new AC(); if (ac.state === 'suspended') ac.resume(); } } catch (e) { /* ignore */ } }
     function grab(src) {
+      if (state === 'boot' && !done) {   // pressed while it is still loading: remember it and launch the moment it is ready
+        unlockAudio(); queued = true; if (!reduce) { readEl.textContent = 'LAUNCH QUEUED \u00b7 STAND BY'; buzzNow(8); } return;
+      }
       if (state !== 'ready' || done) return;
       if (reduce) { done = true; enter(); return; }
       if (holding) return;
@@ -314,7 +322,7 @@
     }
     function release() {
       if (!holding) return; holding = false; rootEl.classList.remove('holding');
-      if (performance.now() - holdT < 260 && charge < 1) { latched = true; riseRetime(Math.max(.1, (1 - charge) * HOLD * .6)); return; }   // a quick tap still launches: the charge runs itself out
+      if (performance.now() - holdT < 380 && charge < 1) { latched = true; riseRetime(Math.max(.1, (1 - charge) * HOLD * .6)); return; }   // a quick tap still launches: the charge runs itself out
       riseStop(.14);
     }
     function complete() {

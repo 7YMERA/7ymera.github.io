@@ -7,6 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 18 Dec 2026 (fix) · Gate stuck at 0% and "can't press it"
+
+- **Cause of "the loading ain't loading":** on a slow phone the first animation frame carried a timestamp from before the loader's start time, so progress went negative, `segLd[-1]` threw inside `frame()`, and the loop died for good (dial frozen at 000%). Progress is now clamped and `frame()` wraps its work in try/catch so a bad frame can never stop the loop. Reproduced with Chromium at 4x CPU slowdown + slow 4G (phone profile): it now fills, wakes and reaches READY.
+- **Can't press:** the dial showed while loading but ignored presses. An early press is now queued ("LAUNCH QUEUED · STAND BY") and launches itself the moment it is ready. The hold also runs on real elapsed time (it was capped per frame, so a 15 fps phone took twice as long and a tap was too slow); tap-latch window 260 to 380 ms.
+- Loader no longer waits for the whole page `load` event, only for the Earth (5 s failsafe, was 7.5 s), and creeps from 90 towards 99 instead of freezing.
+- Cache key `20261218g`. Open: with a very slow network the screen is black until the page's scripts arrive (the gate only builds at DOMContentLoaded); a tiny pre-paint "loading" mark in `index.html` would fix that if wanted.
+
+---
+
 ## 18 Dec 2026 (latest) · Hypergate launch replaces the 1 s warp
 
 - `assets/home/gate.js` `hyperLaunch()` (was `warpDrive`, about 3.5 s): the dial's ring opens into a gold hypergate around the dial, the view flies through a radial **code tunnel** (falling katakana, hex and `\7YMERA` glyphs growing toward you, data readouts flung outward, gate rings streaming past, hyperspace streaks), captions "HYPERGATE · OPENING" > "ROUTE LOCKED" > "ENTERING KUALA LUMPUR" with a progress line, then a flash at 2.5 s hands the live Earth to the page and the glass `\7` zooms in as the tunnel dissolves (same handoff as before, so nothing cuts).
