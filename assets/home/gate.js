@@ -44,6 +44,28 @@
   var DUR = 2000;                   // the counter's eased run, ms
   var BOOT = ['> acquiring orbit', '> locking on Kuala Lumpur', '> score armed'];
 
+
+  var HOLD = 1.15;                  // seconds of holding to launch
+  var SEGS = 72;
+  var touch = !!(w.matchMedia && matchMedia('(hover: none)').matches);
+  /* the launch dial: four stacked layers so the page can spin them (transform only): [A] text ring, [B] 72 segments that light up as you hold,
+     [C] inner reticle ring, [D] the \7 mark. */
+  function dialSVG() {
+    var i, dim = '', on = '', txt = '', ring = 'M160 160m-138 0a138 138 0 1 1 276 0a138 138 0 1 1 -276 0';
+    for (i = 0; i < SEGS; i++) {
+      var maj = i % 6 === 0, y1 = maj ? 26 : 34, ln = '<line x1="160" y1="' + y1 + '" x2="160" y2="48" transform="rotate(' + (i * 360 / SEGS) + ' 160 160)"';
+      dim += ln + ' style="--i:' + i + '"/>'; on += ln + '/>';
+    }
+    for (i = 0; i < 4; i++) txt += 'HOLD TO LAUNCH + ';
+    return '<svg class="gd gd-a" viewBox="0 0 320 320" aria-hidden="true"><defs><path id="gate-tp" d="' + ring + '"/></defs>' +
+        '<text class="gd-text"><textPath href="#gate-tp" textLength="860" lengthAdjust="spacing">' + txt + '</textPath></text></svg>' +
+      '<svg class="gd gd-b" viewBox="0 0 320 320" aria-hidden="true"><g class="gd-dim">' + dim + '</g><g class="gd-on">' + on + '</g></svg>' +
+      '<svg class="gd gd-c" viewBox="0 0 320 320" aria-hidden="true"><circle class="gd-r1" cx="160" cy="160" r="102"/><circle class="gd-r2" cx="160" cy="160" r="94"/>' +
+        '<path class="gd-gold" d="M160 62v12M160 258v-12M62 160h12M258 160h-12"/><circle class="gd-glint" cx="160" cy="58" r="3.2"/></svg>' +
+      '<svg class="gd gd-d" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="gate-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfe2ff"/><stop offset="1" stop-color="#7fb0ff"/></linearGradient></defs>' +
+        '<g transform="translate(160 160) scale(.62) translate(-83 -58)"><path class="gm-fill" d="' + MARK + '" fill="url(#gate-lg)"/><path class="gm-line" d="' + MARK + '" pathLength="1"/></g></svg>';
+  }
+
   function el(tag, cls, html) { var n = d.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
 
@@ -53,7 +75,7 @@
     var tpl =
       '<div class="gate-live">' +
         '<canvas class="gate-cv" aria-hidden="true"></canvas>' +
-        '<div class="gate-grain" aria-hidden="true"></div><div class="gate-vig" aria-hidden="true"></div>' +
+        '<div class="gate-grain" aria-hidden="true"></div><div class="gate-vig" aria-hidden="true"></div><div class="gate-chg" aria-hidden="true"></div>' +
         '<div class="gate-kl" aria-hidden="true"><i class="gate-kl-ring"></i><i class="gate-kl-dot"></i><span>KUALA LUMPUR<br>3.14&deg;N 101.69&deg;E</span></div>' +
         '<div class="gate-hud tl" aria-hidden="true"><i></i>[ 7YMERA ]</div>' +
         '<div class="gate-hud tr" aria-hidden="true">[ <b class="gate-status">BOOTING</b> ]<i></i></div>' +
@@ -62,7 +84,6 @@
         '<div class="gate-core">' +
           '<div class="gate-brand">' +
             '<div class="gate-glow" aria-hidden="true"></div>' +
-            '<svg class="gate-mark" viewBox="0 0 156 112" aria-hidden="true"><path class="gm-fill" d="' + MARK + '"/><path class="gm-line" d="' + MARK + '" pathLength="1"/></svg>' +
             '<h2 class="gate-word" id="gate-title"><span class="gate-sr">7YMERA</span>' +
               '7YMERA'.split('').map(function (c, i) { return '<span class="gw" aria-hidden="true" style="--i:' + i + '"><i>' + c + '</i></span>'; }).join('') +
             '</h2>' +
@@ -75,19 +96,19 @@
               '<div class="gate-bar"><i></i></div>' +
             '</div>' +
             '<div class="gate-cta" hidden>' +
-              '<div class="gate-btn-wrap">' +
-                '<button class="gate-btn" type="button" aria-label="Enter">' +
-                  '<span class="gate-btn-fill" aria-hidden="true"></span><span class="gate-btn-glint" aria-hidden="true"></span>' +
-                  '<span class="gate-btn-txt" aria-hidden="true"><span class="gate-btn-label">Enter</span></span>' +
-                  '<span class="gate-btn-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
-                '</button>' +
+              '<div class="gate-dial-wrap">' +
+                '<i class="gate-ign" aria-hidden="true"></i>' +
+                '<div class="gate-dial">' + dialSVG() +
+                  '<button class="gate-btn" type="button" aria-label="Launch. Press and hold, or press Enter."></button>' +
+                '</div>' +
+                '<p class="gate-hold" aria-hidden="true"><b>' + (touch ? 'Touch and hold to launch' : 'Hold to launch') + '</b><span class="gate-read">SEQ 001 &middot; CLEARED</span></p>' +
               '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
         '<p class="gate-credit" aria-hidden="true">Earth: NASA 3D Resources · NASA Blue Marble</p>' +
       '</div>' +
-      '<p class="gate-sr" id="gate-desc">Entry screen. Press Enter to launch the experience.</p>';
+      '<p class="gate-sr" id="gate-desc">Entry screen. Press and hold the launch dial, or press and hold Enter, to start the experience.</p>';
 
     var rootEl = el('div', 'gate' + (reduce ? ' reduce' : ''), tpl);
     rootEl.id = 'gate'; rootEl.setAttribute('role', 'dialog'); rootEl.setAttribute('aria-modal', 'true');
@@ -113,8 +134,8 @@
 
     var live = $('.gate-live'), cv = $('.gate-cv'), ctx = cv.getContext('2d'), kl = $('.gate-kl'), E = null, earthDone = false, earthOn = false, handed = null;
     var num = $('.gate-num'), bar = $('.gate-bar i'), lines = [].slice.call(rootEl.querySelectorAll('.gate-lines p'));
-    var status = $('.gate-status'), clock = $('.gate-clock'), cta = $('.gate-cta'), btn = $('.gate-btn'), wrap = $('.gate-btn-wrap');
-    var label = $('.gate-btn-label'), txt = $('.gate-btn-txt'), word = [].slice.call(rootEl.querySelectorAll('.gw i'));
+    var status = $('.gate-status'), clock = $('.gate-clock'), cta = $('.gate-cta'), btn = $('.gate-btn'), dial = $('.gate-dial'), core = $('.gate-core'), readEl = $('.gate-read');
+    var layA = $('.gd-a'), layC = $('.gd-c'), segOn = [].slice.call(rootEl.querySelectorAll('.gd-on line')), word = [].slice.call(rootEl.querySelectorAll('.gw i'));
     var state = 'boot', raf = 0, dead = false, timers = [];
     function later(fn, ms) { var t = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(t); return t; }
 
@@ -210,15 +231,16 @@
       px += (tpx - px) * Math.min(1, dt * 3); py += (tpy - py) * Math.min(1, dt * 3);
       warp += (tWarp - warp) * Math.min(1, dt * 5);
       if (state === 'boot') counter(now);
-      magnet(dt);
+      charging(dt); dial_(dt);
       drawEarth(dt);
       draw(dt, now);
       raf = requestAnimationFrame(frame);
     }
+    var ce = 0;   // how far the hold has pulled the Earth up (eases back to 0 once the launch fires)
     function drawEarth(dt) {
       if (!E || !earthOn) return;
       var mobile = W < 640;
-      E.setView({ arc: mobile ? .24 : .33, px: px, py: py, warp: warp, spin: reduce ? 0 : 1 });
+      E.setView({ arc: (mobile ? .24 : .33) + ce * .07, px: px, py: py, warp: warp, spin: reduce ? 0 : 1 });
       E.render(dt);
       var k = E.klScreen(); kl.style.transform = 'translate3d(' + k.x.toFixed(1) + 'px,' + k.y.toFixed(1) + 'px,0)'; kl.style.opacity = k.visible ? '' : '0';
     }
@@ -261,32 +283,83 @@
       try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
     }
 
-    /* ---------------- the button: magnetic pull, scramble, keys ---------------- */
-    var rect = null, mx = -1e4, my = -1e4, bx = 0, by = 0, scr = 0;
-    function magnet(dt) {
-      if (state !== 'ready' || reduce) return;
-      if (!rect) { var r = wrap.getBoundingClientRect(); rect = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
-      var dx = mx - rect.x, dy = my - rect.y, dist = Math.hypot(dx, dy), pull = dist < 260 ? (1 - dist / 260) : 0;
-      var tx = clamp(dx * .16 * (.35 + pull), -16, 16) * (pull ? 1 : 0), ty = clamp(dy * .22 * (.35 + pull), -12, 12) * (pull ? 1 : 0), k = Math.min(1, dt * 9);
-      bx += (tx - bx) * k; by += (ty - by) * k;
-      btn.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px,0)';
-      txt.style.transform = 'translate3d(' + (bx * .35).toFixed(2) + 'px,' + (by * .35).toFixed(2) + 'px,0)';
+    /* ---------------- the dial: hold to launch ---------------- */
+    var rect = null, charge = 0, holding = false, latched = false, holdT = 0, done = false, lit = 0, spin = 0, abortAt = 0, buzz = 0, suppress = false, lastRead = '';
+    var AC = w.AudioContext || w.webkitAudioContext, ac = null, rs = null;
+    function riseStart() {   // a rising drone while you hold: the pointerdown is the gesture that unlocks audio
+      try {
+        if (!AC || reduce) return; if (!ac) ac = new AC(); if (ac.state === 'suspended') ac.resume();
+        var t = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = 'sawtooth'; o2.type = 'sine';
+        o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(520, t + HOLD);
+        o2.frequency.setValueAtTime(34, t); o2.frequency.exponentialRampToValueAtTime(120, t + HOLD);
+        f.type = 'lowpass'; f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(3600, t + HOLD);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .18); g.gain.exponentialRampToValueAtTime(.15, t + HOLD);
+        o.connect(f); f.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t); o2.start(t); rs = { o: o, o2: o2, g: g };
+      } catch (e) { rs = null; }
     }
-    function scramble(node, text, ms) {
-      if (reduce || !node) return; var n = text.length, s = performance.now(), my = ++scr;
-      (function step() {
-        if (dead || my !== scr) return;
-        var k = Math.floor(((performance.now() - s) / ms) * n), out = '', i, ch;
-        for (i = 0; i < n; i++) { ch = text.charAt(i); out += i < k || ch === ' ' ? ch : GLY.charAt((Math.random() * GLY.length) | 0); }
-        node.textContent = out;
-        if (k < n) requestAnimationFrame(step); else node.textContent = text;
-      })();
+    function riseStop(tail) {
+      if (!rs || !ac) return; var r = rs; rs = null;
+      try { var t = ac.currentTime, v = Math.max(r.g.gain.value, .0002); r.g.gain.cancelScheduledValues(t); r.g.gain.setValueAtTime(v, t); r.g.gain.exponentialRampToValueAtTime(.0001, t + tail); r.o.stop(t + tail + .05); r.o2.stop(t + tail + .05); } catch (e) { /* ignore */ }
     }
-    btn.addEventListener('pointerenter', function () { scramble(label, 'Enter', 360); });
-    btn.addEventListener('focus', function () { scramble(label, 'Enter', 360); });
-    btn.addEventListener('click', function () { enter(); });
+    function buzzNow(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ignore */ } }
+    function grab(src) {
+      if (state !== 'ready' || done) return;
+      if (reduce) { done = true; enter(); return; }
+      if (holding) return;
+      holding = true; latched = false; holdT = performance.now(); rootEl.classList.add('holding'); if (src === 'key') suppress = true;
+      riseStart(); buzzNow(8); kick();
+    }
+    function release() {
+      if (!holding) return; holding = false; rootEl.classList.remove('holding');
+      if (performance.now() - holdT < 260 && charge < 1) { latched = true; return; }   // a quick tap still launches: the charge runs itself out
+      riseStop(.14);
+    }
+    function complete() {
+      done = true; holding = false; latched = false; charge = 1; rootEl.classList.remove('holding'); rootEl.classList.add('armed');
+      riseStop(.5); buzzNow(40); enter();
+    }
+    function charging(dt) {
+      var e, i, n, txt;
+      if (state === 'ready') {
+        if (holding) charge += dt / HOLD; else if (latched) charge += dt / (HOLD * .6); else if (charge > 0) charge -= dt * 2.6;
+        charge = clamp(charge, 0, 1);
+        if (!holding && !latched && charge === 0 && lastRead.indexOf('IGNITION') === 0) { abortAt = performance.now(); }
+        if (charge >= 1 && !done) complete();
+      }
+      e = charge * charge * (3 - 2 * charge);
+      ce += ((state === 'leaving' ? 0 : e) - ce) * Math.min(1, dt * (state === 'leaving' ? 5 : 12));
+      if (state === 'ready') tWarp = e * .5;
+      rootEl.style.setProperty('--c', e.toFixed(3));
+      n = Math.min(SEGS, Math.floor(charge * SEGS));
+      if (n !== lit) { for (i = Math.min(n, lit); i < Math.max(n, lit); i++) segOn[i].classList.toggle('lit', i < n); lit = n; }
+      var b = Math.floor(charge * 4); if (state === 'ready' && b > buzz && b < 4 && holding) buzzNow(10); buzz = b;
+      if (state === 'ready') {
+        if (charge > .01 && (holding || latched)) txt = 'IGNITION ' + ('00' + Math.round(charge * 100)).slice(-3) + '% &middot; T&minus;' + (Math.max(0, 1 - charge) * (latched && !holding ? HOLD * .6 : HOLD)).toFixed(1) + 's';
+        else if (charge > .01) txt = 'IGNITION ' + ('00' + Math.round(charge * 100)).slice(-3) + '%';
+        else txt = (performance.now() - abortAt < 900 && abortAt) ? 'ABORTED &middot; HOLD AGAIN' : 'SEQ 001 &middot; CLEARED';
+        if (txt !== lastRead) { lastRead = txt; readEl.innerHTML = txt; }
+        var sn = (holding || latched) && charge > .02 ? 'CHARGING' : 'READY'; if (status.textContent !== sn) status.textContent = sn;
+        if (e > .12 && !reduce) core.style.transform = 'translate3d(' + ((Math.random() - .5) * 5 * e).toFixed(2) + 'px,' + ((Math.random() - .5) * 5 * e).toFixed(2) + 'px,0)'; else if (core.style.transform) core.style.transform = '';
+      }
+    }
+    function dial_(dt) {   // tilt toward the pointer, spin the rings up as the charge builds
+      if (state !== 'ready' && state !== 'leaving') return;
+      var e = charge * charge * (3 - 2 * charge);
+      spin += dt * (5 + 330 * e * e);
+      layA.style.transform = 'rotate(' + (-spin * .45).toFixed(2) + 'deg)'; layC.style.transform = 'rotate(' + spin.toFixed(2) + 'deg)';
+      dial.style.transform = 'perspective(760px) rotateX(' + (-py * 8).toFixed(2) + 'deg) rotateY(' + (px * 10).toFixed(2) + 'deg) scale(' + (1 + e * .06).toFixed(3) + ')';
+    }
+    btn.addEventListener('pointerdown', function (e) { if (e.button > 0) return; e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } grab('ptr'); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { btn.addEventListener(n, release); });
+    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    btn.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) grab('key'); } });
+    btn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(); setTimeout(function () { suppress = false; }, 500); } });
+    btn.addEventListener('blur', release);
+    btn.addEventListener('click', function (e) { if (e.detail === 0 && !suppress && state === 'ready' && !done) { done = true; enter(); } });   // a screen reader's "activate": no hold needed
     w.addEventListener('pointermove', onMove, { passive: true });
     function onMove(e) { mx = e.clientX; my = e.clientY; tpx = (e.clientX / Math.max(1, W)) * 2 - 1; tpy = (e.clientY / Math.max(1, H)) * 2 - 1; }
+    var mx = -1e4, my = -1e4;
     if (reduce) { tpx = tpy = 0; }
     /* focus trap while the gate is up */
     rootEl.addEventListener('keydown', function (e) {
@@ -321,7 +394,7 @@
       if (w.SFX && !w.SFX.on) { try { w.SFX.set(true); } catch (e) {} }
       ss('gate-seen', '1');
       try { d.dispatchEvent(new CustomEvent('sfx-cue', { detail: { name: 'gate' } })); } catch (e) { /* no sound */ }
-      rootEl.classList.add('leaving'); btn.disabled = true; status.textContent = 'WARP';
+      rootEl.classList.add('leaving'); btn.disabled = true; status.textContent = 'WARP'; core.style.transform = ''; rootEl.style.setProperty('--c', '1');
       if (reduce) { rootEl.classList.add('fade'); later(function () { opened(); finish(); }, 420); return; }
       ringPulse(); tWarp = 1; kick();
       later(glitchWord, 90);

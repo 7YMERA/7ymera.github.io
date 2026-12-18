@@ -7,6 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 18 Dec 2026 · The gate's button is now a hold-to-launch ignition dial
+
+- `assets/home/gate.js` + `gate.css`: the pill **ENTER** button is gone. The `\7` mark sits in a large round dial (text ring "HOLD TO LAUNCH", 72 segments, reticle ring). **Press and hold** (mouse, touch, Space or Enter): segments light up gold, the rings spin up, the stars streak, the Earth limb rises, the screen shakes and vignettes, a rising drone plays (WebAudio) and the phone buzzes. At 100% the existing warp and glass reveal fire. Let go early and it winds back ("ABORTED"). A quick tap still launches (it charges itself). Reduced motion and screen-reader activate: one press, no hold.
+- Only transform and opacity animate (rings spun by JS, segments by opacity, `--c` charge variable). The old magnetic-button code was removed.
+- Cache key `20261218a`. Checked in Chromium at 1000x545, 1440x900 and 390x844, plus reduced motion. Headless GL is slow, so the hold feels longer there than on a real GPU.
+- Open: the audio riser has no on/off of its own (the gate already turned sound on at Enter). The README gate row was not edited.
+
+---
+
 ## 13 Dec 2026 · Header logo and favicons are the intro's glass \7 (the owner's screenshot)
 
 - The owner's screenshot of the intro tile (cropped, rounded-corner alpha mask, edges cleaned) is the logo: `assets/icons/7ymera-glass-{128,256,512}.png`. Header mark on every page (and `tools/cv/web.py`) uses the 128 px file. Favicons (`favicon-32/192/512.png`, `favicon.ico`, `apple-touch-icon.png`) are made from the same image. Replaces the hand-drawn SVG and `portfolio-logo.svg` (both deleted). Image names are new, so caches refresh.
