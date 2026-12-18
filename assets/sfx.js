@@ -178,7 +178,9 @@
     E.out = lim;
 
     /* routing */
-    var ctxG = g(env.ctx), cityLP = flt('lowpass', 20000, .5), cityZ = g(0); ctxG.connect(cityLP); cityLP.connect(cityZ); cityZ.connect(mix);
+    var ctxG = g(env.ctx), cityLP = flt('lowpass', 20000, .5), cityZ = g(0), gateM = g(window.__gate && !window.__gate.open ? 0 : 1); ctxG.connect(gateM); gateM.connect(cityLP); cityLP.connect(cityZ); cityZ.connect(mix);
+    /* while the entry gate is up the music runs silent (cues and the gate's own rise are not on this path); gate-open blooms it in on a slow cosine */
+    E.musicGate = function (v, t, secs) { var p = gateM.gain, n = 64, c = new Float32Array(n), a = p.value, i; p.cancelScheduledValues(t); if (!secs) { p.setValueAtTime(v, t); return; } for (i = 0; i < n; i++) c[i] = a + (v - a) * (1 - Math.cos(Math.PI * i / (n - 1))) / 2; p.setValueCurveAtTime(c, t, secs); };
     var duck = g(1); duck.connect(ctxG);
     var conv = ac.createConvolver(); conv.buffer = ir; var revRet = g(.55); conv.connect(revRet); revRet.connect(ctxG);
     var dIn = g(1), dL = ac.createDelay(2), dR = ac.createDelay(2), fbL = g(.4), fbR = g(.4), lpL = flt('lowpass', 2600), lpR = flt('lowpass', 2600), pL = pan(-.8), pR = pan(.8), dRet = g(.6);
@@ -438,6 +440,15 @@
         var cr = osc('sine', 1975.5), md = osc('sine', 1975.5 * 3.5), mg = g(0), ping = cueEnv(t + .82, .004, .09, 0, 1.6);
         mg.gain.setValueAtTime(1975.5 * 1.4, t + .82); mg.gain.exponentialRampToValueAtTime(40, t + 1.5); md.connect(mg); mg.connect(cr.frequency); cr.connect(ping); ping.connect(Cue);
         cr.start(t + .82); md.start(t + .82); cr.stop(t + 2.5); md.stop(t + 2.5);
+      }
+      else if (name === 'gate-hit') {
+        // the impact that lands on the peak of the gate's hold-to-launch rise (the rise is played by gate.js): sub boom, glassy ping, a falling air sweep, a low swell into the reverb
+        thunk(t + .01, .3, 95); thunk(t + .01, .12, 55);
+        sweepNoise(t, 1.3, 7000, 320, .9, .11, .05, 0);
+        var gc = osc('sine', 1975.5), gm = osc('sine', 1975.5 * 3.5), gg = g(0), gpg = cueEnv(t + .01, .004, .09, 0, 1.7);
+        gg.gain.setValueAtTime(1975.5 * 1.4, t + .01); gg.gain.exponentialRampToValueAtTime(40, t + 1.6); gm.connect(gg); gg.connect(gc.frequency); gc.connect(gpg); gpg.connect(Cue);
+        gc.start(t + .01); gm.start(t + .01); gc.stop(t + 2.6); gm.stop(t + 2.6);
+        var gs = osc('sine', 55), gse = g(0); gse.gain.setValueAtTime(0, t); gse.gain.linearRampToValueAtTime(.2, t + .22); gse.gain.linearRampToValueAtTime(0, t + 1.9); gs.connect(gse); gse.connect(Cue); gs.start(t); gs.stop(t + 2);
       }
       else if (name === 'flight-start') {
         o = osc('sawtooth', 38); lp = flt('lowpass', 200, .8); e = g(0); o.frequency.setValueAtTime(38, t); o.frequency.exponentialRampToValueAtTime(150, t + 2.2); o.frequency.exponentialRampToValueAtTime(95, t + 3.4);
@@ -804,7 +815,7 @@
     if (!ac || !on) return;
     if (ac.state === 'running') {
       armed = false; disarm(); if (eng) { var t = ac.currentTime + .02; eng.resync(ac.currentTime); eng.setZone(zone || 'city', t, .6); }
-      if (!chimed) { chimed = true; setTimeout(function () { if (on && ac) { tone(523.25, .04, .4, 'sine'); tone(783.99, .03, .5, 'sine', .08); } }, 250); }
+      if (!chimed) { chimed = true; if (window.__gate && !window.__gate.open) { /* the gate's launch sound is the greeting */ } else setTimeout(function () { if (on && ac) { tone(523.25, .04, .4, 'sine'); tone(783.99, .03, .5, 'sine', .08); } }, 250); }
       if (pendCue && eng) { var pc = pendCue; pendCue = null; playCue(pc); }
       sync();
     }
@@ -991,6 +1002,7 @@
     if (ac.state !== 'running') { if (n === 'gate') pendCue = n; return; }   // the gate click is the first gesture: the context may still be resuming
     playCue(n);
   });
+  d.addEventListener('gate-open', function () { if (eng && ac && eng.musicGate) eng.musicGate(1, ac.currentTime + .05, 3.4); });   // the music blooms in under the glass reveal, after the launch boom
   d.addEventListener('sec-change', function (e) { if (on) api.chime(e.detail && e.detail.index); });
   var tPend = 0;
   d.addEventListener('scenetime', function (e) { sawScene = true; env.T = clamp(+(e.detail && e.detail.t) || 0, 0, 2); if (!tPend) tPend = setTimeout(function () { tPend = 0; if (eng && ac) eng.ctrl(ac.currentTime); }, 250); });

@@ -51,15 +51,15 @@
   /* the launch dial: four stacked layers so the page can spin them (transform only): [A] text ring, [B] 72 segments that light up as you hold,
      [C] inner reticle ring, [D] the \7 mark. */
   function dialSVG() {
-    var i, dim = '', on = '', txt = '', ring = 'M160 160m-138 0a138 138 0 1 1 276 0a138 138 0 1 1 -276 0';
+    var i, dim = '', on = '', ld = '', txt = '', ring = 'M160 160m-138 0a138 138 0 1 1 276 0a138 138 0 1 1 -276 0';
     for (i = 0; i < SEGS; i++) {
       var maj = i % 6 === 0, y1 = maj ? 26 : 34, ln = '<line x1="160" y1="' + y1 + '" x2="160" y2="48" transform="rotate(' + (i * 360 / SEGS) + ' 160 160)"';
-      dim += ln + ' style="--i:' + i + '"/>'; on += ln + '/>';
+      dim += ln + ' style="--i:' + i + '"/>'; on += ln + ' style="--i:' + i + '"/>'; ld += ln + '/>';
     }
     for (i = 0; i < 4; i++) txt += 'HOLD TO LAUNCH + ';
     return '<svg class="gd gd-a" viewBox="0 0 320 320" aria-hidden="true"><defs><path id="gate-tp" d="' + ring + '"/></defs>' +
         '<text class="gd-text"><textPath href="#gate-tp" textLength="860" lengthAdjust="spacing">' + txt + '</textPath></text></svg>' +
-      '<svg class="gd gd-b" viewBox="0 0 320 320" aria-hidden="true"><g class="gd-dim">' + dim + '</g><g class="gd-on">' + on + '</g></svg>' +
+      '<svg class="gd gd-b" viewBox="0 0 320 320" aria-hidden="true"><g class="gd-dim">' + dim + '</g><g class="gd-ld">' + ld + '</g><g class="gd-on">' + on + '</g></svg>' +
       '<svg class="gd gd-c" viewBox="0 0 320 320" aria-hidden="true"><circle class="gd-r1" cx="160" cy="160" r="102"/><circle class="gd-r2" cx="160" cy="160" r="94"/>' +
         '<path class="gd-gold" d="M160 62v12M160 258v-12M62 160h12M258 160h-12"/><circle class="gd-glint" cx="160" cy="58" r="3.2"/></svg>' +
       '<svg class="gd gd-d" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="gate-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfe2ff"/><stop offset="1" stop-color="#7fb0ff"/></linearGradient></defs>' +
@@ -92,16 +92,15 @@
           '<div class="gate-stage">' +
             '<div class="gate-boot" aria-hidden="true">' +
               '<div class="gate-lines"><p></p><p></p><p></p></div>' +
-              '<div class="gate-count"><span class="gate-num">000</span><span class="gate-pct">%</span></div>' +
               '<div class="gate-bar"><i></i></div>' +
             '</div>' +
-            '<div class="gate-cta" hidden>' +
+            '<div class="gate-cta">' +
               '<div class="gate-dial-wrap">' +
                 '<i class="gate-ign" aria-hidden="true"></i>' +
                 '<div class="gate-dial">' + dialSVG() +
                   '<button class="gate-btn" type="button" aria-label="Launch. Press and hold, or press Enter."></button>' +
                 '</div>' +
-                '<p class="gate-hold" aria-hidden="true"><b>' + (touch ? 'Touch and hold to launch' : 'Hold to launch') + '</b><span class="gate-read">SEQ 001 &middot; CLEARED</span></p>' +
+                '<p class="gate-hold" aria-hidden="true"><b>' + (touch ? 'Touch and hold to launch' : 'Hold to launch') + '</b><span class="gate-read">CALIBRATING 000%</span></p>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -133,8 +132,8 @@
     try { rootEl.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
 
     var live = $('.gate-live'), cv = $('.gate-cv'), ctx = cv.getContext('2d'), kl = $('.gate-kl'), E = null, earthDone = false, earthOn = false, handed = null;
-    var num = $('.gate-num'), bar = $('.gate-bar i'), lines = [].slice.call(rootEl.querySelectorAll('.gate-lines p'));
-    var status = $('.gate-status'), clock = $('.gate-clock'), cta = $('.gate-cta'), btn = $('.gate-btn'), dial = $('.gate-dial'), core = $('.gate-core'), readEl = $('.gate-read');
+    var bar = $('.gate-bar i'), lines = [].slice.call(rootEl.querySelectorAll('.gate-lines p'));
+    var status = $('.gate-status'), clock = $('.gate-clock'), cta = $('.gate-cta'), btn = $('.gate-btn'), dial = $('.gate-dial'), core = $('.gate-core'), readEl = $('.gate-read'), segLd = [].slice.call(rootEl.querySelectorAll('.gd-ld line')), ldLit = 0;
     var layA = $('.gd-a'), layC = $('.gd-c'), segOn = [].slice.call(rootEl.querySelectorAll('.gd-on line')), word = [].slice.call(rootEl.querySelectorAll('.gw i'));
     var state = 'boot', raf = 0, dead = false, timers = [];
     function later(fn, ms) { var t = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(t); return t; }
@@ -254,7 +253,9 @@
     function counter(now) {
       var t = Math.min((now - bootT) / DUR, 1), p = 1 - Math.pow(1 - t, 2.4), cap = (loaded && earthDone) ? 1 : .9, target = Math.min(p, cap);
       cur += (target - cur) * .35; if (target >= 1 && cur > .996) cur = 1;
-      var v = Math.round(cur * 100); num.textContent = ('00' + v).slice(-3); bar.style.transform = 'scaleX(' + cur.toFixed(4) + ')';
+      var v = Math.round(cur * 100), k, nl = Math.floor(cur * SEGS); bar.style.transform = 'scaleX(' + cur.toFixed(4) + ')';
+      if (nl !== ldLit) { for (k = Math.min(nl, ldLit); k < Math.max(nl, ldLit); k++) segLd[k].classList.toggle('on', k < nl); ldLit = nl; }
+      readEl.textContent = 'CALIBRATING ' + ('00' + v).slice(-3) + '%';
       if (cur >= 1 && !readyAt) { readyAt = now; later(ready, 320); }
     }
     function type(p, text, done) {
@@ -272,19 +273,12 @@
       state = 'ready'; status.textContent = 'READY';
       lines.forEach(function (p, i) { p.textContent = BOOT[i]; });   // typing can lag behind the counter on a slow machine: the log is complete when it docks
       kl.classList.add('lock');
-      var fl = reduce ? [] : [lines[0].parentNode, $('.gate-count'), $('.gate-bar')].map(function (n) { return { n: n, a: n.getBoundingClientRect() }; });
-      rootEl.classList.add('ready');
-      cta.hidden = false; rect = null;
-      fl.forEach(function (f) {   // the loading sequence stays: it glides from the centre to its dock (FLIP, transform only)
-        var b = f.n.getBoundingClientRect(); if (!f.a.width || !b.width || !f.n.animate) return;
-        f.n.style.transformOrigin = '0 0';
-        f.n.animate([{ transform: 'translate3d(' + (f.a.left - b.left) + 'px,' + (f.a.top - b.top) + 'px,0) scale(' + (f.a.width / b.width) + ',' + (f.a.height / b.height) + ')' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.76,0,.24,1)' });
-      });
+      rootEl.classList.add('ready'); rect = null; segLd.forEach(function (n) { n.classList.remove('on'); }); lastRead = ''; readEl.textContent = 'SEQ 001 \u00b7 CLEARED';
       try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
     }
 
     /* ---------------- the dial: hold to launch ---------------- */
-    var rect = null, charge = 0, holding = false, latched = false, holdT = 0, done = false, lit = 0, spin = 0, abortAt = 0, buzz = 0, suppress = false, lastRead = '';
+    var rose = false, rect = null, charge = 0, holding = false, latched = false, holdT = 0, done = false, lit = 0, spin = 0, abortAt = 0, buzz = 0, suppress = false, lastRead = '';
     var AC = w.AudioContext || w.webkitAudioContext, ac = null, rs = null;
     function riseStart() {   // a rising drone while you hold: the pointerdown is the gesture that unlocks audio
       try {
@@ -294,9 +288,17 @@
         o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(520, t + HOLD);
         o2.frequency.setValueAtTime(34, t); o2.frequency.exponentialRampToValueAtTime(120, t + HOLD);
         f.type = 'lowpass'; f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(3600, t + HOLD);
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .18); g.gain.exponentialRampToValueAtTime(.15, t + HOLD);
-        o.connect(f); f.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t); o2.start(t); rs = { o: o, o2: o2, g: g };
+        var vk = (w.SFX && w.SFX.volume ? w.SFX.volume() : .75) / .75; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05 * vk, t + .18); g.gain.exponentialRampToValueAtTime(.15 * vk, t + HOLD);
+        o.connect(f); f.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t); o2.start(t); rs = { o: o, o2: o2, g: g, f: f, vk: vk };
       } catch (e) { rs = null; }
+    }
+    function riseRetime(rem) {   // a quick tap runs the charge faster: bring the rise's pitch, filter and level to the same finish time
+      if (!rs || !ac) return;
+      try {
+        var t = ac.currentTime, r = rs;
+        [[r.o.frequency, 520], [r.o2.frequency, 120], [r.f.frequency, 3600]].forEach(function (p) { var v = Math.max(p[0].value, 20); p[0].cancelScheduledValues(t); p[0].setValueAtTime(v, t); p[0].exponentialRampToValueAtTime(p[1], t + rem); });
+        var gv = Math.max(r.g.gain.value, .0002); r.g.gain.cancelScheduledValues(t); r.g.gain.setValueAtTime(gv, t); r.g.gain.exponentialRampToValueAtTime(.15 * r.vk, t + rem);
+      } catch (e) { /* ignore */ }
     }
     function riseStop(tail) {
       if (!rs || !ac) return; var r = rs; rs = null;
@@ -312,12 +314,12 @@
     }
     function release() {
       if (!holding) return; holding = false; rootEl.classList.remove('holding');
-      if (performance.now() - holdT < 260 && charge < 1) { latched = true; return; }   // a quick tap still launches: the charge runs itself out
+      if (performance.now() - holdT < 260 && charge < 1) { latched = true; riseRetime(Math.max(.1, (1 - charge) * HOLD * .6)); return; }   // a quick tap still launches: the charge runs itself out
       riseStop(.14);
     }
     function complete() {
       done = true; holding = false; latched = false; charge = 1; rootEl.classList.remove('holding'); rootEl.classList.add('armed');
-      riseStop(.5); buzzNow(40); enter();
+      rose = !!rs; riseStop(.45); buzzNow(40); enter();
     }
     function charging(dt) {
       var e, i, n, txt;
@@ -364,7 +366,7 @@
     /* focus trap while the gate is up */
     rootEl.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;
-      var f = [btn].filter(function (n) { return n && !cta.hidden; });
+      var f = state === 'ready' ? [btn] : [];
       if (!f.length) { e.preventDefault(); rootEl.focus(); return; }
       var i = f.indexOf(d.activeElement);
       if (e.shiftKey) { if (i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } }
@@ -393,7 +395,7 @@
       ls('sfx-on', '1');
       if (w.SFX && !w.SFX.on) { try { w.SFX.set(true); } catch (e) {} }
       ss('gate-seen', '1');
-      try { d.dispatchEvent(new CustomEvent('sfx-cue', { detail: { name: 'gate' } })); } catch (e) { /* no sound */ }
+      try { d.dispatchEvent(new CustomEvent('sfx-cue', { detail: { name: rose ? 'gate-hit' : 'gate' } })); } catch (e) { /* no sound */ }   // after a held rise only the impact; a plain press keeps the all-in-one cue
       rootEl.classList.add('leaving'); btn.disabled = true; status.textContent = 'WARP'; core.style.transform = ''; rootEl.style.setProperty('--c', '1');
       if (reduce) { rootEl.classList.add('fade'); later(function () { opened(); finish(); }, 420); return; }
       ringPulse(); tWarp = 1; kick();
@@ -527,7 +529,7 @@
     if (!E) earthDone = true;
     resize();
     G = { root: rootEl, enter: enter };
-    if (reduce) { status.textContent = 'READY'; num.textContent = '100'; bar.style.transform = 'scaleX(1)'; lines.forEach(function (p, i) { p.textContent = BOOT[i]; }); state = 'boot'; ready(); tick0(); }
+    if (reduce) { status.textContent = 'READY'; bar.style.transform = 'scaleX(1)'; lines.forEach(function (p, i) { p.textContent = BOOT[i]; }); state = 'boot'; ready(); tick0(); }
     else { startBoot(); kick(); }
     function tick0() { try { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour12: false }); } catch (e) { /* ignore */ } }
     d.addEventListener('visibilitychange', onVis);

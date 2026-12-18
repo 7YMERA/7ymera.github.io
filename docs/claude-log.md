@@ -7,6 +7,14 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 18 Dec 2026 (later) · Gate loads in the dial, launch audio is one gesture
+
+- **Loading:** the big 000..100 counter and the swap to a circle are gone. The dial is on screen from the start: the segments fill white as the page loads (`CALIBRATING 042%` under it), then flash gold in a sweep, the ring text fades in and it becomes the hold control. The boot log and the bottom progress line are docked from the start (no more flying across the screen).
+- **Audio:** the hold rise (gate.js) now runs straight into a new `gate-hit` cue in `sfx.js` (boom, glass ping, falling air, low swell), not into a second rise. A quick tap re-times the rise to finish with the charge. The music engine still starts on the first press (the gesture) but is held silent by a new `gateM` gain until `gate-open`, then blooms in over 3.4 s under the glass reveal. The "first sound" chime is skipped on the front page. A plain press (reduced motion, screen reader) keeps the old all-in-one `gate` cue.
+- Cache key `20261218c`. Open: not heard on real speakers from this environment, only the event order and errors were checked; tune the numbers (`3.4` bloom, `HOLD`) by ear.
+
+---
+
 ## 18 Dec 2026 · The gate's button is now a hold-to-launch ignition dial
 
 - `assets/home/gate.js` + `gate.css`: the pill **ENTER** button is gone. The `\7` mark sits in a large round dial (text ring "HOLD TO LAUNCH", 72 segments, reticle ring). **Press and hold** (mouse, touch, Space or Enter): segments light up gold, the rings spin up, the stars streak, the Earth limb rises, the screen shakes and vignettes, a rising drone plays (WebAudio) and the phone buzzes. At 100% the existing warp and glass reveal fire. Let go early and it winds back ("ABORTED"). A quick tap still launches (it charges itself). Reduced motion and screen-reader activate: one press, no hold.
