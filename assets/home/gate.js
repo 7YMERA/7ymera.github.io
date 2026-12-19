@@ -268,7 +268,7 @@
       lines.forEach(function (p, i) { p.textContent = BOOT[i]; });   // typing can lag behind the counter on a slow machine: the log is complete when it docks
       kl.classList.add('lock');
       rootEl.classList.add('ready'); rect = null; segLd.forEach(function (n) { n.classList.remove('on'); }); lastRead = ''; readEl.textContent = 'SEQ 001 \u00b7 CLEARED';
-      try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      if (!touch) { try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }   // no focus ring on phones (it sat beside the pulse ring)
       if (queued) { queued = false; if (reduce) { done = true; enter(); } else { holding = false; latched = true; holdT = performance.now(); riseStart(); riseRetime(HOLD * .6); kick(); } }
     }
 
@@ -359,7 +359,7 @@
     btn.addEventListener('blur', release);
     btn.addEventListener('click', function (e) { if (e.detail === 0 && !suppress && state === 'ready' && !done) { done = true; enter(); } });   // a screen reader's "activate": no hold needed
     w.addEventListener('pointermove', onMove, { passive: true });
-    function onMove(e) { mx = e.clientX; my = e.clientY; tpx = (e.clientX / Math.max(1, W)) * 2 - 1; tpy = (e.clientY / Math.max(1, H)) * 2 - 1; }
+    function onMove(e) { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; tpx = (e.clientX / Math.max(1, W)) * 2 - 1; tpy = (e.clientY / Math.max(1, H)) * 2 - 1; }
     var mx = -1e4, my = -1e4;
     if (reduce) { tpx = tpy = 0; }
     /* focus trap while the gate is up */

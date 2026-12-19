@@ -7,6 +7,13 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 19 Dec 2026 (polish) · Gate on a real iPhone
+
+- From the owner's phone screenshot: the doubled, off-centre gold ring was the keyboard focus outline (on the tilted button) beside the pulse ring. No auto-focus or focus ring on touch devices; touch no longer tilts the dial (only mouse and pen do); label letter-spacing and size reduced under 640 px so it has margins; the liquid's wave edge no longer peeks out at the bottom when empty.
+- Cache key `20261219c`.
+
+---
+
 ## 19 Dec 2026 (fix) · Music and flight audio were muted after the gate
 
 - **Cause:** the gate's music mute (`gateM`, a gain upstream of the city bus) sat on a path that `sfx.js` only wires while the city zone is current, so while the page was in the glass or cosmos zone that node was inactive, its automation never ran and it stayed at 0. The city music and the flight swell (everything on that path) stayed silent for the whole visit. Measured with the analyser: city level 2 to 14 with the gate, 43 to 57 without.

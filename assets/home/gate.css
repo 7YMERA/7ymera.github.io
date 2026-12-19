@@ -164,7 +164,7 @@ html.gate-lock, html.gate-lock body { overflow: hidden; overscroll-behavior: non
   background: radial-gradient(circle at 34% 26%, rgba(150, 190, 255, .32), rgba(18, 34, 86, .78) 48%, rgba(3, 7, 22, .95) 100%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 -22px 46px rgba(70, 130, 255, .22), 0 24px 70px rgba(0, 0, 0, .5); animation: gd-float 6s ease-in-out infinite; }
 @keyframes gd-float { 50% { transform: translate3d(0, -5px, 0); } }
-.gd-liq { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #ffe7a8 0%, #ffbd55 45%, #ff8a3a 100%); transform: translate3d(0, calc((1 - var(--c)) * 104%), 0); will-change: transform; }
+.gd-liq { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #ffe7a8 0%, #ffbd55 45%, #ff8a3a 100%); transform: translate3d(0, calc((1 - var(--c)) * 112%), 0); will-change: transform; }
 .gd-wv { position: absolute; left: 0; top: -13px; width: 200%; height: 14px; fill: #ffe7a8; animation: gd-wave 4.5s linear infinite; }
 .gd-wv.w2 { top: -10px; opacity: .55; fill: #ffbd55; animation-duration: 7s; animation-direction: reverse; }
 @keyframes gd-wave { to { transform: translate3d(-50%, 0, 0); } }
@@ -175,3 +175,4 @@ html.gate-lock, html.gate-lock body { overflow: hidden; overscroll-behavior: non
 .gate.reduce .gd-d .gm-fill, .gate.reduce .gd-dim circle { opacity: 1; }
 .gate.reduce .gd-d .gm-line { opacity: 0; }
 .gate.reduce .gd-wv, .gate.reduce .gd-orb { animation: none !important; }
+@media (max-width: 639px) { .gate-hold b { letter-spacing: .18em; text-indent: .18em; font-size: .9rem; } .gate .gate-btn:focus-visible { outline: 0; } }
