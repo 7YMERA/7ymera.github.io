@@ -45,7 +45,7 @@
   var BOOT = ['> acquiring orbit', '> locking on Kuala Lumpur', '> score armed'];
 
 
-  var HOLD = 1.15;                  // seconds of holding to launch
+  var HOLD = 1.15, PRESS = .4;      // one press: the orb charges itself in PRESS seconds (HOLD is only the length the rise is first scheduled for)
   var SEGS = 72;
   var touch = !!(w.matchMedia && matchMedia('(hover: none)').matches);
   /* the launch dial: four stacked layers so the page can spin them (transform only): [A] text ring, [B] 72 segments that light up as you hold,
@@ -57,8 +57,10 @@
       var c = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"';
       dim += c + ' style="--i:' + i + '"/>'; on += c + ' style="--i:' + i + '"/>'; ld += c + '/>';
     }
+    function poly(n, R, a0) { var k, pts = []; for (k = 0; k < n; k++) { var a = a0 + k * Math.PI * 2 / n; pts.push((160 + Math.cos(a) * R).toFixed(1) + ',' + (160 + Math.sin(a) * R).toFixed(1)); } return pts.join(' '); }
+    var geo = '<svg class="gd gd-geo" viewBox="0 0 320 320" aria-hidden="true"><polygon class="g1" points="' + poly(6, 134, -Math.PI / 2) + '"/><polygon class="g2" points="' + poly(3, 142, -Math.PI / 2) + '"/><polygon class="g3" points="' + poly(4, 126, Math.PI / 4) + '"/></svg>';
     var wv = '<svg class="gd-wv" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V20H0z"/></svg>';
-    return '<svg class="gd gd-b" viewBox="0 0 320 320" aria-hidden="true"><g class="gd-dim">' + dim + '</g><g class="gd-ld">' + ld + '</g><g class="gd-on">' + on + '</g></svg>' +
+    return geo + '<svg class="gd gd-b" viewBox="0 0 320 320" aria-hidden="true"><g class="gd-dim">' + dim + '</g><g class="gd-ld">' + ld + '</g><g class="gd-on">' + on + '</g></svg>' +
       '<div class="gd-orb" aria-hidden="true"><div class="gd-liq">' + wv + wv.replace('gd-wv', 'gd-wv w2') + '</div><span class="gd-spec"></span></div>' +
       '<svg class="gd gd-d" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="gate-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e6f0ff"/><stop offset="1" stop-color="#a9c8ff"/></linearGradient></defs>' +
         '<g transform="translate(160 160) scale(.62) translate(-83 -58)"><path class="gm-fill" d="' + MARK + '" fill="url(#gate-lg)"/><path class="gm-line" d="' + MARK + '" pathLength="1"/></g></svg>';
@@ -89,16 +91,16 @@
               '<div class="gate-dial-wrap">' +
                 '<i class="gate-ign" aria-hidden="true"></i>' +
                 '<div class="gate-dial">' + dialSVG() +
-                  '<button class="gate-btn" type="button" aria-label="Launch. Press and hold, or press Enter."></button>' +
+                  '<button class="gate-btn" type="button" aria-label="Launch. Press, or press Enter."></button>' +
                 '</div>' +
-                '<p class="gate-hold" aria-hidden="true"><b>' + (touch ? 'Touch and hold to launch' : 'Hold to launch') + '</b><span class="gate-read">CALIBRATING 000%</span></p>' +
+                '<p class="gate-hold" aria-hidden="true"><b>' + (touch ? 'Tap to launch' : 'Press to launch') + '</b><span class="gate-read">CALIBRATING 000%</span></p>' +
               '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
         '<p class="gate-credit" aria-hidden="true">Earth: NASA 3D Resources · NASA Blue Marble</p>' +
       '</div>' +
-      '<p class="gate-sr" id="gate-desc">Entry screen. Press and hold the launch dial, or press and hold Enter, to start the experience.</p>';
+      '<p class="gate-sr" id="gate-desc">Entry screen. Press the launch button, or press Enter, to start the experience.</p>';
 
     var rootEl = el('div', 'gate' + (reduce ? ' reduce' : ''), tpl);
     rootEl.id = 'gate'; rootEl.setAttribute('role', 'dialog'); rootEl.setAttribute('aria-modal', 'true');
@@ -269,7 +271,7 @@
       kl.classList.add('lock');
       rootEl.classList.add('ready'); rect = null; segLd.forEach(function (n) { n.classList.remove('on'); }); lastRead = ''; readEl.textContent = 'SEQ 001 \u00b7 CLEARED';
       if (!touch) { try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }   // no focus ring on phones (it sat beside the pulse ring)
-      if (queued) { queued = false; if (reduce) { done = true; enter(); } else { holding = false; latched = true; holdT = performance.now(); riseStart(); riseRetime(HOLD * .6); kick(); } }
+      if (queued) { queued = false; if (reduce) { done = true; enter(); } else { holding = false; latched = true; holdT = performance.now(); riseStart(); riseRetime(PRESS); kick(); } }
     }
 
     /* ---------------- the dial: hold to launch ---------------- */
@@ -307,9 +309,9 @@
       }
       if (state !== 'ready' || done) return;
       if (reduce) { done = true; enter(); return; }
-      if (holding) return;
-      holding = true; latched = false; holdT = performance.now(); rootEl.classList.add('holding'); if (src === 'key') suppress = true;
-      riseStart(); buzzNow(8); kick();
+      if (holding || latched) return;
+      latched = true; holdT = performance.now(); rootEl.classList.add('firing'); if (src === 'key') suppress = true;
+      riseStart(); riseRetime(PRESS); buzzNow([10, 30, 14]); kick();
     }
     function release() {
       if (!holding) return; holding = false; rootEl.classList.remove('holding');
@@ -323,7 +325,7 @@
     function charging(dt) {
       var e, i, n, txt;
       if (state === 'ready') {
-        if (holding) charge += dt / HOLD; else if (latched) charge += dt / (HOLD * .6); else if (charge > 0) charge -= dt * 2.6;
+        if (holding) charge += dt / HOLD; else if (latched) charge += dt / PRESS; else if (charge > 0) charge -= dt * 2.6;
         charge = clamp(charge, 0, 1);
         if (!holding && !latched && charge === 0 && lastRead.indexOf('IGNITION') === 0) { abortAt = performance.now(); }
         if (charge >= 1 && !done) complete();
@@ -336,7 +338,7 @@
       if (n !== lit) { for (i = Math.min(n, lit); i < Math.max(n, lit); i++) segOn[i].classList.toggle('lit', i < n); lit = n; }
       var b = Math.floor(charge * 4); if (state === 'ready' && b > buzz && b < 4 && holding) buzzNow(10); buzz = b;
       if (state === 'ready') {
-        if (charge > .01 && (holding || latched)) txt = 'IGNITION ' + ('00' + Math.round(charge * 100)).slice(-3) + '% &middot; T&minus;' + (Math.max(0, 1 - charge) * (latched && !holding ? HOLD * .6 : HOLD)).toFixed(1) + 's';
+        if (charge > .01 && (holding || latched)) txt = 'IGNITION ' + ('00' + Math.round(charge * 100)).slice(-3) + '% &middot; T&minus;' + (Math.max(0, 1 - charge) * PRESS).toFixed(1) + 's';
         else if (charge > .01) txt = 'IGNITION ' + ('00' + Math.round(charge * 100)).slice(-3) + '%';
         else txt = (performance.now() - abortAt < 900 && abortAt) ? 'ABORTED &middot; HOLD AGAIN' : 'SEQ 001 &middot; CLEARED';
         if (txt !== lastRead) { lastRead = txt; readEl.innerHTML = txt; }
@@ -413,16 +415,23 @@
       wc.width = Math.round(ww * wdpr); wc.height = Math.round(wh * wdpr);
       var g = wc.getContext('2d'), lrc = launchRect || { x: innerWidth / 2, y: innerHeight / 2, r: 110 }, ox = lrc.x, oy = lrc.y, dr = Math.max(40, lrc.r);
       var cx = ww / 2, cy = wh / 2, maxR = Math.hypot(cx, cy) * 1.1, minD = Math.min(ww, wh), CL = 2200, TOTAL = 3100, i, j;
-      var MONO = 'ui-monospace, Menlo, Consolas, "Courier New", monospace', TAU = Math.PI * 2;
+      var PAL = ['#ffd27a', '#8fc0ff', '#3b7cff', '#27e0c8', '#ffffff'], SIDES = [6, 4, 3, 8, 5], shards = [], MONO = 'ui-monospace, Menlo, Consolas, "Courier New", monospace', TAU = Math.PI * 2;
       var GL = '01\uff71\uff72\uff73\uff74\uff75\uff76\uff77\uff78\uff79\uff7a\uff7b\uff7c\uff7d\uff7e\uff7f7YMERA<>/+#%23456789ABCDEF';
       var FONTS = []; for (i = 0; i < 16; i++) FONTS.push((6 + i * 2) + 'px ' + MONO);
-      var K = small ? 5 : 7, NL = small ? 64 : 130, lanes = [], streaks = [], labels = [], rings = [], nextRing = .95;
+      var K = small ? 5 : 7, NL = small ? 36 : 70, lanes = [], streaks = [], labels = [], rings = [], nextRing = .95;
       function rr(a, b2) { return a + Math.random() * (b2 - a); }
       function ch() { return GL.charAt((Math.random() * GL.length) | 0); }
       for (i = 0; i < NL; i++) { var c = []; for (j = 0; j < K; j++) c.push(ch()); lanes.push({ a: rr(0, TAU), r: rr(0, maxR * .55), sp: rr(.6, 1.5), c: c, gold: Math.random() < .14 }); }
       for (i = 0; i < (small ? 90 : 170); i++) { var tier = Math.random(); streaks.push({ a: rr(0, TAU), r: rr(10, maxR * .7), sp: rr(.55, 2), w: tier > .85 ? 2.4 : tier > .45 ? 1.4 : .8, col: tier > .88 ? '#ffffff' : tier > .7 ? '#bfe4ff' : tier > .16 ? '#3b7cff' : '#ffd27a' }); }
       var TOK = ['ALT 408 KM', 'VEL 7.66 KM/S', 'SEQ 001', 'LAT 3.139\u00b0N', 'LON 101.687\u00b0E', '\\7YMERA', 'HYPERGATE 03', 'MYT 01:43', 'LOCK \u00b7 KUL', '\u0394V +0.42', 'SCORE ARMED', 'ENTRY 001'];
       for (i = 0; i < (small ? 3 : 6); i++) labels.push({ a: rr(0, TAU), r: rr(30, maxR * .5), t: TOK[i % TOK.length], sp: rr(.8, 1.4) });
+      function polyAt(x, y, R, rot, n, col, lw, a) {
+        if (a < .01 || R < 4) return; var k, ang;
+        g.globalAlpha = clamp(a, 0, 1); g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.beginPath();
+        for (k = 0; k <= n; k++) { ang = rot + k * TAU / n - Math.PI / 2; if (k) g.lineTo(x + Math.cos(ang) * R, y + Math.sin(ang) * R); else g.moveTo(x + Math.cos(ang) * R, y + Math.sin(ang) * R); }
+        g.stroke();
+      }
+      for (i = 0; i < (small ? 46 : 84); i++) { var sa = rr(0, TAU), sr = Math.sqrt(Math.random()) * dr * .9; shards.push({ x: ox + Math.cos(sa) * sr, y: oy + Math.sin(sa) * sr, vx: Math.cos(sa) * rr(120, 520), vy: Math.sin(sa) * rr(120, 520), rot: rr(0, TAU), vr: rr(-6, 6), s: rr(5, small ? 12 : 17), col: PAL[(Math.random() * PAL.length) | 0] }); }
       function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
       function ringAt(x, y, R, t, a, col, lw, dir, n) {
         if (a < .01 || R < 4) return;
@@ -478,17 +487,19 @@
           var hg = g.createRadialGradient(px2, py2, 0, px2, py2, R * .8);
           hg.addColorStop(0, 'rgba(235,246,255,' + (.9 * open1 * gateA).toFixed(3) + ')'); hg.addColorStop(.5, 'rgba(70,130,255,' + (.5 * open1 * gateA).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(10,30,110,0)');
           g.globalAlpha = 1; g.fillStyle = hg; g.beginPath(); g.arc(px2, py2, R * .8, 0, TAU); g.fill();
-          ringAt(px2, py2, R, t, gateA, '#ffd27a', 3, .5, 72);
-          ringAt(px2, py2, R * .86, t, gateA * .8, '#7fb0ff', 1.6, -.9, 48);
-          g.globalAlpha = gateA; g.fillStyle = '#ffd27a';
-          for (j = 0; j < 4; j++) { var pa = j * TAU / 4 + t * .25, pxx = px2 + Math.cos(pa) * R * 1.07, pyy = py2 + Math.sin(pa) * R * 1.07; g.beginPath(); g.arc(pxx, pyy, 3.4, 0, TAU); g.fill(); }
+          polyAt(px2, py2, R, t * .5, 6, PAL[0], 3.2, gateA);
+          polyAt(px2, py2, R * .9, -t * .7, 6, PAL[1], 1.4, gateA * .8);
+          polyAt(px2, py2, R * .72, -t * .9 + .5, 3, PAL[3], 2, gateA * .9);
+          polyAt(px2, py2, R * .5, t * 1.1, 4, PAL[2], 1.6, gateA * .8);
+          g.globalAlpha = gateA; g.fillStyle = PAL[0];
+          for (j = 0; j < 6; j++) { var pa = j * TAU / 6 - Math.PI / 2 + t * .5; g.beginPath(); g.arc(px2 + Math.cos(pa) * R, py2 + Math.sin(pa) * R, 3.6, 0, TAU); g.fill(); }
         }
         // gate rings streaming past
-        if (el < CL - 200 && t > nextRing) { rings.push({ t0: t, gold: rings.length % 2 === 0 }); nextRing = t + .3; }
+        if (el < CL - 200 && t > nextRing) { rings.push({ t0: t, sides: SIDES[rings.length % SIDES.length], col: PAL[rings.length % PAL.length], dir: rings.length % 2 ? 1 : -1 }); nextRing = t + .24; }
         for (i = rings.length - 1; i >= 0; i--) {
           var rg = rings[i], u = t - rg.t0, Rr = maxR * .035 * Math.exp(u * 3.6);
           if (Rr > maxR * 1.6) { rings.splice(i, 1); continue; }
-          ringAt(px2, py2, Rr, t, Math.sin(Math.PI * clamp(Rr / (maxR * 1.6), 0, 1)) * .9 * A, rg.gold ? '#ffd27a' : '#8fc0ff', 1 + Rr * .008, rg.gold ? .6 : -.6, 56);
+          polyAt(px2, py2, Rr, u * rg.dir * 1.3, rg.sides, rg.col, 1.2 + Rr * .009, Math.sin(Math.PI * clamp(Rr / (maxR * 1.6), 0, 1)) * .95 * A);
         }
         // data readouts flung outward
         g.font = '11px ' + MONO; g.textAlign = 'left'; g.textBaseline = 'middle';
@@ -496,6 +507,23 @@
           var lb = labels[i]; lb.r += (30 + lb.r * 1.6) * lb.sp * sk * dt; if (lb.r > maxR * 1.05) { lb.r = rr(40, 120); lb.a = rr(0, TAU); lb.t = TOK[(Math.random() * TOK.length) | 0]; }
           g.globalAlpha = clamp(lb.r / maxR * 1.6, 0, 1) * ease((t - .7) / .6) * A * .9; g.fillStyle = '#ffd27a';
           g.fillText(lb.t, px2 + Math.cos(lb.a) * lb.r, py2 + Math.sin(lb.a) * lb.r);
+        }
+        // the orb's debris: blocks flung outward as the gate opens
+        if (shards.length) {
+          for (i = shards.length - 1; i >= 0; i--) {
+            var sh = shards[i]; sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.vx *= 1.015; sh.vy *= 1.015; sh.rot += sh.vr * dt;
+            var sal = clamp(1 - t / 1.3, 0, 1); if (sal <= 0 || sh.x < -40 || sh.x > ww + 40 || sh.y < -40 || sh.y > wh + 40) { shards.splice(i, 1); continue; }
+            g.save(); g.translate(sh.x, sh.y); g.rotate(sh.rot); g.globalAlpha = sal * A; g.fillStyle = sh.col; g.fillRect(-sh.s / 2, -sh.s / 2, sh.s, sh.s); g.restore();
+          }
+        }
+        // block wipe into the handoff: a wave of lit squares crosses the screen from the centre
+        if (el > CL - 380 && el < CL + 520) {
+          var wf = (el - (CL - 380)) / 900, cs = Math.max(34, Math.round(ww / (small ? 9 : 16))), c0, r0, dcx, dcy, dd, wa;
+          for (c0 = 0; c0 * cs < ww; c0++) for (r0 = 0; r0 * cs < wh; r0++) {
+            dcx = c0 * cs + cs / 2 - cx; dcy = r0 * cs + cs / 2 - cy; dd = Math.hypot(dcx, dcy) / maxR; wa = clamp(1 - Math.abs(dd - wf * 1.25) * 4.2, 0, 1) * .9;
+            if (wa > .02) { g.globalAlpha = wa; g.fillStyle = PAL[(c0 + r0) % PAL.length]; g.fillRect(c0 * cs + 2, r0 * cs + 2, cs - 4, cs - 4); }
+          }
+          g.globalAlpha = 1;
         }
         // caption and progress line
         var capA = ease((t - .35) / .4) * A;

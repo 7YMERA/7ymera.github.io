@@ -7,6 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 19 Dec 2026 (press) · One press launches; geometry launch
+
+- **No more holding.** One press, tap or Enter/Space: the orb charges itself in 0.4 s (`PRESS`), the rise sound is re-timed to match, then the launch runs. Early presses while loading are still queued. Label is "Press to launch" / "Tap to launch". `HOLD` is now only the first scheduling length of the rise.
+- **Charge look:** three outlines (hexagon, triangle, square) around the orb spin up and open with `--c` (`.gd-geo` in gate.css), the liquid fills, the dots light.
+- **Launch (`hyperLaunch`):** the orb shatters into about 84 coloured blocks (gold, ice, cobalt, teal, white), the gate is a counter-rotating hexagon, triangle and square with six corner nodes, the stream of gate rings is polygons that cycle sides (6, 4, 3, 8, 5) and colours, fewer code glyphs, and the handoff is a **block-grid wipe** (a wave of lit squares from the centre) with the flash. Timing unchanged (flash at 2.2 s, sound cue matches). No magenta or pink anywhere.
+- Cache key `20261219d`. Checked desktop and phone emulation, no page errors.
+
+---
+
 ## 19 Dec 2026 (polish) · Gate on a real iPhone
 
 - From the owner's phone screenshot: the doubled, off-centre gold ring was the keyboard focus outline (on the tilted button) beside the pulse ring. No auto-focus or focus ring on touch devices; touch no longer tilts the dial (only mouse and pen do); label letter-spacing and size reduced under 640 px so it has margins; the liquid's wave edge no longer peeks out at the bottom when empty.

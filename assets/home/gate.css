@@ -176,3 +176,10 @@ html.gate-lock, html.gate-lock body { overflow: hidden; overscroll-behavior: non
 .gate.reduce .gd-d .gm-line { opacity: 0; }
 .gate.reduce .gd-wv, .gate.reduce .gd-orb { animation: none !important; }
 @media (max-width: 639px) { .gate-hold b { letter-spacing: .18em; text-indent: .18em; font-size: .9rem; } .gate .gate-btn:focus-visible { outline: 0; } }
+
+/* press-to-launch geometry: three outlines (hexagon, triangle, square) spin up and open as the orb charges (--c) */
+.gd-geo polygon { fill: none; stroke-width: 2; stroke-linejoin: round; transform-origin: 160px 160px; }
+.gd-geo .g1 { stroke: #ffd27a; transform: rotate(calc(var(--c) * 150deg)) scale(calc(.78 + var(--c) * .26)); opacity: calc(var(--c) * .95); }
+.gd-geo .g2 { stroke: #27e0c8; transform: rotate(calc(var(--c) * -200deg)) scale(calc(.74 + var(--c) * .3)); opacity: calc(var(--c) * .9); }
+.gd-geo .g3 { stroke: #8fc0ff; transform: rotate(calc(var(--c) * 90deg + 45deg)) scale(calc(.8 + var(--c) * .22)); opacity: calc(var(--c) * .9); }
+.gate.firing .gd-orb { animation-duration: 1.2s; }
