@@ -178,9 +178,7 @@
     E.out = lim;
 
     /* routing */
-    var ctxG = g(env.ctx), cityLP = flt('lowpass', 20000, .5), cityZ = g(0), gateM = g(window.__gate && !window.__gate.open ? 0 : 1); ctxG.connect(gateM); gateM.connect(cityLP); cityLP.connect(cityZ); cityZ.connect(mix);
-    /* while the entry gate is up the music runs silent (cues and the gate's own rise are not on this path); gate-open blooms it in on a slow cosine */
-    E.musicGate = function (v, t, secs) { var p = gateM.gain, n = 64, c = new Float32Array(n), a = p.value, i; p.cancelScheduledValues(t); if (!secs) { p.setValueAtTime(v, t); return; } for (i = 0; i < n; i++) c[i] = a + (v - a) * (1 - Math.cos(Math.PI * i / (n - 1))) / 2; p.setValueCurveAtTime(c, t, secs); };
+    var ctxG = g(env.ctx), cityLP = flt('lowpass', 20000, .5), cityZ = g(0); ctxG.connect(cityLP); cityLP.connect(cityZ); cityZ.connect(mix);
     var duck = g(1); duck.connect(ctxG);
     var conv = ac.createConvolver(); conv.buffer = ir; var revRet = g(.55); conv.connect(revRet); revRet.connect(ctxG);
     var dIn = g(1), dL = ac.createDelay(2), dR = ac.createDelay(2), fbL = g(.4), fbR = g(.4), lpL = flt('lowpass', 2600), lpR = flt('lowpass', 2600), pL = pan(-.8), pR = pan(.8), dRet = g(.6);
@@ -500,9 +498,26 @@
       sweepNoise(t, 2.8, 200, 7000, 1.1, .16, .9, 0); sweepNoise(t + 1.2, 3.2, 5200, 600, .8, .1, .35, -.3); thunk(t + 2.7, .24, 70);
       [0, 7, 12, 19].forEach(function (iv, j) { var o = osc('sine', hz(50 + iv)), en = cueEnv(t + 1.4, 1.2, .03, 0, 1.8); o.frequency.setValueAtTime(hz(50 + iv) * .8, t + 1.4); o.frequency.exponentialRampToValueAtTime(hz(50 + iv), t + 2.6); o.connect(en); en.connect(Cue); o.start(t + 1.4); o.stop(t + 4.5); });
     };
+    /* While the entry gate is up the music stays silent (zMul 0) and the launch cues play over it; gate-open blooms it in. The gate multiplies the three zone levels,
+       because the zone nodes are only wired while their zone is current: a gain placed upstream of them would sit on a dead path and never update. */
+    var zMul = window.__gate && !window.__gate.open ? 0 : 1, zCur = null, zTimer = 0;
+    function applyZ(t, tc) {
+      ['g', 'c', 'y'].forEach(function (k) { if (!zNode[k]) return; var v = k === zCur ? zLevel[k] * zMul : 0, pr = zNode[k].gain; if (tc > 0) pr.setTargetAtTime(v, t, tc); else pr.setValueAtTime(v, t); });
+    }
+    E.musicGateValue = function () { return zMul; };
+    E.musicGate = function (v, t, secs) {   // t is unused: the ramp runs from now, in steps (a cosine), re-aiming the live zone
+      var from = zMul, start = performance.now(), ms = Math.max(0, (secs || 0) * 1000);
+      clearInterval(zTimer);
+      function step() {
+        var k = ms ? Math.min(1, (performance.now() - start) / ms) : 1;
+        zMul = from + (v - from) * (1 - Math.cos(Math.PI * k)) / 2; applyZ(ac.currentTime + .005, .09);
+        if (k >= 1) clearInterval(zTimer);
+      }
+      step(); if (ms) zTimer = setInterval(step, 60);
+    };
     E.setZone = function (name, t, tc) {
       var z = !hasZones ? 'y' : (name === 'glass' ? 'g' : name === 'cosmos' ? 'c' : 'y'); zlog.push({ t: t, z: z, tc: tc || 0 }); if (zlog.length > 12) zlog.shift();
-      ['g', 'c', 'y'].forEach(function (k) { if (!zNode[k]) return; var v = k === z ? zLevel[k] : 0, pr = zNode[k].gain; if (tc > 0) pr.setTargetAtTime(v, t, tc); else pr.setValueAtTime(v, t); });
+      zCur = z; applyZ(t, tc);
       if (z === 'y') cityLP.frequency.setTargetAtTime(20000, t, .3);
       if (amb.nextT > t + .2) amb.nextT = t + .1;
       if (opts.power) E.power(t);
@@ -823,7 +838,7 @@
       var bar0 = 0; if (pos && Date.now() - pos.ts < 30000) bar0 = pos.bar % 72;
       eng.start(ac.currentTime + .12, bar0); eng.setZone(zone || 'city', ac.currentTime + .1, .6);
       ac.onstatechange = onState;
-      if (DEBUG) { window.__sfxAn = an; window.__sfxEng = eng; window.__sfxEnv = env; }
+      if (DEBUG) { window.__sfxAn = an; window.__sfxEng = eng; window.__sfxEnv = env; window.__sfxAc = ac; }
       return true;
     } catch (e) { ac = null; eng = null; return false; }
   }

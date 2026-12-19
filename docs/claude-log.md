@@ -7,6 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 19 Dec 2026 (fix) · Music and flight audio were muted after the gate
+
+- **Cause:** the gate's music mute (`gateM`, a gain upstream of the city bus) sat on a path that `sfx.js` only wires while the city zone is current, so while the page was in the glass or cosmos zone that node was inactive, its automation never ran and it stayed at 0. The city music and the flight swell (everything on that path) stayed silent for the whole visit. Measured with the analyser: city level 2 to 14 with the gate, 43 to 57 without.
+- **Fix:** removed `gateM`. The gate now multiplies the three zone levels instead (`zMul` in `applyZ`, used by `E.setZone`), and `E.musicGate(1, _, secs)` ramps `zMul` in 60 ms steps on a cosine, re-aiming the live zone. Silent while the gate is up, blooms at `gate-open`, city levels back to 34 to 50 in the same test. `?sfxdebug=1` now also exposes `window.__sfxAc`; `E.musicGateValue()` returns `zMul`.
+- Also fixed `layA` in gate.js (still pointed at the removed text ring, so the dial's tilt and spin threw every frame; the loop's try/catch hid it).
+- Cache key `20261219b`.
+
+---
+
 ## 19 Dec 2026 · Gate v2: just the button, a glass orb that fills with liquid light
 
 - Removed the `7YMERA` wordmark, the "Alif Najmi · Business Analyst" tag and the four HUD corner labels from the gate (CSS-hidden `.gate-brand`, `.gate-hud`; DOM kept because gate.js writes to the status node). What remains: the dial, its label, the boot log, the KL lock marker, the Earth.

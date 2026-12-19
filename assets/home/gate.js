@@ -125,7 +125,7 @@
     var live = $('.gate-live'), cv = $('.gate-cv'), ctx = cv.getContext('2d'), kl = $('.gate-kl'), E = null, earthDone = false, earthOn = false, handed = null;
     var bar = $('.gate-bar i'), lines = [].slice.call(rootEl.querySelectorAll('.gate-lines p'));
     var status = $('.gate-status'), clock = $('.gate-clock'), cta = $('.gate-cta'), btn = $('.gate-btn'), dial = $('.gate-dial'), core = $('.gate-core'), readEl = $('.gate-read'), segLd = [].slice.call(rootEl.querySelectorAll('.gd-ld circle')), ldLit = 0;
-    var layA = $('.gd-a'), layC = $('.gd-c'), segOn = [].slice.call(rootEl.querySelectorAll('.gd-on circle')), word = [].slice.call(rootEl.querySelectorAll('.gw i'));
+    var layA = $('.gd-b'), segOn = [].slice.call(rootEl.querySelectorAll('.gd-on circle')), word = [].slice.call(rootEl.querySelectorAll('.gw i'));
     var state = 'boot', raf = 0, dead = false, timers = [];
     function later(fn, ms) { var t = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(t); return t; }
 
