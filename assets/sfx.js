@@ -175,7 +175,7 @@
     var comp = ac.createDynamicsCompressor(); comp.threshold.value = -22; comp.knee.value = 14; comp.ratio.value = 3; comp.attack.value = .03; comp.release.value = .28;
     var lim = ac.createDynamicsCompressor(); lim.threshold.value = -5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .09;
     mix.connect(preSat); preSat.connect(sat); sat.connect(satTrim); satTrim.connect(tape); tape.connect(hp); hp.connect(shelf); shelf.connect(comp); comp.connect(lim);
-    E.out = lim;
+    var outG = g(1); lim.connect(outG); E.out = outG;
 
     /* routing */
     var ctxG = g(env.ctx), cityLP = flt('lowpass', 20000, .5), cityZ = g(0); ctxG.connect(cityLP); cityLP.connect(cityZ); cityZ.connect(mix);
@@ -397,6 +397,89 @@
     function chirp(t, f0, f1, len, vol, type) { var o = osc(type || 'sine', f0), e = cueEnv(t, .006, vol, 0, len); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); o.connect(e); e.connect(Cue); o.start(t); o.stop(t + len + .05); }
     function click(t, vol, f) { var cf = flt('bandpass', f || 3200, 3.5); noiseHit(t, .02, Cue, cf, vol, .001); var o = osc('triangle', 1400), e = cueEnv(t, .001, vol * .3, 0, .03); o.frequency.setValueAtTime(1400, t); o.frequency.exponentialRampToValueAtTime(500, t + .03); o.connect(e); e.connect(Cue); o.start(t); o.stop(t + .06); }
     function thunk(t, vol, f) { var o = osc('sine', f || 120), e = cueEnv(t, .004, vol, 0, .35); o.frequency.setValueAtTime(f || 120, t); o.frequency.exponentialRampToValueAtTime(42, t + .3); o.connect(e); e.connect(Cue); o.start(t); o.stop(t + .4); }
+    /* the entry gate's launch sound has its own buses straight to the output: no tape delay or compressors, so it lands on the picture and the
+       silence before the strike stays silent. gDry is dry only; gWet and gAir also feed the cue reverb. */
+    var gDry = g(.76), gWet = g(.76), gAir = g(.76), gWetS = g(.2), gAirS = g(.7); gDry.connect(E.out); gWet.connect(E.out); gAir.connect(E.out);
+    gWet.connect(gWetS); gWetS.connect(convE); gAir.connect(gAirS); gAirS.connect(convE);
+    var softW = null, subCurve = null;
+    function softSaw() {   // a rounded saw: twelve harmonics falling faster than a real one
+      if (!softW) { var re = new Float32Array(13), im = new Float32Array(13); for (var n = 1; n < 13; n++) im[n] = Math.pow(n, -1.7); softW = ac.createPeriodicWave(re, im); }
+      return softW;
+    }
+    function noiseTo(buf, t0, t1, dest) { var s = ac.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(dest); s.start(t0, Math.random()); s.stop(t1); }
+    // wide warm Emaj9: E2 B2 F#3 G#3 D#4 B4 as detuned pairs; the low pass opens fast to `top`, then closes; silent at t0 + dur
+    function bloom(t0, dur, vol, att, top) {
+      var lp = flt('lowpass', 350, .5), e = g(0);
+      lp.frequency.setValueAtTime(350, t0); lp.frequency.exponentialRampToValueAtTime(top, t0 + att + .1); lp.frequency.exponentialRampToValueAtTime(420, t0 + dur);
+      e.gain.setValueAtTime(0, t0); e.gain.linearRampToValueAtTime(vol, t0 + att); e.gain.setTargetAtTime(vol * .04, t0 + att, dur * .27); e.gain.setTargetAtTime(0, t0 + dur - .5, .11); e.gain.linearRampToValueAtTime(0, t0 + dur);
+      lp.connect(e); e.connect(gWet);
+      [[40, .85, .2], [47, .7, .4], [54, .6, .6], [56, .6, .7], [63, .5, .85], [71, .32, .95]].forEach(function (n, j) {
+        [-1, 1].forEach(function (side) {
+          var o = osc('triangle', hz(n[0])), a = g(n[1] * .5), p = pan(side * n[2] * (j % 2 ? -1 : 1));
+          if (n[0] > 45) o.setPeriodicWave(softSaw());
+          o.detune.value = side * (5 + j); o.connect(a); a.connect(p); p.connect(lp); o.start(t0); o.stop(t0 + dur + .02);
+        });
+      });
+    }
+    function gateLaunch(t) {
+      var i;
+      // 0.00 press: a low dry thock and a soft tick
+      var th = osc('sine', 90), te = g(0); th.frequency.setValueAtTime(90, t); th.frequency.exponentialRampToValueAtTime(48, t + .06);
+      te.gain.setValueAtTime(0, t); te.gain.linearRampToValueAtTime(.46, t + .004); te.gain.exponentialRampToValueAtTime(.002, t + .075); te.gain.linearRampToValueAtTime(0, t + .09);
+      th.connect(te); te.connect(gDry); th.start(t); th.stop(t + .1);
+      noiseHit(t, .018, gDry, flt('bandpass', 2500, 1.4), .11, .001);
+      // 0.00 to 0.62 inhale: a reversed pad on B7sus4 (B2 F#3 A3 E4) and reversed air, steep at the end, cut dead over 18 ms
+      var cut = g(1), swell = g(0), lp = flt('lowpass', 260, .7), end = t + .62;
+      cut.gain.setValueAtTime(1, t); cut.gain.setValueAtTime(1, end - .018); cut.gain.linearRampToValueAtTime(0, end);
+      swell.gain.setValueAtTime(0, t); swell.gain.linearRampToValueAtTime(.006, t + .06); swell.gain.exponentialRampToValueAtTime(.3, end - .018);
+      lp.frequency.setValueAtTime(260, t); lp.frequency.exponentialRampToValueAtTime(5200, end);
+      lp.connect(swell); swell.connect(cut); cut.connect(gWet);
+      [47, 54, 57, 64].forEach(function (m, j) {
+        [-1, 1].forEach(function (side) {
+          var o = osc('triangle', hz(m)), a = g(.3), p = pan(0), s = side * (j % 2 ? -1 : 1);
+          if (j < 3) o.setPeriodicWave(softSaw());
+          o.detune.value = side * 9;
+          if (p.pan) { p.pan.setValueAtTime(s * .08, t); p.pan.linearRampToValueAtTime(s * .9, end); }
+          o.connect(a); a.connect(p); p.connect(lp); o.start(t); o.stop(end + .01);
+        });
+      });
+      [-1, 1].forEach(function (side) {
+        var bp = flt('bandpass', 1400, .6), e = g(0), p = pan(side * .2);
+        bp.frequency.setValueAtTime(1400, t); bp.frequency.exponentialRampToValueAtTime(7500, end);
+        e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.0015, t + .1); e.gain.exponentialRampToValueAtTime(.13, end - .018);
+        if (p.pan) { p.pan.setValueAtTime(side * .2, t); p.pan.linearRampToValueAtTime(side * .85, end); }
+        bp.connect(e); e.connect(p); p.connect(cut); noiseTo(white, t, end + .01, bp);
+      });
+      // 0.62 to 0.78: nothing but the reverb tail
+      var s0 = t + .78;
+      // 0.78 strike. transient
+      noiseHit(s0, .03, gDry, flt('highpass', 1800, .5), .26, .001);
+      var tk = osc('sine', 1100), tke = g(0); tk.frequency.setValueAtTime(1100, s0); tk.frequency.exponentialRampToValueAtTime(110, s0 + .03);
+      tke.gain.setValueAtTime(0, s0); tke.gain.linearRampToValueAtTime(.2, s0 + .002); tke.gain.exponentialRampToValueAtTime(.001, s0 + .045); tke.gain.linearRampToValueAtTime(0, s0 + .05);
+      tk.connect(tke); tke.connect(gDry); tk.start(s0); tk.stop(s0 + .06);
+      // sub 95 Hz down to E1, saturated so phone speakers get its harmonics
+      if (!subCurve) { subCurve = new Float32Array(1024); for (i = 0; i < 1024; i++) { var x = i / 511.5 - 1; subCurve[i] = Math.tanh(2.6 * (x + .18 * x * x)) / Math.tanh(2.6 * 1.18); } }
+      var sb = osc('sine', 95), sh = ac.createWaveShaper(), shp = flt('highpass', 30, .5), slp = flt('lowpass', 420, .5), se = g(0);
+      sh.curve = subCurve; sh.oversample = '2x';
+      sb.frequency.setValueAtTime(95, s0); sb.frequency.exponentialRampToValueAtTime(41.2, s0 + .22);
+      se.gain.setValueAtTime(0, s0); se.gain.linearRampToValueAtTime(.28, s0 + .006); se.gain.setTargetAtTime(.0, s0 + .09, .34); se.gain.setTargetAtTime(0, s0 + 1.1, .08); se.gain.linearRampToValueAtTime(0, s0 + 1.45);
+      sb.connect(sh); sh.connect(shp); shp.connect(slp); slp.connect(se); se.connect(gDry); sb.start(s0); sb.stop(s0 + 1.5);
+      // dark noise body
+      var nl = flt('lowpass', 700, .5), ne = g(0); nl.frequency.setValueAtTime(700, s0); nl.frequency.exponentialRampToValueAtTime(110, s0 + .4);
+      ne.gain.setValueAtTime(0, s0); ne.gain.linearRampToValueAtTime(.2, s0 + .005); ne.gain.exponentialRampToValueAtTime(.001, s0 + .5); ne.gain.linearRampToValueAtTime(0, s0 + .52);
+      nl.connect(ne); ne.connect(gWet); noiseTo(brown, s0, s0 + .54, nl);
+      bloom(s0, 2.82, .42, .014, 5600);
+      // 0.80 to 1.5: the light travels outward: high air falling in level, and a few slow pure partials (the 'glass' cue at +1.6 brings the bells)
+      [-1, 1].forEach(function (side) {
+        var hi = flt('highpass', 5000, .5), lo = flt('lowpass', 9000, .5), e = g(0), p = pan(side * .15);
+        e.gain.setValueAtTime(0, t + .8); e.gain.linearRampToValueAtTime(.022, t + .88); e.gain.exponentialRampToValueAtTime(.0006, t + 1.5); e.gain.linearRampToValueAtTime(0, t + 1.56);
+        if (p.pan) { p.pan.setValueAtTime(side * .15, t + .8); p.pan.linearRampToValueAtTime(side, t + 1.5); }
+        hi.connect(lo); lo.connect(e); e.connect(p); p.connect(gAir); noiseTo(white, t + .8, t + 1.58, hi);
+      });
+      [[88, .84, .05, -.55, .017], [95, .97, .065, .6, .012], [102, 1.12, .08, -.25, .006], [88, 1.27, .07, .4, .009]].forEach(function (n) {
+        var o = osc('sine', hz(n[0])), e = cueEnv(t + n[1], n[2], n[4], 0, .8), p = pan(n[3]); o.connect(e); e.connect(p); p.connect(gAir); o.start(t + n[1]); o.stop(t + n[1] + n[2] + .85);
+      });
+    }
     E.cue = function (name, t) {
       var k, o, e, p, lp;
       if (name === 'glass') {
@@ -426,45 +509,8 @@
       else if (name === 'sat-assemble') {
         sweepNoise(t, .9, 6500, 900, .8, .1, .93, 0); [.52, .64, .75, .85].forEach(function (d0, j) { click(t + d0, .08 + j * .04, 2000 + j * 700); }); thunk(t + .9, .2, 110); chirp(t + .92, 1760, 2349, .2, .04);
       }
-      else if (name === 'gate') {
-        // power-up: a rising filtered swell, a soft low boom at 0.8 s, a bright glassy ping on top (about 1.2 s, tail into the reverb)
-        o = osc('sawtooth', 55); var og2 = osc('sawtooth', 55.6); lp = flt('lowpass', 180, 1.1); e = g(0);
-        o.frequency.setValueAtTime(55, t); o.frequency.exponentialRampToValueAtTime(220, t + .85); og2.frequency.setValueAtTime(55.6, t); og2.frequency.exponentialRampToValueAtTime(222, t + .85);
-        lp.frequency.setValueAtTime(180, t); lp.frequency.exponentialRampToValueAtTime(3200, t + .85); lp.frequency.exponentialRampToValueAtTime(500, t + 1.2);
-        e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.15, t + .8); e.gain.linearRampToValueAtTime(0, t + 1.25);
-        o.connect(lp); og2.connect(lp); lp.connect(e); e.connect(Cue); o.start(t); og2.start(t); o.stop(t + 1.3); og2.stop(t + 1.3);
-        sweepNoise(t, 1, 400, 6000, 1.1, .08, .85, 0);
-        thunk(t + .8, .26, 95);
-        var cr = osc('sine', 1975.5), md = osc('sine', 1975.5 * 3.5), mg = g(0), ping = cueEnv(t + .82, .004, .09, 0, 1.6);
-        mg.gain.setValueAtTime(1975.5 * 1.4, t + .82); mg.gain.exponentialRampToValueAtTime(40, t + 1.5); md.connect(mg); mg.connect(cr.frequency); cr.connect(ping); ping.connect(Cue);
-        cr.start(t + .82); md.start(t + .82); cr.stop(t + 2.5); md.stop(t + 2.5);
-      }
-      else if (name === 'gate-hit') {
-        // the impact that lands on the peak of the gate's hold-to-launch rise (the rise is played by gate.js): sub boom, glassy ping, a falling air sweep, a low swell into the reverb
-        thunk(t + .01, .3, 95); thunk(t + .01, .12, 55);
-        sweepNoise(t, 1.3, 7000, 320, .9, .11, .05, 0);
-        var gc = osc('sine', 1975.5), gm = osc('sine', 1975.5 * 3.5), gg = g(0), gpg = cueEnv(t + .01, .004, .09, 0, 1.7);
-        gg.gain.setValueAtTime(1975.5 * 1.4, t + .01); gg.gain.exponentialRampToValueAtTime(40, t + 1.6); gm.connect(gg); gg.connect(gc.frequency); gc.connect(gpg); gpg.connect(Cue);
-        gc.start(t + .01); gm.start(t + .01); gc.stop(t + 2.6); gm.stop(t + 2.6);
-        var gs = osc('sine', 55), gse = g(0); gse.gain.setValueAtTime(0, t); gse.gain.linearRampToValueAtTime(.2, t + .22); gse.gain.linearRampToValueAtTime(0, t + 1.9); gs.connect(gse); gse.connect(Cue); gs.start(t); gs.stop(t + 2);
-      }
-      else if (name === 'gate-tunnel') {
-        // the code tunnel after the gate-hit boom (gate.js hyperLaunch, flash at 2.5 s): a long air rush and a rising tone that keep climbing from where the hold's rise ended, then a landing impact on the flash
-        var tw = osc('sawtooth', 180), tw2 = osc('sawtooth', 181.5), tlp2 = flt('lowpass', 400, 1), te2 = g(0);
-        tw.frequency.setValueAtTime(180, t + .2); tw.frequency.exponentialRampToValueAtTime(1100, t + 2.3); tw2.frequency.setValueAtTime(181.5, t + .2); tw2.frequency.exponentialRampToValueAtTime(1106, t + 2.3);
-        tlp2.frequency.setValueAtTime(400, t + .2); tlp2.frequency.exponentialRampToValueAtTime(6000, t + 2.3);
-        te2.gain.setValueAtTime(0, t + .2); te2.gain.linearRampToValueAtTime(.1, t + 2.2); te2.gain.linearRampToValueAtTime(0, t + 2.38);
-        tw.connect(tlp2); tw2.connect(tlp2); tlp2.connect(te2); te2.connect(Cue); tw.start(t + .2); tw2.start(t + .2); tw.stop(t + 2.45); tw2.stop(t + 2.45);
-        sweepNoise(t + .15, 2.2, 500, 9500, .8, .14, .9, 0);
-        [.55, .95, 1.3, 1.6, 1.85, 2.08].forEach(function (d0, j) { chirp(t + d0, 1800 + j * 300, 3200 + j * 350, .05, .02 + j * .004); });   // gate rings going past
-        var L0 = t + 2.36;
-        thunk(L0, .36, 82); thunk(L0, .14, 46);
-        sweepNoise(L0, 1.8, 9000, 260, .9, .12, .04, 0);
-        var lc = osc('sine', 1318.5), lm = osc('sine', 1318.5 * 3.5), lg = g(0), lp3 = cueEnv(L0, .004, .09, 0, 2);
-        lg.gain.setValueAtTime(1318.5 * 1.4, L0); lg.gain.exponentialRampToValueAtTime(30, L0 + 1.9); lm.connect(lg); lg.connect(lc.frequency); lc.connect(lp3); lp3.connect(Cue);
-        lc.start(L0); lm.start(L0); lc.stop(L0 + 3); lm.stop(L0 + 3);
-        var ls2 = osc('sine', 49), lse = g(0); lse.gain.setValueAtTime(0, L0); lse.gain.linearRampToValueAtTime(.22, L0 + .25); lse.gain.linearRampToValueAtTime(0, L0 + 2.4); ls2.connect(lse); lse.connect(Cue); ls2.start(L0); ls2.stop(L0 + 2.5);
-      }
+      else if (name === 'gate-launch') gateLaunch(t);   // the entry gate: press, inhale, a beat of silence, strike at +0.78
+      else if (name === 'gate-soft') bloom(t, 2.1, .16, .25, 1800);   // the same gate with reduced motion: just a gentle bloom
       else if (name === 'flight-start') {
         o = osc('sawtooth', 38); lp = flt('lowpass', 200, .8); e = g(0); o.frequency.setValueAtTime(38, t); o.frequency.exponentialRampToValueAtTime(150, t + 2.2); o.frequency.exponentialRampToValueAtTime(95, t + 3.4);
         lp.frequency.setValueAtTime(200, t); lp.frequency.exponentialRampToValueAtTime(1800, t + 2.2); lp.frequency.exponentialRampToValueAtTime(700, t + 3.4);
@@ -890,6 +936,7 @@
     set: function (v) { set(v); },
     volume: function (v) { if (v == null) return vol; vol = clamp(+v, 0, 1); lsSet('sfx-vol', String(vol)); if (ac && on && fadeG) { var g = fadeG.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(vgain(), t, .05); } paintPop(); },
     state: function () { return eng ? eng.state() : null; },
+    ready: function () { return !!(eng && ac && ac.state === 'running'); },   // the gate waits briefly for this so picture and sound start together
     analyser: function () { return an; },
     stems: function () { return eng ? eng.stems() : { pad: true, bass: true, keys: true, lead: true, air: true, drums: true }; },
     setStem: function (k, v) { if (!on) set(true); if (eng && ac) eng.setStem(k, v, ac.currentTime); },
@@ -1028,10 +1075,11 @@
   d.addEventListener('click', function (e) { if (on && e.target.closest && e.target.closest('a, button, [role=tab], summary')) api.tick(); }, true);
   d.addEventListener('click', function (e) { if (popOpen && pop && !pop.contains(e.target) && e.target !== btn && !(btn && btn.contains(e.target))) { popOpen = false; pop.classList.remove('open'); } });
   var pendCue = null;
-  function playCue(n) { eng.cue(n, ac.currentTime + .03); if (n === 'flight-start') { env.flight = 1; eng.ctrl(ac.currentTime); } }
+  function playCue(n) { if (n === 'gate-launch' || n === 'gate-soft') fadeTo(vgain(), .02); eng.cue(n, ac.currentTime + .03);   // gate cues follow the first tap: skip the 1.5 s fade-in, it would swallow the press
+    if (n === 'flight-start') { env.flight = 1; eng.ctrl(ac.currentTime); } }
   d.addEventListener('sfx-cue', function (e) {
     var n = e.detail && e.detail.name; if (!n || !on || !ac || !eng || d.hidden) return;
-    if (ac.state !== 'running') { if (n === 'gate' || n === 'gate-hit') pendCue = n; return; }   // the gate click is the first gesture: the context may still be resuming
+    if (ac.state !== 'running') { if (n === 'gate-launch' || n === 'gate-soft') pendCue = n; return; }   // the gate click is the first gesture: the context may still be resuming
     playCue(n);
   });
   d.addEventListener('gate-open', function () { if (eng && ac && eng.musicGate) eng.musicGate(1, ac.currentTime + .05, 3.4); });   // the music blooms in under the glass reveal, after the launch boom

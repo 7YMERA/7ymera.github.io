@@ -183,6 +183,7 @@ uniform float uGhost;
 uniform float uRipR;
 uniform float uRipA;
 uniform float uBare;
+uniform float uPre;
 uniform float uReach;
 uniform float uCornerPull;
 uniform float uStreak;
@@ -442,6 +443,7 @@ void main() {
     over(haloCol, aHalo * 0.65);
     over(vec3(1.0), aRip);
     over(lg.rgb, lg.a * uBare * (1.0 - uPlateAlpha));
+    if (uPre > 0.001) over(uLogoCol, logoAt(p, 0.0, px).a * uPre);   // handed over by the gate: the whole mark is there first, the glass fades in over it
     over(glassC, covC * uPlateAlpha);
     // premultiplied output (the canvas is premultiplied): where nothing is drawn the pixel is exactly (0,0,0,0). The old straight-alpha write
     // (rgb / a) left full-strength halo and ripple colour in pixels whose alpha had rounded to ~0, which any compositor that treats the canvas as
@@ -567,6 +569,14 @@ void main() {
     var view = (1 + (P.startZoom - 1) * (1 - zoomIn)) * (1 - 0.045 * settle) * mix(1, P.finalScale, exit) * (1 - 0.06 * outro);
     var bandW = mix(P.bevelWidth, Math.max(P.bevelWidth, 0.4), drop);
     var plateScale = mix(P.startSize, 1, grow) * (1 + drift) * (1 + 0.14 * release * (1 - keep)) * (1 - keep * (0.03 * release + 0.06 * outro));
+    if (extra.pre) {
+      /* handed over by the entry gate: the mark is already there, whole and big, so no drop grows out of it. A faint tile, already square and larger than
+         the mark, condenses inward around it while both shrink to the resting size: the mark is never cut */
+      var cond = spring(T - 0.06, 1.25, 1);
+      grow = 1; morph = 1; drop = 0; dome = 0; bandW = P.bevelWidth; appear = smooth(0.02, 0.42, T);
+      zoomIn = smoother(0, 0.95, T); view = (1 + (P.startZoom - 1) * (1 - zoomIn)) * (1 - 0.045 * settle);
+      plateScale = (1 + 0.72 * (1 - cond)) * (1 + drift);
+    }
     var bg = hexToRgb(P.background);
     // Keep the glass tile in its crisp squircle shape and size as the reader scrolls down (no circle morph or expansion);
     // pointer movement still keeps a subtle prismatic rim alive, and the tile fades cleanly as #reveal scrolls off.
@@ -590,10 +600,10 @@ void main() {
       uShadow: Math.max(P.shadow * smooth(0.45, 0.8, grow) * (1 - smooth(0, 0.6, morph)), 0.8 * P.shadow * keep * release) * scrollFade,
       uGhost: smooth(0, 0.03, T) * (1 - smooth(0.04, 0.08, T)),
       uRipR: 1 + 0.9 * Math.max(0, T - tl), uRipA: P.ripple * smooth(tl, tl + 0.06, T) * Math.exp(-Math.max(0, T - tl) / 0.6),
-      uBare: bareFade,
+      uBare: bareFade, uPre: extra.pre && T < 0.6 ? 1 : 0,
       uReach: bandW * plateScale, uCornerPull: P.cornerPull, uStreak: P.edgeSmear, uWiden: P.cornerWidth, uSlab: 0.3 * P.opticalDepth,
       uEtaSpread: 0.06, uFocus: P.cornerFocus, uFocusK: 1.0, uFocusSplit: 0.056 * P.colorBleed, uRimLine: 0.09,
-      uCornerOn: smooth(0.35, 1, morph), uGlow: 0.012 * P.colorBleed, uFaceDisp: 0.012 * P.dispersion, uVivid: 0.85,
+      uCornerOn: smooth(0.35, 1, morph) * (P.cornerOn == null ? 1 : P.cornerOn), uGlow: 0.012 * P.colorBleed, uFaceDisp: 0.012 * P.dispersion, uVivid: 0.85,
       uDissolve: effRelease, uDisp: P.dispersion, uDouble: P.doubleBevel, uBevelW: bandW * (1 - effRelease * 0.85), uSpec: P.specular,
       uIconPlate: P.iconPlate ? 1 : 0, uUseColor: P.originalColors ? 1 : 0,
       uLightScene: luminance(bg) > 0.5 ? 1 : 0, uLightGlass: luminance(P.iconPlate ? hexToRgb(P.plateColor) : bg) > 0.5 ? 1 : 0,
@@ -652,7 +662,7 @@ void main() {
   GlassReveal.prototype.start = function () {
     /* the entry gate (assets/home/gate.js) holds the reveal until it opens; with no gate it starts at once */
     var gt = window.__gate, self = this;
-    if (gt && !gt.open && !this._gateWait) { this._gateWait = true; gt.then(function () { if (!self.disposed) self.start(); }); return; }
+    if (gt && !gt.open && !this._gateWait) { this._gateWait = true; this.fromGate = !this.instant; gt.then(function () { if (!self.disposed) self.start(); }); return; }
     var P = this.settings(), end = endOf(P);
     this.time = this.instant ? end : 0; this.playing = !this.instant;
     this.released = this.instant; this.finished = false; this.dirty = true;
@@ -760,8 +770,16 @@ void main() {
     if (st && st.intent) {   // over the stage: the Earth itself once it is up, plain space until then (the tile is the only opaque part either way)
       if (st.live && this.hasEarth) { er = [(-window.scrollY) * dpr, st.W * dpr, st.H * dpr, h]; amt = st.amt; } else er = [0, 1, 1, 1];
     }
-    this.renderer.render(frameAt(Math.min(this.time, D.end), P, 0, { ptrX: this.ptrX, ptrY: this.ptrY, hover: this.hover, aperture: this.aperture, live: D.live, breath: D.breath, sweep: D.restOn ? D.sweep : undefined }), w, h, tile * dpr, h * (1 - cyFrac), er, amt);
+    this.renderer.render(frameAt(Math.min(this.time, D.end), P, 0, { ptrX: this.ptrX, ptrY: this.ptrY, hover: this.hover, aperture: this.aperture, pre: this.fromGate, live: D.live, breath: D.breath, sweep: D.restOn ? D.sweep : undefined }), w, h, tile * dpr, h * (1 - cyFrac), er, amt);
     this.dirty = false;
+  };
+  /* where the mark is on screen right now, for the gate (gate.js), which draws the same mark until this one takes over: centre and half width in CSS px, t = our clock */
+  GlassReveal.prototype.markBox = function () {
+    if (!this.renderer) return null;
+    var P = this.settings(), r = this.cv.getBoundingClientRect(), f = frameAt(Math.min(this.time, endOf(P)), P, 0, { pre: true });
+    if (!r.width || !r.height) return null;
+    var tile = Math.min(P.tileSize, Math.min(r.width, r.height) / 1.75);
+    return { x: r.left + r.width / 2, y: r.top + r.height * (this.opts.centerY == null ? .5 : this.opts.centerY), half: tile / 2 * f.uLogoHalf, t: this.logo ? this.time : 0 };
   };
   /* sit on the orbit stage's Earth (see the header): the stage calls earthFrame(canvas) after each Earth render */
   GlassReveal.prototype.setEarth = function (stage) {

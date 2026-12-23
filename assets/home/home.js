@@ -53,10 +53,11 @@
   function makeGlass(instant) {
     if (gr || !window.GlassReveal || !gl) return;
     gr = new GlassReveal(gl, {
-      logo: LOGO, look: lookNow(), background: groundNow(), instant: instant, tileSize: 560, centerY: innerWidth < 720 ? (onStage() ? .46 : .36) : (onStage() ? .44 : .4), tuning: { finalScale: 1.1 },
+      logo: LOGO, look: lookNow(), background: groundNow(), instant: instant, tileSize: 560, centerY: innerWidth < 720 ? (onStage() ? .46 : .36) : (onStage() ? .44 : .4), tuning: onStage() ? { finalScale: 1.1, logoScale: .64, startZoom: 1.8, cornerOn: 0 } : { finalScale: 1.1 },
       onRelease: function () { if (!instant) arrive(); },
       onDone: function () { if (instant && !arrivedOnce) arrive(); }
     });
+    window.__revealGlass = gr;   // the gate lines its mark up with this one
     if (onStage()) gr.setEarth(window.OrbitStage);
   }
   if (gl) {
@@ -73,7 +74,7 @@
     // free the GPU once we have scrolled well past; come back to the finished state if the reader returns
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
       var near = en[0].isIntersecting;
-      if (!near && gr) { gr.dispose(); gr = null; wasFar = true; }
+      if (!near && gr) { gr.dispose(); gr = window.__revealGlass = null; wasFar = true; }
       else if (near && !gr && wasFar) { wasFar = false; makeGlass(true); }
     }, { rootMargin: '80% 0px 80% 0px' }).observe(rv);
     // if WebGL never gets going, the text still has to arrive

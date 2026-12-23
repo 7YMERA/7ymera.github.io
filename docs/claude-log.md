@@ -7,6 +7,17 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 23 Dec 2026 · The mark is the gate (v3.6)
+
+- **Why:** the owner found the opening ugly: a stock glass orb, HUD text, then five unrelated effects and a white flash that hid a cut to the logo.
+- **Now one idea:** the `\7` hangs backlit over the Earth (loading = the light coming up; the pointer or a finger moves it), press anywhere, the light is drawn in, a dark silent beat, the strike, and the glass condenses round the same mark in the same place. `gate.js` and `gate.css` are rewritten and much smaller. Details in the README, row *00 · Mark*.
+- **Timeline** (`IN .62, HIT .78, OPEN 1.6` in gate.js) is shared with `gate-launch` in `sfx.js`. Change both or neither. `gate`, `gate-hit`, `gate-tunnel` are gone; `gate-soft` is the reduced-motion cue. Gate cues skip the 1.5 s volume fade-in, which was swallowing the press.
+- **Glass:** `markBox()` and `extra.pre` (tile condenses inward, mark never cut); over the Earth `cornerOn: 0`, `logoScale .64`, so the mark stays legible instead of smearing into the corners.
+- The gate's Earth now starts with `space: true`, so its stars are the page's stars and nothing pops at the hand-off.
+- Cache key `20261223a`. **Open:** checked with a software renderer only, so real-phone frame rate and the sound by ear are still to be judged by the owner.
+
+---
+
 ## 19 Dec 2026 (press) · One press launches; geometry launch
 
 - **No more holding.** One press, tap or Enter/Space: the orb charges itself in 0.4 s (`PRESS`), the rise sound is re-timed to match, then the launch runs. Early presses while loading are still queued. Label is "Press to launch" / "Tap to launch". `HOLD` is now only the first scheduling length of the rise.

@@ -1,185 +1,37 @@
-/* gate.css: the "Get started" entry gate (assets/home/gate.js). Dark in both themes: it is space.
-   Only transform and opacity animate. No backdrop-filter. Reduced motion: no animation, a plain fade out. */
-html.gate-on { background: #02040a; }
+/* gate.css: the entry gate (assets/home/gate.js). Dark in both themes: it is space. The light is WebGL; here is only the page around it.
+   Only transform and opacity animate. */
+html.gate-on { background: #02040c; }
 html.gate-on body { visibility: hidden; }
 html.gate-lock, html.gate-lock body { overflow: hidden; overscroll-behavior: none; }
 
-.gate {
-  --g-gold: #ffd27a; --g-ink: #f4f7ff; --g-dim: rgba(220, 232, 255, .62); --g-ease: cubic-bezier(.76, 0, .24, 1);
-  position: fixed; inset: 0; z-index: 1000; color: var(--g-ink); background: #02040a; overflow: hidden; outline: none; touch-action: none; overscroll-behavior: none;
-  font-family: var(--f-display, "Avenir Next", "Segoe UI", system-ui, sans-serif); -webkit-font-smoothing: antialiased; visibility: visible;
-}
-.gate *, .gate *::before, .gate *::after { box-sizing: border-box; }
-:where(.gate) button { all: unset; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:where(.gate) button:disabled { cursor: default; }
-.gate-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.gate-live { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 0%, #07122a 0%, #030714 45%, #02040a 80%); }
-.gate-cv, .gate-earth { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.gate-earth { z-index: 1; opacity: 0; transition: opacity 1.6s ease; }
+.gate { position: fixed; inset: 0; z-index: 1000; overflow: hidden; outline: none; cursor: pointer; color: #f2f7ff; background: linear-gradient(#02040c, #070d22);
+  touch-action: manipulation; overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; visibility: visible; }
+.gate-light { position: fixed; inset: 0; z-index: 1001; width: 100%; height: 100%; display: block; pointer-events: none; }
+.gate-live { position: absolute; inset: 0; pointer-events: none; }
+.gate-earth { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
 .gate.earth-in .gate-earth { opacity: 1; }
-.gate-vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(85% 70% at 50% 42%, transparent 45%, rgba(0, 0, 4, .55) 100%); }
-.gate-grain { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; z-index: 3; pointer-events: none; opacity: .07; animation: gate-grain 1s steps(6) infinite; }
-@keyframes gate-grain { 0% { transform: translate3d(0, 0, 0); } 20% { transform: translate3d(-4%, 3%, 0); } 40% { transform: translate3d(3%, -5%, 0); } 60% { transform: translate3d(-5%, -2%, 0); } 80% { transform: translate3d(4%, 4%, 0); } 100% { transform: translate3d(0, 0, 0); } }
 
-/* Kuala Lumpur lock-on */
-.gate-kl { position: absolute; left: 0; top: 0; z-index: 4; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; will-change: transform; }
-.gate.earth-in .gate-kl.lock { opacity: 1; }
-.gate-kl-dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--g-gold); box-shadow: 0 0 10px 2px rgba(255, 210, 122, .7); animation: gate-dot 1.8s ease-in-out infinite; }
-.gate-kl-ring { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 210, 122, .85); transform: scale(3.2) rotate(-80deg); opacity: 0; }
-.gate-kl.lock .gate-kl-ring { transform: scale(1) rotate(0); opacity: 1; transition: transform 1s var(--g-ease), opacity .5s ease; }
-.gate-kl span { position: absolute; left: 26px; top: -30px; font: 500 .625rem/1.5 var(--f-mono, ui-monospace, Menlo, Consolas, monospace); letter-spacing: .14em; color: var(--g-gold); white-space: nowrap; opacity: 0; transform: translate3d(-6px, 0, 0); transition: opacity .6s ease .5s, transform .6s ease .5s; }
-.gate-kl span::before { content: ""; position: absolute; left: -16px; top: 28px; width: 14px; height: 1px; background: rgba(255, 210, 122, .6); }
-.gate-kl.lock span { opacity: .95; transform: none; }
-@keyframes gate-dot { 50% { transform: scale(1.7); opacity: .6; } }
+/* the invitation. The whole screen takes the press; this is the words for it, and the control for keys and screen readers */
+.gate-btn { all: unset; box-sizing: border-box; position: absolute; z-index: 2; left: 50%; transform: translate(-50%, 0); padding: 14px 22px; pointer-events: none; text-align: center; white-space: nowrap; }
+.gate-btn b { display: block; font: 500 clamp(1.25rem, 2.1vw, 1.625rem)/1.2 var(--f-display, system-ui, sans-serif); letter-spacing: -.005em; text-shadow: 0 1px 18px rgba(2, 6, 20, .95), 0 0 3px rgba(2, 6, 20, .7); opacity: .6; transition: opacity .6s ease; }
+.gate.ready .gate-btn b { opacity: 1; }
+.gate-btn i { display: block; height: 2px; margin-top: 10px; border-radius: 2px; background: #ffd27a; transform: scaleX(0); opacity: 0; transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .4s ease; }
+.gate.ready .gate-btn i { transform: scaleX(1); opacity: 1; }
+.gate.ready:active .gate-btn i { transform: scaleX(.7); transition-duration: .12s; }
+.gate .gate-btn:focus-visible { outline: 0; }   /* the only control on the screen, focused from the start: the gold line is its focus mark */
+.gate-btn:focus-visible i { height: 3px; }
+.gate.leaving .gate-btn, .gate.leaving .gate-credit { opacity: 0; transition: opacity .22s ease; }
+.gate-credit { position: absolute; z-index: 2; right: max(18px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); margin: 0; font: 400 .6875rem/1 var(--f-body, system-ui, sans-serif); color: rgba(210, 226, 255, .55); }
+.gate-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* HUD corners */
-.gate-hud { position: absolute; z-index: 5; display: flex; align-items: center; gap: 10px; font: 500 .6875rem/1 var(--f-mono, ui-monospace, Menlo, Consolas, monospace); letter-spacing: .16em; color: var(--g-dim); pointer-events: none; opacity: 0; animation: gate-fade .9s ease .3s forwards; }
-.gate-hud b { font-weight: 500; color: var(--g-ink); }
-.gate-hud i { width: 18px; height: 18px; border: 0 solid rgba(255, 210, 122, .75); }
-.gate-hud.tl { left: max(18px, env(safe-area-inset-left)); top: max(18px, env(safe-area-inset-top)); }
-.gate-hud.tr { right: max(18px, env(safe-area-inset-right)); top: max(18px, env(safe-area-inset-top)); }
-.gate-hud.bl { left: max(18px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); }
-.gate-hud.br { right: max(18px, env(safe-area-inset-right)); bottom: max(38px, calc(env(safe-area-inset-bottom) + 20px)); }
-.gate-hud.tl i { border-width: 1.5px 0 0 1.5px; } .gate-hud.tr i { border-width: 1.5px 1.5px 0 0; }
-.gate-hud.bl i { border-width: 0 0 1.5px 1.5px; } .gate-hud.br i { border-width: 0 1.5px 1.5px 0; }
-.gate-status { display: inline-block; text-align: center; }
-@keyframes gate-fade { to { opacity: 1; } }
+/* no WebGL: the mark as a flat drawing */
+.gate-flat { display: none; position: absolute; left: 50%; top: 44%; width: min(56vw, 420px); transform: translate(-50%, -50%); fill: #fff; }
+.gate.flat .gate-flat { display: block; }
 
-/* centre */
-.gate-core { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(22px, 5vh, 46px); padding: clamp(40px, 7vh, 56px) 20px clamp(36px, 9vh, 120px); text-align: center; }
-.gate-brand { position: relative; display: grid; justify-items: center; gap: 12px; }
-.gate-glow { position: absolute; left: 50%; top: 4%; width: 520px; max-width: 120vw; aspect-ratio: 1; margin-left: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 210, 122, .17), rgba(110, 170, 255, .08) 55%, transparent); animation: gate-breathe-glow 5s ease-in-out infinite; will-change: transform, opacity; pointer-events: none; }
-@keyframes gate-breathe-glow { 50% { transform: scale(1.12); opacity: .7; } }
-@keyframes gate-draw { to { stroke-dashoffset: 0; } }
-@keyframes gate-fadeout { to { opacity: 0; } }
-.gate-word { position: relative; margin: 0; display: flex; justify-content: center; font-size: clamp(2.2rem, min(11vw, 12vh), 5.4rem); font-weight: 700; letter-spacing: .06em; line-height: 1; text-indent: .06em; }
-.gate-word .gw { display: block; overflow: hidden; padding: .06em .02em; margin: -.06em 0; }
-.gate-word .gw i { display: block; font-style: normal; min-width: .3em; transform: translate3d(0, 110%, 0); animation: gate-up .95s var(--g-ease) calc(var(--i) * 55ms + .35s) forwards; }
-@keyframes gate-up { to { transform: translate3d(0, 0, 0); } }
-.gate-tag { margin: 0; font: 500 .75rem/1.5 var(--f-mono, ui-monospace, Menlo, Consolas, monospace); letter-spacing: .2em; text-transform: uppercase; color: var(--g-dim); opacity: 0; animation: gate-fade 1s ease 1.1s forwards; }
+/* the hand-off: what surrounds the mark comes up after the glass has formed */
+html.gate-in .top, html.gate-in .rail, html.gate-in .reveal .cap, html.gate-in .reveal .hc { animation: gate-in 1.1s ease .7s backwards; }
+@keyframes gate-in { from { opacity: 0; } }
 
-.gate-stage { display: grid; width: min(440px, 100%); min-height: calc(var(--ds) + 64px); justify-items: center; align-items: center; }
-.gate-stage > * { grid-area: 1 / 1; }
-.gate-boot { display: grid; justify-items: center; gap: 14px; width: 100%; transition: opacity .5s ease, transform .5s ease; }
-.gate-lines { display: grid; gap: 4px; justify-items: start; width: min(300px, 100%); }
-.gate-lines p { margin: 0; min-height: 1.3em; font: 500 .75rem/1.3 var(--f-mono, ui-monospace, Menlo, Consolas, monospace); letter-spacing: .08em; color: rgba(255, 210, 122, .9); }
-.gate-lines p:last-child:not(:empty)::after { content: "_"; margin-left: 2px; animation: gate-caret .8s steps(1) infinite; }
-@keyframes gate-caret { 50% { opacity: 0; } }
-.gate-bar { width: min(320px, 76vw); height: 1px; background: rgba(255, 255, 255, .16); overflow: hidden; }
-.gate-bar i { display: block; width: 100%; height: 100%; background: var(--g-gold); transform: scaleX(0); transform-origin: 0 50%; }
-.gate-boot { display: contents; }
-/* ready: the loading sequence stays on screen, docked at the bottom. Lines bottom-left above the clock, the 100 counter bottom-right above
-   ENTRY 001, the progress line along the very bottom edge (gate.js flips them there from the centre) */
-.gate-lines { position: absolute; left: max(18px, env(safe-area-inset-left)); bottom: 68px; width: auto; z-index: 5; }
-.gate-bar { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 2px; z-index: 7; background: rgba(255, 255, 255, .12); }
-
-/* the launch dial: hold to ignite. Rings are spun by gate.js (transform), the segments light by opacity, --c (0..1) is the charge */
-.gate { --ds: clamp(196px, min(36vh, 78vw), 320px); --c: 0; }
-.gate-chg { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--c); background: radial-gradient(70% 60% at 50% 55%, transparent 30%, rgba(20, 60, 170, .45) 78%, rgba(255, 190, 90, .28) 100%); }
-.gate-brand { opacity: calc(1 - var(--c) * .45); transform: translate3d(0, calc(var(--c) * -10px), 0); }
-.gate-cta { display: grid; justify-items: center; width: 100%; animation: gate-rise .9s var(--g-ease) both; }
-.gate-cta[hidden] { display: none !important; }
-@keyframes gate-rise { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
-.gate-dial-wrap { position: relative; display: grid; justify-items: center; gap: 16px; width: var(--ds); }
-.gate-dial-wrap::before, .gate-dial-wrap::after { content: ""; position: absolute; left: 0; top: 0; width: var(--ds); height: var(--ds); border-radius: 50%; border: 1.5px solid rgba(255, 210, 122, .7); opacity: 0; pointer-events: none; animation: gate-ring 3.4s ease-out infinite; will-change: transform, opacity; }
-.gate-dial-wrap::after { animation-delay: 1.7s; }
-@keyframes gate-ring { 0% { transform: scale(.92); opacity: .55; } 100% { transform: scale(1.32); opacity: 0; } }
-.gate.holding .gate-dial-wrap::before, .gate.holding .gate-dial-wrap::after, .gate.leaving .gate-dial-wrap::before, .gate.leaving .gate-dial-wrap::after { animation: none; opacity: 0; }
-.gate-ign { position: absolute; left: 50%; top: calc(var(--ds) / 2); width: calc(var(--ds) * 1.9); aspect-ratio: 1; margin: calc(var(--ds) * -.95) 0 0 calc(var(--ds) * -.95); border-radius: 50%; pointer-events: none; z-index: -1;
-  background: radial-gradient(closest-side, rgba(255, 226, 160, .55), rgba(255, 170, 80, .22) 38%, rgba(90, 150, 255, .12) 62%, transparent 100%);
-  opacity: calc(.18 + var(--c) * .82); transform: scale(calc(.55 + var(--c) * .75)); will-change: transform, opacity; }
-.gate-dial { position: relative; width: var(--ds); height: var(--ds); transform-style: preserve-3d; will-change: transform; }
-.gate-btn { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; z-index: 2; }
-.gate .gate-btn:focus-visible { outline: 2px solid rgba(255, 210, 122, .6); outline-offset: 9px; border-radius: 50%; }
-.gate-btn:disabled { cursor: default; }
-.gate-hold { margin: 0; display: grid; gap: 6px; justify-items: center; }
-.gate-hold b { white-space: nowrap; font: 700 clamp(.95rem, 3.4vw, 1.2rem)/1 var(--f-mono, ui-monospace, Menlo, Consolas, monospace); letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; color: #fff; }
-.gate-read { font: 500 .6875rem/1 var(--f-mono, ui-monospace, Menlo, Consolas, monospace); letter-spacing: .16em; color: var(--g-gold); min-height: 1em; white-space: nowrap; }
-.gate-status { min-width: 8ch; }
-
-/* leaving: flash, rings, glitch, then warp drive */
-.gate-flash { position: absolute; z-index: 7; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 244, 220, .95), rgba(255, 210, 122, .35) 50%, transparent); animation: gate-flash .7s ease-out forwards; }
-@keyframes gate-flash { 0% { transform: scale(.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
-.gate-pulse { position: absolute; z-index: 7; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; pointer-events: none; border: 2px solid rgba(255, 220, 150, .9); opacity: 0; animation: gate-pulse 1s cubic-bezier(.2, .7, .2, 1) forwards; }
-@keyframes gate-pulse { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(10); opacity: 0; } }
-.gate.leaving .gate-hud, .gate.leaving .gate-kl { animation: gate-glitch .55s steps(1) forwards; }
-@keyframes gate-glitch {
-  0% { transform: translate3d(0, 0, 0); opacity: 1; } 12% { transform: translate3d(-9px, 0, 0) skewX(6deg); opacity: .8; } 24% { transform: translate3d(11px, 2px, 0) skewX(-8deg); opacity: 1; }
-  36% { transform: translate3d(-4px, -3px, 0); opacity: .35; } 48% { transform: translate3d(14px, 0, 0) skewX(10deg); opacity: .9; } 60% { transform: translate3d(-12px, 1px, 0) skewX(-5deg); opacity: .25; }
-  75% { transform: translate3d(6px, 0, 0); opacity: .5; } 100% { transform: translate3d(0, 0, 0); opacity: 0; }
-}
-.gate.leaving .gate-kl { animation-name: gate-fadeout; animation-timing-function: ease; }
-.gate.leaving .gate-grain { opacity: 0; transition: opacity .3s ease; }
-.gate[hidden], .gate-live[hidden] { display: none !important; }
-
-/* reduced motion: nothing moves, the button shows at once, the gate just fades */
-.gate.reduce *, .gate.reduce *::before, .gate.reduce *::after { animation: none !important; transition: none !important; }
-.gate.reduce .gate-hud, .gate.reduce .gate-tag, .gate.reduce .gate-hp, .gate.reduce .gd-d .gm-fill, .gate.reduce .gd-dim line { opacity: 1; }
-.gate.reduce .gd-d .gm-line { opacity: 0; }
-.gate.reduce .gate-word .gw i { transform: none; }
-.gate.reduce .gate-earth { opacity: 1; }
-.gate.reduce .gate-dial-wrap::before, .gate.reduce .gate-dial-wrap::after, .gate.reduce .gate-glow, .gate.reduce .gate-grain { display: none; }
-.gate.reduce.fade { opacity: 0; transition: opacity .4s ease !important; }
-.gate.reduce .gate-kl.lock { opacity: 1; } .gate.reduce .gate-kl-ring { transform: none; opacity: 1; } .gate.reduce .gate-kl span { opacity: .95; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .gate *, .gate *::before, .gate *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-}
-
-@media (max-width: 639px) {
-  .gate-core { padding: 56px 16px 118px; gap: 20px; }
-  .gate-hud { font-size: .625rem; letter-spacing: .12em; }
-  .gate-hud.br { display: none; }
-  .gate-hud.bl { top: max(18px, env(safe-area-inset-top)); bottom: auto; left: 50%; transform: translateX(-50%); }
-  .gate-hud.bl i { display: none; }
-  .gate-lines { left: 16px; bottom: 82px; max-width: calc(100% - 128px); }
-  .gate-tag { font-size: .6875rem; letter-spacing: .14em; }
-  .gate-kl span { font-size: .5625rem; left: 20px; top: -26px; }
-  .gate-stage { min-height: calc(var(--ds) + 64px); }
-  .gate-core { gap: 12px; }
-}
-@media (max-height: 430px) and (orientation: landscape) {
-  .gate-core { flex-direction: row; gap: 32px; padding: 20px 24px 20px; }
-  .gate-word { font-size: 2.4rem; }
-  .gate-hp, .gate-hud.br { display: none; }
-  .gate-lines { bottom: 52px; }
-}
-.gate-credit { position: absolute; z-index: 6; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); margin: 0; font: 500 .5625rem/1 var(--f-mono, ui-monospace, Menlo, Consolas, monospace); letter-spacing: .12em; text-transform: uppercase; color: rgba(200, 220, 255, .38); pointer-events: none; }
-@media (max-width: 639px) { .gate-credit { right: 0; left: 0; text-align: center; bottom: 6px; } }
-@media (max-height: 560px) and (orientation: landscape) { .gate-credit { display: none; } }
-
-/* ---- v2: just the button. A glass orb that fills with liquid light as you hold (--c = charge), ringed by 72 dots ---- */
-.gate-brand, .gate-hud { display: none !important; }
-.gate-dial-wrap { transition: transform 1.05s cubic-bezier(.72, 0, .9, .45), opacity .45s ease .7s; }
-.gate.diving .gate-dial-wrap { transform: scale(10); opacity: 0; }
-.gate.diving .gate-hold { opacity: 0; transition: opacity .25s ease; }
-.gd { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; will-change: transform; }
-.gd-dim circle { fill: rgba(210, 228, 255, .26); opacity: 0; animation: gate-fade .5s ease calc(var(--i) * 9ms + .15s) forwards; }
-.gd-ld circle { fill: #dcebff; opacity: 0; transition: opacity .2s ease; }
-.gd-ld circle.on { opacity: .95; }
-.gd-on circle { fill: #ffc95e; opacity: 0; transition: opacity .16s ease; }
-.gd-on circle.lit { opacity: 1; }
-.gate.ready .gd-on circle:not(.lit) { animation: gate-wake .8s ease calc(var(--i) * 8ms) backwards; }
-@keyframes gate-wake { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
-.gd-orb { position: absolute; inset: 13%; border-radius: 50%; overflow: hidden; isolation: isolate; pointer-events: none;
-  background: radial-gradient(circle at 34% 26%, rgba(150, 190, 255, .32), rgba(18, 34, 86, .78) 48%, rgba(3, 7, 22, .95) 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 -22px 46px rgba(70, 130, 255, .22), 0 24px 70px rgba(0, 0, 0, .5); animation: gd-float 6s ease-in-out infinite; }
-@keyframes gd-float { 50% { transform: translate3d(0, -5px, 0); } }
-.gd-liq { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #ffe7a8 0%, #ffbd55 45%, #ff8a3a 100%); transform: translate3d(0, calc((1 - var(--c)) * 112%), 0); will-change: transform; }
-.gd-wv { position: absolute; left: 0; top: -13px; width: 200%; height: 14px; fill: #ffe7a8; animation: gd-wave 4.5s linear infinite; }
-.gd-wv.w2 { top: -10px; opacity: .55; fill: #ffbd55; animation-duration: 7s; animation-direction: reverse; }
-@keyframes gd-wave { to { transform: translate3d(-50%, 0, 0); } }
-.gd-spec { position: absolute; left: 14%; top: 8%; width: 56%; height: 34%; border-radius: 50%; background: radial-gradient(ellipse at 40% 30%, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 70%); transform: rotate(-18deg); }
-.gd-d { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .45)); }
-.gd-d .gm-fill { opacity: 0; animation: gate-fade .9s ease .9s forwards; }
-.gd-d .gm-line { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: gate-draw 1.1s var(--g-ease) .1s forwards, gate-fadeout .6s ease 1.25s forwards; }
-.gate.reduce .gd-d .gm-fill, .gate.reduce .gd-dim circle { opacity: 1; }
-.gate.reduce .gd-d .gm-line { opacity: 0; }
-.gate.reduce .gd-wv, .gate.reduce .gd-orb { animation: none !important; }
-@media (max-width: 639px) { .gate-hold b { letter-spacing: .18em; text-indent: .18em; font-size: .9rem; } .gate .gate-btn:focus-visible { outline: 0; } }
-
-/* press-to-launch geometry: three outlines (hexagon, triangle, square) spin up and open as the orb charges (--c) */
-.gd-geo polygon { fill: none; stroke-width: 2; stroke-linejoin: round; transform-origin: 160px 160px; }
-.gd-geo .g1 { stroke: #ffd27a; transform: rotate(calc(var(--c) * 150deg)) scale(calc(.78 + var(--c) * .26)); opacity: calc(var(--c) * .95); }
-.gd-geo .g2 { stroke: #27e0c8; transform: rotate(calc(var(--c) * -200deg)) scale(calc(.74 + var(--c) * .3)); opacity: calc(var(--c) * .9); }
-.gd-geo .g3 { stroke: #8fc0ff; transform: rotate(calc(var(--c) * 90deg + 45deg)) scale(calc(.8 + var(--c) * .22)); opacity: calc(var(--c) * .9); }
-.gate.firing .gd-orb { animation-duration: 1.2s; }
+.gate.reduce *, .gate.reduce { transition: none !important; }
+.gate.reduce.leaving { opacity: 0; transition: opacity .4s ease !important; }
+.gate.reduce.leaving ~ .gate-light { opacity: 0; transition: opacity .4s ease; }
