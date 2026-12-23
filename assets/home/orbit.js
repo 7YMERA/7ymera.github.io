@@ -51,6 +51,11 @@
     return q;
   }
 
+  /* the gate is back over this stage (gate.js): the camera returns to the limb view and takes the pointer from there, until it lets go */
+  var held = false, steered = 0;
+  st.hold = function (v) { held = !!v; if (reduce) rise = held ? 0 : 1; steered = 0; kick(); };
+  st.steer = function (v) { if (v.px != null) { px = v.px; py = v.py; } if (v.warp != null) warp = v.warp; steered = performance.now(); };
+
   /* ---- poses ---- */
   /* the gate's limb view (arc .33 / .24) is where the shot starts; while the glass plays the camera tips down and the limb rises to sit behind the
      lower part of the tile (`rise` 0 -> 1); the descent's first frame is a little higher still on desktop, a little lower on a phone */
@@ -90,8 +95,8 @@
     }
     st.p = real; st.sa = sa;
     var ps = pose(sa, pp);
-    rise = Math.min(1, rise + dt / 2.6);
-    px += (0 - px) * Math.min(1, dt * 3); py += (0 - py) * Math.min(1, dt * 3); warp += (0 - warp) * Math.min(1, dt * 2.5);
+    rise = held ? Math.max(0, rise - dt / 1.1) : Math.min(1, rise + dt / 2.6);
+    if (now - steered > 120) { px += (0 - px) * Math.min(1, dt * 3); py += (0 - py) * Math.min(1, dt * 3); } if (now - steered > 120) warp += (0 - warp) * Math.min(1, dt * 2.5);
     ps.px = px; ps.py = py; ps.warp = warp; ps.spin = reduce ? 0 : 1;
     E.setView(ps);
     // the Earth is only worth drawing while its imagery holds up; the maths keeps running for the overlays
@@ -113,7 +118,7 @@
   function loop(now) {
     raf = 0; if (!E || !st.live || d.hidden || gone) return;
     var ds = st.descent;
-    if (!(ds && ds.raf)) st.frame(now, false);
+    if (!(ds && ds.raf) && !(held && now - steered < 120)) st.frame(now, false);   // steered from the gate: it draws the frames
     raf = requestAnimationFrame(loop);
   }
   function kick() { if (!raf && E && st.live && !d.hidden && !gone) raf = requestAnimationFrame(loop); }

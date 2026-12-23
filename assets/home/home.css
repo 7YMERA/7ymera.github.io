@@ -58,6 +58,9 @@ html.flying .rail { opacity: 0; pointer-events: none; }
 .gr-mask { position: absolute; left: 50%; top: 40%; width: min(46vw, 520px); aspect-ratio: 156 / 112; transform: translate(-50%, -50%); background: linear-gradient(135deg, var(--accent), var(--ink)); opacity: 0; animation: grIn 1s .1s forwards; }
 .gr-mask.go { animation: none; opacity: 0; animation: grIn 1s forwards; }
 @keyframes grIn { from { opacity: 0; transform: translate(-50%, -46%) scale(1.06); } to { opacity: 1; transform: translate(-50%, -50%); } }
+/* the glass logo is a button: back to the gate (home.js sizes it to the tile) */
+.rv-back { all: unset; box-sizing: border-box; position: absolute; left: 50%; top: 44%; width: 300px; height: 300px; transform: translate(-50%, -50%); z-index: 2; border-radius: 27%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.rv-back:focus-visible { outline: 2px solid #9fd0ff; outline-offset: 6px; }
 .rv-id { position: absolute; left: 22px; bottom: 22px; z-index: 2; }
 .rv-coord { position: absolute; right: 22px; bottom: 22px; z-index: 2; }
 .rv-text { position: absolute; left: 0; right: 0; bottom: clamp(104px, 17svh, 170px); z-index: 2; text-align: center; padding: 0 16px; pointer-events: none; }

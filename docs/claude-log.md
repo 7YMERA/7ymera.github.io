@@ -7,6 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 23 Dec 2026 (night) · One score in E with a three-ding signature; press the glass logo to go back
+
+- **Owner:** wants a "ding ding ding" of our own after the press; the 408 km section jumped from gloomy pad to old jingles. Cause: three keys (gate E, orbit D with random bells, city C) and the logo zone 17 dB under the orbit, which was 90 % sub.
+- **Sound (`sfx.js`, front page only):** everything is in E (`HOMEKEY` moves the city score, `UIKEY` the button tones). `sig()` / `ding()`: three bent glass dings, E B F#, on 1.95 / 2.5 / 3.05 s as the glass sets, on arriving at 408 km, on landing in KL, and sparsely between. Logo and orbit share one pad; the orbit only opens the filter. Random bells and twinkles are gone. This replaces the "no bells" rule below: the signature is the only bell.
+- **Back to the gate:** the glass logo is a button (`#rv-back`). `__gate.back()` plays the launch in reverse over the page's own Earth (`OrbitStage.hold/steer`, `GlassReveal.rewind/again`, `gate-back` cue), then the gate waits again. The visitor's sound choice is kept on re-entry. With no gate on this visit (a `#hash` link) it loads `/`.
+- Cache key `20261223d`. Open: sound judged by measurement only; frame rate on a real phone.
+
+---
+
 ## 23 Dec 2026 (later) · Glass ENTER capsule, and no more bells
 
 - **Button:** the plain "Press to enter" text is now a glass capsule (`.gate-btn`, `capsule()` in gate.js): loading fill, rim glint and letters lit from where the light is, drawn up into the mark on press.

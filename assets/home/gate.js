@@ -14,6 +14,9 @@
  * The timeline, in seconds. The 'gate-launch' cue in sfx.js is composed to these numbers: change both or neither.
  *   0 press    0 to IN .62 the light is drawn in    to HIT .78 dark, silent    HIT the strike    OPEN 1.6 hand-off, the glass starts; it melts the mark from 1.95 to 3.05
  *
+ * The way back: gate.back() (the glass logo is a button, see home.js) plays it in reverse over the page's own Earth: the glass un-melts and opens until
+ * only the bare mark is left (BACK), the light drops back behind it, and the gate waits again. 'gate-back' is fired on document at its start.
+ *
  * The light: volumetric scattering as a radial blur toward the light (Mitchell, GPU Gems 3, ch. 13), 40 taps into a small buffer, seeded by the
  * mark's own shape; the crisp mark, its rim, the ring and the dimming are a second pass at full resolution. Reduced motion: one still frame, a fade.
  */
@@ -42,7 +45,7 @@
   w.__gate = gate;
   root.classList.add('gate-on');
 
-  var IN = .62, HIT = .78, OPEN = 1.6, END = 3.2;
+  var IN = .62, HIT = .78, OPEN = 1.6, END = 3.2, BACK = .95;
   var LOAD = 1.5;                               // the light takes at least this long to come up, s
   var MARK = 'M12 8H40L81 108H53Z M94 8H154V29L122 108H96L127 31H94Z', MX = 83, MY = 58, HALF = 73;   // centre and half width with its 2-unit rounded edge (home.js LOGO)
 
@@ -152,9 +155,16 @@
 
   /* ================= the gate ================= */
   var built = false;
-  function build() {
+  /* again: the visitor pressed the glass logo. Same gate, but the Earth stays with the page (OrbitStage) and is only steered from here */
+  gate.back = function () {
+    var st = w.OrbitStage;
+    if (!gate.open || built) return false;
+    if (!st || !st.live || !st.hold) { location.assign('/'); return true; }
+    gate.open = false; safe(true); return true;
+  };
+  function build(again) {
     if (built || !d.body) return; built = true;
-    var rootEl = el('div', 'gate' + (reduce ? ' reduce' : ''),
+    var rootEl = el('div', 'gate' + (reduce ? ' reduce' : '') + (again ? ' again earth-in' : ''),
       '<div class="gate-live"></div>' +
       '<svg class="gate-flat" viewBox="10 6 146 104" aria-hidden="true"><path d="' + MARK + '"/></svg>' +
       '<button class="gate-btn" type="button" aria-label="Loading" aria-describedby="gate-desc"><span class="gb-fill" aria-hidden="true"><i></i></span><span class="gb-rim" aria-hidden="true"><i></i></span><span class="gb-word" aria-hidden="true"></span></button>' +
@@ -170,11 +180,13 @@
       behind.push({ n: n, a: n.getAttribute('aria-hidden'), i: n.hasAttribute('inert') }); n.setAttribute('aria-hidden', 'true'); n.setAttribute('inert', '');
     });
     rootEl.insertBefore(cv, btn); d.body.appendChild(rootEl);   // the light, under the button; it outlives the gate (finish moves it to the page), so the hand-off has no seam
-    root.classList.add('gate-lock'); root.classList.remove('gate-on');   // the overlay covers the page now; the pre-paint cover can go
+    root.classList.remove('gate-in'); root.classList.add('gate-lock'); root.classList.remove('gate-on');   // the overlay covers the page now; the pre-paint cover can go
     try { rootEl.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
 
-    var L = null, E = null, earthOn = false, earthDone = false, handed = null, W = 1, H = 1, base = { x: 0, y: 0, u: 1 }, idle = base;
-    var state = 'boot', raf = 0, dead = false, gone = false, queued = false, t0 = performance.now(), last = t0, now0 = 0, glassAt = 0, openAt = 0;
+    var L = null, E = null, earthOn = false, earthDone = false, handed = null, W = 1, H = 1, base = { x: 0, y: 0, u: 1 }, idle = base, now0b = 0;
+    var glass = again ? w.__revealGlass : null, st = w.OrbitStage, relit = 0;
+    if (again && !(glass && glass.rewind && glass.renderer)) glass = null;
+    var state = again && glass && !reduce ? 'back' : 'boot', raf = 0, dead = false, gone = false, queued = false, t0 = performance.now(), last = t0, now0 = 0, glassAt = 0, openAt = 0;
     var loaded = d.readyState === 'complete', up = 0, down = 0, downT = 0, lx = 0, ly = -6, tx = 0, ty = -6, moved = -1e9, px = 0, py = 0;
     if (!loaded) w.addEventListener('load', function () { loaded = true; }, { once: true });
     var fail = setTimeout(function () { loaded = earthDone = true; }, 5000);   // never hang the gate on a stuck asset
@@ -211,9 +223,14 @@
     /* one state in, one picture out */
     function pose(now, t) {
       var a = ss(0, .2, t - HIT), s = { x: base.x, y: mix(idle.y, base.y, a), u: mix(idle.u, base.u, a), lx: lx, ly: ly, len: .93, int: 0, ign: 0, mk: 1, rim: 1, ringR: 0, ringA: 0, dim: 0, all: 1, t: now };
+      if (state === 'back') {   // the glass still has the mark; here the lights go down around it
+        var z = now0b ? now - now0b : 0; s.x = base.x; s.y = base.y; s.u = base.u; s.ign = 1; s.mk = s.rim = ss(.72, .84, z / BACK); s.dim = .55 * ss(.62, 1, z / BACK); return s;   // once the warp is out, this mark lies on that one and stays bright
+      }
       if (t <= 0) {   // waiting: the light comes up with the load, then breathes
         var l = reduce ? 1 : ss(0, 1, up), br = 1 + .07 * Math.sin(now * .9) + .04 * Math.sin(now * 2.3);
-        s.int = mix(.25, 3.4, l * l) * br * (1 - down * .3); s.len = mix(.35, .93, l) - down * .12; s.rim = mix(.25, 1, l); s.u *= 1 - down * .035; s.dim = (1 - l) * .55; return s;
+        s.int = mix(.25, 3.4, l * l) * br * (1 - down * .3); s.len = mix(.35, .93, l) - down * .12; s.rim = mix(.25, 1, l); s.u *= 1 - down * .035; s.dim = (1 - l) * .55;
+        if (relit) { var r = now - relit; s.ign = 1 - ss(0, .55, r); s.int += 9 * Math.exp(-r * 4); s.x = mix(base.x, idle.x, ss(0, .7, r)); s.y = mix(base.y, idle.y, ss(0, .7, r)); s.u *= mix(base.u / idle.u, 1, ss(0, .7, r)) * (1 - .05 * Math.sin(Math.min(r / .5, 1) * Math.PI)); }
+        return s;
       }
       if (t < HIT) {   // drawn in, steeply, then nothing but a thread of rim light
         var k = clamp(t / IN, 0, 1), e = k * k * k, off = ss(IN - .05, IN + .02, t);
@@ -235,8 +252,13 @@
       raf = 0; if (gone) return;
       var now = (ms - t0) / 1000, dt = clamp((ms - last) / 1000, 0, .1), t = now0 ? (ms - now0) / 1000 : 0; last = ms;
       try {   // one bad frame must never stop the loop
+        if (state === 'back') {
+          if (!now0b) { now0b = now; cue('gate-back'); }
+          var bk = clamp((now - now0b) / BACK, 0, 1); glass.rewind(1 - bk * bk * (3 - 2 * bk)); base = place();
+          if (bk >= 1) { w.scrollTo(0, 0); glass.again(); base = place(); root.classList.add('gate-away'); state = 'boot'; relit = now; resize(); }
+        }
         if (state === 'boot') {
-          var cap = loaded && earthDone ? 1 : .82; up = Math.min(up + dt / LOAD, cap);
+          var cap = loaded && earthDone ? 1 : .82; up = Math.min(up + dt / (again ? .9 : LOAD), cap);
           if (up >= 1) ready();
         }
         if (state === 'boot' || state === 'ready') {
@@ -246,7 +268,7 @@
         if (!dead && t < HIT) capsule(t);
         if (t < OPEN) {
           var ax = now0 ? 1 - ss(0, IN, t) : 1; px = lx / 60 * ax; py = ly / 60 * ax;
-          if (E && earthOn) { E.setView({ arc: W < 640 ? .24 : .33, px: px, py: py, warp: t > HIT ? .5 * Math.exp(-(t - HIT) * 4) * ss(0, .06, t - HIT) : 0, spin: 1 }); E.render(dt); }
+          if (E && earthOn && state !== 'back') { E.setView({ arc: W < 640 ? .24 : .33, px: px, py: py, warp: t > HIT ? .5 * Math.exp(-(t - HIT) * 4) * ss(0, .06, t - HIT) : 0, spin: 1 }); E.render(dt); }
         } else {
           if (!openAt) { openAt = now; open(); finish(); base = place(); }
           if (!glassAt && (!w.__revealGlass || place().t > 0 || now - openAt > .9)) glassAt = now;
@@ -265,9 +287,9 @@
 
     /* ---------------- the press ---------------- */
     function go() {
-      if (state === 'boot') { queued = true; rootEl.classList.add('queued'); return; }   // pressed while it is still loading: remember it
-      if (state !== 'ready') return; state = 'leaving'; ls('sfx-on', '1');
-      if (w.SFX && !w.SFX.on) { try { w.SFX.set(true); } catch (e) { /* no sound */ } }
+      if (state === 'boot' || state === 'back') { queued = true; rootEl.classList.add('queued'); return; }   // pressed while it is still loading: remember it
+      if (state !== 'ready') return; state = 'leaving'; if (!again) ls('sfx-on', '1');   // the first press turns the sound on; after that the visitor's own choice stands
+      if (!again && w.SFX && !w.SFX.on) { try { w.SFX.set(true); } catch (e) { /* no sound */ } }
       rootEl.classList.add('leaving'); btn.disabled = true; try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) { /* ignore */ }
       var asked = performance.now();
       if (reduce) { cue('gate-soft'); setTimeout(function () { open(); finish(); bye(); }, 420); return; }
@@ -294,9 +316,9 @@
 
     /* ---------------- the hand-off ---------------- */
     function open() {
-      if (gate.open) return; gate.open = true;
+      if (gate.open) return; gate.open = true; root.classList.remove('gate-away', 'gate-back');
       /* hand the live Earth to the page (assets/home/orbit.js takes it in its gate.then callback below): same instance, same view, same stars */
-      if (E && earthOn && !w.__orbitEarth) { handed = E; w.__orbitEarth = E; E = null; earthOn = false; }
+      if (E && earthOn && !again && !w.__orbitEarth) { handed = E; w.__orbitEarth = E; E = null; earthOn = false; }
       behind.forEach(function (b) { if (b.a == null) b.n.removeAttribute('aria-hidden'); else b.n.setAttribute('aria-hidden', b.a); if (!b.i) b.n.removeAttribute('inert'); });
       if (!reduce) { root.classList.add('gate-in'); setTimeout(function () { root.classList.remove('gate-in'); }, 2600); }   // the header and corner text fade in after the mark
       try { d.dispatchEvent(new CustomEvent('gate-open')); } catch (e) { /* ignore */ }
@@ -311,11 +333,16 @@
       E = null;
       try { if (d.activeElement && d.activeElement !== d.body) d.activeElement.blur(); } catch (e) { /* ignore */ }
     }
-    function bye() { if (gone) return; gone = true; cancelAnimationFrame(raf); w.removeEventListener('resize', resize); if (L) { L.dispose(); L = null; } cv.remove(); }
+    function bye() { if (gone) return; gone = true; cancelAnimationFrame(raf); w.removeEventListener('resize', resize); if (L) { L.dispose(); L = null; } cv.remove(); built = false; }
 
     w.addEventListener('resize', resize);
     try {
-      if (w.OrbitEarth && w.THREE) {
+      if (again) {   // the page's Earth, on loan: same calls, its own camera
+        root.classList.add('gate-back'); loaded = earthDone = earthOn = true; st.hold(true); try { w.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { w.scrollTo(0, 0); }
+        E = { canvas: st.canvas, setView: function (v) { st.steer(v); }, render: function () { st.frame(performance.now(), true); }, dispose: function () { st.hold(false); } };
+        d.dispatchEvent(new CustomEvent('gate-back'));
+        if (reduce) { w.scrollTo(0, 0); if (glass) glass.again(); root.classList.add('gate-away'); }
+      } else if (w.OrbitEarth && w.THREE) {
         E = w.OrbitEarth.mount(live, { autoStart: false, space: true, className: 'gate-earth', v: VER, arc: innerWidth < 640 ? .24 : .33, spin: reduce ? 0 : 1 });
         if (E) E.ready.then(function (ok) {
           earthDone = true; if (dead || !E) return;
@@ -329,10 +356,10 @@
     if (reduce) { ready(); still(); } else raf = requestAnimationFrame(frame);
   }
 
-  function safe() {
-    try { build(); } catch (e) {
+  function safe(again) {
+    try { build(again === true); } catch (e) {
       if (w.console) console.warn('gate failed, opening', e);
-      root.classList.remove('gate-on', 'gate-lock'); gate.open = true; [].slice.call(d.querySelectorAll('.gate, .gate-light')).forEach(function (n) { n.remove(); });
+      root.classList.remove('gate-on', 'gate-lock', 'gate-away', 'gate-back'); gate.open = true; built = false; if (w.OrbitStage && w.OrbitStage.hold) w.OrbitStage.hold(false); [].slice.call(d.querySelectorAll('.gate, .gate-light')).forEach(function (n) { n.remove(); });
       [].slice.call(d.body.children).forEach(function (n) { n.removeAttribute('inert'); });
       waiting.splice(0).forEach(function (fn) { try { fn(); } catch (x) { /* ignore */ } });
     }

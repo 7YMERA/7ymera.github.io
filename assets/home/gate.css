@@ -33,6 +33,14 @@ body > .gate-light { z-index: 1001; }
 .gate-credit { position: absolute; z-index: 2; right: max(18px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); margin: 0; font: 400 .6875rem/1 var(--f-body, system-ui, sans-serif); color: rgba(210, 226, 255, .55); }
 .gate-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* the way back: the page's own Earth shows through, the page around it leaves, and ENTER returns once the light is up */
+.gate.again { background: none; }
+.gate-btn, .gate-credit { transition: opacity .5s ease; }
+.gate.again:not(.ready) .gate-btn, .gate.again:not(.ready) .gate-credit { opacity: 0 !important; }
+.gate.leaving .gate-btn { transition: none; }
+html.gate-back .top, html.gate-back .rail, html.gate-back .reveal .cap, html.gate-back .reveal .hc, html.gate-back .rv-text, html.gate-back .reveal .rv-cue { opacity: 0; transition: opacity .3s ease; }
+html.gate-away main { opacity: 0; }
+
 /* no WebGL: the mark as a flat drawing */
 .gate-flat { display: none; position: absolute; left: 50%; top: 44%; width: min(56vw, 420px); transform: translate(-50%, -50%); fill: #fff; }
 .gate.flat .gate-flat { display: block; }

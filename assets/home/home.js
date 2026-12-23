@@ -41,6 +41,7 @@
   function arrive() {
     if (!rvText) return;
     rvText.classList.add('in');
+    if (back) { back.hidden = false; fitBack(); }
     scramble(nameEl, NAME, 900);
     if (tagEl) setTimeout(function () { scramble(tagEl, TAG, 800); }, 380);
     arrivedOnce = true;
@@ -54,11 +55,22 @@
     if (gr || !window.GlassReveal || !gl) return;
     gr = new GlassReveal(gl, {
       logo: LOGO, look: lookNow(), background: groundNow(), instant: instant, tileSize: 560, centerY: innerWidth < 720 ? (onStage() ? .46 : .36) : (onStage() ? .44 : .4), tuning: { finalScale: 1.1 },
-      onRelease: function () { if (!instant) arrive(); },
-      onDone: function () { if (instant && !arrivedOnce) arrive(); }
+      onRelease: function () { if (!gr || !gr.instant) arrive(); },
+      onDone: function () { if (gr && gr.instant && !rvText.classList.contains('in')) arrive(); }
     });
     window.__revealGlass = gr;   // the gate lines its mark up with this one
     if (onStage()) gr.setEarth(window.OrbitStage);
+  }
+  /* press the glass logo: the launch runs backwards to the gate (gate.js). Without a gate on this visit, load the page that has one */
+  var back = $('#rv-back');
+  function fitBack() {
+    if (!back || !gr || !gr.tileBox) return; var b = gr.tileBox(); if (!b) return;
+    back.style.left = b.x.toFixed(0) + 'px'; back.style.top = b.y.toFixed(0) + 'px'; back.style.width = back.style.height = b.size.toFixed(0) + 'px';
+  }
+  if (back) {
+    back.addEventListener('click', function () { if (window.__gate && window.__gate.back) window.__gate.back(); else location.assign('/'); });
+    addEventListener('resize', fitBack);
+    d.addEventListener('gate-back', function () { back.hidden = true; hideText(); });
   }
   if (gl) {
     if (rv && !reduce) {

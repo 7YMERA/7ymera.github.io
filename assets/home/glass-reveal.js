@@ -773,6 +773,18 @@ void main() {
     this.renderer.render(frameAt(Math.min(this.time, D.end), P, 0, { ptrX: this.ptrX, ptrY: this.ptrY, hover: this.hover, aperture: this.aperture, pre: this.fromGate, live: D.live, breath: D.breath, sweep: D.restOn ? D.sweep : undefined }), w, h, tile * dpr, h * (1 - cyFrac), er, amt);
     this.dirty = false;
   };
+  /* the way back to the gate: rewind(k) holds the opening at k (1 at rest, 0 the bare mark), again() then waits for the gate as on a first visit */
+  GlassReveal.prototype.rewind = function (k) {
+    this.fromGate = true; this.tPtrX = this.tPtrY = this.tHover = 0; this.finished = this.released = false; this.setTime(endOf(this.settings()) * clamp01(k));
+  };
+  GlassReveal.prototype.again = function () {
+    this.fixedTime = null; this.time = 0; this.playing = this.released = this.finished = false; this.instant = this.reduce; this._gateWait = false; this.start();
+  };
+  /* the resting tile on screen, relative to the element: centre and side in CSS px */
+  GlassReveal.prototype.tileBox = function () {
+    var r = this.cv.getBoundingClientRect(), P = this.settings(); if (!this.renderer || !r.width) return null;
+    return { x: r.width / 2, y: r.height * (this.opts.centerY == null ? .5 : this.opts.centerY), size: Math.min(P.tileSize, Math.min(r.width, r.height) / 1.75) * 1.04 };
+  };
   /* where the mark is on screen right now, for the gate (gate.js), which draws the same mark until this one takes over: centre and half width in CSS px, t = our clock */
   GlassReveal.prototype.markBox = function () {
     if (!this.renderer) return null;
