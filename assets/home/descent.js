@@ -2,7 +2,7 @@
  *   0.00 - 0.22  ORBIT      stars with depth parallax, the limb of the Earth with its atmosphere, ALT 408 km
  *   0.14 - 0.45  MALAYSIA   the coast traced in gold, peninsula and Borneo, as the globe grows under us
  *   0.45 - 0.80  KUALA LUMPUR  a reticle locks on 3.139 N 101.687 E, the graticule opens out, ALT counts down to 460 m
- *   0.80 - 1.00  THE CLOUDS a deck of cloud streams past, the screen turns to sky; the stage then dissolves onto the 3D city
+ *   0.40 - 1.00  THE CLOUDS clouds.js draws the fall through the deck and the break onto the 3D city (drawClouds here is the fallback and reduced motion)
  * The Earth is an orthographic globe sampled per pixel from assets/halcyon/land.json (360 x 180, 2 bits a cell, 2 = Malaysia)
  * at a low resolution and scaled up; the gold coast is hand-placed lat/lon points through the same projection.
  * The Malaysia chapter also draws the rail network (RAIL, hand-drawn waypoints, Catmull-Rom smoothed; schematic).
@@ -208,7 +208,8 @@
     S.frame(now, false);
     var ek = S.live ? S.ek : (p > .24 ? 0 : 1), flat = 1 - ek;
     this.ek0 = ek;
-    if (flat > 0) {   // past the imagery: the deep blue the old globe faded to, which the clouds and then the sky wash build on
+    var sky = window.SkyDive && window.SkyDive.active;   // clouds.js draws the air, the deck and the break behind this canvas
+    if (flat > 0 && !sky) {   // past the imagery: the deep blue the old globe faded to, which the clouds and then the sky wash build on
       var f0 = sstep(.55, .95, z); ctx.globalAlpha = flat; ctx.fillStyle = 'rgb(' + Math.round(8 + 20 * f0) + ',' + Math.round(30 + 40 * f0) + ',' + Math.round(64 + 60 * f0) + ')'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
     }
     if (S.live && p < .92) {
@@ -217,8 +218,8 @@
       this.view = v;
       this.drawGraticule(ctx, v, z); this.drawCoast(ctx, v, z, p); this.drawRail(ctx, v, z, p); this.drawCities(ctx, v, z, p); this.drawReticle(ctx, v, z, p);
     } else if (this.probe) this.probe.classList.remove('on');
-    if (cloudK > 0) this.drawClouds(ctx, cloudK, p);
-    if (wash > 0) { ctx.globalAlpha = wash; var s = ctx.createLinearGradient(0, 0, 0, H); s.addColorStop(0, this.sky[1]); s.addColorStop(1, this.sky[0]); ctx.fillStyle = s; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    if (cloudK > 0 && !sky) this.drawClouds(ctx, cloudK, p);
+    if (wash > 0 && !sky) { ctx.globalAlpha = wash; var s = ctx.createLinearGradient(0, 0, 0, H); s.addColorStop(0, this.sky[1]); s.addColorStop(1, this.sky[0]); ctx.fillStyle = s; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
     this.readouts(p, z);
   };
 

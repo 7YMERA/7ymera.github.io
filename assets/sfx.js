@@ -945,6 +945,7 @@
     var vh = innerHeight, sum = {}, best = null, bo = 0, i;
     for (i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(), ov = Math.min(r.bottom, vh) - Math.max(r.top, 0); if (ov > 0) { var z = els[i].getAttribute('data-sfx-zone'); sum[z] = (sum[z] || 0) + ov; } }
     for (var k in sum) { var v = sum[k] * (k === zone ? 1.12 : 1); if (v > bo) { bo = v; best = k; } }
+    var sk = window.SkyDive; if (sk && sk.active) { if (best === 'cosmos' && sk.broken) best = 'city'; else if (best === 'city' && !sk.broken && zone === 'cosmos') best = 'cosmos'; }   // the city's sound starts when the clouds break, not at a scroll position
     if (best && best !== zone) setZone(best);
   }
   function setZone(z) {
@@ -1177,6 +1178,7 @@
     if (ac.state !== 'running') { if (n === 'gate-launch' || n === 'gate-soft') pendCue = n; return; }   // the gate click is the first gesture: the context may still be resuming
     playCue(n);
   });
+  ['sky-break', 'sky-close'].forEach(function (n) { d.addEventListener(n, function () { readPage(true); }); });
   d.addEventListener('gate-back', function () { if (eng && ac && eng.musicGate) eng.musicGate(0, 0, .8); });   // the logo was pressed: back to silence, as before the first press
   d.addEventListener('gate-open', function () { if (eng && ac && eng.musicGate) eng.musicGate(1, ac.currentTime + .05, 3.4); });   // the music blooms in under the glass reveal, after the launch boom
   d.addEventListener('sec-change', function (e) { if (on) api.chime(e.detail && e.detail.index); });

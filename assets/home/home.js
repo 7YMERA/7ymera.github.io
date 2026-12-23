@@ -99,10 +99,10 @@
   d.addEventListener('orbit-state', function () { if (gr) { gr.setEarth(null); gr.setLook(lookNow(), groundNow()); } });
 
   /* ---- 01 · the descent ---- */
-  var dsEl = $('#descent'), ds = null, dsStage = $('#ds-stage');
+  var dsEl = $('#descent'), ds = null, dsStage = $('#ds-stage'), dsTele = $('.ds-tele');
   function bootDescent() {
     if (!dsEl || ds || !window.Descent) return;
-    ds = new Descent(dsEl, { onProgress: function (p) { if (dsStage) dsStage.style.opacity = (1 - sstep(.955, 1, p)).toFixed(3); } });
+    ds = new Descent(dsEl, { onProgress: function (p) { if (dsStage) dsStage.style.opacity = (1 - sstep(.955, 1, p)).toFixed(3); if (dsTele) dsTele.style.opacity = (1 - sstep(.84, .9, p)).toFixed(3); } });
   }
   if (window.Descent) bootDescent(); else addEventListener('load', bootDescent);
 
@@ -117,7 +117,7 @@
     // the 3D city wakes & pre-positions behind the clouds (from Malaysia zoom, ~2.1 screens before #enter) so it is already at opacity 1 and locked on top-down OVER before the clouds dissolve
     if (enter && enter.offsetHeight) { var top = enter.offsetTop, bot = top + enter.offsetHeight; city = y > top - vh * 2.1 && y < bot + vh * .2; }
     // header tone: light type over the dark descent stage
-    var dr = dsEl ? dsEl.getBoundingClientRect() : null, onDark = !!dr && dr.top < 60 && dr.bottom > 60 && !(dsStage && +dsStage.style.opacity < .35);
+    var dr = dsEl ? dsEl.getBoundingClientRect() : null, onDark = !!dr && dr.top < 60 && dr.bottom > 60 && !(dsStage && +dsStage.style.opacity < .35) && !(window.SkyDive && window.SkyDive.bright());
     if (!onDark && rv && onStage()) { var rr = rv.getBoundingClientRect(); onDark = rr.top < 60 && rr.bottom > 60; }
     var span = Math.max(1, d.documentElement.scrollHeight - vh), cur = '', mid = vh * .5;
     for (var k in secs) { var s = secs[k]; if (!s) continue; var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = k; }

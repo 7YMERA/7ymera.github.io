@@ -7,6 +7,14 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 23 Dec 2026 (night) · The KL reveal pierces the clouds
+
+- **Why:** the owner found the way into KL "just a buggy scroll". Three causes: half the descent was flat empty blue, the clouds were a few faint blobs, and the city cross-faded in with no moment (its sound came half a screen later).
+- **Now:** `assets/home/clouds.js` (new, WebGL, `window.SkyDive`). Real cloud from p .24, thicker and faster, white-out at p 1, then a timed break: a torn hole opens on KL while the camera drops with a twist and a wide lens (`scene.js`, search `SkyDive`). Scrolling back above p .93 closes the sky again.
+- Sound: the city zone now flips on `sky-break`, so the boom and the hole land together. If you change `AIR` in `clouds.js`, change `E.descend` too.
+- Speed: clouds draw at reduced resolution and step down on slow devices; the city idles while covered and draws every frame of the plunge.
+- **Open:** frame rate on a real phone is not measured.
+
 ## 23 Dec 2026 (late) · The dive has a build and a drop; station chimes; city in F#
 
 - **Owner:** the dive into Earth was plain, the city wanted a higher key, old notes welcome, and the bent-glass ding was too sci-fi ("more citylike").
