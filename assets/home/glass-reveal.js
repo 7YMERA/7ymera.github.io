@@ -9,7 +9,7 @@
  * timeline (frameAt) and the LIGHT / dark looks. Changed for the web page: a small class instead of hooks, the plate may sit
  * above the middle of the canvas (centerY), a CSS mask fallback, and the hold-then-fade loop is replaced by: play once, then rest on the
  * glass at T = REST (1.7 s: tile still glossy, mark inside, corners fringing) and stay alive (sheen sweep every ~6 s, breath, pointer rim light, ~30 fps).
- * No click-to-replay. Dispatches 'sfx-cue' {name:'glass'} when the reveal starts.
+ * No click-to-replay. Its sound is part of the gate's launch cue (sfx.js, 'gate-launch').
  *
  *   var g = new GlassReveal(el, { logo: svgString, look: 'light'|'dark', background: '#e7eef7', tileSize: 420, centerY: .42,
  *                                 onRelease: fn, onDone: fn });
@@ -668,7 +668,6 @@ void main() {
     this.time = this.instant ? end : 0; this.playing = !this.instant;
     this.released = this.instant; this.finished = false; this.dirty = true;
     this.t0 = performance.now();
-    if (!this.instant) { try { document.dispatchEvent(new CustomEvent('sfx-cue', { detail: { name: 'glass' } })); } catch (e) { /* no sound */ } }
     if (this.instant) { this.released = true; this.finished = true; var me = this; setTimeout(function () { if (me.onDone && !me.disposed) me.onDone(me); }, 0); }
     this.kick();
   };

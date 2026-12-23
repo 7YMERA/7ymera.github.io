@@ -335,7 +335,7 @@
     // D lydian-ish orbit chords, 16 seconds each: [root, pad voices, choir voices, vowel]
     var VOW = [[800, 1150, 2900], [450, 800, 2830], [325, 700, 2530], [530, 1840, 2480]];
     var COS = [[38, [57, 61, 64, 69], [62, 69, 73], 0], [35, [54, 62, 66, 69], [62, 66, 73], 1], [43, [55, 62, 66, 71], [67, 71, 74], 2], [45, [57, 64, 69, 71], [64, 69, 76], 3]];
-    var GS = [[88, 95, 92, 99], [86, 93, 90, 97], [84, 91, 88, 95], [90, 97, 93, 100]];
+    var GS = [[52, 59, 64, 68], [49, 56, 64, 71], [45, 57, 64, 68], [47, 59, 66, 71]];
     if (hasZones) {
       /* cosmos: sub drone, orbit pad with a slow sweep, choir formants, crystalline arps into a long ping-pong, star twinkles, thin atmosphere */
       cArp = g(1); var cdIn = g(.7), cdL = ac.createDelay(4), cdR = ac.createDelay(4), cfL = g(.58), cfR = g(.58), clL = flt('lowpass', 3600), clR = flt('lowpass', 3600), cpL = pan(-.85), cpR = pan(.85);
@@ -354,10 +354,10 @@
       var cAtmF = flt('bandpass', 520, .6), cAtmG = g(.05), cAtmP = pan(0); cAtmL = mkLoop(ac, brown, cAtmF, 5); cAtmF.connect(cAtmG); cAtmG.connect(cAtmP); cAtmP.connect(Zc.src);
       var atL = osc('sine', .03), atG = g(280); atL.connect(atG); atG.connect(cAtmF.frequency); atL.start(); if (cAtmP.pan) { var apL = osc('sine', .045), apG = g(.7); apL.connect(apG); apG.connect(cAtmP.pan); apL.start(); }
       var cGlF = flt('bandpass', 6200, 1), cGlG = g(.006); cGlL = mkLoop(ac, white, cGlF, 1.5); cGlF.connect(cGlG); cGlG.connect(Zc.src);
-      /* glass: a quiet high shimmer pad and very sparse glassy bells */
-      var gHP = flt('highpass', 1100, .5), gTr = g(.65), gSh = g(.024); gOs = []; gHP.connect(gTr); gTr.connect(gSh); gSh.connect(Zg.src);
+      /* glass (the resting mark): a quiet warm pad on the chord the gate's launch lands on, slowly beating. No bells (owner, 23 Dec) */
+      var gHP = flt('highpass', 90, .5), gTr = g(.65), gSh = g(.05); gOs = []; gHP.connect(gTr); gTr.connect(gSh); gSh.connect(Zg.src);
       var gtl = osc('sine', .13), gtg = g(.35); gtl.connect(gtg); gtg.connect(gTr.gain); gtl.start();
-      [0, 1, 2, 3].forEach(function (k) { var a = osc('sine', 2000), b = osc('sine', 2000); a.detune.value = -1.4; b.detune.value = 1.4; var vg = g(.25); a.connect(vg); b.connect(vg); vg.connect(gHP); a.start(); b.start(); gOs.push([a, b]); });
+      [0, 1, 2, 3].forEach(function (k) { var a = osc('triangle', 220), b = osc('sine', 220); a.detune.value = -4; b.detune.value = 4; var vg = g(.25); a.connect(vg); b.connect(vg); vg.connect(gHP); a.start(); b.start(); gOs.push([a, b]); });
       var gAirF = flt('bandpass', 7000, .9), gAirG = g(.004); gAirL = mkLoop(ac, white, gAirF, 1.5); gAirF.connect(gAirG); gAirG.connect(Zg.src);
     }
     function applyCos(t, c) {
@@ -383,7 +383,6 @@
       }
       if (act('g', t0)) {
         if (amb.glC !== gi) { amb.glC = gi; applyGlass(t0, GS[gi]); }
-        if (rnd() < .55) { var gm = GS[gi][(rnd() * 4) | 0]; crystal(t0 + rnd() * 3, gm + (rnd() < .4 ? 12 : 0) > 104 ? gm : gm + (rnd() < .4 ? 12 : 0), .35 + rnd() * .25, rnd() * 1.6 - .8, 5, Zg.src, 2.76); }
       }
     }
     /* cues */
@@ -469,32 +468,35 @@
       ne.gain.setValueAtTime(0, s0); ne.gain.linearRampToValueAtTime(.2, s0 + .005); ne.gain.exponentialRampToValueAtTime(.001, s0 + .5); ne.gain.linearRampToValueAtTime(0, s0 + .52);
       nl.connect(ne); ne.connect(gWet); noiseTo(brown, s0, s0 + .54, nl);
       bloom(s0, 2.82, .42, .014, 5600);
-      // 0.80 to 1.5: the light travels outward: high air falling in level, and a few slow pure partials (the 'glass' cue at +1.6 brings the bells)
+      // 0.80 to 1.5: the light travels outward: only high air, falling in level. No notes up there: the intro has no bells
       [-1, 1].forEach(function (side) {
-        var hi = flt('highpass', 5000, .5), lo = flt('lowpass', 9000, .5), e = g(0), p = pan(side * .15);
+        var hi = flt('highpass', 4200, .5), lo = flt('lowpass', 8000, .5), e = g(0), p = pan(side * .15);
         e.gain.setValueAtTime(0, t + .8); e.gain.linearRampToValueAtTime(.022, t + .88); e.gain.exponentialRampToValueAtTime(.0006, t + 1.5); e.gain.linearRampToValueAtTime(0, t + 1.56);
         if (p.pan) { p.pan.setValueAtTime(side * .15, t + .8); p.pan.linearRampToValueAtTime(side, t + 1.5); }
         hi.connect(lo); lo.connect(e); e.connect(p); p.connect(gAir); noiseTo(white, t + .8, t + 1.58, hi);
       });
-      [[88, .84, .05, -.55, .017], [95, .97, .065, .6, .012], [102, 1.12, .08, -.25, .006], [88, 1.27, .07, .4, .009]].forEach(function (n) {
-        var o = osc('sine', hz(n[0])), e = cueEnv(t + n[1], n[2], n[4], 0, .8), p = pan(n[3]); o.connect(e); e.connect(p); p.connect(gAir); o.start(t + n[1]); o.stop(t + n[1] + n[2] + .85);
+      // 1.6 to 3.05: the glass closes in and melts the mark. Every voice starts flat of its note and bends up into E add9 exactly as the picture bends,
+      // like hot glass being pulled: slow, dark, no attacks
+      var m0 = t + 1.6, m1 = t + 1.95, m2 = t + 3.05, mE = t + 6.2, ml = flt('lowpass', 300, .9), me = g(0);
+      ml.frequency.setValueAtTime(300, m0); ml.frequency.exponentialRampToValueAtTime(3400, t + 2.65); ml.frequency.exponentialRampToValueAtTime(1100, m2 + .3); ml.frequency.exponentialRampToValueAtTime(240, mE);
+      me.gain.setValueAtTime(0, m0); me.gain.linearRampToValueAtTime(.3, t + 2.6); me.gain.linearRampToValueAtTime(.25, m2); me.gain.exponentialRampToValueAtTime(.001, mE - .1); me.gain.linearRampToValueAtTime(0, mE);
+      ml.connect(me); me.connect(gWet);
+      [[40, -2, .55, 0], [47, -1, .5, -.35], [52, -3, .7, .4], [56, -1, .75, -.7], [59, -2, .75, .7], [66, -3, .55, -.2]].forEach(function (n, j) {
+        [-1, 1].forEach(function (side) {
+          var o = osc('triangle', hz(n[0] + n[1])), a = g(n[2] * .4), p = pan(clamp(n[3] + side * .25, -1, 1)); if (n[0] > 45) o.setPeriodicWave(softSaw());
+          o.frequency.setValueAtTime(hz(n[0] + n[1]), m0); o.frequency.setValueAtTime(hz(n[0] + n[1]), m1); o.frequency.exponentialRampToValueAtTime(hz(n[0] + n[1] * .25), t + 2.6); o.frequency.exponentialRampToValueAtTime(hz(n[0]), m2);
+          o.detune.value = side * (4 + j); o.connect(a); a.connect(p); p.connect(ml); o.start(m0); o.stop(mE + .02);
+        });
+      });
+      // 3.05 the glass comes to rest: one soft low swell on E1 and E2, felt more than heard
+      [[28, .1], [40, .13]].forEach(function (n) {
+        var o = osc('sine', hz(n[0])), e = g(0); e.gain.setValueAtTime(0, m2 - .12); e.gain.linearRampToValueAtTime(n[1], m2 + .06); e.gain.setTargetAtTime(0, m2 + .06, .42); e.gain.linearRampToValueAtTime(0, m2 + 2.6);
+        o.connect(e); e.connect(gDry); o.start(m2 - .12); o.stop(m2 + 2.65);
       });
     }
     E.cue = function (name, t) {
       var k, o, e, p, lp;
-      if (name === 'glass') {
-        [[1318.5, 0, -.5], [1975.5, .07, .35], [1661.2, .15, -.2], [2489, .24, .55], [2960, .36, -.6], [3951, .5, .3], [659.3, .02, 0]].forEach(function (n) {
-          var f = n[0], tt = t + n[1], cr = osc('sine', f), md = osc('sine', f * 3.5), mg = g(0), h = osc('sine', f * 2.76), hg = g(.1), en = cueEnv(tt, .004, .085, 0, 2.2), pn = pan(n[2]);
-          mg.gain.setValueAtTime(f * 1.8, tt); mg.gain.exponentialRampToValueAtTime(f * .02, tt + .9); md.connect(mg); mg.connect(cr.frequency); cr.connect(en); h.connect(hg); hg.connect(en); en.connect(pn); pn.connect(Cue);
-          cr.start(tt); md.start(tt); h.start(tt); cr.stop(tt + 2.4); md.stop(tt + 2.4); h.stop(tt + 2.4);
-        });
-        sweepNoise(t, 2.2, 300, 4800, 1.2, .1, .5, 0);
-        [64, 68, 71, 75, 78].forEach(function (m, j) {
-          var a = osc('triangle', hz(m)), b = osc('sine', hz(m + 12)), en = g(0), pn = pan(j / 2 - 1), l = flt('lowpass', 500, .5), bg = g(.4);
-          l.frequency.setValueAtTime(500, t + .1); l.frequency.linearRampToValueAtTime(5200, t + 1.3); en.gain.setValueAtTime(0, t + .1); en.gain.linearRampToValueAtTime(.035, t + 1.1); en.gain.linearRampToValueAtTime(0, t + 2.9);
-          a.connect(l); b.connect(bg); bg.connect(l); l.connect(en); en.connect(pn); pn.connect(Cue); a.start(t + .1); b.start(t + .1); a.stop(t + 3); b.stop(t + 3);
-        });
-      } else if (name === 'sat-on') { chirp(t, 740, 1480, .09, .07); chirp(t + .08, 1318, 1976, .12, .05); }
+      if (name === 'sat-on') { chirp(t, 740, 1480, .09, .07); chirp(t + .08, 1318, 1976, .12, .05); }
       else if (name === 'sat-off') { chirp(t, 1480, 740, .1, .06); chirp(t + .08, 988, 494, .14, .05); }
       else if (name === 'sat-xray') {
         o = osc('sawtooth', 130); var o2 = osc('square', 65.4), bp = flt('bandpass', 400, 6), am = g(.5), lf = osc('sine', 30), lg = g(.5); e = cueEnv(t, .08, .1, .5, .35);

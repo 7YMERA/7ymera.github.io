@@ -7,6 +7,14 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 23 Dec 2026 (later) · Glass ENTER capsule, and no more bells
+
+- **Button:** the plain "Press to enter" text is now a glass capsule (`.gate-btn`, `capsule()` in gate.js): loading fill, rim glint and letters lit from where the light is, drawn up into the mark on press.
+- **Sound:** the owner's note: the jingle belonged to the old hyperdrive. The `glass` cue is deleted and `gate-launch` now runs to about 6 s: after the strike, slow voices start flat and bend up into E add9 while the picture melts (1.95 to 3.05 s), then a soft low settle. The glass zone's high shimmer and random bells are now a warm pad on the same chord. Keep the intro free of bells.
+- Cache key `20261223c`.
+
+---
+
 ## 23 Dec 2026 (fix) · The warped `\7` is back
 
 - **Owner's rule:** the `\7` glass rests warped (tips bent into the glass, orange and blue fringe), never a clean finished logo. v3.6 had tidied it (`cornerOn: 0`, `logoScale .64`); the original tuning is restored and the resting frame matches `cba4d4f` side by side.

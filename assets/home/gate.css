@@ -6,21 +6,30 @@ html.gate-lock, html.gate-lock body { overflow: hidden; overscroll-behavior: non
 
 .gate { position: fixed; inset: 0; z-index: 1000; overflow: hidden; outline: none; cursor: pointer; color: #f2f7ff; background: linear-gradient(#02040c, #070d22);
   touch-action: manipulation; overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; visibility: visible; }
-.gate-light { position: fixed; inset: 0; z-index: 1001; width: 100%; height: 100%; display: block; pointer-events: none; }
+.gate-light { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
+body > .gate-light { z-index: 1001; }
 .gate-live { position: absolute; inset: 0; pointer-events: none; }
 .gate-earth { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
 .gate.earth-in .gate-earth { opacity: 1; }
 
-/* the invitation. The whole screen takes the press; this is the words for it, and the control for keys and screen readers */
-.gate-btn { all: unset; box-sizing: border-box; position: absolute; z-index: 2; left: 50%; transform: translate(-50%, 0); padding: 14px 22px; pointer-events: none; text-align: center; white-space: nowrap; }
-.gate-btn b { display: block; font: 500 clamp(1.25rem, 2.1vw, 1.625rem)/1.2 var(--f-display, system-ui, sans-serif); letter-spacing: -.005em; text-shadow: 0 1px 18px rgba(2, 6, 20, .95), 0 0 3px rgba(2, 6, 20, .7); opacity: .6; transition: opacity .6s ease; }
-.gate.ready .gate-btn b { opacity: 1; }
-.gate-btn i { display: block; height: 2px; margin-top: 10px; border-radius: 2px; background: #ffd27a; transform: scaleX(0); opacity: 0; transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .4s ease; }
-.gate.ready .gate-btn i { transform: scaleX(1); opacity: 1; }
-.gate.ready:active .gate-btn i { transform: scaleX(.7); transition-duration: .12s; }
-.gate .gate-btn:focus-visible { outline: 0; }   /* the only control on the screen, focused from the start: the gold line is its focus mark */
-.gate-btn:focus-visible i { height: 3px; }
-.gate.leaving .gate-btn, .gate.leaving .gate-credit { opacity: 0; transition: opacity .22s ease; }
+/* the way in: a capsule of the same glass as the \7 tile, set in the same wide thin capitals as the name on the next screen. The whole screen takes
+   the press; this shows it, and is the control for keys and screen readers. gate.js moves the glint and lights the letters from where the light is */
+.gate-btn { all: unset; box-sizing: border-box; position: absolute; z-index: 2; left: 50%; transform: translate3d(-50%, 0, 0); width: clamp(248px, 23vw, 320px); height: clamp(62px, 5.4vw, 76px); display: grid; place-items: center;
+  pointer-events: none; border-radius: 26px; background: linear-gradient(180deg, rgba(10, 22, 60, .62), rgba(3, 8, 28, .74)); box-shadow: 0 14px 44px rgba(1, 4, 18, .55), inset 0 10px 22px -14px rgba(190, 215, 255, .55), inset 0 -12px 24px -16px rgba(90, 150, 255, .7); will-change: transform, opacity; }
+.gb-fill, .gb-rim { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.gb-fill i { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(60, 120, 255, .1), rgba(130, 180, 255, .5)); transform: scaleX(0); transform-origin: 0 50%; transition: opacity .7s ease; }
+.gate.ready .gb-fill i { opacity: 0; }
+.gb-rim { padding: 1.5px; background: rgba(170, 200, 255, .34); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.gb-rim i { position: absolute; left: 50%; top: -60%; width: 190px; height: 220%; margin-left: -95px; background: radial-gradient(closest-side, #fff 0, #ffe9bf 30%, rgba(143, 192, 255, .75) 62%, transparent); }
+.gb-word { position: relative; display: flex; gap: .42em; font: 300 clamp(1.375rem, 2vw, 1.75rem)/1 var(--f-body, system-ui, sans-serif); color: #fff; }
+.gb-word b { font-weight: inherit; }
+.gate:not(.ready) .gb-word { font-size: .875rem; }
+.gate.ready .gb-word { animation: gb-in .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes gb-in { from { opacity: 0; transform: scaleX(1.35); } }
+.gate.queued:not(.ready) .gate-btn { box-shadow: 0 0 0 5px rgba(143, 192, 255, .22); }
+.gate .gate-btn:focus-visible { outline: 0; border-radius: 26px; }   /* the only control on the screen, focused from the start */
+.gate-btn:focus-visible .gb-rim { background: rgba(200, 220, 255, .6); }
+.gate.leaving .gate-credit { opacity: 0; transition: opacity .22s ease; }
 .gate-credit { position: absolute; z-index: 2; right: max(18px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); margin: 0; font: 400 .6875rem/1 var(--f-body, system-ui, sans-serif); color: rgba(210, 226, 255, .55); }
 .gate-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -32,6 +41,5 @@ html.gate-lock, html.gate-lock body { overflow: hidden; overscroll-behavior: non
 html.gate-in .top, html.gate-in .rail, html.gate-in .reveal .cap, html.gate-in .reveal .hc { animation: gate-in 1.1s ease .7s backwards; }
 @keyframes gate-in { from { opacity: 0; } }
 
-.gate.reduce *, .gate.reduce { transition: none !important; }
+.gate.reduce *, .gate.reduce { transition: none !important; animation: none !important; }
 .gate.reduce.leaving { opacity: 0; transition: opacity .4s ease !important; }
-.gate.reduce.leaving ~ .gate-light { opacity: 0; transition: opacity .4s ease; }

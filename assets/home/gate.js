@@ -12,7 +12,7 @@
  *   'gate-open' is fired on document at the hand-off.     'sfx-cue' {name:'gate-launch'} is fired once, at t = 0 of the timeline below.
  *
  * The timeline, in seconds. The 'gate-launch' cue in sfx.js is composed to these numbers: change both or neither.
- *   0 press    0 to IN .62 the light is drawn in    to HIT .78 dark, silent    HIT the strike    OPEN 1.6 hand-off, the glass (and its cue) start
+ *   0 press    0 to IN .62 the light is drawn in    to HIT .78 dark, silent    HIT the strike    OPEN 1.6 hand-off, the glass starts; it melts the mark from 1.95 to 3.05
  *
  * The light: volumetric scattering as a radial blur toward the light (Mitchell, GPU Gems 3, ch. 13), 40 taps into a small buffer, seeded by the
  * mark's own shape; the crisp mark, its rim, the ring and the dimming are a second pass at full resolution. Reduced motion: one still frame, a fade.
@@ -157,11 +157,11 @@
     var rootEl = el('div', 'gate' + (reduce ? ' reduce' : ''),
       '<div class="gate-live"></div>' +
       '<svg class="gate-flat" viewBox="10 6 146 104" aria-hidden="true"><path d="' + MARK + '"/></svg>' +
-      '<button class="gate-btn" type="button" aria-describedby="gate-desc"><b>Loading</b><i aria-hidden="true"></i></button>' +
+      '<button class="gate-btn" type="button" aria-label="Loading" aria-describedby="gate-desc"><span class="gb-fill" aria-hidden="true"><i></i></span><span class="gb-rim" aria-hidden="true"><i></i></span><span class="gb-word" aria-hidden="true"></span></button>' +
       '<p class="gate-credit" aria-hidden="true">Earth: NASA</p>' +
       '<p class="gate-sr" id="gate-desc">Entry screen. Press to enter the site. This turns the sound on.</p>');
     rootEl.id = 'gate'; rootEl.setAttribute('role', 'dialog'); rootEl.setAttribute('aria-modal', 'true'); rootEl.setAttribute('aria-label', '7YMERA, entry screen'); rootEl.tabIndex = -1;
-    var live = rootEl.querySelector('.gate-live'), btn = rootEl.querySelector('.gate-btn'), word = btn.firstChild, cv = el('canvas', 'gate-light'); cv.setAttribute('aria-hidden', 'true');
+    var live = rootEl.querySelector('.gate-live'), btn = rootEl.querySelector('.gate-btn'), word = btn.querySelector('.gb-word'), fill = btn.querySelector('.gb-fill i'), glint = btn.querySelector('.gb-rim i'), chars = [], cv = el('canvas', 'gate-light'); cv.setAttribute('aria-hidden', 'true');
 
     /* the page behind: unreachable until the gate opens */
     var behind = [];
@@ -169,7 +169,7 @@
       if (/^(SCRIPT|NOSCRIPT|STYLE)$/.test(n.tagName)) return;
       behind.push({ n: n, a: n.getAttribute('aria-hidden'), i: n.hasAttribute('inert') }); n.setAttribute('aria-hidden', 'true'); n.setAttribute('inert', '');
     });
-    d.body.appendChild(rootEl); d.body.appendChild(cv);   // the light is its own layer above the gate: it outlives it, so the hand-off has no seam
+    rootEl.insertBefore(cv, btn); d.body.appendChild(rootEl);   // the light, under the button; it outlives the gate (finish moves it to the page), so the hand-off has no seam
     root.classList.add('gate-lock'); root.classList.remove('gate-on');   // the overlay covers the page now; the pre-paint cover can go
     try { rootEl.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
 
@@ -181,6 +181,18 @@
     try { L = Light(cv); } catch (e) { L = null; if (w.console) console.warn(e); }
     if (!L) { rootEl.classList.add('flat'); cv.remove(); }
 
+    /* the button is a small sibling of the glass tile: its rim and its letters answer the same light, and the press draws it up into the mark */
+    var btnY = 0, btnW = 1;
+    function say(txt, label) { word.innerHTML = txt.replace(/./g, '<b>$&</b>'); chars = [].slice.call(word.children); btn.setAttribute('aria-label', label || txt); }
+    function capsule(t) {
+      var i, n = chars.length, x = clamp(lx * idle.u / btnW, -1.1, 1.1), k = clamp(t / IN, 0, 1), e = k * k * k;   // x: where the light stands over the button, -.5 to .5 is inside it
+      glint.style.transform = 'translate3d(' + (x * btnW).toFixed(1) + 'px,0,0)';
+      for (i = 0; i < n; i++) { var g = ((i + .5) / n - .5) - x * .8; chars[i].style.opacity = (.74 + .26 * Math.exp(-g * g * 9)).toFixed(3); }
+      if (state === 'boot') fill.style.transform = 'scaleX(' + up.toFixed(3) + ')';
+      var p = 1 - down * .05;
+      btn.style.transform = 'translate3d(-50%,' + ((idle.y - btnY) * e).toFixed(1) + 'px,0) scale(' + (p * (1 - .93 * e)).toFixed(3) + ',' + (p * (1 - .8 * e)).toFixed(3) + ')';
+      btn.style.opacity = t > 0 ? (1 - ss(.72, 1, k)).toFixed(3) : '';
+    }
     /* where the glass will draw this same mark on its first frame, so the two are one object. Its own numbers when it is up, else the same sum */
     function place() {
       var g = w.__revealGlass, m = g && g.markBox ? g.markBox() : null;
@@ -192,7 +204,7 @@
       // while it waits the mark leaves room for the words (a phone on its side has none otherwise); the strike throws it to its real size
       idle = { x: base.x, y: base.y, u: base.u }; if (base.y + base.u * 52 > H - 112) { idle.u = (H - 130) / 116; idle.y = 18 + idle.u * 52; }
       var y = clamp(idle.y + idle.u * 52 + Math.max(24, H * (W < 640 ? .06 : .09)), 0, H - 84);
-      btn.style.top = y.toFixed(0) + 'px'; if (L) L.size(W, H); if (reduce) still();
+      btn.style.top = y.toFixed(0) + 'px'; btnW = btn.offsetWidth || 1; btnY = y + btn.offsetHeight / 2; if (L) L.size(W, H); if (reduce) still();
     }
     function still() { if (!dead && L) { if (E && earthOn) { E.setView({ spin: 0 }); E.render(0); } L.draw(pose(0, 0), null); } }
 
@@ -231,6 +243,7 @@
           if (ms - moved > 2600) { tx = Math.sin(now * .42) * 34; ty = -6 + Math.sin(now * .31 + 1) * 16; }   // nobody is steering: the light drifts by itself
           lx += (tx - lx) * Math.min(1, dt * 3.2); ly += (ty - ly) * Math.min(1, dt * 3.2); down += (downT - down) * Math.min(1, dt * 16);
         }
+        if (!dead && t < HIT) capsule(t);
         if (t < OPEN) {
           var ax = now0 ? 1 - ss(0, IN, t) : 1; px = lx / 60 * ax; py = ly / 60 * ax;
           if (E && earthOn) { E.setView({ arc: W < 640 ? .24 : .33, px: px, py: py, warp: t > HIT ? .5 * Math.exp(-(t - HIT) * 4) * ss(0, .06, t - HIT) : 0, spin: 1 }); E.render(dt); }
@@ -245,14 +258,14 @@
     }
 
     function ready() {
-      if (state !== 'boot') return; state = 'ready'; clearTimeout(fail); rootEl.classList.add('ready'); word.textContent = touch ? 'Tap to enter' : 'Press to enter';
+      if (state !== 'boot') return; state = 'ready'; clearTimeout(fail); rootEl.classList.add('ready'); say('ENTER', 'Enter');
       if (!touch) { try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
       if (queued) go();
     }
 
     /* ---------------- the press ---------------- */
     function go() {
-      if (state === 'boot') { queued = true; word.textContent = 'Almost there'; return; }   // pressed while it is still loading: remember it
+      if (state === 'boot') { queued = true; rootEl.classList.add('queued'); return; }   // pressed while it is still loading: remember it
       if (state !== 'ready') return; state = 'leaving'; ls('sfx-on', '1');
       if (w.SFX && !w.SFX.on) { try { w.SFX.set(true); } catch (e) { /* no sound */ } }
       rootEl.classList.add('leaving'); btn.disabled = true; try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) { /* ignore */ }
@@ -292,6 +305,7 @@
     function finish() {
       if (dead) return; dead = true; clearTimeout(fail);
       w.removeEventListener('pointermove', aim); d.removeEventListener('focusin', keepFocus);
+      if (L) d.body.appendChild(cv);   // still shining: it now belongs to the page
       rootEl.remove(); root.classList.remove('gate-lock', 'gate-on');   // unlock first: nothing below may keep the page shut
       try { if (E) E.dispose(); if (handed && w.__orbitEarth === handed) { w.__orbitEarth = null; handed.dispose(); } } catch (e) { /* the Earth was not taken and is already gone */ }
       E = null;
@@ -311,7 +325,7 @@
       }
     } catch (e) { E = null; if (w.console) console.warn(e); }
     if (!E) earthDone = true;
-    resize();
+    say('LOADING', 'Loading'); resize();
     if (reduce) { ready(); still(); } else raf = requestAnimationFrame(frame);
   }
 
