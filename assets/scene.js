@@ -77,8 +77,8 @@
   var GLSL=window.SCENE_GLSL; // the shader text lives in assets/scene-glsl.js (loaded just before this file), so it can be read and edited as GLSL
   function toon(sh){
     for(var k in TU)sh.uniforms[k]=TU[k];
-    sh.vertexShader=sh.vertexShader.replace('void main() {','varying vec3 vWP;\nvoid main() {').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
-    sh.fragmentShader=sh.fragmentShader.replace('void main() {','varying vec3 vWP;uniform vec3 uLight,uSunC,uLitMul,uShadeMul,uMidMul,uSky1,uSky2,uSky3,uLitC;uniform float uStop,uWrap,uGold,uGlint;uniform float uLitMix,uHazeK,uSunAmt;uniform vec2 uRes,uEdge;\nvoid main() {')
+    sh.vertexShader=sh.vertexShader.replace('void main() {','varying vec3 vWP;\nvoid main() {').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n \n#ifdef USE_INSTANCING\n vWP=(modelMatrix*instanceMatrix*vec4(transformed,1.0)).xyz;\n#else\n vWP=(modelMatrix*vec4(transformed,1.0)).xyz;\n#endif');
+    sh.fragmentShader=sh.fragmentShader.replace('void main() {','varying vec3 vWP;uniform vec3 uLight,uSunC,uLitMul,uShadeMul,uMidMul,uSky1,uSky2,uSky3,uLitC;uniform float uStop,uWrap,uGold,uGlint;uniform float uLitMix,uHazeK,uSunAmt;uniform vec2 uRes,uEdge;float gFlat=0.0;\nvoid main() {')
       .replace('#include <aomap_fragment>',GLSL.toonShade)
       .replace('#include <fog_fragment>',GLSL.toonHaze);
     return sh}
@@ -186,29 +186,9 @@
   })();
   g.add(gr);
   // Stylized tropical forest canopy trees across Bukit Nanas hill slopes & open KLCC Park perimeter
-  var treeM=mat(null,{}),treeInst=(function(){
-    if(!DIST)return null;
-    var pts=[],seed=41;function tr(){seed=(seed*9301+49297)%233280;return seed/233280}
-    // 115 canopy clusters organically carpeting Bukit Nanas Forest Eco Park hillside
-    for(var ti=0;ti<115;ti++){
-      var ang=tr()*6.2832,rad=11+Math.sqrt(tr())*30,tx=LAY.kl[0]+Math.cos(ang)*rad*1.04,tz=LAY.kl[1]+Math.sin(ang)*rad*.9;
-      var ty=bukitH(tx,tz,0);if(ty<1.5)continue;
-      pts.push([tx,ty,tz,2.2+tr()*2.6,3.2+tr()*3.8,tr()*6.28]);
-    }
-    // 45 canopy clusters framing open KLCC Park around Lake Symphony (72, 62), clear of pool & Suria KLCC
-    for(var ki=0;ki<45;ki++){
-      var ka=tr()*6.2832,kr=18+tr()*22,kx=72+Math.cos(ka)*kr,kz=62+Math.sin(ka)*kr*.88;
-      if(kx<55&&kz<54)continue; // stay outside Suria KLCC podium
-      pts.push([kx,0,kz,1.8+tr()*2.0,2.8+tr()*2.8,tr()*6.28]);
-    }
-    var geo=new T.ConeGeometry(1,1.65,6);geo.translate(0,.78,0);
-    var inst=new T.InstancedMesh(geo,treeM,pts.length),dm=new T.Object3D();
-    for(var j=0;j<pts.length;j++){
-      var p=pts[j];dm.position.set(p[0],p[1]-.4,p[2]);dm.rotation.set(0,p[5],0);dm.scale.set(p[3],p[4],p[3]);dm.updateMatrix();
-      inst.setMatrixAt(j,dm.matrix);
-    }
-    inst.instanceMatrix.needsUpdate=true;g.add(inst);return {inst:inst,pts:pts};
-  })();
+  // They come from the master plan (assets/city/plan-1.json, made by tools/plan-city.py) with the infill blocks and the traffic: see cityPlan() below.
+  var treeM=mat('tree'),treeInst=null;
+  var hillRidge=function(){return 0}; // the hill's crags once terrain_h.json is in: the trees stand on the same surface
   // Upgrade outer Titiwangsa Range & Bukit Nanas micro-ridges from baked Sahne.obj heightfield (6.7 KB)
   later(function(){
     fetch(BASE+'city/terrain_h.json').then(function(r){return r.ok?r.json():null}).then(function(hd){
@@ -231,15 +211,7 @@
         pa[i+1]=y;
       }
       grGeo.attributes.position.needsUpdate=true;grGeo.computeVertexNormals();
-      if(treeInst){
-        var dm=new T.Object3D();
-        for(var j=0;j<treeInst.pts.length;j++){
-          var p=treeInst.pts[j],ty=p[1]>0?bukitH(p[0],p[2],sampleH(p[0],p[2])-.45):0;
-          dm.position.set(p[0],ty-.4,p[2]);dm.rotation.set(0,p[5],0);dm.scale.set(p[3],p[4],p[3]);dm.updateMatrix();
-          treeInst.inst.setMatrixAt(j,dm.matrix);
-        }
-        treeInst.inst.instanceMatrix.needsUpdate=true;
-      }
+      hillRidge=function(x,z){return sampleH(x,z)-.45};if(treeInst)treeInst.place();
       need=true;if(HOMEDS&&shown&&!raf)warmFrame();
     }).catch(function(){});
   });
@@ -250,14 +222,14 @@
   // Windows come from two facade textures laid on the walls in the shader: a glass grid by day, lit offices at night.
   var loader=new T.TextureLoader();
   function wrapTex(t){t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
-  function clampTex(t){t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;return t}
+  function planTex(t){t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.flipY=false;t.anisotropy=8;return t} // the streets, water and green as distance fields, so their edges stay sharp at any height
   // Where a building has a spire or a bare shaft, no rooms light up above (or below) these heights: [x, z, radius, light up to y] and the lowest lit y. Landmarks: Petronas, Merdeka 118, The Exchange 106, Menara KL.
   var LCUT=(function(){var P=crown('klcc'),Mr=crown('mer'),Ex=crown('ex'),Kl=crown('kl');return [[P[0],P[1],34,106],[Mr[0],Mr[1],24,154],[Ex[0],Ex[1],28,122],[Kl[0],Kl[1],9,99+KL_Y]]})(); // derived from LAY: [crown x, z, radius, light up to y]
-  var cityU={uCut:{value:LCUT.map(function(c){return new T.Vector4(c[0],c[1],c[2],c[3])})},uLo:{value:[-1,-1,-1,78+KL_Y]},uNight:{value:0},uTime:{value:0},uRain:{value:0},uGoldF:{value:0},uDay:{value:wrapTex(loader.load(BASE+'city/facade_glass.jpg'))},uNightTex:{value:wrapTex(loader.load(BASE+'city/facade_night.jpg'))},uTerrCol:{value:clampTex(loader.load(BASE+'city/terrain_color.jpg'))},uTerrAO:{value:clampTex(loader.load(BASE+'city/terrain_ao.jpg'))}};
+  var cityU={uCut:{value:LCUT.map(function(c){return new T.Vector4(c[0],c[1],c[2],c[3])})},uLo:{value:[-1,-1,-1,78+KL_Y]},uNight:{value:0},uTime:{value:0},uRain:{value:0},uGoldF:{value:0},uDay:{value:wrapTex(loader.load(BASE+'city/facade_glass.jpg'))},uNightTex:{value:wrapTex(loader.load(BASE+'city/facade_night.jpg'))},uPlan:{value:planTex(loader.load(BASE+'city/plan-1.png'))}};
   // Facade shader: windows on the walls, in world space, so every building (the OSM city and the landmark models alike) shows its floors.
   function facade(m,glass){
     m.onBeforeCompile=function(sh){
-      sh.uniforms.uNight=cityU.uNight;sh.uniforms.uCut=cityU.uCut;sh.uniforms.uLo=cityU.uLo;sh.uniforms.uDay=cityU.uDay;sh.uniforms.uNightTex=cityU.uNightTex;sh.uniforms.uTerrCol=cityU.uTerrCol;sh.uniforms.uTerrAO=cityU.uTerrAO;sh.uniforms.uGlass={value:glass?1:0};sh.uniforms.uTime=cityU.uTime;sh.uniforms.uRain=cityU.uRain;sh.uniforms.uGoldF=cityU.uGoldF;
+      sh.uniforms.uNight=cityU.uNight;sh.uniforms.uCut=cityU.uCut;sh.uniforms.uLo=cityU.uLo;sh.uniforms.uDay=cityU.uDay;sh.uniforms.uNightTex=cityU.uNightTex;sh.uniforms.uPlan=cityU.uPlan;sh.uniforms.uGlass={value:glass?1:0};sh.uniforms.uTime=cityU.uTime;sh.uniforms.uRain=cityU.uRain;sh.uniforms.uGoldF=cityU.uGoldF;
       toon(sh);
       sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSL.facadeHead)
         .replace('#include <emissivemap_fragment>',GLSL.facadeBody)};
@@ -267,7 +239,7 @@
   facade(glassModelM,1); // their glass parts too (they were a flat cyan at night); the ground takes the shader for its real PBR terrain & street glow
   facade(ground);
   // ---- CLEARING THE PLOTS (district only) ----
-  var CLEAR=[['klcc',12.5,12.7,45],['kl',0,0,44],['mer',-2.3,1.9,59],['ex',-.1,-1.7,33]],BAKED=[[-217.4,303.3,59],[157.4,304.7,37],[-221.3,181.6,12]];
+  var CLEAR=[['klcc',12.5,12.7,45],['kl',0,0,44],['mer',-2.3,1.9,59],['ex',-.1,-1.7,33]],BAKED=[[-217.4,303.3,59],[157.4,304.7,37],[-221.3,181.6,12],[-20,-115,9]];
   function clearPlots(pos,ix){ // pos in metres (the mesh is scaled by SC afterwards)
     var circ=CLEAR.map(function(c){var p=lp(c[0],c[1],c[2]);return [p[0]/SC,p[1]/SC,c[3]/SC]}).concat(BAKED.map(function(c){return [c[0]/SC,c[1]/SC,c[2]/SC]})),
       nV=pos.length/3,nT=ix.length/3,par=new Int32Array(nV),t,k,c;
@@ -279,6 +251,7 @@
       for(k=0;k<3;k++){i3=ix[t*3+k]*3;var px=pos[i3],pz=pos[i3+2];mx+=px/3;mz+=pz/3;if(px<x0[r])x0[r]=px;if(px>x1[r])x1[r]=px;if(pz<z0[r])z0[r]=pz;if(pz>z1[r])z1[r]=pz;
         for(c=0;c<circ.length;c++){var dx=px-circ[c][0],dz=pz-circ[c][1];if(dx*dx+dz*dz<circ[c][2]*circ[c][2])inside=true}}
       for(c=0;c<circ.length;c++){var ex=mx-circ[c][0],ez=mz-circ[c][1];if(ex*ex+ez*ez<circ[c][2]*circ[c][2])inside=true}
+      if(!inside){var wx=mx*SC,wz=mz*SC;if(Math.abs(wx+78-26*Math.sin(wz*.0085)-11*Math.cos(wz*.021))<9)inside=true} // nothing stands in the Klang River
       if(inside){hit[t]=1;rootHit[r]=1}}
     // Roofs are often separate pieces that only rest on their walls. When a block is dropped, any piece that does not reach the ground and sits over that block goes with it,
     // so no roof is left floating over a cleared plot.
@@ -362,6 +335,35 @@
     for(var j=0;j<linkPairs.length;j++){var f=still?.5:((t*.12+j*.27)%1),a=LM[linkPairs[j][0]].top,b=LM[linkPairs[j][1]].top;
       fxTmp.copy(a).lerp(b,f);pulsePos[j*3]=fxTmp.x;pulsePos[j*3+1]=fxTmp.y-4;pulsePos[j*3+2]=fxTmp.z}
     pulseGeo.attributes.position.needsUpdate=true}
+  // ===== THE MASTER PLAN: infill blocks, trees and traffic (assets/city/plan-1.json, made by tools/plan-city.py; the streets, parks and water of the same plan are drawn by the ground shader) =====
+  var traffic=null;
+  if(DIST)later(function(){fetch(BASE+'city/plan-1.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var pos=[],low=PERF.tier==='low';
+    function box(x,z,w,dp,y0,y1,c,s){var q=[[-w/2,-dp/2],[w/2,-dp/2],[w/2,dp/2],[-w/2,dp/2]].map(function(k){return [x+k[0]*c-k[1]*s,z+k[0]*s+k[1]*c]});
+      for(var i=0;i<4;i++){var a=q[i],b=q[(i+1)%4];pos.push(a[0],y0,a[1],a[0],y1,a[1],b[0],y1,b[1],a[0],y0,a[1],b[0],y1,b[1],b[0],y0,b[1])}
+      pos.push(q[0][0],y1,q[0][1],q[3][0],y1,q[3][1],q[2][0],y1,q[2][1],q[0][0],y1,q[0][1],q[2][0],y1,q[2][1],q[1][0],y1,q[1][1])}
+    d.blocks.forEach(function(b,i){var x=b[0],z=b[1],w=b[2],dp=b[3],h=b[4],c=Math.cos(b[5]),s=Math.sin(b[5]),k=(i*37%10)/10;
+      if(h>16){var p=Math.min(5,h*.2),m=h*(.62+.2*k);box(x,z,w,dp,-.3,p,c,s);box(x,z,w*.8,dp*.8,p,m,c,s);box(x,z,w*.6,dp*.62,m,h,c,s)} // a tower: podium, shaft, crown
+      else{box(x,z,w,dp,-.3,h,c,s);if(h>6&&k>.3){var o=(k-.6)*w*.5;box(x+o*c,z+o*s,w*.42,dp*.46,h,h+1.5,c,s)}}});
+    var geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.computeVertexNormals();g.add(new T.Mesh(geo,cityM));
+    // trees: a trunk, a round crown and a smaller one leaning on it (rain-tree shapes; fewer facets on phones)
+    var pa=[],tg=new T.BufferGeometry();
+    function part(geo,x,y,z,sx,sy){var q=geo.index?geo.toNonIndexed():geo,v=q.attributes.position;for(var i=0;i<v.count;i++)pa.push(v.getX(i)*sx+x,v.getY(i)*sy+y,v.getZ(i)*sx+z)}
+    part(new T.CylinderGeometry(.09,.15,1.1,4,1,true),0,.5,0,1,1);part(new T.IcosahedronGeometry(1,low?0:1),0,1.55,0,.95,.72);part(new T.IcosahedronGeometry(1,0),.58,1.22,.26,.55,.46);
+    tg.setAttribute('position',new T.Float32BufferAttribute(pa,3));tg.computeVertexNormals();
+    var pts=low?d.trees.filter(function(p,i){return i%2===0}):d.trees,inst=new T.InstancedMesh(tg,treeM,pts.length),dm=new T.Object3D();inst.frustumCulled=false;
+    treeInst={inst:inst,pts:pts,place:function(){for(var i=0;i<pts.length;i++){var p=pts[i],k=(i*53%17)/17;dm.position.set(p[0],bukitH(p[0],p[1],hillRidge(p[0],p[1]))-.3,p[1]);dm.rotation.set(0,k*6.28,0);dm.scale.set(p[2],p[2]*(.95+.45*k),p[2]);dm.updateMatrix();inst.setMatrixAt(i,dm.matrix)}inst.instanceMatrix.needsUpdate=true}};
+    treeInst.place();g.add(inst);
+    // traffic: two streams on every boulevard
+    var per=low?12:26,cars=[],lines=d.roads.map(function(q){var L=[0],i;for(i=1;i<q.length;i++)L.push(L[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));return {q:q,L:L,len:L[L.length-1]}});
+    lines.forEach(function(l,li){for(var i=0;i<per*2;i++)cars.push({l:l,dir:i%2?1:-1,off:((i*.618+li*.37)%1)*l.len,sp:9+((i*7)%5)*1.3,k:1})});
+    var cm=[1,-1].map(function(dir){var n=cars.filter(function(c){return c.dir===dir}).length,m=new T.InstancedMesh(new T.BoxGeometry(1.15,.8,2.5),dir>0?carAM:carBM,n);m.frustumCulled=false;g.add(m);return m});
+    traffic=function(t){var n=[0,0];for(var i=0;i<cars.length;i++){var c=cars[i],l=c.l,s=((c.off+c.dir*c.sp*t)%l.len+l.len)%l.len,a=0,b=l.L.length-1;while(b-a>1){var m=(a+b)>>1;if(l.L[m]<=s)a=m;else b=m}
+        var f=(s-l.L[a])/Math.max(.01,l.L[b]-l.L[a]),A=l.q[a],B=l.q[b],dx=B[0]-A[0],dz=B[1]-A[1],e=Math.hypot(dx,dz)||1;dx/=e;dz/=e;
+        dm.position.set(A[0]+(B[0]-A[0])*f+dz*2.1*c.dir,.75,A[1]+(B[1]-A[1])*f-dx*2.1*c.dir);dm.rotation.set(0,Math.atan2(dx,dz),0);dm.scale.set(1,1,1);dm.updateMatrix();var w=c.dir>0?0:1;cm[w].setMatrixAt(n[w]++,dm.matrix)}
+      cm[0].instanceMatrix.needsUpdate=cm[1].instanceMatrix.needsUpdate=true};
+    traffic(0);need=true;if(HOMEDS&&shown&&!raf)warmFrame()}).catch(function(){})});
+  var carAM=new T.MeshBasicMaterial({fog:true}),carBM=new T.MeshBasicMaterial({fog:true});
   // ===== THE SCI-FI LAYER =====
   // Stars, a moon with a ring and a small moon of its own, and gyroscope rings round the Petronas and Merdeka crowns. (A dragon of light was here;
   // it cost frame rate and was removed.) All are cheap (points, thin rings, one textured sphere); the stars and moons
@@ -434,22 +436,11 @@
     };
   })();
 
-  // ===== RAIL: Elevated Sky-Line + KLCC Concourse Ring + Underground MRT Subterranean Corridor =====
-  // Clean architectural viaducts with station-clearance piers (no stilts stabbing stations) and an underground MRT line diving through glowing tunnel portals.
-  function UW0(x,z){return [.665*x+.747*z,-.747*x+.665*z]}
-  function toward(c,d){var L=Math.hypot(c[0],c[1])||1;return [c[0]-c[0]/L*d,c[1]-c[1]/L*d]}
-  var kU=UW0(LAY.kl[0],LAY.kl[1]),mU=UW0(LAY.mer[0],LAY.mer[1]),eU=UW0(LAY.ex[0],LAY.ex[1]),kP=toward(kU,40),mP=toward(mU,70),eP=toward(eU,56);
-  // Elevated Sky-Line at realistic urban viaduct altitude (y = 26..42)
-  var skyCurve=new T.CatmullRomCurve3([[44,0,36],[14,88,34],[kP[0],kP[1],30],[mP[0],mP[1],38],[eP[0],eP[1],32],[-24,-96,34],[42,-66,38]].map(function(p){return A0(p[0],p[1],p[2])}),true,'centripetal');
-  var ringPts=[];for(var rgi=0;rgi<16;rgi++){var rga=rgi/16*6.2832;ringPts.push(A0(Math.cos(rga)*52,Math.sin(rga)*52,18))}
-  var ringCurve=new T.CatmullRomCurve3(ringPts,true,'centripetal');
-  // Underground MRT Corridor: cross-city SW -> NE line that dives below ground (y = -10) under Merdeka & KLCC and surfaces briefly at Sentral, TRX & Ampang
-  var mrtRaw=[
-    [-250,-180,14], [-175,-120,10], [-120,-80,-10], [mP[0]-10,mP[1]+10,-12],
-    [eP[0]-22,eP[1]-18,12], [eP[0]+18,eP[1]+16,12], [22,-28,-10], [18,22,-12],
-    [95,95,-10], [155,148,10], [235,205,14]
-  ];
-  var mrtCurve=new T.CatmullRomCurve3(mrtRaw.map(function(p){return A0(p[0],p[1],p[2])}),false,'centripetal');
+  // ===== RAIL: three elevated lines, laid over the streets by tools/plan-city.py (it prints RAILS: x,z pairs in world units) =====
+  // loop = the Sky-Line round Petronas, Bukit Nanas, Merdeka 118 and TRX (the flight chases it); east and west cross the city and shuttle end to end.
+  var RAILS={"loop":[62,-19,56,-18,49,-19,39,-24,25,-28,11,-28,-3,-23,-14,-14,-24,-3,-29,11,-31,24,-34,34,-38,42,-45,49,-57,53,-72,55,-87,55,-103,55,-119,55,-134,54,-149,50,-161,43,-171,32,-177,20,-178,7,-176,-5,-170,-16,-160,-24,-149,-28,-137,-27,-123,-28,-109,-35,-95,-42,-81,-49,-69,-56,-59,-66,-52,-78,-46,-92,-38,-102,-28,-109,-17,-111,-4,-111,9,-105,23,-99,37,-93,51,-84,63,-75,71,-64,76,-51,76,-38,73,-28,68,-23],"east":[-15,381,-7,366,1,351,6,336,9,321,8,304,7,288,6,271,10,256,15,242,15,225,10,209,5,193,4,176,4,159,4,143,4,128,8,117,16,109,26,102,39,100,53,103,68,104,84,103,99,100,114,93,127,84,139,73,150,61,160,49,169,36,174,21,176,6,176,-9,179,-25,184,-38,185,-52,184,-65,186,-79,193,-92,199,-107,205,-122,213,-136,222,-149,234,-160,245,-172,258,-183,271,-193,285,-201],"west":[-380,36,-364,32,-348,27,-332,22,-317,18,-302,18,-287,22,-273,28,-261,35,-252,36,-246,35,-240,32,-236,26,-233,17,-232,3,-229,-12,-222,-27,-214,-41,-203,-54,-193,-67,-182,-80,-172,-94,-163,-108,-155,-122,-149,-137,-145,-152,-141,-165,-134,-174,-125,-180,-113,-184,-98,-186,-83,-190,-69,-194,-55,-197,-44,-203,-37,-213,-32,-224,-29,-238,-23,-252,-15,-266,-5,-279,6,-292,16,-305,27,-318,36,-331,42,-345,44,-360,44,-375]};
+  function railCurve(k,y,closed){var q=RAILS[k],p=[];for(var i=0;i<q.length;i+=2)p.push(new T.Vector3(q[i],y,q[i+1]));return new T.CatmullRomCurve3(p,closed,'centripetal')}
+  var skyCurve=railCurve('loop',22,true),ringCurve=railCurve('east',15,false),mrtCurve=railCurve('west',15,false);
   var skyLen=skyCurve.getLength(),ringLen=ringCurve.getLength(),mrtLen=mrtCurve.getLength();
   var tgtV=new T.Vector3(),chH=new T.Vector3(),chT=new T.Vector3(),chS=new T.Vector3(),chP=new T.Vector3(),chL=new T.Vector3();
 
@@ -462,147 +453,70 @@
     }
     return new T.CatmullRomCurve3(pts,closed,'centripetal');
   }
-  // Surface X-ray projection of the underground MRT line so overhead views show the glowing subterranean conduit pulsing beneath KL
-  function mrtXrayCurve(){
-    var pts=[],p=new T.Vector3();
-    for(var i=0;i<=80;i++){mrtCurve.getPointAt(i/80,p);pts.push(new T.Vector3(p.x,p.y<2?.55:p.y-.8,p.z))}
-    return new T.CatmullRomCurve3(pts,false,'centripetal');
-  }
   var railM=new T.MeshBasicMaterial({transparent:true,opacity:.95,fog:true}),
       railM2=new T.MeshBasicMaterial({transparent:true,opacity:.32,fog:true,depthWrite:false}),
-      deckM=new T.MeshBasicMaterial({fog:true}),
-      portalM=new T.MeshBasicMaterial({transparent:true,opacity:.85,fog:true}),
       trailM=new T.MeshBasicMaterial({transparent:true,opacity:.55,depthWrite:false,fog:true});
 
   function ts(n){return Math.max(24,Math.round(n*PERF.tubeMul))}
-  var skyRailL=new T.Mesh(new T.TubeGeometry(offsetCurve(skyCurve,76,-1.15,-.15,true),ts(220),.22,4,true),railM),
-      skyRailR=new T.Mesh(new T.TubeGeometry(offsetCurve(skyCurve,76,1.15,-.15,true),ts(220),.22,4,true),railM),
-      ringRailL=new T.Mesh(new T.TubeGeometry(offsetCurve(ringCurve,48,-1.05,-.15,true),ts(110),.2,4,true),railM),
-      ringRailR=new T.Mesh(new T.TubeGeometry(offsetCurve(ringCurve,48,1.05,-.15,true),ts(110),.2,4,true),railM),
-      mrtRailL=new T.Mesh(new T.TubeGeometry(offsetCurve(mrtCurve,80,-1.15,-.15,false),ts(190),.22,4,false),railM),
-      mrtRailR=new T.Mesh(new T.TubeGeometry(offsetCurve(mrtCurve,80,1.15,-.15,false),ts(190),.22,4,false),railM);
-  var skyGlow=new T.Mesh(new T.TubeGeometry(offsetCurve(skyCurve,60,0,-1.1,true),ts(160),.95,4,true),railM2),
-      mrtXray=new T.Mesh(new T.TubeGeometry(mrtXrayCurve(),ts(160),1.15,4,false),railM2);
-  scene.add(skyRailL,skyRailR,ringRailL,ringRailR,mrtRailL,mrtRailR,skyGlow,mrtXray);
+  // The viaduct: one box girder swept along each line, with parapets the train runs between, and a thin line of light on each parapet.
+  var deckTM=mat('deck',{side:T.DoubleSide}),pierTM=mat('pillar'),roofTM=mat('roof',{side:T.DoubleSide});
+  var GIRDER=[[-2.3,-.75],[-2.3,-2],[-1.15,-2.9],[1.15,-2.9],[2.3,-2],[2.3,-.75],[1.95,-.75],[1.95,-1.45],[-1.95,-1.45],[-1.95,-.75]];
+  function sweep(curve,n,prof,closed){
+    var P=[],I=[],p=new T.Vector3(),tg=new T.Vector3(),m=prof.length,i,j;
+    for(i=0;i<=n;i++){var u=closed?(i%n)/n:i/n;curve.getPointAt(u,p);curve.getTangentAt(u,tg);var l=Math.hypot(tg.x,tg.z)||1,sx=-tg.z/l,sz=tg.x/l;for(j=0;j<m;j++)P.push(p.x+sx*prof[j][0],p.y+prof[j][1],p.z+sz*prof[j][0])}
+    for(i=0;i<n;i++)for(j=0;j<m;j++){var a=i*m+j,b=i*m+(j+1)%m;I.push(a,b,a+m,b,b+m,a+m)}
+    var q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.setIndex(I);q.computeVertexNormals();return q}
+  [[skyCurve,skyLen,true],[ringCurve,ringLen,false],[mrtCurve,mrtLen,false]].forEach(function(l){
+    scene.add(new T.Mesh(sweep(l[0],Math.round(l[1]/3.2),GIRDER,l[2]),deckTM));
+    [-2.12,2.12].forEach(function(x){scene.add(new T.Mesh(sweep(l[0],Math.round(l[1]/3.2),[[x-.13,-.74],[x+.13,-.74],[x+.13,-.5],[x-.13,-.5]],l[2]),railM))})});
 
   // STATIONS: 6 clean KL transit hubs (defined before piers/arches so piers & arches never stab through a station)
   var CARL=6.4,CARGAP=.7,DWELL=4.5;
   function paramNear(curve,x,z){var b=1e9,r=0,q=new T.Vector3();for(var i=0;i<600;i++){curve.getPointAt(i/600,q);var d=Math.hypot(q.x-x,q.z-z);if(d<b){b=d;r=i/600}}return r}
-  var kS=A0(kP[0],kP[1],30),mS=A0(mP[0],mP[1],38),eS=A0(eP[0],eP[1],32);
   var STAT=[
-    {c:skyCurve,s:0,n:'KLCC'},{c:skyCurve,s:paramNear(skyCurve,kS.x,kS.z),n:'Bukit Nanas'},
-    {c:skyCurve,s:paramNear(skyCurve,mS.x,mS.z),n:'Merdeka'},{c:skyCurve,s:paramNear(skyCurve,eS.x,eS.z),n:'TRX'},
-    {c:ringCurve,s:0,n:'Suria KLCC'},{c:ringCurve,s:.5,n:'Ampang Park'},
-    {c:mrtCurve,s:.05,n:'KL Sentral'},{c:mrtCurve,s:.45,n:'TRX Underground'},{c:mrtCurve,s:.95,n:'Ampang Portal'}
+    {c:skyCurve,s:paramNear(skyCurve,18,-28),n:'KLCC'},{c:skyCurve,s:paramNear(skyCurve,-181,6),n:'Bukit Nanas'},
+    {c:skyCurve,s:paramNear(skyCurve,-98,-41),n:'Merdeka'},{c:skyCurve,s:paramNear(skyCurve,34,-88),n:'TRX'},
+    {c:ringCurve,s:.06,n:'Sentul'},{c:ringCurve,s:paramNear(ringCurve,62,110),n:'KLCC Park'},{c:ringCurve,s:.94,n:'Ampang'},
+    {c:mrtCurve,s:.05,n:'KL Sentral'},{c:mrtCurve,s:paramNear(mrtCurve,-190,-70),n:'Chinatown'},{c:mrtCurve,s:.95,n:'Cheras'}
   ];
   function nearStation(curve,u){
     for(var i=0;i<STAT.length;i++){
       if(STAT[i].c!==curve)continue;
-      var du=Math.abs(u-STAT[i].s);if(curve===skyCurve||curve===ringCurve)du=Math.min(du,1-du);
-      if(du<.058)return true;
+      var du=Math.abs(u-STAT[i].s);if(curve===skyCurve)du=Math.min(du,1-du);
+      if(du*(curve===skyCurve?skyLen:curve===ringCurve?ringLen:mrtLen)<17)return true;
     }
     return false;
   }
 
-  // Sleek flat segmented box-girder viaduct decks (replaces blocky diamond tubes) + overhead portal arches (skipping stations & underground segments)
-  var dm=new T.Object3D(),dp=new T.Vector3(),dtg=new T.Vector3(),dsd=new T.Vector3(),dup=new T.Vector3(0,1,0),dLook=new T.Vector3();
-  var deckSkyN=Math.round(Math.min(115,skyLen/12)*PERF.tubeMul),deckRingN=Math.round(52*PERF.tubeMul),deckMrtN=Math.round(70*PERF.tubeMul);
-  var deckInst=new T.InstancedMesh(new T.BoxGeometry(3.2,.55,1),deckM,deckSkyN+deckRingN+deckMrtN),di0=0;
-  function populateDeck(curve,cnt,len,skipBelow){
-    var segL=len/cnt*1.08;
-    for(var i=0;i<cnt;i++){
-      var u=(i+.5)/cnt;curve.getPointAt(u,dp);curve.getTangentAt(u,dtg);
-      if(skipBelow&&dp.y<1.5){dm.scale.set(0,0,0);dm.updateMatrix();deckInst.setMatrixAt(di0++,dm.matrix);continue}
-      dm.position.set(dp.x,dp.y-.65,dp.z);dm.scale.set(1,1,segL);dLook.copy(dm.position).add(dtg);dm.lookAt(dLook);dm.updateMatrix();
-      deckInst.setMatrixAt(di0++,dm.matrix);
-    }
-  }
-  populateDeck(skyCurve,deckSkyN,skyLen,false);
-  populateDeck(ringCurve,deckRingN,ringLen,false);
-  populateDeck(mrtCurve,deckMrtN,mrtLen,true);
-  scene.add(deckInst);
-
-  var archSky=Math.round(Math.min(28,skyLen/50)*PERF.tubeMul),archRing=Math.round(10*PERF.tubeMul),archTotal=archSky+archRing;
-  var archLegG=new T.BoxGeometry(.28,4.2,.36),archTopG=new T.BoxGeometry(3.9,.32,.42),archLitG=new T.BoxGeometry(3.4,.14,.2);
-  var archLegL=new T.InstancedMesh(archLegG,portalM,archTotal),archLegR=new T.InstancedMesh(archLegG,portalM,archTotal),
-      archTop=new T.InstancedMesh(archTopG,portalM,archTotal),archLit=new T.InstancedMesh(archLitG,railM,archTotal),ai0=0;
-  function populateArches(curve,nArch){
-    for(var j=0;j<nArch;j++){
-      var ua=(j+.5)/nArch;
-      if(nearStation(curve,ua)){dm.scale.set(0,0,0);dm.updateMatrix();archLegL.setMatrixAt(ai0,dm.matrix);archLegR.setMatrixAt(ai0,dm.matrix);archTop.setMatrixAt(ai0,dm.matrix);archLit.setMatrixAt(ai0,dm.matrix);ai0++;continue}
-      curve.getPointAt(ua,dp);curve.getTangentAt(ua,dtg);dsd.crossVectors(dtg,dup).normalize();dm.scale.set(1,1,1);
-      dm.position.set(dp.x-dsd.x*1.85,dp.y+1.25,dp.z-dsd.z*1.85);dLook.copy(dm.position).add(dtg);dm.lookAt(dLook);dm.updateMatrix();archLegL.setMatrixAt(ai0,dm.matrix);
-      dm.position.set(dp.x+dsd.x*1.85,dp.y+1.25,dp.z+dsd.z*1.85);dLook.copy(dm.position).add(dtg);dm.lookAt(dLook);dm.updateMatrix();archLegR.setMatrixAt(ai0,dm.matrix);
-      dm.position.set(dp.x,dp.y+3.35,dp.z);dLook.copy(dm.position).add(dtg);dm.lookAt(dLook);dm.updateMatrix();archTop.setMatrixAt(ai0,dm.matrix);
-      dm.position.set(dp.x,dp.y+3.12,dp.z);dLook.copy(dm.position).add(dtg);dm.lookAt(dLook);dm.updateMatrix();archLit.setMatrixAt(ai0,dm.matrix);
-      ai0++;
-    }
-  }
-  populateArches(skyCurve,archSky);
-  populateArches(ringCurve,archRing);
-  scene.add(archLegL,archLegR,archTop,archLit);
-
-  // Sculpted Underground Tunnel Portals wherever mrtCurve dives beneath or emerges from the city floor
-  (function buildPortals(){
-    var prevY=mrtCurve.getPointAt(0).y,hoodG=new T.BoxGeometry(6.8,5.6,12),glowG=new T.BoxGeometry(5.6,.35,12.2),wallG=new T.BoxGeometry(.65,5.6,12.2);
-    for(var i=1;i<=120;i++){
-      var u=i/120,pp=mrtCurve.getPointAt(u);
-      if((prevY>=2&&pp.y<2)||(prevY<2&&pp.y>=2)){
-        var tg=mrtCurve.getTangentAt(u),pg=new T.Group();
-        pg.position.set(pp.x,2.6,pp.z);pg.lookAt(pp.x+tg.x,2.6,pp.z+tg.z);
-        var hd=new T.Mesh(hoodG,deckM);hd.position.y=1.6;pg.add(hd);
-        var gl=new T.Mesh(glowG,railM);gl.position.y=4.55;pg.add(gl);
-        [-3.2,3.2].forEach(function(wx){var wl=new T.Mesh(wallG,portalM);wl.position.set(wx,0,0);pg.add(wl)});
-        scene.add(pg);
-      }
-      prevY=pp.y;
-    }
-  })();
-
-  // Tapered viaduct pylons grounding Ring (16) and Sky-Line (16), automatically skipping stations & underground segments
-  var pillarM=new T.MeshBasicMaterial({transparent:true,opacity:.78,fog:true});
-  var nRingP=16,nSkyP=16,nMrtP=10,pTot=nRingP+nSkyP+nMrtP;
-  var pillars=new T.InstancedMesh(new T.CylinderGeometry(.5,.95,1,6),pillarM,pTot),
-      pillarCaps=new T.InstancedMesh(new T.BoxGeometry(3.6,.65,1.4),deckM,pTot),pdm=new T.Object3D(),pIdx=0;
-  function addPylons(curve,cnt,sc){
-    for(var i=0;i<cnt;i++){
-      var u=(i+.5)/cnt,pp=curve.getPointAt(u);
-      if(pp.y<6||nearStation(curve,u)){pdm.scale.set(0,0,0);pdm.updateMatrix();pillars.setMatrixAt(pIdx,pdm.matrix);pillarCaps.setMatrixAt(pIdx,pdm.matrix);pIdx++;continue}
-      var ptg=curve.getTangentAt(u),ph=Math.max(4,pp.y-1.0);
-      pdm.position.set(pp.x,ph/2,pp.z);pdm.rotation.set(0,0,0);pdm.scale.set(sc,ph,sc);pdm.updateMatrix();pillars.setMatrixAt(pIdx,pdm.matrix);
-      pdm.position.set(pp.x,pp.y-.95,pp.z);pdm.scale.set(sc,sc,sc);dLook.copy(pdm.position).add(ptg);pdm.lookAt(dLook);pdm.updateMatrix();pillarCaps.setMatrixAt(pIdx,pdm.matrix);pIdx++;
-    }
-  }
-  addPylons(ringCurve,nRingP,1);
-  addPylons(skyCurve,nSkyP,1.08);
-  addPylons(mrtCurve,nMrtP,1.0);
-  scene.add(pillars,pillarCaps);
+  // Piers: one tapered column every 24 units with a flared head, none inside a station.
+  var dLook=new T.Vector3(),pillarM=new T.MeshBasicMaterial({fog:true});
+  (function(){var L=[];[[skyCurve,skyLen],[ringCurve,ringLen],[mrtCurve,mrtLen]].forEach(function(l){var n=Math.round(l[1]/24);for(var i=0;i<n;i++){var u=(i+.5)/n;if(!nearStation(l[0],u))L.push([l[0].getPointAt(u),l[0].getTangentAt(u)])}});
+    var shaft=new T.CylinderGeometry(.95,1.3,1,8),head=new T.CylinderGeometry(2.7,1.25,2.2,4,1);head.rotateY(Math.PI/4);head.scale(.9,1,.62);
+    var a=new T.InstancedMesh(shaft,pierTM,L.length),b=new T.InstancedMesh(head,pierTM,L.length),o=new T.Object3D();a.frustumCulled=b.frustumCulled=false;
+    L.forEach(function(p,i){var h=p[0].y-4,y0=bukitH(p[0].x,p[0].z,0)-.4;o.scale.set(1,h-y0,1);o.position.set(p[0].x,(h+y0)/2,p[0].z);o.rotation.set(0,0,0);o.updateMatrix();a.setMatrixAt(i,o.matrix);
+      o.scale.set(1,1,1);o.position.y=p[0].y-3.95;o.lookAt(p[0].x+p[1].x,o.position.y,p[0].z+p[1].z);o.updateMatrix();b.setMatrixAt(i,o.matrix)});
+    scene.add(a,b)})();
 
   var stPlatM=new T.MeshBasicMaterial({fog:true}),stCanM=new T.MeshBasicMaterial({transparent:true,opacity:.55,depthWrite:false,fog:true}),stPostM=new T.MeshBasicMaterial({fog:true});
   var stLampM=new T.MeshBasicMaterial({fog:true}),stPlatG=new T.BoxGeometry(8.6,.7,28),stEdgeG=new T.BoxGeometry(.22,.16,27.6),stCanG=new T.BoxGeometry(7.6,.24,24),stRibG=new T.BoxGeometry(8.2,.32,.48),stPostG=new T.BoxGeometry(.36,4.8,.44),stLampG=new T.BoxGeometry(7.2,.18,24.4);
-  STAT.forEach(function(st){
-    var g2=new T.Group(),pp=st.c.getPointAt(st.s),tg=st.c.getTangentAt(st.s);g2.position.copy(pp);g2.lookAt(pp.clone().add(tg));
-    st.pos=pp.clone();
-    if(pp.y<4)return; // underground stations stay subterranean
-    var pl=new T.Mesh(stPlatG,stPlatM);pl.position.y=-1.65;g2.add(pl);
-    [-3.95,3.95].forEach(function(ex){var ed=new T.Mesh(stEdgeG,stLampM);ed.position.set(ex,-1.25,0);g2.add(ed)});
-    var cn=new T.Mesh(stCanG,stCanM);cn.position.y=3.25;g2.add(cn);
-    [-10,-5,0,5,10].forEach(function(rz){
-      var rb=new T.Mesh(stRibG,stPostM);rb.position.set(0,3.42,rz);g2.add(rb);
-      [-3.85,3.85].forEach(function(rx){var po=new T.Mesh(stPostG,stPostM);po.position.set(rx,1.0,rz);g2.add(po)});
-    });
-    var lp=new T.Mesh(stLampG,stLampM);lp.position.y=3.62;g2.add(lp);
-    scene.add(g2);
-  });
+  // A station: two side platforms, a barrel roof on ribs that is open at the sides, a strip of light under it, and two portal piers. All nine are baked into one mesh per material.
+  (function(){
+    var B=[[deckTM,[]],[pierTM,[]],[roofTM,[]],[stLampM,[]]],o=new T.Object3D(),v=new T.Vector3();
+    STAT.forEach(function(st){
+      var pp=st.c.getPointAt(st.s),tg=st.c.getTangentAt(st.s),LS=31;o.position.copy(pp);o.lookAt(pp.clone().add(tg));o.updateMatrix();st.pos=pp.clone();
+      function add(geo,k,x,y,z){var a=geo.index?geo.toNonIndexed():geo,q=a.attributes.position;for(var i=0;i<q.count;i++){v.set(q.getX(i)+x,q.getY(i)+y,q.getZ(i)+z).applyMatrix4(o.matrix);B[k][1].push(v.x,v.y,v.z)}}
+      var pf=new T.BoxGeometry(3.3,1.5,LS),lp=new T.BoxGeometry(.2,.16,LS-1),shell=new T.CylinderGeometry(6.6,6.6,LS-3,10,1,true,-1.02,2.04),rib=new T.BoxGeometry(.4,3.4,.55),leg=new T.BoxGeometry(1.5,pp.y-3,1.9),beam=new T.BoxGeometry(12,1.3,2.2);
+      shell.rotateX(-Math.PI/2);
+      [-1,1].forEach(function(s){add(pf,0,s*4,-1.55,0);add(lp,3,s*2.45,-.75,0);[-11.5,-4,4,11.5].forEach(function(z){add(rib,1,s*5.35,.8,z)});[-9,9].forEach(function(z){add(leg,1,s*4.4,-(pp.y+2.8)/2-.6,z)})});
+      [-9,9].forEach(function(z){add(beam,1,0,-2.9,z)});add(shell,2,0,-1.2,0);add(new T.BoxGeometry(.9,.16,LS-5),3,0,4.7,0)});
+    B.forEach(function(b){var q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(b[1],3));q.computeVertexNormals();scene.add(new T.Mesh(q,b[0]))})})();
 
   // TRAINS: Sky-Line Express, Underground MRT Express, and KLCC Ring
   var trains=[
     {c:skyCurve,len:skyLen,cars:5,sp:38,off:0,hero:false,name:'Sky-Line Express'},
-    {c:mrtCurve,len:mrtLen,cars:5,sp:44,off:.08,hero:false,pp:true,name:'MRT Underground'},
-    {c:ringCurve,len:ringLen,cars:4,sp:-16,off:0,hero:false,name:'KLCC Ring West'},
-    {c:skyCurve,len:skyLen,cars:5,sp:38,off:.5,hero:false,name:'Sky-Line 02'},
-    {c:mrtCurve,len:mrtLen,cars:5,sp:44,off:.58,hero:false,pp:true,name:'MRT Kajang Line'},
-    {c:ringCurve,len:ringLen,cars:4,sp:16,off:.5,hero:false,name:'KLCC Ring East'}
+    {c:mrtCurve,len:mrtLen,cars:5,sp:34,off:.08,hero:false,pp:true,name:'West Line'},
+    {c:ringCurve,len:ringLen,cars:5,sp:34,off:.3,hero:false,pp:true,name:'East Line'},
+    {c:skyCurve,len:skyLen,cars:5,sp:38,off:.5,hero:false,name:'Sky-Line 02'}
   ];
   if(PERF.tier==='low')trains=trains.slice(0,4);
   else if(PERF.tier==='mid')trains=trains.slice(0,6);
@@ -684,11 +598,11 @@
   // Sculpted stone reflecting basin + 180 real ballistic parabolic water-spray droplets reacting gently to audio
   var ftnX=72,ftnZ=62,ftnGrp=new T.Group();ftnGrp.position.set(ftnX,0,ftnZ);scene.add(ftnGrp);
   var ftnRimM=new T.MeshBasicMaterial({color:0x1b2d4a,fog:true});
-  var ftnRim=new T.Mesh(new T.RingGeometry(13.2,14.8,48),ftnRimM);ftnRim.rotation.x=-Math.PI/2;ftnRim.position.y=.26;ftnGrp.add(ftnRim);
+  var ftnRim=new T.Mesh(new T.RingGeometry(13.2,14.8,48),ftnRimM);ftnRim.rotation.x=-Math.PI/2;ftnRim.position.y=.26;ftnGrp.add(ftnRim);if(DIST)ftnRim.visible=false;
   var ftnPoolM=new T.MeshBasicMaterial({color:0x1a4475,transparent:true,opacity:.86,fog:true});
-  var ftnPool=new T.Mesh(new T.CircleGeometry(13.2,48),ftnPoolM);ftnPool.rotation.x=-Math.PI/2;ftnPool.position.y=.22;ftnGrp.add(ftnPool);
+  var ftnPool=new T.Mesh(new T.CircleGeometry(13.2,48),ftnPoolM);ftnPool.rotation.x=-Math.PI/2;ftnPool.position.y=.22;ftnGrp.add(ftnPool);if(DIST)ftnPool.visible=false; // the lake itself is in the ground shader now
   var ftnRingM=new T.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.55,depthWrite:false,fog:true});
-  [3.4,7.8].forEach(function(rr){var rg=new T.Mesh(new T.RingGeometry(rr-.22,rr+.22,40),ftnRingM);rg.rotation.x=-Math.PI/2;rg.position.y=.30;ftnGrp.add(rg)});
+  [3.4,7.8].forEach(function(rr){var rg=new T.Mesh(new T.RingGeometry(rr-.22,rr+.22,40),ftnRingM);rg.rotation.x=-Math.PI/2;rg.position.y=.30;rg.visible=!DIST;ftnGrp.add(rg)});
   var FTN_N=PERF.tier==='low'?100:180,ftnPos=new Float32Array(FTN_N*3),ftnCol=new Float32Array(FTN_N*3),ftnMeta=[];
   for(var fi=0;fi<FTN_N;fi++){
     var tier=fi<48?0:(fi<114?1:2),ang=(fi*2.39996)%6.2832;
@@ -751,10 +665,10 @@
     }
     fwGeo.attributes.position.needsUpdate=true;fwGeo.attributes.color.needsUpdate=true;
   }
-  var railTick=0;
+  var railTick=0,trafT=0;
   function railUpdate(time,still){
     if(!still&&PERF.simSkip>1&&!trainCamOn&&(++railTick%PERF.simSkip)!==0)return;
-    var t=still?0:time*.001;
+    var t=still?0:time*.001;if(traffic&&!still&&time-trafT>=30){trafT=time;traffic(t)}
     for(var k=0;k<trains.length;k++){var tr=trains[k];
       if(tr.pp){
         var tt=(((t+tr.off*tr.cyc)%tr.cyc)+tr.cyc)%tr.cyc,cc,dd=1,ez=function(f){return f*f*f*(f*(f*6-15)+10)},st2=(CARL+CARGAP)/tr.len,moving=false;
@@ -805,14 +719,15 @@
   // No magenta or pink anywhere in it (the owner's rule); the day column is the one blue family.
   var TB={
     far:['#b9d0ee','#c2b6d2','#1a1b3a'],mid:['#8ab2e6','#a597ca','#10183a'],near:['#5c92dc','#8a7cb8','#16224d'],ground:['#8ab2e6','#b3a4c4','#0d1230'],glass2:['#5c92dc','#968ac2','#0e1838'],
-    ring:['#a2c3f0','#ffc07a','#7fd3ff'],orb:['#2c63c9','#6a5cb4','#3d79e0'],glass:['#e8f1fd','#ffe6c0','#7fd3ff'],line:['#2aa6e8','#f0a444','#3aa0ee'],
+    ring:['#a2c3f0','#ffc07a','#7fd3ff'],orb:['#2c63c9','#6a5cb4','#3d79e0'],glass:['#e8f1fd','#ffe6c0','#7fd3ff'],line:['#3a84ea','#f0a444','#3aa0ee'],
     sky1:['#fcfeff','#3a60a2','#050a1a'],skyM:['#e4f0fa','#eea25f','#141f52'],sky3:['#e4f0fa','#ffd79a','#6a4030'],fog:['#e4f0fa','#f1b27c','#3f2f41'],
     sunC:['#ffffff','#ffd9a4','#b0b4ff'],litC:['#f8fcff','#fff1d2','#f8fcff'],sunGlow:['#ffe6b0','#ffae55','#ffae55'],sunDisc:['#fffdf2','#fffbe8','#fffbe8'],
     star:['#5c92dc','#ffffff','#ffffff'],moon:['#5c92dc','#eac9aa','#c4cfee'],moon2:['#8ab2e6','#e2c6ac','#cfd8f2'],halo:['#ffffff','#ffd6a0','#9dbbff'],moonRing:['#5c92dc','#e9c9a4','#bcd2ff'],
-    rail:['#2aa6e8','#ffcf8a','#7fd3ff'],deck:['#73a0df','#7d6fa6','#142147'],portal:['#4c82d1','#c29f90','#3d79e0'],trail:['#2aa6e8','#ffbe6b','#ffd480'],
-    pillar:['#5c92dc','#8f80b8','#10183a'],stPlat:['#5c92dc','#9a8cbd','#10183a'],stPost:['#5c92dc','#9a8cbd','#7fd3ff'],stCan:['#ffffff','#ffe9c8','#7fd3ff'],
+    tree:['#3f78c8','#51665f','#0b2136'],roof:['#a9c8f2','#b7a29a','#16305f'],carA:['#ffffff','#fff0c8','#ffeec2'],carB:['#1f56bd','#ff9a4a','#ff5a3c'],
+    rail:['#2f7fe0','#ffcf8a','#7fd3ff'],deck:['#86aee6','#8d84a6','#16264e'],portal:['#4c82d1','#c29f90','#3d79e0'],trail:['#3a84ea','#ffbe6b','#ffd480'],
+    pillar:['#7ba6e2','#857ea2','#121d42'],stPlat:['#5c92dc','#9a8cbd','#10183a'],stPost:['#5c92dc','#9a8cbd','#7fd3ff'],stCan:['#ffffff','#ffe9c8','#7fd3ff'],
     carBody:['#f6fbff','#fff0da','#1b3d73'],carWin:['#0b2a6b','#5a4a88','#fff1b8'],carStripe:['#1559c9','#e0842a','#7fd3ff'],headGlow:['#ffffff','#ffe2a8','#fff0c0'],
-    gyro:['#2aa6e8','#ffc27a','#7fd3ff'],pulse:['#2aa6e8','#ffcf8a','#7fd3ff'],
+    gyro:['#3a84ea','#ffc27a','#7fd3ff'],pulse:['#3a84ea','#ffcf8a','#7fd3ff'],
     stop:[1,.6,.58],fogN:[620,500,520],fogF:[1700,1650,1500],nightU:[0,.24,1],gold:[0,1,0],wrap:[0,.2,0],glint:[0,.5,0],
     light:[[-.42,.74,.52],[.95,.2,-.3],[-.42,.74,.52]],litMul:[[1,1,1],[1.08,1,.9],[3,3,1.9]],midMul:[[1,1,1],[1,.97,1.04],[.95,.95,.95]],litMix:[.42,.5,0],shadeMul:[[.46,.62,.95],[.62,.55,.78],[.45,.5,.7]],hazeK:[.5,.92,.55],sunAmt:[.5,1,1],
     towEm:[.28,.5,1],glassEm:[.15,.45,.9],gmEm:[.04,.2,0],amb:[.5,.5,.45],
@@ -826,7 +741,7 @@
   function cmix(k,o){mixc(o||cc(k),TA[k],TBb[k],TF);return o||CC[k]}
   function nn(k){return TA[k]+(TBb[k]-TA[k])*TF}
   function vmix(k,o){var a=TA[k],b=TBb[k];o.set(a[0]+(b[0]-a[0])*TF,a[1]+(b[1]-a[1])*TF,a[2]+(b[2]-a[2])*TF);return o}
-  var ROLES=['far','mid','near','ground','glass2','ring','orb'],addNow=null,starSwap=null,beaconK=.45,beaconAdd=false,cssOn=false,cssAt=0,cssTimer=0,cssLast='',tDirty=true,tLast=-1;
+  var ROLES=['far','mid','near','ground','glass2','ring','orb','tree','deck','pillar','roof'],addNow=null,starSwap=null,beaconK=.45,beaconAdd=false,cssOn=false,cssAt=0,cssTimer=0,cssLast='',tDirty=true,tLast=-1;
   scene.fog=new T.Fog(0xe4f0fa,620,1700);
   var fogN0=620,fogF0=1700; // base fog (applyTime sets them); the finale pushes it back
   function setAdd(add){ // the additive glow materials: normal blending by day and golden hour, additive from t 1.5
@@ -849,7 +764,7 @@
     TU.uLitMix.value=nn('litMix');TU.uHazeK.value=nn('hazeK');TU.uSunAmt.value=nn('sunAmt');TU.uGold.value=nn('gold');TU.uWrap.value=nn('wrap');TU.uGlint.value=nn('glint');
     cmix('litC',TU.uLitC.value);cmix('sunC',sun.color);cityU.uNight.value=nn('nightU');cityU.uGoldF.value=nn('gold');
     ftnM.blending=add?T.AdditiveBlending:T.NormalBlending;ftnPoolM.color.setHex(night?0x081a38:(t>.5?0x5c4844:0x2d7ab8));ftnRimM.color.setHex(night?0x111e38:(t>.5?0x5c4c58:0x6a84a4));
-    treeM.color.setHex(night?0x0b1f24:(t>.5?0x3a4d3c:0x2d6e5c));
+    carAM.color.copy(cmix('carA'));carBM.color.copy(cmix('carB'));
     tower.emissive.copy(cmix('glass'));tower.emissiveIntensity=nn('towEm');glassM.emissive.copy(CC.ring);glassM.emissiveIntensity=nn('glassEm');
     glassModelM.emissive.copy(CC.ring);glassModelM.emissiveIntensity=nn('gmEm');ringM.color.copy(CC.ring);specks.material.color.copy(CC.ring);baseAmb=amb.intensity=nn('amb');
     // sci-fi layer: stars (white and additive from golden hour on; faint blue dots by day), moon, sun, night creases, beacons
@@ -861,11 +776,11 @@
     beaconK=nn('beacon');
     // rail, stations, trains, the light layer
     setAdd(add);
-    railM.color.copy(cmix('rail'));railM2.color.copy(CC.rail);baseRailO2=railM2.opacity=nn('railO2');deckM.color.copy(cmix('deck'));portalM.color.copy(cmix('portal'));trailM.color.copy(cmix('trail'));trailM.opacity=nn('trailO');pillarM.color.copy(cmix('pillar'));stLampM.color.copy(CC.rail);stPlatM.color.copy(cmix('stPlat'));stPostM.color.copy(cmix('stPost'));
+    railM.color.copy(cmix('rail'));railM2.color.copy(CC.rail);baseRailO2=railM2.opacity=nn('railO2');trailM.color.copy(cmix('trail'));trailM.opacity=nn('trailO');pillarM.color.copy(cmix('pillar'));stLampM.color.copy(CC.rail);stPlatM.color.copy(cmix('stPlat'));stPostM.color.copy(cmix('stPost'));
     stCanM.color.copy(cmix('stCan'));stCanM.opacity=nn('stCanO');carBodyM.color.copy(cmix('carBody'));carWinM.color.copy(cmix('carWin'));carStripeM.color.copy(cmix('carStripe'));
     headGlowM.color.copy(cmix('headGlow'));headGlowM.opacity=nn('headO');tailGlowM.opacity=nn('tailO');
     gyroM.color.copy(cmix('gyro'));baseGyroO=gyroM.opacity=nn('gyroO');
-    cmix('line');beamM.color.copy(CC.line);beamM.opacity=nn('beamO');haloM.color.copy(CC.line);haloM.opacity=nn('haloO');radarM.color.copy(CC.line);polyM.color.copy(CC.line);polyM.opacity=nn('polyO');linkM.color.copy(CC.line);linkM.opacity=nn('linkO');pulseM.color.copy(cmix('pulse'));
+    cmix('line');beamM.color.copy(CC.line);beamM.opacity=nn('beamO');haloM.color.copy(CC.line);baseHaloO=haloM.opacity=nn('haloO');radarM.color.copy(CC.line);polyM.color.copy(CC.line);polyM.opacity=nn('polyO');linkM.color.copy(CC.line);linkM.opacity=nn('linkO');pulseM.color.copy(cmix('pulse'));
     if(cssOn)queueCss()}
   // SceneTime listener: remember that t changed, draw on the next frame; and (pages that do not run <html data-daycycle>) keep data-theme in step so the page's own dark rules follow: dark from t 1.5.
   ST._on(function(t){tDirty=true;need=true;if(root.hasAttribute('data-daycycle'))return;cssOn=true;var want=t>=1.5?'dark':'light';if(root.getAttribute('data-theme')!==want)root.setAttribute('data-theme',want)});
@@ -907,11 +822,12 @@
     'Bukit Nanas':'Bukit Nanas · KL Forest Eco Park ridge & Menara KL',
     'Merdeka':'Merdeka · Warisan Merdeka 118 (678.9 m, tallest in SEA)',
     'TRX':'TRX · Tun Razak Exchange financial core & Exchange 106',
-    'Suria KLCC':'Suria KLCC · Concourse loop beneath the Twin Towers',
-    'Ampang Park':'Ampang Park · Eastbound Jalan Ampang corridor',
+    'Sentul':'Sentul · Northern end of the East Line',
+    'KLCC Park':'KLCC Park · Lake Symphony, with the towers behind',
+    'Ampang':'Ampang · Eastern end of the East Line',
     'KL Sentral':'KL Sentral · Malaysia national rail interchange',
-    'TRX Underground':'TRX Underground · Deep MRT Kajang & Putrajaya interchange',
-    'Ampang Portal':'Ampang Portal · Subterranean MRT emergence point'
+    'Chinatown':'Chinatown · Petaling Street, in the shadow of Merdeka 118',
+    'Cheras':'Cheras · Southern end of the West Line'
   };
   function showTourNote(name){
     if(!tourCap)return;
@@ -987,7 +903,7 @@
     }
     g.save();g.setLineDash([4,3]);trace(mrtCurve,'rgba(255,210,122,.72)',1.8,false);g.restore();
     trace(skyCurve,'rgba(127,211,255,.82)',2,true);
-    trace(ringCurve,'rgba(127,211,255,.45)',1.4,true);
+    trace(ringCurve,'rgba(127,211,255,.6)',1.6,false);
     g.font='600 8.5px "JetBrains Mono",monospace';g.textAlign='center';
     for(var s=0;s<STAT.length;s++){
       var st=STAT[s],sx2=mx(st.pos.x),sy2=my(st.pos.z);
@@ -1339,7 +1255,7 @@
       if(sB===sA)sB=sA+.22;
       chA=sA%1;chB=sB%1;var nS=12;
       for(i=0;i<=nS;i++){var s0=(sA+(sB-sA)*i/nS)%1,s1=(s0+85/skyLen)%1;skyCurve.getPointAt(s0,qv);skyCurve.getTangentAt(s0,tg);
-        var cp=new T.Vector3(qv.x-tg.z*9,Math.max(26,qv.y+7),qv.z+tg.x*9);skyCurve.getPointAt(s1,qv);
+        var cp=new T.Vector3(qv.x+tg.z*10,qv.y+15,qv.z-tg.x*10);skyCurve.getPointAt(s1,qv);
         SK.push([cp,new T.Vector3(qv.x,qv.y+3,qv.z)])}
       // Act 6: High-speed ridge swoop -> Exchange 106 (TRX) crown orbit & glass waterfall dive
       var s0u=UW(SK[0][0].x,SK[0][0].z),fr=(mobile?1.24:1),fTh0=dg(E,C),fTh1=dg(E,s0u),fSw=wrap(fTh0-fTh1);
@@ -1529,7 +1445,7 @@
   // This follower is the only thing that actually moves it: position, rotation, lens and the sideways push all chase their target
   // with the same short lag and a top speed, so a change between the two systems (or anything else) can never show as a snap.
   var fInit=true,fP=new T.Vector3(),fQ=new T.Quaternion(),fF=42,fX=0,fY=0,fD=new T.Vector3();
-  var baseRailO2=.32,baseGyroO=.45,baseAmb=.5,audBuf=null;
+  var baseHaloO=.8,baseRailO2=.32,baseGyroO=.45,baseAmb=.5,audBuf=null;
   function audioReact(){
     if(reduce||!window.SFX||!SFX.on||!SFX.analyser)return;
     var an=SFX.analyser();if(!an)return;
@@ -1570,7 +1486,6 @@
       }
       if(trainCamOn&&trains[trainCamIdx]){
         // Train-Cam ("Ride the Sky-Rail"): perch just above the lead cab looking forward along the viaduct through the glowing portal arches.
-        // When riding the Underground MRT below street level, skim just above the glowing X-ray conduit so the camera never clips beneath the ground plane.
         var trR=trains[trainCamIdx];
         if(fKeys.w||fKeys.a||fKeys.s||fKeys.d||fKeys.Space||fKeys.Shift){setTrainCam(false)}
         else{
@@ -1634,7 +1549,7 @@
     if(spin&&sH){var sy=scrollY-(sTop-innerHeight),sf=sy/Math.max(1,sH),sOn=sf>.18&&sf<.95;if(sOn!==spin.classList.contains('on'))spin.classList.toggle('on',sOn)} // the coordinates tag
     cityU.uTime.value=time*.001;
     orb.rotation.y=time*.0004;ring.rotation.z=time*.0006;orb.position.y=230+Math.sin(time*.0009)*3;
-    specks.rotation.y=time*.00003;fxUpdate(time,reduce);sciUpdate(time,reduce,inRide);rainUpdate(dtF);fountainUpdate(time,reduce);fireworksUpdate(dtF);audioReact();drawTransitMap(time);
+    specks.rotation.y=time*.00003;fxUpdate(time,reduce);sciUpdate(time,reduce,inRide);rainUpdate(dtF);fountainUpdate(time,reduce);fireworksUpdate(dtF);audioReact();var hi=1-.82*clamp((cam.position.y-170)/70,0,1);gyroM.opacity=clamp(gyroM.opacity,0,baseGyroO+.35)*hi;haloM.opacity=baseHaloO*hi; /* seen from above, the light rings step back so the city plan reads */drawTransitMap(time);
     amb.intensity=baseAmb+boltFlash}
   var raf=0,run=true,last=0,lastR=0;
   function snap(){fInit=true;rideQ=null;curPose=tgtPose.slice();cr=tr;px=tx;vr.v=vx.v=0;vPose.forEach(function(v){v.v=0})}

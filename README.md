@@ -39,7 +39,7 @@ The REQ-001 card and the teal-and-gold palette survived. (The "I write the spec.
 
 ## Version history
 
-**Current version: 3.2.** Numbering: the first number changes when the site changes character (1.0 was a static page, 2.0 became the 3D city). The second number goes up for a major overhaul or a notable new feature. Small fixes and tweaks do not get a number; they live in [`docs/claude-log.md`](docs/claude-log.md). Dates come from the work log. Commit ids are on `main`: `git show <id>`.
+**Current version: 3.3.** Numbering: the first number changes when the site changes character (1.0 was a static page, 2.0 became the 3D city). The second number goes up for a major overhaul or a notable new feature. Small fixes and tweaks do not get a number; they live in [`docs/claude-log.md`](docs/claude-log.md). Dates come from the work log. Commit ids are on `main`: `git show <id>`.
 
 ### Early versions (1.x): one flat page, October to early November 2026
 
@@ -102,6 +102,7 @@ The site splits into a front page, a recruiter portfolio and a play page. The ci
 | **3.0** | 21 Nov | The site splits in three. `/` is a cinematic front page (liquid-glass `\7` reveal ported from 21st.dev, orbit-to-KL descent, the drone flight with a Plain / Golden hour / Night picker, a scroll-stacked project deck, two doors). `/portfolio/` is the recruiter page; scrolling it turns day into golden hour into night. `/play/` is the arcade hall with the new Skyline Stack. A composed score (`sfx.js`) and a HUD cursor (`cursor.js`) on every page. | `4fb9124` |
 | **3.1** | 22 Nov | **Solstice.** Living Optical Airlock on `/` (pointer-tracked rim light + scroll-driven circular aperture morph into orbit), Halcyon city hover probe & beacon arcs on Descent, Live KL (MYT) atmosphere mode + *Take control · Free fly* unlock at the flight finale, chromatic accent-synced Project Deck with counter, contrast-locked `/portfolio/` circadian flip with *Pin daylight* & MYT solar clock, scroll-velocity wind in `sfx.js`, and two new `/play/` cabinets (*Skyline Anatomy* exploded KL meshes + *Liquid Glass Lab*). | `fe27877`, `444d4da` |
 | **3.2** | 23 Dec | **The `\7` is the gate, and KL is behind the clouds.** New opening (the mark lit from behind, a glass ENTER, click the glass logo to go back), one score for the whole front page with a station-chime signature, and a WebGL cloud deck that tears open on the city (`assets/home/clouds.js`). |
+| **3.3** | 23 Dec | **Kuala Lumpur gets a master plan.** Streets, boulevards with traffic, parks, a shaped Lake Symphony, a drawn river, 442 infill blocks, 1774 trees and three elevated lines, all planned round the real buildings (`tools/plan-city.py`) and coloured per theme. |
 | **3.2** | 22 Nov | **Immersion.** The glass reveal rests glossy, sound on by default on `/` with glass / cosmos / city zones, a NASA satellite inspector in the orbit chapter (x-ray, explode), every Malaysian rail line on the descent map (ECRL included), and one continuous drone sequence from the top view. | `995bbfe` |
 | **3.3** | 22 Nov | **Orbit hero.** The orbit chapter opens on a big, richly lit NASA satellite with a cursor-targeted x-ray (re-made from the mirage study), plexus and lens flare, then it flies past into the KL zoom. Sound on by default everywhere with no hint pill; the rail map is just coloured lines. | `0b8df91`, `74d2942` |
 | **3.4** | 22 Nov | **Gate and lab.** A cinematic **Get started** gate on `/` over a realistic NASA Earth (it unlocks the sound with a power-up cue). The satellite inspector moved to a new **`/lab/`** page that opens on it; `/play/` is games only. Performance pass: one scroll dispatcher, deferred city models, sky on a fixed layer, DPR 1.5, no animated blur; sound keeps one AudioContext, shorter reverbs, gated noise loops. | this commit |
@@ -428,6 +429,13 @@ A `.skp` file cannot be read here: export it from SketchUp as OBJ, DAE or glTF f
 - **Different route:** edit `KF`. Camera and look-at share the same knots (uniform Catmull-Rom), so they stay in step. Open the page with `?dbg` to get `window.__scene` (camera, scene, `rideP`, `rideU`, `draw(c)`) for checking: sample `rideP` and raycast from each point to measure clearance (the current route stays at least 7 units from every wall; that is the width of the gap).
 - **Where the flight sits:** the `<section class="enter" id="enter">` block in `index.html`, just before `<section class="contact">`. Move the block to move the flight.
 - **Captions and HUD:** the `.ride-cap` paragraphs in `index.html` are matched to the `CAPS` pairs in `scene.js` by order; their `data-from`/`data-to` are filled in by the script. The right-hand rail, the altitude read-out and the landmark tags (`LM`) are built from them.
+
+### The master plan: streets, parks, water, rail
+
+- **One planner, run by hand:** `tools/plan-city.py` reads the footprints of what really stands in the scene and writes `assets/city/plan-1.png` (three distance fields: street, water, green) and `plan-1.json` (infill blocks, trees, boulevards). It also prints `RAILS`, which is pasted into `scene.js`. Its header says how to make the export it needs. Streets run half way between buildings, so none crosses one; blocks and trees keep clear of the camera path and the rail. Run it again if `LAY`, the flight or the city mesh changes, and give the files a new number.
+- **The ground** is drawn from the plan in the shader (`scene-glsl.js`, search `uPlan`). Every colour is a finished colour in threes, `TRI(day, golden hour, night)`: change those to restyle it. `gFlat` keeps the building light off it.
+- **Rail:** `loop` (Sky-Line, height 22), `east` and `west` (height 15). One girder profile (`GIRDER`) is swept along each line; piers every 24 units; stations are baked into one mesh per material. The flight's chase follows the loop.
+- **Colours** of trees, deck, piers, roofs and cars are rows in `TB` (`tree`, `deck`, `pillar`, `roof`, `carA`, `carB`).
 
 ### The look: three tones, haze, grain
 

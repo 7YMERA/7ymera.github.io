@@ -13,7 +13,9 @@ toonShade:`#include <aomap_fragment>
         /* golden hour (uGold 0 by day and at night): the low sun only reaches the upper floors, so the street canyons sink into dusk while the crowns catch amber light */
         float cgh=smoothstep(25.0,210.0,vWP.y);
         reflectedLight.indirectDiffuse*=mix(1.0,mix(0.74,1.0,smoothstep(0.0,130.0,vWP.y)),uGold);
-        reflectedLight.indirectDiffuse+=uSunC*uGlint*cgh*(0.3+0.7*tlit);`,
+        reflectedLight.indirectDiffuse+=uSunC*uGlint*cgh*(0.3+0.7*tlit);
+        /* the ground (gFlat 1) brings its own finished colours: only a light touch of relief on the slopes */
+        reflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,bc*mix(mix(0.93,1.03,tlit),0.80,tsh),gFlat);`,
 
 /* Height and distance haze toward the page sky gradient. Replaces <fog_fragment> in every scene material. */
 toonHaze:`#ifdef USE_FOG
@@ -28,7 +30,7 @@ toonHaze:`#ifdef USE_FOG
       #endif`,
 
 /* Uniforms and the hash and noise helpers of the facade shader. Goes before main() (facade() in scene.js). */
-facadeHead:`uniform sampler2D uDay;uniform sampler2D uNightTex;uniform sampler2D uTerrCol;uniform sampler2D uTerrAO;uniform float uNight,uGlass,uTime,uRain,uGoldF;uniform vec4 uCut[4];uniform float uLo[4];
+facadeHead:`uniform sampler2D uDay;uniform sampler2D uNightTex;uniform sampler2D uPlan;uniform float uNight,uGlass,uTime,uRain,uGoldF;uniform vec4 uCut[4];uniform float uLo[4];
         float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
         float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x),f.y);}
         void main() {`,
@@ -37,7 +39,7 @@ facadeHead:`uniform sampler2D uDay;uniform sampler2D uNightTex;uniform sampler2D
 facadeBody:`#include <emissivemap_fragment>
         vec3 fn=normalize(cross(dFdx(vWP),dFdy(vWP)));
         float wall=1.0-smoothstep(0.45,0.75,abs(fn.y));
-        bool onX=abs(fn.z)>abs(fn.x);
+        bool onX=abs(fn.z)*1.03>abs(fn.x); /* the factor keeps walls at exactly 45 degrees from flickering between the two */
         vec2 fuv=(onX?vWP.xy:vWP.zy)/6.0;
         float hq=onX?vWP.x:vWP.z;
         float dl=dot(texture2D(uDay,fuv).rgb,vec3(0.333));
@@ -48,58 +50,64 @@ facadeBody:`#include <emissivemap_fragment>
         float hillG=smoothstep(385.0,460.0,length(vWP.xz))*smoothstep(0.18,0.45,abs(fn.y));
         float terrMask=clamp(max(max((1.0-wall)*(1.0-step(2.5,vWP.y)),hillG),max(bktHill,bktTop)),0.0,1.0);
         wall*=(1.0-clamp(bktHill+hillG,0.0,1.0));
-        diffuseColor.rgb*=mix(1.0,clamp(dl*1.9,0.0,1.3),wall*gk);
+        float fg=clamp(dl*1.9,0.0,1.3);diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(fg,mix(fg,1.0,0.35),mix(fg,1.0,0.75)),vec3(fg),max(uNight,uGoldF)),wall*gk); /* by day the grid is drawn in blue, not grey */
         float low=1.0-smoothstep(0.5,11.0,max(vWP.y,0.0));
         float gnd=(1.0-wall)*(1.0-step(2.5,vWP.y));
         float rad=1.0-smoothstep(120.0,820.0,length(vWP.xz+vec2(60.0,60.0)));
         float pool=smoothstep(0.3,0.9,vn(vWP.xz/16.0))*0.7+0.3*vn(vWP.xz/5.0);
         float pg=mix(pool,0.45,smoothstep(120.0,500.0,gd));
-        /* ---- natural KL terrain flooring using baked 20-tile PBR Sahne atlas (uTerrCol + uTerrAO) ---- */
+        /* ---- the ground: the master plan (uPlan, made by tools/plan-city.py). r street, g water, b green: each the distance to its edge in world units, negative inside.
+           Every colour below is a finished colour, in threes: day (one blue family), golden hour, night. No photo textures, so it stays clean from any height. ---- */
+        float rdGlow=0.0;
         if(terrMask>0.01){
-          float macroN=vn(vWP.xz/110.0)*0.6+vn(vWP.xz/36.0)*0.4;
-          vec2 tuvMacro=clamp((vWP.xz+vec2(1350.0))/2700.0,0.002,0.998);
-          vec2 tuvHi=fract(vWP.xz/260.0+vec2(0.37,0.19));
-          vec3 tcMacro=texture2D(uTerrCol,tuvMacro).rgb;
-          vec3 tcHi=texture2D(uTerrCol,tuvHi).rgb;
-          float tao=mix(texture2D(uTerrAO,tuvMacro).r,texture2D(uTerrAO,tuvHi).r,0.45);
-          vec3 rawTerr=mix(tcMacro,tcHi,0.42*(1.0-smoothstep(140.0,520.0,gd)))*(0.68+0.48*tao);
-          /* harmonize real forest/rock PBR texture with Day, Golden Hour & Night palettes (zero pink) */
-          vec3 terrDay=mix(rawTerr*1.55+vec3(0.08,0.14,0.14),vec3(0.36,0.56,0.50),0.22);
-          vec3 terrGold=rawTerr*vec3(1.55,1.25,0.95)+vec3(0.10,0.07,0.04);
-          vec3 terrNight=rawTerr*vec3(0.24,0.34,0.48)+vec3(0.02,0.04,0.09);
-          vec3 terrCol=mix(mix(terrDay,terrGold,uGoldF),terrNight,uNight);
-          /* KLCC Park (open plaza around (72,62)) + 3D Bukit Nanas hill + Titiwangsa mountain rim get full rich PBR forest/rock */
-          float dKlccP=length((vWP.xz-vec2(68.0,60.0))/vec2(48.0,38.0))+macroN*0.24-0.12;
-          float parkK=clamp(max(1.0-smoothstep(0.62,1.18,dKlccP),max(bktHill+bktTop,hillG)),0.0,1.0);
-          /* subtle urban valley ground grain blended softly with macro terrain texture */
-          vec3 urbBase=mix(diffuseColor.rgb*(0.90+0.16*tao),terrCol,0.34);
-          vec3 floorTint=mix(urbBase,terrCol,parkK*0.92);
-          /* subtle stone plaza aprons around Petronas, Merdeka & Exchange 106 (leaving Bukit Nanas forested) */
-          float plz=0.0;
-          for(int pi=0;pi<3;pi++){float dp=distance(vWP.xz,uCut[pi].xy);plz=max(plz,1.0-smoothstep(uCut[pi].z*0.78,uCut[pi].z*1.32,dp));}
-          vec3 plazaCol=mix(mix(vec3(0.76,0.85,0.95),vec3(0.76,0.69,0.78),uGoldF),vec3(0.09,0.14,0.28),uNight);
-          floorTint=mix(floorTint,plazaCol,plz*0.45*(1.0-hillG));
-          /* Klang River meandering naturally across the west side of the city */
-          float rCenter=-78.0+26.0*sin(vWP.z*0.0085)+11.0*cos(vWP.z*0.021);
-          float rDist=abs(vWP.x-rCenter);
-          float rBank=1.0-smoothstep(12.0,20.0,rDist);
-          float rWater=(1.0-smoothstep(7.5,12.5,rDist))*(1.0-hillG)*(1.0-bktHill);
-          float rip=vn(vec2(vWP.x*0.35,vWP.z*0.18-uTime*0.65))*0.5+vn(vec2(vWP.x*0.7+uTime*0.3,vWP.z*0.4))*0.5;
-          vec3 watDay=vec3(0.32,0.60,0.86),watGold=vec3(0.82,0.58,0.42),watNight=vec3(0.04,0.11,0.24);
-          vec3 watCol=mix(mix(watDay,watGold,uGoldF),watNight,uNight)+(0.08+0.12*uGoldF)*smoothstep(0.55,0.92,rip)*(1.0-uNight*0.5);
-          floorTint=mix(floorTint,terrCol*0.86,rBank*0.55*(1.0-rWater)*(1.0-bktHill));
-          floorTint=mix(floorTint,watCol,rWater);
-          /* KLCC Symphony Lake basin in the open park plaza at (72, 62) */
-          float lakeD=length((vWP.xz-vec2(72.0,62.0))/vec2(15.5,13.5));
-          float lakeK=(1.0-smoothstep(0.86,1.06,lakeD))*(1.0-hillG);
-          floorTint=mix(floorTint,watCol*1.08,lakeK);
-          /* wet monsoon rain darkening & shimmer on the ground */
+          #define TRI(a,b,c) mix(mix(a,b,uGoldF),c,uNight)
+          vec3 pd=(texture2D(uPlan,(vWP.xz+430.0)/860.0).rgb*255.0-128.0)/12.0;
+          float rr0=length(vWP.xz),inP=1.0-smoothstep(396.0,408.0,rr0),aa=clamp(gd*0.0011,0.10,1.6);
+          float hill=clamp(max(bktHill+bktTop,0.0),0.0,1.0);
+          float street=(1.0-smoothstep(-aa,aa,pd.r))*inP*(1.0-hill),lawn=(1.0-smoothstep(-aa,aa,pd.b))*inP,wat=(1.0-smoothstep(-aa,aa,pd.g))*(1.0-smoothstep(385.0,425.0,rr0));
+          float n1=vn(vWP.xz/34.0),n2=vn(vWP.xz/7.0);
+          vec3 land=TRI(vec3(0.775,0.850,0.950),vec3(0.450,0.440,0.590),vec3(0.046,0.070,0.165));
+          vec3 kerb=TRI(vec3(0.860,0.915,0.980),vec3(0.560,0.520,0.610),vec3(0.068,0.100,0.220));
+          vec3 rd0=TRI(vec3(0.945,0.970,1.000),vec3(0.800,0.640,0.480),vec3(0.105,0.130,0.250));
+          vec3 g1=TRI(vec3(0.560,0.715,0.910),vec3(0.350,0.430,0.450),vec3(0.028,0.100,0.180)),g2=TRI(vec3(0.505,0.670,0.890),vec3(0.410,0.460,0.420),vec3(0.022,0.082,0.155));
+          vec3 pth=TRI(vec3(0.900,0.945,0.995),vec3(0.800,0.650,0.490),vec3(0.170,0.215,0.350));
+          vec3 col=mix(land,kerb,(1.0-smoothstep(1.2,1.2+aa,pd.r))*inP)*(0.975+0.05*n1);
+          /* parks: broad mown bands, a loop path that follows the edge, a promenade round the lakes */
+          float mow=smoothstep(-0.15,0.15,sin((vWP.x*0.66+vWP.z*0.75)*0.55+n1*2.5));
+          vec3 grs=mix(g1,g2,mow*0.55+0.35*n2);
+          float loopP=1.0-smoothstep(0.55,0.55+aa,abs(pd.b+3.6)),prom=(1.0-smoothstep(0.6,0.6+aa,abs(pd.g-2.0)))*lawn;
+          grs=mix(grs,pth,max(loopP,prom)*0.9);
+          col=mix(col,grs,lawn);
+          vec3 wood=TRI(vec3(0.400,0.590,0.850),vec3(0.290,0.350,0.370),vec3(0.018,0.066,0.120));
+          col=mix(col,mix(wood,g2,0.4*n2),hill);
+          /* streets, with a line of light down the middle of the boulevards */
+          col=mix(col,rd0,street);
+          float mid=(1.0-smoothstep(0.16,0.16+aa,abs(pd.r+4.25)))*street*(1.0-smoothstep(260.0,620.0,gd));
+          col=mix(col,TRI(vec3(0.45,0.65,0.93),vec3(1.0,0.86,0.60),vec3(0.30,0.40,0.62)),mid*0.8);
+          /* plazas round the three towers */
+          float plz=0.0;for(int pi=0;pi<3;pi++){float dp=distance(vWP.xz,uCut[pi].xy);plz=max(plz,(1.0-smoothstep(uCut[pi].z*1.18,uCut[pi].z*1.22,dp))*(0.45+0.55*step(0.5,fract(dp/5.0))));}
+          col=mix(col,kerb*1.02,plz*0.6*(1.0-street)*(1.0-wat)*(1.0-lawn)*(1.0-hill));
+          /* water: deep in the middle, pale at the edge, a drawn shoreline and slow ripples; golden hour lies on it, the moon breaks up on it */
+          float dep=smoothstep(0.0,7.5,-pd.g),rp=vn(vec2(vWP.x*0.16+uTime*0.12,vWP.z*0.42-uTime*0.35)),rp2=vn(vec2(vWP.x*0.5-uTime*0.2,vWP.z*1.1+uTime*0.25));
+          float rip=smoothstep(0.60,0.66,rp*0.65+rp2*0.35)*(1.0-smoothstep(220.0,700.0,gd));
+          vec3 wc0=mix(TRI(vec3(0.420,0.660,0.960),vec3(0.960,0.700,0.440),vec3(0.085,0.235,0.520)),TRI(vec3(0.130,0.380,0.840),vec3(0.270,0.340,0.590),vec3(0.018,0.075,0.235)),dep);
+          wc0+=TRI(vec3(0.20,0.18,0.12),vec3(0.42,0.27,0.10),vec3(0.10,0.18,0.30))*rip*(0.35+0.65*dep);
+          float shore=(1.0-smoothstep(0.22,0.22+aa,abs(pd.g+0.55+0.25*sin(uTime*0.9+rp*9.0))));
+          wc0=mix(wc0,TRI(vec3(0.93,0.97,1.0),vec3(1.0,0.90,0.70),vec3(0.38,0.56,0.86)),shore*0.8);
+          col=mix(col,wc0,wat);
+          /* the Titiwangsa range: two blues by height, woods in patches, thin contour lines like a paper model */
+          float hk=smoothstep(392.0,440.0,rr0),hy0=clamp(vWP.y/80.0,0.0,1.0);
+          vec3 rng=mix(TRI(vec3(0.700,0.800,0.935),vec3(0.420,0.430,0.560),vec3(0.036,0.060,0.145)),TRI(vec3(0.480,0.645,0.890),vec3(0.620,0.520,0.470),vec3(0.055,0.095,0.215)),hy0);
+          rng=mix(rng,wood,0.55*smoothstep(0.48,0.56,vn(vWP.xz/46.0)*0.7+vn(vWP.xz/13.0)*0.3));
+          float cl=fract(vWP.y/11.0),cw=0.035;rng=mix(rng,TRI(vec3(0.90,0.95,1.0),vec3(0.95,0.76,0.54),vec3(0.13,0.21,0.40)),(1.0-smoothstep(cw,cw*2.0,min(cl,1.0-cl)))*0.30*(1.0-smoothstep(260.0,620.0,gd)));
+          col=mix(col,rng,hk);
           float wetRip=uRain*(0.06+0.12*smoothstep(0.52,0.88,vn(vWP.xz*0.28+vec2(uTime*0.4,-uTime*0.25))));
-          floorTint*=mix(1.0,0.82,uRain*terrMask);
-          diffuseColor.rgb=mix(diffuseColor.rgb,floorTint,terrMask);
-          totalEmissiveRadiance+=(rWater+lakeK)*uNight*vec3(0.18,0.34,0.58)*(0.22+0.35*rip)+wetRip*terrMask*mix(vec3(0.35,0.55,0.85),vec3(0.95,0.68,0.36),uNight*0.65)*rad;
+          col*=mix(1.0,0.82,uRain);
+          diffuseColor.rgb=mix(diffuseColor.rgb,col,terrMask);gFlat=terrMask;
+          rdGlow=inP*(1.0-hill)*(1.0-wat)*(0.62*exp(-abs(pd.r+0.25)*1.9)+0.10*exp(-max(pd.r,0.0)*0.45)+0.07*street)*terrMask;
+          totalEmissiveRadiance+=wetRip*terrMask*mix(vec3(0.35,0.55,0.85),vec3(0.95,0.68,0.36),uNight*0.65)*rad+max(loopP*lawn,prom)*terrMask*uNight*vec3(0.24,0.20,0.12);
         }
-        diffuseColor.rgb*=1.0-(1.0-uNight)*(wall*low*0.2+gnd*rad*0.13*pg); /* by day the same shapes are shade, not light: darker feet on every building and soft cloud shadows drifting over the ground */
+        diffuseColor.rgb*=mix(vec3(1.0),vec3(0.60,0.77,1.0),(1.0-uNight)*wall*low*0.6); /* by day the same shapes are shade, not light: darker feet on every building and soft cloud shadows drifting over the ground */
         /* ---- night: lit windows, per window cell, per building, stable in world space (skipped entirely in full daylight) ---- */
         if(uNight>0.001){
         float al=1.0;int li=-1;
@@ -160,7 +168,7 @@ facadeBody:`#include <emissivemap_fragment>
         wem=mix(wem,(vec3(0.16,0.2,0.62)*0.55+vec3(0.95,0.97,1.0)*(klamp*1.9+ktop*0.9))*uNight,kp);
         wem+=vec3(0.92,0.96,1.0)*(li==3?step(uCut[3].w,vWP.y)*(1.0-smoothstep(uCut[3].w,uCut[3].w+22.0,vWP.y)):0.0)*0.8*uNight;
         /* sodium street light: amber at the feet of buildings and on the ground near them */
-        vec3 sod=vec3(1.0,0.5,0.15)*uNight*(wall*low*(0.3+0.45*h21(vec2(floor(hq/4.0),bk.x*3.0+bk.y)))*0.8+gnd*rad*(0.04+0.2*pg));
+        vec3 sod=vec3(1.0,0.5,0.15)*uNight*(wall*low*(0.3+0.45*h21(vec2(floor(hq/4.0),bk.x*3.0+bk.y)))*0.8+0.0)+vec3(1.0,0.74,0.42)*rdGlow*uNight; /* on the ground the light follows the streets */
         /* red aviation lights on a few of the tall flat roofs */
         vec2 rc2=floor(vWP.xz/18.0);
         float rl=step(0.9,fn.y)*step(36.0,vWP.y)*(1.0-lmF)*step(0.8,h21(rc2+vec2(11.3,5.9)))*(1.0-smoothstep(0.7,2.2,length(vWP.xz-(rc2+0.5)*18.0)))*uNight;

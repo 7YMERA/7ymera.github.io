@@ -7,13 +7,22 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 23 Dec 2026 (late night) · The city gets a master plan
+
+- **Why:** the owner found the cityscape ugly: about a hundred buildings loose on an olive satellite photo, no streets, a rail line on stilts, a disc for a pond, cones for trees.
+- **Now:** `tools/plan-city.py` plans streets, parks, water, infill blocks, trees and three rail lines round the real buildings (README, "The master plan"). New ground shader in finished colours per theme, new viaducts and stations, boulevard traffic, contour hills. Buildings that stood in the river are cleared.
+- The underground line and the ring round the towers are gone; lines are now Sky-Line, East and West, with new station names. The light rings fade when seen from above. The train chase flies on the outer side of the loop.
+- Clearance was checked by script on desktop and phone paths: nearest wall 3.4 units (beside The Exchange 106), the rest over 6.
+- `terrain_color.jpg` and `terrain_ao.jpg` are no longer loaded (files kept).
+- **Open:** frame rate on a real phone is not measured. In the headless test browser the portfolio backdrop stops a header-height short of the bottom; it did before this change too, and the canvas itself holds the full picture. Check on a real screen.
+
 ## 23 Dec 2026 (night) · The KL reveal pierces the clouds
 
 - **Why:** the owner found the way into KL "just a buggy scroll". Three causes: half the descent was flat empty blue, the clouds were a few faint blobs, and the city cross-faded in with no moment (its sound came half a screen later).
 - **Now:** `assets/home/clouds.js` (new, WebGL, `window.SkyDive`). Real cloud from p .24, thicker and faster, white-out at p 1, then a timed break: a torn hole opens on KL while the camera drops with a twist and a wide lens (`scene.js`, search `SkyDive`). Scrolling back above p .93 closes the sky again.
 - Sound: the city zone now flips on `sky-break`, so the boom and the hole land together. If you change `AIR` in `clouds.js`, change `E.descend` too.
 - Speed: clouds draw at reduced resolution and step down on slow devices; the city idles while covered and draws every frame of the plunge.
-- **Open:** frame rate on a real phone is not measured.
+- **Open:** frame rate on a real phone is not measured. In the headless test browser the portfolio backdrop stops a header-height short of the bottom; it did before this change too, and the canvas itself holds the full picture. Check on a real screen.
 
 ## 23 Dec 2026 (late) · The dive has a build and a drop; station chimes; city in F#
 
