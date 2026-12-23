@@ -185,7 +185,7 @@ The experiments, split off `/play/`. It **starts with the satellite inspector**:
 ### On every page
 
 - **Time of day:** `window.SceneTime` in `scene.js` (t 0 day, 1 golden hour, 2 night), blended in the shader with a few uniforms. The flight's picker is `timeofday.js`; the portfolio's scroll is `daycycle.js`.
-- **Front page sound:** one key (E) from gate to city, with a signature of three bent glass dings (`sig` in `sfx.js`) at the logo, 408 km and the landing in KL.
+- **Front page sound:** gate, logo and orbit in E; the descent is played by the scroll (`diveStep`: old orbit notes, bass and drums that build, climbing chords) and drops into the city a step higher, in F# (`HOMEKEY`). Signature: three station chimes (`sig`, `ding`) at the logo, 408 km and the landing in KL.
 - **Music:** `sfx.js`, a composed piece (about 3 min 40) that follows the time of day and gets louder during the flight. **On by default on every page**. Browsers block audio until the first click, tap or key, so nothing is built before that: on the front page the press on the entry gate is that gesture (the `gate-launch` cue, then the score fades in); elsewhere the first interaction starts it silently. One AudioContext lives for the whole visit: turning sound off suspends it, on resumes it. The meter button in the header turns it off, and that choice is remembered.
 - **Cursor:** `cursor.js`, bracket corners that wrap links, a caret over text and a crosshair with coordinates over canvases. Off on touch screens and with reduced motion.
 - **Ctrl+K** quick jump, the shared top bar (Home · Portfolio · Play · Notes), and the city as a still picture behind the notes pages.

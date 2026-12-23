@@ -11,8 +11,9 @@
    Chain: instruments > buses > (duck) > mix > saturation > tape wow and flutter > shelf > compressor > limiter > fade > soft clip.
    Sends: one long generated reverb and a ping-pong delay that follows the tempo.
 
-   THE FRONT PAGE is one piece in E: the gate strikes in E, the logo and orbit zones share one pad (the orbit only opens it up), and the city score is
-   the same key (HOMEKEY). Its signature is three bent glass dings, E B F# (sig, ding): as the logo sets, on arriving at 408 km, on landing in KL,
+   THE FRONT PAGE is one piece: the gate, the logo and the orbit are in E and share one pad (the orbit only opens it up). The descent is played by the
+   scroll (diveStep): the old orbit notes as a running line, bass and drums that build, chords that climb E C#m A B C#, and the city drops in on the
+   beat a whole step higher, in F# (HOMEKEY). Its signature is three station chimes, E B F# (sig, ding), moved to the chord of the moment: as the logo sets, on arriving at 408 km, on landing in KL,
    and now and then in between. No other bells on that page.
 
    TIME OF DAY: the `scenetime` event (detail.t 0 day, 1 golden hour, 2 night) morphs harmony (open major 9ths, warm suspensions, minor 9ths),
@@ -70,7 +71,7 @@
     lab:       'D:m9 Bb:maj9 F:maj9 C:add9 D:m9 G:m9 Bb:maj9 A:7sus'.split(' ').map(chord),
     notes:     'C:maj9 A:m9 F:maj9 G:69 E:m7 A:m9 D:m9 G:sus4'.split(' ').map(chord)
   };
-  var HOMEKEY = 4;   // the city score is written in C (A minor) and sounds in E (C# minor), the key of the gate and the orbit
+  var HOMEKEY = 6;   // the city score is written in C (A minor) and sounds in F# (D# minor): a lift of a whole step over the orbit, set up by the dive's last chord
   var progCache = {};
   function progOf(name, mood) { var k = name + mood; return progCache[k] || (progCache[k] = PROG[name][mood].split(' ').map(function (c) { var h = chord(c); h.r = (h.r + HOMEKEY) % 12; h.name = h.name + '+' + HOMEKEY; return h; })); }
   function locate(bar) { var b = ((bar % TOTAL) + TOTAL) % TOTAL; for (var i = 0; i < FORM.length; i++) if (b < FORM[i].s0 + FORM[i].b) return { seg: FORM[i], bo: b - FORM[i].s0, i: i }; }
@@ -82,11 +83,11 @@
 
   // voice leading: four upper voices, every chord tone present once, smallest total movement from the previous voicing
   var VR = [[52, 66], [57, 71], [62, 76], [66, 81]];
-  function voice(ch, prev) {
+  function voice(ch, prev, up) {   // up: moves the whole register, in semitones
     var tones = [], i;
     ch.q.slice(1).forEach(function (iv) { var p = (ch.r + iv) % 12; if (tones.indexOf(p) < 0) tones.push(p); });
     if (tones.length < 4) tones.push(ch.r);
-    var cand = VR.map(function (r) { var a = []; for (var m = r[0]; m <= r[1]; m++) if (tones.indexOf(m % 12) >= 0) a.push(m); return a; });
+    var cand = VR.map(function (r) { var a = []; for (var m = r[0] + (up || 0); m <= r[1] + (up || 0); m++) if (tones.indexOf(m % 12) >= 0) a.push(m); return a; });
     prev = prev || [55, 60, 64, 69];
     var best = null, bc = 1e9;
     cand[0].forEach(function (a) { cand[1].forEach(function (b) { if (b < a + 2) return; cand[2].forEach(function (c) { if (c < b + 2) return; cand[3].forEach(function (e) {
@@ -329,24 +330,34 @@
     var Zc = hasZones ? zbus(.8) : null, Zg = hasZones ? zbus(1) : null;
     var zNode = { g: Zg ? Zg.zin : null, c: Zc ? Zc.zin : null, y: cityZ }, zLevel = { g: 1.55, c: .62, y: 1 };
     var Cue = g(1.5), cueRev = g(.45); Cue.connect(mix); Cue.connect(cueRev); cueRev.connect(convE);
-    /* the ding: a struck piece of glass that is still soft. Uneven glass partials, each dying at its own speed, a body an octave down, and the pitch
-       starts `bend` cents flat and pulls up into the note, the way the glass pulls the tips of the logo */
-    function ding(t, m, vel, pn, dur, dest, bend) {
-      if (live > MAXLIVE) return; live++; var f = hz(m), k = Math.pow(2, -(bend == null ? 55 : bend) / 1200), p = pan(pn || 0); dur = dur || 3;
-      [[1, .13, 1], [1.0016, .07, .9], [.5, .045, .7], [2, .034, .5], [2.76, .03, .26], [5.4, .012, .09]].forEach(function (q, j) {
-        var o = osc('sine', f * q[0]), e = g(0), len = dur * q[2];
-        o.frequency.setValueAtTime(f * q[0] * k, t); o.frequency.exponentialRampToValueAtTime(f * q[0], t + .13);
-        e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel * q[1], t + .004); e.gain.exponentialRampToValueAtTime(.0001, t + len);
-        o.connect(e); e.connect(p); if (!j) o.onended = function () { live--; }; o.start(t); o.stop(t + len + .02);
+    /* the ding: a station chime, the kind that comes before an announcement on a KL platform. A struck metal bar (vibraphone tuning: 1, 4, 10), a soft
+       felt hit, a warm body, no pitch slide (the owner found the bent-glass one too sci-fi), and two quick reflections off a concourse wall */
+    function ding(t, m, vel, pn, dur, dest) {
+      if (live > MAXLIVE + 14) return; live++;   // the signature goes first when voices run short
+      var f = hz(m), out = g(1), p = pan((pn || 0) * .6); dur = dur || 3;
+      [['sine', 1, .15, 1], ['triangle', 1, .05, .45], ['sine', .5, .04, .6], ['sine', 4, .03, .2], ['sine', 10, .007, .035]].forEach(function (q, j) {
+        if (f * q[1] > 12000) return;
+        var o = osc(q[0], f * q[1]), e = g(0), len = dur * q[3];
+        e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel * q[2], t + .003); e.gain.exponentialRampToValueAtTime(vel * q[2] * .45, t + len * .16); e.gain.exponentialRampToValueAtTime(.0001, t + len);
+        o.connect(e); e.connect(out); if (!j) o.onended = function () { live--; }; o.start(t); o.stop(t + len + .02);
       });
-      p.connect(dest);
+      noiseHit(t, .016, out, flt('bandpass', 1900, .8), vel * .05, .001);
+      out.connect(p); p.connect(dest);
+      [[.047, .2, -.7], [.083, .13, .7]].forEach(function (w) { var dl = ac.createDelay(.2), dg = g(w[1]), lp = flt('lowpass', 2400, .5), dp = pan(w[2]); dl.delayTime.value = w[0]; out.connect(dl); dl.connect(lp); lp.connect(dg); dg.connect(dp); dp.connect(dest); });
+    }
+    function crystal(t, m, vel, pn, dur, dest, ratio) {
+      if (live > MAXLIVE) return; live++; var f = hz(m), cr = osc('sine', f), md = osc('sine', f * (ratio || 3.5)), mg = g(0), h2 = osc('sine', f * 2), hg = g(.18), e = g(0), p = pan(pn);
+      mg.gain.setValueAtTime(f * 1.1 * vel, t); mg.gain.exponentialRampToValueAtTime(f * .01 + 1, t + dur * .35);
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel * .13, t + .004); e.gain.exponentialRampToValueAtTime(.0002, t + dur);
+      md.connect(mg); mg.connect(cr.frequency); cr.connect(e); h2.connect(hg); hg.connect(e); e.connect(p); p.connect(dest);
+      cr.onended = function () { live--; }; cr.start(t); md.start(t); h2.start(t); cr.stop(t + dur + .05); md.stop(t + dur + .05); h2.stop(t + dur + .05);
     }
     /* the signature: three dings, up a fifth and a half, then settling between. Same shape on each of the four orbit chords */
     var SIG = [[76, 83, 78], [76, 83, 80], [76, 85, 83], [75, 83, 78]], SIGGAP = .55, lastSig = -1e9;
     function sig(t, ci, vel, dest, gap, up) {
-      lastSig = t; SIG[ci || 0].forEach(function (m, j) { ding(t + j * (gap || SIGGAP), m + (up || 0), vel * [.8, .9, 1][j], [-.35, .35, 0][j], j === 2 ? 4.2 : 2.6, dest, j === 2 ? 90 : 55); });
+      lastSig = t; SIG[ci || 0].forEach(function (m, j) { ding(t + j * (gap || SIGGAP), m + (up || 0), vel * [.8, .9, 1][j], [-.35, .35, 0][j], j === 2 ? 3.6 : 2.2, dest); });
     }
-    var cArp = null, cSub = null, cDr = null, cPad = null, cCh = null, cForm = null, cAtmL = null, cGlL = null, gAirL = null, sigBus = null;
+    var cArp = null, cSub = null, cDr = null, cPad = null, cCh = null, cForm = null, cAtmL = null, cGlL = null, gAirL = null, sigBus = null, cPadD = null, dvBus = null, dvDuck = null, dvRise = null, dvRiseG = null, dvRiseF = null, dvF = null;
     // the logo and orbit chords, 16 seconds each: E add9, C#m7, A maj9, B. [root, pad voices, choir voices, vowel]. The gate lands on the first
     var VOW = [[800, 1150, 2900], [450, 800, 2830], [325, 700, 2530], [530, 1840, 2480]];
     var COS = [[40, [56, 59, 64, 66], [64, 68, 71], 0], [37, [56, 59, 61, 64], [64, 68, 73], 1], [45, [57, 59, 64, 68], [64, 69, 73], 2], [47, [54, 59, 63, 66], [66, 71, 75], 3]];
@@ -357,7 +368,9 @@
       cSub = osc('sine', 41.2); var cSubG = g(.055); cSub.connect(cSubG); cSubG.connect(Zc.src); cSub.start();
       var cDrF = flt('lowpass', 170, .7), cDrG = g(.04); cDr = [osc('sawtooth', 82.4), osc('sawtooth', 82.4)]; cDr[0].detune.value = -7; cDr[1].detune.value = 7; cDr.forEach(function (o) { o.connect(cDrF); o.start(); }); cDrF.connect(cDrG); cDrG.connect(Zc.src);
       var cdl = osc('sine', .021), cdlg = g(70); cdl.connect(cdlg); cdlg.connect(cDrF.frequency); cdl.start();
-      var cPadF = flt('lowpass', 1300, .9), cPadG = g(.15); cPad = []; cPadF.connect(cPadG); cPadG.connect(Zc.src);
+      var cPadF = flt('lowpass', 1300, .9), cPadG = g(.15); cPad = []; cPadF.connect(cPadG); cPadD = g(1); cPadG.connect(cPadD); cPadD.connect(Zc.src);
+      /* the dive: its instruments, a duck for the pump, and a wind that the scroll opens */
+      dvBus = g(1.5); dvDuck = g(1); dvDuck.connect(dvBus); dvBus.connect(Zc.src); dvRiseF = flt('bandpass', 400, .8); dvRiseG = g(0); dvRise = mkLoop(ac, white, dvRiseF, 1.5); dvRiseF.connect(dvRiseG); dvRiseG.connect(Zc.src);
       var orb1 = osc('sine', .037), orb1g = g(900), orb2 = osc('sine', .0113), orb2g = g(520); orb1.connect(orb1g); orb1g.connect(cPadF.frequency); orb2.connect(orb2g); orb2g.connect(cPadF.frequency); orb1.start(); orb2.start();
       [-.6, -.2, .2, .6].forEach(function (pv) { var a = osc('sawtooth', 220), b = osc('sawtooth', 220), va = g(.22), vb = g(.22), pa = pan(clamp(pv - .35, -1, 1)), pb = pan(clamp(pv + .35, -1, 1)); a.detune.value = -9; b.detune.value = 9; a.connect(va); va.connect(pa); pa.connect(cPadF); b.connect(vb); vb.connect(pb); pb.connect(cPadF); a.start(); b.start(); cPad.push([a, b]); });
       var cChIn = g(1), cChSw = g(.55), cChOut = g(.9); cForm = [[800, 10, 1], [1150, 12, .55], [2900, 14, .22]].map(function (fq) { var f = flt('bandpass', fq[0], fq[1]), fg = g(fq[2]); cChIn.connect(f); f.connect(fg); fg.connect(cChSw); return f; });
@@ -374,22 +387,67 @@
       sigBus = g(1); var sigG = g(.5); sigBus.connect(cArp); sigBus.connect(sigG); sigG.connect(Zg.src);   // heard in whichever of the two zones is open
       var gAirF = flt('bandpass', 7000, .9), gAirG = g(.004); gAirL = mkLoop(ac, white, gAirF, 1.5); gAirF.connect(gAirG); gAirG.connect(Zg.src);
     }
-    function applyCos(t, c) {
+    function applyCos(t, c, glide) {
       if (!hasZones) return;
-      var gl = .55; cSub.frequency.setTargetAtTime(hz(c[0]), t, gl); cDr[0].frequency.setTargetAtTime(hz(c[0] + 12), t, gl); cDr[1].frequency.setTargetAtTime(hz(c[0] + 12), t, gl);
+      var gl = glide || .55; cSub.frequency.setTargetAtTime(hz(c[0]), t, gl); cDr[0].frequency.setTargetAtTime(hz(c[0] + 12), t, gl); cDr[1].frequency.setTargetAtTime(hz(c[0] + 12), t, gl);
       for (var v = 0; v < 4; v++) { cPad[v][0].frequency.setTargetAtTime(hz(c[1][v]), t, gl); cPad[v][1].frequency.setTargetAtTime(hz(c[1][v]), t, gl); }
       for (v = 0; v < 3; v++) { cCh[v][0].frequency.setTargetAtTime(hz(c[2][v]), t, gl); cCh[v][1].frequency.setTargetAtTime(hz(c[2][v]), t, gl); }
       for (v = 0; v < 3; v++) cForm[v].frequency.setTargetAtTime(VOW[c[3]][v], t, 2.2);
     }
     /* the ambient clock: one "bar" is four seconds; the chord changes every four bars */
     var AMB = 4, amb = { nextT: 0, bar: 0, cosC: -1, };
-    function ambBar(t0, bar) {
+    /* THE DIVE: scrolling from orbit down to KL plays this. x (0..1) is how deep, `push` how recently the page moved. The chords belong to the depth, not to
+       the clock: E, C#m, A, B (the orbit's own, in their old voicings and notes) and then C#, the way into the city's F#. Stop scrolling and the drums step
+       back, leaving the line and the bass; scroll up and it all unbuilds */
+    var DIVE = [[40, [59, 63, 66, 71], [64, 68, 71], 0], [37, [56, 64, 68, 71], [64, 68, 75], 1], [45, [57, 64, 68, 73], [69, 73, 76], 2], [47, [59, 66, 71, 73], [66, 71, 78], 3], [37, [56, 61, 65, 68], [68, 73, 77], 0]];
+    var RUN = [0, 2, 1, 3, 2, 4, 3, 5], dv = { x: 0, on: false, last: -1e9, next: 0, n: 0, ch: -1 };
+    function pushAt(t) { return clamp(1.25 - (t - dv.last) / 4, .25, 1); }
+    E.dive = function (p, t) {
       if (!hasZones) return;
+      var x = clamp((p - .04) / .92, 0, 1), was = dv.on; dv.x = x; dv.last = t; dv.on = x > 0 && x < 1.01 && p > 0;
+      if (dv.on && !was) { dv.next = t + .06; dv.n = 0; dv.ch = -1; }
+      if (!dv.on && was) { amb.cosC = -1; amb.nextT = Math.min(amb.nextT, t + .1); cPadF.frequency.setTargetAtTime(1300, t, .6); cPadG.gain.setTargetAtTime(.15, t, .6); }
+      if (dv.on) { cPadF.frequency.setTargetAtTime(1300 + 2600 * x * x, t, .25); cPadG.gain.setTargetAtTime(.15 + .06 * x, t, .3); }
+      dvRiseF.frequency.setTargetAtTime(350 * Math.pow(16, x), t, .12);
+      var rg = dvRiseG.gain; rg.cancelScheduledValues(t); rg.setTargetAtTime(dv.on ? .015 + .15 * x * x : 0, t, .15); rg.setTargetAtTime(dv.on ? .02 * x : 0, t + .5, .9);
+    };
+    function dvHit(t, len, f0, q, vol, type) { var s = ac.createBufferSource(), f = flt(type || 'bandpass', f0, q), e = g(0); s.buffer = white; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + .002); e.gain.exponentialRampToValueAtTime(.0002, t + len); s.connect(f); f.connect(e); e.connect(dvBus); s.start(t, Math.random()); s.stop(t + len + .02); }
+    function dvKick(t, vel) {
+      var o = osc('sine', 170), e = g(0); o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(48, t + .1);
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel * .6, t + .003); e.gain.exponentialRampToValueAtTime(.0003, t + .32); o.connect(e); e.connect(dvBus); o.start(t); o.stop(t + .34); dvHit(t, .012, 2600, .7, vel * .12);
+      [dvDuck, cPadD].forEach(function (n) { n.gain.setValueAtTime(1, t); n.gain.linearRampToValueAtTime(1 - .5 * vel, t + .012); n.gain.setTargetAtTime(1, t + .012, .1); });
+    }
+    function diveStep(t, n, sd) {
+      var x = dv.x, a = pushAt(t), q = n % 16, ci = Math.min(4, Math.floor(x * 5)), c = DIVE[ci], fast = x > .3;
+      if (dv.ch !== ci) { dv.ch = ci; applyCos(t, c, .12); if (ci) ding(t, c[1][3] + 12, .55, 0, 3, sigBus); }
+      // the line: the old orbit notes, two octaves over the pad; eighths, then sixteenths, climbing as it deepens
+      if (fast || !(n & 1)) {
+        var k = fast ? n : n >> 1, m = c[1][RUN[k % 8] % 4] + 12 + 12 * (RUN[k % 8] > 3) + (x > .55 && k % 16 > 7 ? 12 : 0);
+        crystal(t, m > 100 ? m - 12 : m, (q % 4 ? .5 : .8) * (.55 + .45 * x), (k % 2 ? .5 : -.5) * (.4 + .6 * x), 1.1, dvDuck); if (q % 8 === 0) crystal(t, m > 100 ? m - 12 : m, .35, 0, 2.4, cArp);
+      }
+      // the bass: an octave pulse from a fifth of the way down, its filter opening
+      if (x > .16 && (fast || !(n & 1))) tronPulse(t, c[0] + (q % 4 === 2 ? 12 : 0), sd * (fast ? .9 : 1.6), (q % 4 ? .6 : 1) * smooth(.14, .4, x) * (.6 + .4 * a), 320 + 1900 * x * x, 0, { in: dvDuck });
+      // the drums: heartbeat, then four on the floor, backbeat, hats, and a roll at the end
+      var dr = smooth(.35, .7, a);
+      if (dr > .05) {
+        if (x > .34 && (x > .5 ? q % 4 === 0 : q % 8 === 0)) dvKick(t, (.7 + .3 * x) * dr);
+        if (x > .5 && q % 8 === 4) { dvHit(t, .2, 1700, .7, .3 * dr); dvHit(t, .1, 220, 1, .25 * dr); }
+        if (x > .42) dvHit(t, q % 4 === 2 ? .09 : .035, 8200, .6, (q % 4 === 2 ? .13 : .06) * dr * (.5 + x * .5), 'highpass');
+        if (x > .84) { dvHit(t, .07, 1500 + 1600 * (x - .84) / .16, .8, (.1 + .16 * (q % 8) / 8) * dr); if (x > .92) dvHit(t + sd / 2, .06, 2600, .8, .13 * dr); }
+      }
+    }
+    function divePump(until) {
+      if (!dv.on || !act('c', until)) { dv.next = 0; return; }
+      if (dv.next < until - 1) { dv.next = until - .1; dv.n = 0; }
+      for (var i = 0; dv.next < until && i < 16; i++) { var sd = 15 / (tempoFor(env.T) * (1 + .28 * dv.x) + 8); diveStep(dv.next, dv.n++, sd); dv.next += sd; }
+    }
+    function ambBar(t0, bar) {
+      if (!hasZones || dv.on) return;
       var q = bar % 4, ci = Math.floor(bar / 4) % COS.length, turn = Math.floor(bar / 4) % 2;
       if (amb.cosC !== ci) { amb.cosC = ci; applyCos(t0, COS[ci]); }   // both zones, heard or not: they never disagree
       if (!act('c', t0) && !act('g', t0)) return;
       if (q === 2 && !turn && t0 - lastSig > 7) sig(t0, ci, .85, sigBus);
-      else if (q === 3 && turn) { ding(t0, SIG[ci][2] - 12, .5, -.3, 3.4, sigBus); ding(t0 + SIGGAP, SIG[ci][0] - 12, .5, .3, 4, sigBus, 90); }   // the answer, low
+      else if (q === 3 && turn) { ding(t0, SIG[ci][2] - 12, .5, -.3, 3.4, sigBus); ding(t0 + SIGGAP, SIG[ci][0] - 12, .5, .3, 4, sigBus); }   // the answer, low
     }
     /* cues */
     function cueEnv(t, a, pk, hold, rel) { var e = g(0); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(pk, t + a); if (hold > 0) e.gain.setValueAtTime(pk, t + a + hold); e.gain.exponentialRampToValueAtTime(.0002, t + a + hold + rel); return e; }
@@ -407,7 +465,7 @@
     var gDry = g(.76), gWet = g(.76), gAir = g(.76), gWetS = g(.2), gAirS = g(.7); gDry.connect(E.out); gWet.connect(E.out); gAir.connect(E.out);
     gWet.connect(gWetS); gWetS.connect(convE); gAir.connect(gAirS); gAirS.connect(convE);
     var gDing = g(.8), gDingS = g(.55), gDingE = ac.createDelay(1), gDingF = g(.3), gDingP = pan(.5); gDing.connect(gDry); gDing.connect(gDingS); gDingS.connect(convE);
-    gDingE.delayTime.value = SIGGAP * .75; gDing.connect(gDingE); gDingE.connect(gDingF); gDingF.connect(gDingP); gDingP.connect(gDry); gDingP.connect(gDingS);
+    gDingE.delayTime.value = .16; gDing.connect(gDingE); gDingE.connect(gDingF); gDingF.connect(gDingP); gDingP.connect(gDry); gDingP.connect(gDingS);
     var softW = null, subCurve = null;
     function softSaw() {   // a rounded saw: twelve harmonics falling faster than a real one
       if (!softW) { var re = new Float32Array(13), im = new Float32Array(13); for (var n = 1; n < 13; n++) im[n] = Math.pow(n, -1.7); softW = ac.createPeriodicWave(re, im); }
@@ -504,14 +562,14 @@
         o.connect(e); e.connect(gDry); o.start(m2 - .12); o.stop(m2 + 2.65);
       });
     }
-    /* the way back to the gate, 0.95 s: the signature backwards (each ding swells out of nothing and sags flat), the air drawn in, then the light drops
+    /* the way back to the gate, 0.95 s: the signature backwards (each chime swells out of nothing), the air drawn in, then the light drops
        back behind the mark with a soft low bloom */
     function gateBack(t) {
       var z = t + .95, lp = flt('lowpass', 400, .6), e = g(0);
       [[78, .12, .48], [83, .3, .72], [76, .46, .95]].forEach(function (n, j) {
-        [[1, .16], [2, .035], [2.76, .022], [.5, .05]].forEach(function (q) {
+        [[1, .16], [4, .02], [.5, .05]].forEach(function (q) {
           var f = hz(n[0]) * q[0], o = osc('sine', f), a = g(0), p = pan([0, .35, -.35][j]), s0 = t + n[1] - .1, s1 = t + n[2];
-          o.frequency.setValueAtTime(f, s1 - .14); o.frequency.exponentialRampToValueAtTime(f * .955, s1);
+          
           a.gain.setValueAtTime(0, s0); a.gain.linearRampToValueAtTime(.0008, s0 + .02); a.gain.exponentialRampToValueAtTime(q[1], s1 - .02); a.gain.linearRampToValueAtTime(0, s1);
           o.connect(a); a.connect(p); p.connect(gDing); o.start(s0); o.stop(s1 + .02);
         });
@@ -544,10 +602,10 @@
       else if (name === 'gate-back') gateBack(t);
       else if (name === 'gate-soft') { bloom(t, 2.1, .16, .25, 1800); sig(t + .5, 0, .7, gDing); amb.bar = 0; amb.nextT = t + 2; }   // the same gate with reduced motion: just a gentle bloom
       else if (name === 'flight-start') {
-        o = osc('sawtooth', 41.2); lp = flt('lowpass', 200, .8); e = g(0); o.frequency.setValueAtTime(41.2, t); o.frequency.exponentialRampToValueAtTime(164.8, t + 2.2); o.frequency.exponentialRampToValueAtTime(82.4, t + 3.4);
+        o = osc('sawtooth', 46.25); lp = flt('lowpass', 200, .8); e = g(0); o.frequency.setValueAtTime(46.25, t); o.frequency.exponentialRampToValueAtTime(185, t + 2.2); o.frequency.exponentialRampToValueAtTime(92.5, t + 3.4);
         lp.frequency.setValueAtTime(200, t); lp.frequency.exponentialRampToValueAtTime(1800, t + 2.2); lp.frequency.exponentialRampToValueAtTime(700, t + 3.4);
         e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.16, t + 1.9); e.gain.linearRampToValueAtTime(.07, t + 3.2); e.gain.linearRampToValueAtTime(0, t + 3.6);
-        var o3 = osc('square', 82.4), g3 = g(.35); o3.frequency.setValueAtTime(82.4, t); o3.frequency.exponentialRampToValueAtTime(329.6, t + 2.2); o3.frequency.exponentialRampToValueAtTime(164.8, t + 3.4); o.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(e); e.connect(Cue);
+        var o3 = osc('square', 92.5), g3 = g(.35); o3.frequency.setValueAtTime(92.5, t); o3.frequency.exponentialRampToValueAtTime(370, t + 2.2); o3.frequency.exponentialRampToValueAtTime(185, t + 3.4); o.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(e); e.connect(Cue);
         o.start(t); o3.start(t); o.stop(t + 3.7); o3.stop(t + 3.7); sweepNoise(t + .1, 3, 200, 2800, 1, .12, .62, 0);
       }
       else if (name === 'thunder') {
@@ -570,12 +628,13 @@
         }
       }
     };
-    // cosmos to city: a riser, wind, the low pass opening and a soft landing under the city
+    // the landing: a breath of nothing, a boom, and the city comes in at full height (section B) on that beat; the signature is written into its first bar
     E.descend = function (t) {
-      cityLP.frequency.cancelScheduledValues(t); cityLP.frequency.setValueAtTime(380, t); cityLP.frequency.exponentialRampToValueAtTime(20000, t + 3.6);
-      sweepNoise(t, 2.8, 200, 7000, 1.1, .16, .9, 0); sweepNoise(t + 1.2, 3.2, 5200, 600, .8, .1, .35, -.3); thunk(t + 2.7, .24, 70);
-      if (t - lastSig > 5) sig(t + 2.7, 0, .42, Cue);   // the landing
-      [0, 7, 12, 19].forEach(function (iv, j) { var o = osc('sine', hz(52 + iv)), en = cueEnv(t + 1.4, 1.2, .03, 0, 1.8); o.frequency.setValueAtTime(hz(52 + iv) * .8, t + 1.4); o.frequency.exponentialRampToValueAtTime(hz(52 + iv), t + 2.6); o.connect(en); en.connect(Cue); o.start(t + 1.4); o.stop(t + 4.5); });
+      var z = t + .55; cityLP.frequency.cancelScheduledValues(t); cityLP.frequency.setValueAtTime(20000, t);
+      sweepNoise(t, .56, 900, 9000, 1, .2, .97, 0);
+      thunk(z, .5, 150); noiseHit(z, 2.4, Cue, flt('lowpass', 5200, .4), .16, .004); noiseHit(z, 1.4, Cue, flt('highpass', 6000, .4), .06, .003);
+      [54, 61, 66, 70, 73].forEach(function (m, k) { var o = osc('sawtooth', hz(m)), f = flt('lowpass', 3800, .6), e = cueEnv(z, .008, .035, .12, 1.7), p = pan((k % 2 ? 1 : -1) * k * .14); f.frequency.setValueAtTime(3800, z); f.frequency.exponentialRampToValueAtTime(300, z + 1.7); o.detune.value = k % 2 ? 6 : -6; o.connect(f); f.connect(e); e.connect(p); p.connect(Cue); o.start(z); o.stop(z + 1.9); });
+      st.bar = 24; st.ch = null; st.nextT = z;
     };
     /* While the entry gate is up the music stays silent (zMul 0) and the launch cues play over it; gate-open blooms it in. The gate multiplies the three zone levels,
        because the zone nodes are only wired while their zone is current: a gain placed upstream of them would sit on a dead path and never update. */
@@ -603,7 +662,7 @@
     };
     function wire(k, on) { if (zconn[k] === on) return; zconn[k] = on; try { if (k === 'y') { if (on) cityLP.connect(cityZ); else cityLP.disconnect(cityZ); } else if (hasZones) { var Z = k === 'c' ? Zc : Zg; if (on) Z.src.connect(Z.zin); else Z.src.disconnect(Z.zin); } } catch (x) {} }
     // zone gating: a zone's connection and its noise loops are live only while the zone is audible (or fading); see mkLoop
-    var zLoops = { y: [humL, cityL], c: hasZones ? [cAtmL, cGlL] : [], g: hasZones ? [gAirL] : [] };
+    var zLoops = { y: [humL, cityL], c: hasZones ? [cAtmL, cGlL, dvRise] : [], g: hasZones ? [gAirL] : [] };
     function gateLoops(k, on) { var t0 = opts.power ? ac.currentTime : 0; zLoops[k].forEach(function (l) { if (on) l.start(t0); else l.stop(t0); }); }
     E.power = function (t) { (hasZones ? ['y', 'c', 'g'] : ['y']).forEach(function (k) { var a = act(k, t); wire(k, a); gateLoops(k, a); }); };
     if (!opts.power) { gateLoops('y', true); if (hasZones) { gateLoops('c', true); gateLoops('g', true); } }   // offline: everything runs, as before
@@ -735,7 +794,7 @@
       // chord
       var chs = progOf(seg.p, st.mood == null ? 0 : st.mood);
       if (bo % 2 === 0 || !st.ch) {
-        st.mood = moodNow(); chs = progOf(seg.p, st.mood); st.ch = chs[Math.floor(bo / 2) % chs.length]; st.vl = voice(st.ch, st.vl); st.root = bassMidi(st.ch.r);
+        st.mood = moodNow(); chs = progOf(seg.p, st.mood); st.ch = chs[Math.floor(bo / 2) % chs.length]; st.vl = voice(st.ch, st.vl, 4); st.root = bassMidi(st.ch.r);
         padTo(t0, st.vl, .32); swTo(t0, st.root, .5); sub.frequency.setTargetAtTime(hz(st.root < 40 ? st.root : st.root - 12), t0, .12);   // never under E1: lower only eats headroom
        
         padSw.gain.setTargetAtTime(.052 + .02 * (1 - Math.abs(env.T - 1)), t0, .12); padSw.gain.setTargetAtTime(.088 + .03 * (1 - Math.abs(env.T - 1)), t0 + .5, .7);
@@ -792,8 +851,8 @@
       }
       /* the signature, on the beat: twice in the intro, at the head of the big sections, once in the bridge, and to close */
       var sg = name === 'Intro' ? (bo === 2 || bo === 6) : name === 'B' || name === "A'" ? bo === 0 : name === 'Bridge' ? bo === 4 : name === 'Outro' && (bo === 5 || bo === 7);
-      if (sg) { var near = SIG[0].map(function (m) { for (var j = 0; j < 7; j++) { if (ch.q.some(function (iv) { return (ch.r + iv - m + j + 120) % 12 === 0; })) return m - j; } return m; });
-        near.forEach(function (m, j) { ding(S(j * 4), m, [.62, .7, .8][j], [-.35, .35, 0][j], j === 2 ? 4 : 2.6, bLead.in, j === 2 ? 90 : 55); }); }
+      if (sg) { var near = SIG[0].map(function (m0) { var m = m0 + HOMEKEY - 4 + 1; for (var j = 0; j < 7; j++) { if (ch.q.some(function (iv) { return (ch.r + iv - m + j + 120) % 12 === 0; })) return m - j; } return m; });
+        near.forEach(function (m, j) { ding(S(j * 4), m, [.62, .7, .8][j], [-.35, .35, 0][j], j === 2 ? 3.6 : 2.2, bLead.in); }); }
       /* drums */
       var dv = en;
       if (lay.kick) {
@@ -827,7 +886,8 @@
     E.pump = function (until) {
       var n = 0; if (opts.power) { E.resync(ac.currentTime); E.power(until); }
       if (act('y', until)) { while (st.nextT < until && n++ < 4) { var len = buildBar(st.bar, st.nextT); st.nextT += len; st.bar++; } } else if (st.nextT < until) st.nextT = until;
-      if (hasZones) { n = 0; while (amb.nextT < until && n++ < 3) { ambBar(amb.nextT, amb.bar); amb.nextT += AMB; amb.bar++; } }
+      if (hasZones) { n = 0; while (amb.nextT < until && n++ < 3) { ambBar(amb.nextT, amb.bar); amb.nextT += AMB; amb.bar++; }
+        divePump(opts.power ? until - LOOK + .16 : until); }   // a short lead: this one follows the hand
     };
     E.state = function () { var L = locate(st.bar - 1 < 0 ? 0 : st.bar - 1); return { bar: st.bar, total: TOTAL, section: trk === 'home' ? L.seg.n : (st.lastSeg || trk), track: trk, bo: L.bo, bpm: Math.round(st.bpm), chord: st.ch ? st.ch.name : '', mood: st.mood, nextT: st.nextT, live: live }; };
     E.train = function (t) { train(t, 8, Math.random() < .5 ? -1 : 1); };
@@ -861,7 +921,7 @@
   function vgain() { return Math.pow(vol, 1.6) * .95; }
   function themeT() { return root.getAttribute('data-theme') === 'light' || !root.getAttribute('data-theme') ? 0 : 2; }
   function sceneT() { var s = window.SceneTime; if (s && typeof s.get === 'function') { var v = +s.get(); if (v >= 0 && v <= 2) return v; } return themeT(); }
-  var readAt = -1e9, lastKey = '';
+  var readAt = -1e9, lastKey = '', divP = -1;
   function readPage(force) {
     var nowMs = performance.now(); if (!force && nowMs - readAt < 8) return; readAt = nowMs;   // scroll and the per-frame loop can land in the same frame: read once
     var en = d.getElementById('enter'), vh = innerHeight;
@@ -871,6 +931,8 @@
     } else { env.flight = 0; env.ctx = .78; env.energy = .55; }
     if (root.classList.contains('flying') || root.classList.contains('free-fly')) { env.flight = 1; env.ctx = 1.18; env.energy = 1; }
     pickZone();
+    var dsE = d.getElementById('descent');
+    if (dsE && eng && ac && on && ac.state === 'running') { var dq = dsE.getBoundingClientRect(), dp = clamp(-dq.top / Math.max(1, dq.height - vh), 0, 1); if (dq.top > 0) dp = 0; if (dp !== divP) { divP = dp; eng.dive(dp, ac.currentTime); } }
     var key = env.flight + '|' + env.ctx + '|' + env.energy;   // ctrl() writes a dozen automation events: only when the page state moved
     if (key !== lastKey) { lastKey = key; if (eng && ac) eng.ctrl(ac.currentTime); }
   }
@@ -887,7 +949,7 @@
   }
   function setZone(z) {
     var prev = zone; zone = z; root.setAttribute('data-sfx-zone-active', z);
-    if (eng && ac && on) { var t = ac.currentTime + .02; eng.setZone(z, t, z === 'city' && prev === 'cosmos' ? 1.1 : 2.5 / 3); if (z === 'city' && prev === 'cosmos') eng.descend(t); }
+    if (eng && ac && on) { var t = ac.currentTime + .02; eng.setZone(z, t, z === 'city' && prev === 'cosmos' ? .16 : 2.5 / 3); if (z === 'city' && prev === 'cosmos') eng.descend(t); }
     d.dispatchEvent(new CustomEvent('sfx-zone', { detail: { zone: z, prev: prev } }));
   }
 
@@ -952,7 +1014,7 @@
     if (!quiet) lsSet('sfx-on', v ? '1' : '0');
     sync(); if (v && !quiet) popShow(3500);
   }
-  var uiLive = 0, UIKEY = TRACK_ID === 'home' ? Math.pow(2, HOMEKEY / 12) : 1;   // button tones follow the page's key
+  var uiLive = 0, UIKEY = TRACK_ID === 'home' ? Math.pow(2, 4 / 12) : 1;   // button tones follow the page's key
   function tone(f, vol2, len, type, delay, slide) {
     if (!on || !ac || ac.state !== 'running' || !uiG || uiLive >= 24) return;   // cap on UI one-shots in flight
     uiLive++; var t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain(); o.onended = function () { uiLive--; };

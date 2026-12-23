@@ -7,6 +7,16 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 23 Dec 2026 (late) · The dive has a build and a drop; station chimes; city in F#
+
+- **Owner:** the dive into Earth was plain, the city wanted a higher key, old notes welcome, and the bent-glass ding was too sci-fi ("more citylike").
+- **Dive (`sfx.js`, `E.dive` / `diveStep`):** driven by scroll depth through `#descent`. The old orbit crystal notes run in eighths then sixteenths; bass from 16 %, kick from 34 %, backbeat from 50 %, a roll at the end. Chords follow depth: E, C#m, A, B, C#. Stop scrolling and the drums step back; scroll up and it unbuilds.
+- **Landing (`E.descend`):** half a second of air, a boom, and the city starts at section B on that beat, in F# (`HOMEKEY` 6), pad register up 4.
+- **Ding:** now a struck-bar station chime with two short reflections, no pitch bend. Supersedes "bent glass" below.
+- Cache key `20261223e`. Open: sound judged by measurement only.
+
+---
+
 ## 23 Dec 2026 (night) · One score in E with a three-ding signature; press the glass logo to go back
 
 - **Owner:** wants a "ding ding ding" of our own after the press; the 408 km section jumped from gloomy pad to old jingles. Cause: three keys (gate E, orbit D with random bells, city C) and the logo zone 17 dB under the orbit, which was 90 % sub.
