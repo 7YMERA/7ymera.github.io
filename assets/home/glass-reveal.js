@@ -571,11 +571,12 @@ void main() {
     var plateScale = mix(P.startSize, 1, grow) * (1 + drift) * (1 + 0.14 * release * (1 - keep)) * (1 - keep * (0.03 * release + 0.06 * outro));
     if (extra.pre) {
       /* handed over by the entry gate: the mark is already there, whole and big, so no drop grows out of it. A faint tile, already square and larger than
-         the mark, condenses inward around it while both shrink to the resting size: the mark is never cut */
-      var cond = spring(T - 0.06, 1.25, 1);
+         the mark, condenses inward around it, then the glass takes hold and melts it into the warped mark. By REST every value is the ordinary timeline's own
+         (melt = 1), so the resting frame is the original one: the owner wants the bent, fringed mark, never a clean finished logo */
+      var cond = spring(T - 0.06, 1.25, 1), melt = smooth(0.35, 1.45, T), zoom0 = zoomIn, plate0 = plateScale;
       grow = 1; morph = 1; drop = 0; dome = 0; bandW = P.bevelWidth; appear = smooth(0.02, 0.42, T);
-      zoomIn = smoother(0, 0.95, T); view = (1 + (P.startZoom - 1) * (1 - zoomIn)) * (1 - 0.045 * settle);
-      plateScale = (1 + 0.72 * (1 - cond)) * (1 + drift);
+      zoomIn = mix(smoother(0, 1.1, T), zoom0, melt); view = (1 + (P.startZoom - 1) * (1 - zoomIn)) * (1 - 0.045 * settle);
+      plateScale = mix((1 + 0.72 * (1 - cond)) * (1 + drift), plate0, melt);
     }
     var bg = hexToRgb(P.background);
     // Keep the glass tile in its crisp squircle shape and size as the reader scrolls down (no circle morph or expansion);
@@ -603,7 +604,7 @@ void main() {
       uBare: bareFade, uPre: extra.pre && T < 0.6 ? 1 : 0,
       uReach: bandW * plateScale, uCornerPull: P.cornerPull, uStreak: P.edgeSmear, uWiden: P.cornerWidth, uSlab: 0.3 * P.opticalDepth,
       uEtaSpread: 0.06, uFocus: P.cornerFocus, uFocusK: 1.0, uFocusSplit: 0.056 * P.colorBleed, uRimLine: 0.09,
-      uCornerOn: smooth(0.35, 1, morph) * (P.cornerOn == null ? 1 : P.cornerOn), uGlow: 0.012 * P.colorBleed, uFaceDisp: 0.012 * P.dispersion, uVivid: 0.85,
+      uCornerOn: smooth(0.35, 1, morph) * (extra.pre ? melt : 1), uGlow: 0.012 * P.colorBleed, uFaceDisp: 0.012 * P.dispersion, uVivid: 0.85,
       uDissolve: effRelease, uDisp: P.dispersion, uDouble: P.doubleBevel, uBevelW: bandW * (1 - effRelease * 0.85), uSpec: P.specular,
       uIconPlate: P.iconPlate ? 1 : 0, uUseColor: P.originalColors ? 1 : 0,
       uLightScene: luminance(bg) > 0.5 ? 1 : 0, uLightGlass: luminance(P.iconPlate ? hexToRgb(P.plateColor) : bg) > 0.5 ? 1 : 0,

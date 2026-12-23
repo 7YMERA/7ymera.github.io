@@ -53,7 +53,7 @@
   function makeGlass(instant) {
     if (gr || !window.GlassReveal || !gl) return;
     gr = new GlassReveal(gl, {
-      logo: LOGO, look: lookNow(), background: groundNow(), instant: instant, tileSize: 560, centerY: innerWidth < 720 ? (onStage() ? .46 : .36) : (onStage() ? .44 : .4), tuning: onStage() ? { finalScale: 1.1, logoScale: .64, startZoom: 1.8, cornerOn: 0 } : { finalScale: 1.1 },
+      logo: LOGO, look: lookNow(), background: groundNow(), instant: instant, tileSize: 560, centerY: innerWidth < 720 ? (onStage() ? .46 : .36) : (onStage() ? .44 : .4), tuning: { finalScale: 1.1 },
       onRelease: function () { if (!instant) arrive(); },
       onDone: function () { if (instant && !arrivedOnce) arrive(); }
     });

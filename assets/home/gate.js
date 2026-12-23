@@ -184,7 +184,7 @@
     /* where the glass will draw this same mark on its first frame, so the two are one object. Its own numbers when it is up, else the same sum */
     function place() {
       var g = w.__revealGlass, m = g && g.markBox ? g.markBox() : null;
-      if (!m) { var s = W < 720; m = { x: W / 2, y: H * (s ? .46 : .44), half: Math.min(560, Math.min(W, H) / 1.75) / 2 * .64 * 1.8 }; }
+      if (!m) { var s = W < 720; m = { x: W / 2, y: H * (s ? .46 : .44), half: Math.min(560, Math.min(W, H) / 1.75) / 2 * .72 * 1.6 }; }
       return { x: m.x, y: m.y, u: m.half / HALF, t: m.t || 0 };
     }
     function resize() {
