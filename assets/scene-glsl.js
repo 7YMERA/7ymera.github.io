@@ -30,7 +30,7 @@ toonHaze:`#ifdef USE_FOG
       #endif`,
 
 /* Uniforms and the hash and noise helpers of the facade shader. Goes before main() (facade() in scene.js). */
-facadeHead:`uniform sampler2D uDay;uniform sampler2D uNightTex;uniform sampler2D uPlan;uniform float uNight,uGlass,uTime,uRain,uGoldF;uniform vec4 uCut[4];uniform float uLo[4];
+facadeHead:`uniform sampler2D uDay;uniform sampler2D uNightTex;uniform sampler2D uPlan;uniform sampler2D uRegion;uniform float uLand;uniform float uNight,uGlass,uTime,uRain,uGoldF;uniform vec4 uCut[4];uniform float uLo[4];
         float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
         float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x),f.y);}
         void main() {`,
@@ -47,7 +47,7 @@ facadeBody:`#include <emissivemap_fragment>
         float bktDist=distance(vWP.xz,uCut[3].xy);
         float bktHill=smoothstep(50.0,42.0,bktDist)*smoothstep(6.0,10.5,bktDist)*(1.0-step(24.5,vWP.y))*smoothstep(0.18,0.45,abs(fn.y));
         float bktTop=smoothstep(12.0,8.0,bktDist)*smoothstep(20.0,22.2,vWP.y)*(1.0-step(24.5,vWP.y))*(1.0-wall);
-        float hillG=smoothstep(385.0,460.0,length(vWP.xz))*smoothstep(0.18,0.45,abs(fn.y));
+        float hillG=uLand*smoothstep(385.0,460.0,length(vWP.xz))*smoothstep(0.18,0.45,abs(fn.y));
         float terrMask=clamp(max(max((1.0-wall)*(1.0-step(2.5,vWP.y)),hillG),max(bktHill,bktTop)),0.0,1.0);
         wall*=(1.0-clamp(bktHill+hillG,0.0,1.0));
         float fg=clamp(dl*1.9,0.0,1.3);diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(fg,mix(fg,1.0,0.35),mix(fg,1.0,0.75)),vec3(fg),max(uNight,uGoldF)),wall*gk); /* by day the grid is drawn in blue, not grey */
@@ -61,24 +61,32 @@ facadeBody:`#include <emissivemap_fragment>
         float rdGlow=0.0;
         if(terrMask>0.01){
           #define TRI(a,b,c) mix(mix(a,b,uGoldF),c,uNight)
-          vec3 pd=(texture2D(uPlan,(vWP.xz+430.0)/860.0).rgb*255.0-128.0)/12.0;
-          float rr0=length(vWP.xz),inP=1.0-smoothstep(396.0,408.0,rr0),aa=clamp(gd*0.0011,0.10,1.6);
+          vec3 pd=(texture2D(uRegion,(vWP.xz+1000.0)/2000.0).rgb*255.0-128.0)/8.0; /* the region (motorways, suburbs, airport), joined with the city's own finer plan */
+          if(max(abs(vWP.x),abs(vWP.z))<428.0)pd=min(pd,(texture2D(uPlan,(vWP.xz+430.0)/860.0).rgb*255.0-128.0)/12.0);
+          float rr0=length(vWP.xz),inP=1.0-smoothstep(900.0,975.0,rr0),hk=smoothstep(1.0,7.0,vWP.y)*smoothstep(560.0,640.0,rr0),aa=clamp(gd*0.0011,0.10,1.6);
           float hill=clamp(max(bktHill+bktTop,0.0),0.0,1.0);
-          float street=(1.0-smoothstep(-aa,aa,pd.r))*inP*(1.0-hill),lawn=(1.0-smoothstep(-aa,aa,pd.b))*inP,wat=(1.0-smoothstep(-aa,aa,pd.g))*(1.0-smoothstep(385.0,425.0,rr0));
+          float street=(1.0-smoothstep(-aa,aa,pd.r))*inP*(1.0-hill),lawn=(1.0-smoothstep(-aa,aa,pd.b))*inP*(1.0-hk),wat=(1.0-smoothstep(-aa,aa,pd.g))*inP*(1.0-hk);
           float n1=vn(vWP.xz/34.0),n2=vn(vWP.xz/7.0);
           vec3 land=TRI(vec3(0.775,0.850,0.950),vec3(0.450,0.440,0.590),vec3(0.046,0.070,0.165));
           vec3 kerb=TRI(vec3(0.860,0.915,0.980),vec3(0.560,0.520,0.610),vec3(0.068,0.100,0.220));
           vec3 rd0=TRI(vec3(0.945,0.970,1.000),vec3(0.800,0.640,0.480),vec3(0.105,0.130,0.250));
           vec3 g1=TRI(vec3(0.560,0.715,0.910),vec3(0.350,0.430,0.450),vec3(0.028,0.100,0.180)),g2=TRI(vec3(0.505,0.670,0.890),vec3(0.410,0.460,0.420),vec3(0.022,0.082,0.155));
           vec3 pth=TRI(vec3(0.900,0.945,0.995),vec3(0.800,0.650,0.490),vec3(0.170,0.215,0.350));
-          vec3 col=mix(land,kerb,(1.0-smoothstep(1.2,1.2+aa,pd.r))*inP)*(0.975+0.05*n1);
+          vec3 wood=TRI(vec3(0.400,0.590,0.850),vec3(0.290,0.350,0.370),vec3(0.018,0.066,0.120));
+          vec3 col=land;
+          /* the Titiwangsa range: two blues by height, woods in patches, thin contour lines like a paper model */
+          float hy0=clamp(vWP.y/80.0,0.0,1.0);
+          vec3 rng=mix(TRI(vec3(0.700,0.800,0.935),vec3(0.420,0.430,0.560),vec3(0.036,0.060,0.145)),TRI(vec3(0.480,0.645,0.890),vec3(0.620,0.520,0.470),vec3(0.055,0.095,0.215)),hy0);
+          rng=mix(rng,wood,0.55*smoothstep(0.48,0.56,vn(vWP.xz/46.0)*0.7+vn(vWP.xz/13.0)*0.3));
+          float cl=fract(vWP.y/11.0),cw=0.035;rng=mix(rng,TRI(vec3(0.90,0.95,1.0),vec3(0.95,0.76,0.54),vec3(0.13,0.21,0.40)),(1.0-smoothstep(cw,cw*2.0,min(cl,1.0-cl)))*0.30*(1.0-smoothstep(260.0,620.0,gd)));
+          col=mix(col,rng,hk);
+          col=mix(col,kerb,(1.0-smoothstep(1.2,1.2+aa,pd.r))*inP)*(0.975+0.05*n1);
           /* parks: broad mown bands, a loop path that follows the edge, a promenade round the lakes */
           float mow=smoothstep(-0.15,0.15,sin((vWP.x*0.66+vWP.z*0.75)*0.55+n1*2.5));
           vec3 grs=mix(g1,g2,mow*0.55+0.35*n2);
           float loopP=1.0-smoothstep(0.55,0.55+aa,abs(pd.b+3.6)),prom=(1.0-smoothstep(0.6,0.6+aa,abs(pd.g-2.0)))*lawn;
           grs=mix(grs,pth,max(loopP,prom)*0.9);
           col=mix(col,grs,lawn);
-          vec3 wood=TRI(vec3(0.400,0.590,0.850),vec3(0.290,0.350,0.370),vec3(0.018,0.066,0.120));
           col=mix(col,mix(wood,g2,0.4*n2),hill);
           /* streets, with a line of light down the middle of the boulevards */
           col=mix(col,rd0,street);
@@ -95,12 +103,6 @@ facadeBody:`#include <emissivemap_fragment>
           float shore=(1.0-smoothstep(0.22,0.22+aa,abs(pd.g+0.55+0.25*sin(uTime*0.9+rp*9.0))));
           wc0=mix(wc0,TRI(vec3(0.93,0.97,1.0),vec3(1.0,0.90,0.70),vec3(0.38,0.56,0.86)),shore*0.8);
           col=mix(col,wc0,wat);
-          /* the Titiwangsa range: two blues by height, woods in patches, thin contour lines like a paper model */
-          float hk=smoothstep(392.0,440.0,rr0),hy0=clamp(vWP.y/80.0,0.0,1.0);
-          vec3 rng=mix(TRI(vec3(0.700,0.800,0.935),vec3(0.420,0.430,0.560),vec3(0.036,0.060,0.145)),TRI(vec3(0.480,0.645,0.890),vec3(0.620,0.520,0.470),vec3(0.055,0.095,0.215)),hy0);
-          rng=mix(rng,wood,0.55*smoothstep(0.48,0.56,vn(vWP.xz/46.0)*0.7+vn(vWP.xz/13.0)*0.3));
-          float cl=fract(vWP.y/11.0),cw=0.035;rng=mix(rng,TRI(vec3(0.90,0.95,1.0),vec3(0.95,0.76,0.54),vec3(0.13,0.21,0.40)),(1.0-smoothstep(cw,cw*2.0,min(cl,1.0-cl)))*0.30*(1.0-smoothstep(260.0,620.0,gd)));
-          col=mix(col,rng,hk);
           float wetRip=uRain*(0.06+0.12*smoothstep(0.52,0.88,vn(vWP.xz*0.28+vec2(uTime*0.4,-uTime*0.25))));
           col*=mix(1.0,0.82,uRain);
           diffuseColor.rgb=mix(diffuseColor.rgb,col,terrMask);gFlat=terrMask;

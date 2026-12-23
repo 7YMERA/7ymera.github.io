@@ -162,6 +162,7 @@
     var crag=1+.14*Math.sin(Math.atan2(dz,dx)*4+.8)+.1*Math.cos(x*.09-z*.08)+(ridgeN||0)*.22;
     return Math.max(0,(KL_Y+.8)*(1-t)*Math.min(1.12,crag));
   }
+  function hillFrom(x,z){var a=(Math.atan2(z,x)-Math.atan2(-330,-610)+3*Math.PI)%(2*Math.PI)-Math.PI;return 640+330*Math.exp(-a*a/.5184)} // where the range begins: further out round the airport (tools/plan-city.py: hillStart)
   var grN=96,grR=1350,grGeo=null,gr=(function(){
     var pos=[],idx=[],ix,iz;
     function mapC(u){var s=u<0?-1:1;return s*grR*Math.pow(Math.abs(u),1.22)}
@@ -169,8 +170,8 @@
       var vz=mapC((iz/grN)*2-1);
       for(ix=0;ix<=grN;ix++){
         var vx=mapC((ix/grN)*2-1),rad=Math.hypot(vx,vz),y=bukitH(vx,vz,0);
-        if(rad>395){
-          var hK=Math.min(1,(rad-395)/520);hK=hK*hK*(3-2*hK);
+        var h0=hillFrom(vx,vz);if(rad>h0){
+          var hK=Math.min(1,(rad-h0)/420);hK=hK*hK*(3-2*hK);
           var ang=Math.atan2(vz,vx),ridge=Math.sin(ang*3+.6)*16+Math.cos(ang*5-1.1)*11+Math.sin(vx*.008+vz*.006)*14;
           y=Math.max(y,(26+ridge)*hK);
         }
@@ -186,7 +187,7 @@
   })();
   g.add(gr);
   // Stylized tropical forest canopy trees across Bukit Nanas hill slopes & open KLCC Park perimeter
-  // They come from the master plan (assets/city/plan-1.json, made by tools/plan-city.py) with the infill blocks and the traffic: see cityPlan() below.
+  // They come from the master plan (assets/city/plan-2.json, made by tools/plan-city.py) with the infill blocks and the traffic: see cityPlan() below.
   var treeM=mat('tree'),treeInst=null;
   var hillRidge=function(){return 0}; // the hill's crags once terrain_h.json is in: the trees stand on the same surface
   // Upgrade outer Titiwangsa Range & Bukit Nanas micro-ridges from baked Sahne.obj heightfield (6.7 KB)
@@ -204,8 +205,8 @@
       for(var i=0;i<pa.length;i+=3){
         var vx=pa[i],vz=pa[i+2],rad=Math.hypot(vx,vz),hs=sampleH(vx,vz);
         var y=bukitH(vx,vz,(hs-.45));
-        if(rad>395){
-          var hK=Math.min(1,(rad-395)/460);hK=hK*hK*(3-2*hK);
+        var h0=hillFrom(vx,vz);if(rad>h0){
+          var hK=Math.min(1,(rad-h0)/420);hK=hK*hK*(3-2*hK);
           y=Math.max(y,(12+hs*86)*hK);
         }
         pa[i+1]=y;
@@ -225,11 +226,11 @@
   function planTex(t){t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.flipY=false;t.anisotropy=8;return t} // the streets, water and green as distance fields, so their edges stay sharp at any height
   // Where a building has a spire or a bare shaft, no rooms light up above (or below) these heights: [x, z, radius, light up to y] and the lowest lit y. Landmarks: Petronas, Merdeka 118, The Exchange 106, Menara KL.
   var LCUT=(function(){var P=crown('klcc'),Mr=crown('mer'),Ex=crown('ex'),Kl=crown('kl');return [[P[0],P[1],34,106],[Mr[0],Mr[1],24,154],[Ex[0],Ex[1],28,122],[Kl[0],Kl[1],9,99+KL_Y]]})(); // derived from LAY: [crown x, z, radius, light up to y]
-  var cityU={uCut:{value:LCUT.map(function(c){return new T.Vector4(c[0],c[1],c[2],c[3])})},uLo:{value:[-1,-1,-1,78+KL_Y]},uNight:{value:0},uTime:{value:0},uRain:{value:0},uGoldF:{value:0},uDay:{value:wrapTex(loader.load(BASE+'city/facade_glass.jpg'))},uNightTex:{value:wrapTex(loader.load(BASE+'city/facade_night.jpg'))},uPlan:{value:planTex(loader.load(BASE+'city/plan-1.png'))}};
+  var cityU={uCut:{value:LCUT.map(function(c){return new T.Vector4(c[0],c[1],c[2],c[3])})},uLo:{value:[-1,-1,-1,78+KL_Y]},uNight:{value:0},uTime:{value:0},uRain:{value:0},uGoldF:{value:0},uDay:{value:wrapTex(loader.load(BASE+'city/facade_glass.jpg'))},uNightTex:{value:wrapTex(loader.load(BASE+'city/facade_night.jpg'))},uPlan:{value:planTex(loader.load(BASE+'city/plan-2.png'))},uRegion:{value:planTex(loader.load(BASE+'city/plan-2-region.png'))}};
   // Facade shader: windows on the walls, in world space, so every building (the OSM city and the landmark models alike) shows its floors.
-  function facade(m,glass){
+  function facade(m,glass,land){
     m.onBeforeCompile=function(sh){
-      sh.uniforms.uNight=cityU.uNight;sh.uniforms.uCut=cityU.uCut;sh.uniforms.uLo=cityU.uLo;sh.uniforms.uDay=cityU.uDay;sh.uniforms.uNightTex=cityU.uNightTex;sh.uniforms.uPlan=cityU.uPlan;sh.uniforms.uGlass={value:glass?1:0};sh.uniforms.uTime=cityU.uTime;sh.uniforms.uRain=cityU.uRain;sh.uniforms.uGoldF=cityU.uGoldF;
+      sh.uniforms.uNight=cityU.uNight;sh.uniforms.uCut=cityU.uCut;sh.uniforms.uLo=cityU.uLo;sh.uniforms.uDay=cityU.uDay;sh.uniforms.uNightTex=cityU.uNightTex;sh.uniforms.uPlan=cityU.uPlan;sh.uniforms.uRegion=cityU.uRegion;sh.uniforms.uLand={value:land?1:0};sh.uniforms.uGlass={value:glass?1:0};sh.uniforms.uTime=cityU.uTime;sh.uniforms.uRain=cityU.uRain;sh.uniforms.uGoldF=cityU.uGoldF;
       toon(sh);
       sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSL.facadeHead)
         .replace('#include <emissivemap_fragment>',GLSL.facadeBody)};
@@ -237,7 +238,7 @@
   var cityM=facade(mat('mid',DIST?{side:T.DoubleSide}:{}));
   facade(bodyM); // all four landmarks share one material and the facade shader, so none is bluer than the rest
   facade(glassModelM,1); // their glass parts too (they were a flat cyan at night); the ground takes the shader for its real PBR terrain & street glow
-  facade(ground);
+  facade(ground,0,1);
   // ---- CLEARING THE PLOTS (district only) ----
   var CLEAR=[['klcc',12.5,12.7,45],['kl',0,0,44],['mer',-2.3,1.9,59],['ex',-.1,-1.7,33]],BAKED=[[-217.4,303.3,59],[157.4,304.7,37],[-221.3,181.6,12],[-20,-115,9]];
   function clearPlots(pos,ix){ // pos in metres (the mesh is scaled by SC afterwards)
@@ -251,7 +252,7 @@
       for(k=0;k<3;k++){i3=ix[t*3+k]*3;var px=pos[i3],pz=pos[i3+2];mx+=px/3;mz+=pz/3;if(px<x0[r])x0[r]=px;if(px>x1[r])x1[r]=px;if(pz<z0[r])z0[r]=pz;if(pz>z1[r])z1[r]=pz;
         for(c=0;c<circ.length;c++){var dx=px-circ[c][0],dz=pz-circ[c][1];if(dx*dx+dz*dz<circ[c][2]*circ[c][2])inside=true}}
       for(c=0;c<circ.length;c++){var ex=mx-circ[c][0],ez=mz-circ[c][1];if(ex*ex+ez*ez<circ[c][2]*circ[c][2])inside=true}
-      if(!inside){var wx=mx*SC,wz=mz*SC;if(Math.abs(wx+78-26*Math.sin(wz*.0085)-11*Math.cos(wz*.021))<9)inside=true} // nothing stands in the Klang River
+      if(!inside){var wx=mx*SC,wz=mz*SC;if(Math.abs(wx+78-26*Math.sin(wz*.0085)-11*Math.cos(wz*.021)-52*Math.exp(-Math.pow((wz+108)/48,2)))<9)inside=true} // nothing stands in the Klang River
       if(inside){hit[t]=1;rootHit[r]=1}}
     // Roofs are often separate pieces that only rest on their walls. When a block is dropped, any piece that does not reach the ground and sits over that block goes with it,
     // so no roof is left floating over a cleared plot.
@@ -335,9 +336,9 @@
     for(var j=0;j<linkPairs.length;j++){var f=still?.5:((t*.12+j*.27)%1),a=LM[linkPairs[j][0]].top,b=LM[linkPairs[j][1]].top;
       fxTmp.copy(a).lerp(b,f);pulsePos[j*3]=fxTmp.x;pulsePos[j*3+1]=fxTmp.y-4;pulsePos[j*3+2]=fxTmp.z}
     pulseGeo.attributes.position.needsUpdate=true}
-  // ===== THE MASTER PLAN: infill blocks, trees and traffic (assets/city/plan-1.json, made by tools/plan-city.py; the streets, parks and water of the same plan are drawn by the ground shader) =====
+  // ===== THE MASTER PLAN: infill blocks, trees and traffic (assets/city/plan-2.json, made by tools/plan-city.py; the streets, parks and water of the same plan are drawn by the ground shader) =====
   var traffic=null;
-  if(DIST)later(function(){fetch(BASE+'city/plan-1.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  if(DIST)later(function(){fetch(BASE+'city/plan-2.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var pos=[],low=PERF.tier==='low';
     function box(x,z,w,dp,y0,y1,c,s){var q=[[-w/2,-dp/2],[w/2,-dp/2],[w/2,dp/2],[-w/2,dp/2]].map(function(k){return [x+k[0]*c-k[1]*s,z+k[0]*s+k[1]*c]});
       for(var i=0;i<4;i++){var a=q[i],b=q[(i+1)%4];pos.push(a[0],y0,a[1],a[0],y1,a[1],b[0],y1,b[1],a[0],y0,a[1],b[0],y1,b[1],b[0],y0,b[1])}
@@ -355,14 +356,56 @@
     treeInst={inst:inst,pts:pts,place:function(){for(var i=0;i<pts.length;i++){var p=pts[i],k=(i*53%17)/17;dm.position.set(p[0],bukitH(p[0],p[1],hillRidge(p[0],p[1]))-.3,p[1]);dm.rotation.set(0,k*6.28,0);dm.scale.set(p[2],p[2]*(.95+.45*k),p[2]);dm.updateMatrix();inst.setMatrixAt(i,dm.matrix)}inst.instanceMatrix.needsUpdate=true}};
     treeInst.place();g.add(inst);
     // traffic: two streams on every boulevard
-    var per=low?12:26,cars=[],lines=d.roads.map(function(q){var L=[0],i;for(i=1;i<q.length;i++)L.push(L[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));return {q:q,L:L,len:L[L.length-1]}});
-    lines.forEach(function(l,li){for(var i=0;i<per*2;i++)cars.push({l:l,dir:i%2?1:-1,off:((i*.618+li*.37)%1)*l.len,sp:9+((i*7)%5)*1.3,k:1})});
+    var per=low?12:26,cars=[],lines=d.roads.concat(d.motor).map(function(q,qi){var L=[0],i;for(i=1;i<q.length;i++)L.push(L[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));return {q:q,L:L,len:L[L.length-1],m:qi>=d.roads.length}});
+    lines.forEach(function(l,li){for(var i=0,n=l.m?Math.round(l.len/(low?90:44))*2:per*2;i<n;i++)cars.push({l:l,dir:i%2?1:-1,off:((i*.618+li*.37)%1)*l.len,sp:(9+((i*7)%5)*1.3)*(l.m?1.9:1),w:l.m?(i%4<2?2.1:4.4):2.1})});
     var cm=[1,-1].map(function(dir){var n=cars.filter(function(c){return c.dir===dir}).length,m=new T.InstancedMesh(new T.BoxGeometry(1.15,.8,2.5),dir>0?carAM:carBM,n);m.frustumCulled=false;g.add(m);return m});
     traffic=function(t){var n=[0,0];for(var i=0;i<cars.length;i++){var c=cars[i],l=c.l,s=((c.off+c.dir*c.sp*t)%l.len+l.len)%l.len,a=0,b=l.L.length-1;while(b-a>1){var m=(a+b)>>1;if(l.L[m]<=s)a=m;else b=m}
         var f=(s-l.L[a])/Math.max(.01,l.L[b]-l.L[a]),A=l.q[a],B=l.q[b],dx=B[0]-A[0],dz=B[1]-A[1],e=Math.hypot(dx,dz)||1;dx/=e;dz/=e;
-        dm.position.set(A[0]+(B[0]-A[0])*f+dz*2.1*c.dir,.75,A[1]+(B[1]-A[1])*f-dx*2.1*c.dir);dm.rotation.set(0,Math.atan2(dx,dz),0);dm.scale.set(1,1,1);dm.updateMatrix();var w=c.dir>0?0:1;cm[w].setMatrixAt(n[w]++,dm.matrix)}
-      cm[0].instanceMatrix.needsUpdate=cm[1].instanceMatrix.needsUpdate=true};
-    traffic(0);need=true;if(HOMEDS&&shown&&!raf)warmFrame()}).catch(function(){})});
+        var y0=A[2]||0;dm.position.set(A[0]+(B[0]-A[0])*f+dz*c.w*c.dir,.75+y0+((B[2]||0)-y0)*f,A[1]+(B[1]-A[1])*f-dx*c.w*c.dir);dm.rotation.set(0,Math.atan2(dx,dz),0);dm.scale.set(1,1,1);dm.updateMatrix();var w=c.dir>0?0:1;cm[w].setMatrixAt(n[w]++,dm.matrix)}
+      cm[0].instanceMatrix.needsUpdate=cm[1].instanceMatrix.needsUpdate=true;planes(t)};
+    region(d,low);traffic(0);need=true;if(HOMEDS&&shown&&!raf)warmFrame()}).catch(function(){})});
+  // ===== THE REGION: motorway bridges and cloverleafs, then KLIA (the same plan; what lies flat on the ground is drawn by the ground shader from plan-2-region.png) =====
+  var roadTM=mat('road',{side:T.DoubleSide}),edgeM=new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),markM=new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),planeTM=mat('plane',{side:T.DoubleSide}),planes=function(){};
+  function soup(){var P=[];return {tri:function(a,b,c){P.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2])},quad:function(a,b,c,d){this.tri(a,b,c);this.tri(a,c,d)},
+    add:function(geo,x,y,z,ry){if(ry)geo.rotateY(ry);var q=geo.index?geo.toNonIndexed():geo,a=q.attributes.position;for(var i=0;i<a.count;i++)P.push(a.getX(i)+(x||0),a.getY(i)+(y||0),a.getZ(i)+(z||0))},
+    geo:function(){var q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.computeVertexNormals();return q}}}
+  function region(d,low){
+    var road=soup(),edge=soup(),mark=soup();
+    function band(out,q,prof,open){var n=q.length,m=prof.length,R=q.map(function(p,i){var a=q[Math.max(0,i-1)],b=q[Math.min(n-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;return prof.map(function(k){return [p[0]-dz/l*k[0],p[2]+k[1],p[1]+dx/l*k[0]]})});
+      for(var i=0;i<n-1;i++)for(var j=0;j<(open?m-1:m);j++)out.quad(R[i][j],R[i][(j+1)%m],R[i+1][(j+1)%m],R[i+1][j])}
+    function way(q,w){band(road,q,[[-w,.1],[w,.1],[w,-.8],[w*.45,-1.7],[-w*.45,-1.7],[-w,-.8]]);[-1,1].forEach(function(s){band(edge,q,[[s*w,-.1],[s*w,.75],[s*(w-.3),.75],[s*(w-.3),.1]],true)})}
+    d.decks.forEach(function(q){way(q,6.4);[-3.2,0,3.2].forEach(function(x){band(mark,q,[[x-(x?.1:.28),.16],[x+(x?.1:.28),.16]],true)})});d.loops.forEach(function(q){way(q,2.3)});
+    g.add(new T.Mesh(road.geo(),roadTM),new T.Mesh(edge.geo(),edgeM));
+    var o=new T.Object3D(),pr=new T.InstancedMesh(new T.CylinderGeometry(1.5,1,1,8),pierTM,d.piers.length);pr.frustumCulled=false;d.piers.forEach(function(p,i){var h=p[2]-1;o.position.set(p[0],h/2-.2,p[1]);o.scale.set(1.5,h,1.5);o.updateMatrix();pr.setMatrixAt(i,o.matrix)});g.add(pr);o.scale.set(1,1,1);
+    // KLIA. In its own frame x runs along the runways and z towards the city (tools/plan-city.py: AIR, AU, AV)
+    var A=new T.Group();A.position.set(-610,0,-330);A.rotation.y=Math.PI/3;g.add(A);A.updateMatrixWorld(true);
+    var walls=soup(),roof=soup(),con=soup(),lamp=soup(),i,j;
+    function bx(out,x,z,w,dp,h,y,ry){out.add(new T.BoxGeometry(w,h,dp),x,(y||0)+h/2-.2,z,ry)}
+    bx(walls,0,73.5,124,18,7);bx(walls,0,54,142,7,5);bx(walls,0,62,9,12,5);bx(roof,0,54,146,9.5,.8,5);bx(lamp,0,50.2,140,.3,.5,2.2);bx(lamp,0,82.8,122,.3,.6,2.4);
+    for(i=0;i<8;i++)for(j=0;j<2;j++){var sg=new T.PlaneGeometry(16,14,6,6),sp=sg.attributes.position;sg.rotateX(-Math.PI/2);for(var k=0;k<sp.count;k++){var X=sp.getX(k)/8,Z=sp.getZ(k)/7;sp.setY(k,2.3*(1-X*X)+2.3*(1-Z*Z))}roof.add(sg,-56+i*16,7.4,67+j*14);con.add(new T.CylinderGeometry(.9,.35,8,6),-64+i*16,3.8,88)} // the terminal's roof: shells on columns, like the real one
+    [Math.PI/4,-Math.PI/4].forEach(function(a){bx(walls,128,20,46,6.5,5,0,a);bx(roof,128,20,48,8.6,.8,5,a)});roof.add(new T.SphereGeometry(7.5,12,5,0,6.2832,0,1.5708),128,5.2,20);bx(walls,95,48,4,24,3,3,-.95); // the satellite: a cross under a dome
+    con.add(new T.CylinderGeometry(1.7,3.1,38,10),-112,19,80);walls.add(new T.CylinderGeometry(6,3.4,5,12),-112,40.5,80);roof.add(new T.CylinderGeometry(4.6,6.6,1.6,12),-112,43.8,80);con.add(new T.CylinderGeometry(.15,.3,9,5),-112,49,80);lamp.add(new T.CylinderGeometry(6.1,6.1,.5,12),-112,42.6,80); // the control tower
+    [0,1,2].forEach(function(n){var c=new T.CylinderGeometry(13,13,30,12,1,false,-Math.PI/2,Math.PI);c.rotateX(-Math.PI/2);c.scale(1,.8,1);roof.add(c,-162,-.2,2+n*28,Math.PI/2)}); // hangars
+    function flat(x,z,w,dp){mark.quad(L(x-w/2,z-dp/2),L(x+w/2,z-dp/2),L(x+w/2,z+dp/2),L(x-w/2,z+dp/2))}
+    var lv=new T.Vector3();function L(x,z,y){lv.set(x,y===undefined?.3:y,z).applyMatrix4(A.matrixWorld);return [lv.x,lv.y,lv.z]}
+    [[0,-58,172],[14,-112,158]].forEach(function(q){for(var x=-q[2]+34;x<q[2]-30;x+=15)flat(q[0]+x,q[1],8,.7);[-1,1].forEach(function(s){for(var n=-4;n<=4;n++)if(n)flat(q[0]+s*(q[2]-9),q[1]+n*1.2,11,.6);flat(q[0]+s*(q[2]-46),q[1]-2.6,12,1.5);flat(q[0]+s*(q[2]-46),q[1]+2.6,12,1.5);flat(q[0],q[1]+s*6,q[2]*2-4,.35)})}); // runway markings
+    A.add(new T.Mesh(walls.geo(),cityM),new T.Mesh(roof.geo(),roofTM),new T.Mesh(con.geo(),pierTM),new T.Mesh(lamp.geo(),stLampM));g.add(new T.Mesh(mark.geo(),markM));
+    // the aircraft: body, swept wings, tail; one parked fleet, one taking off and one landing
+    var B=soup(),F=soup(),cy=new T.CylinderGeometry(1.15,1.15,13,10);cy.rotateX(Math.PI/2);B.add(cy,0,0,0);cy=new T.SphereGeometry(1.15,10,6);cy.scale(1,1,2);B.add(cy,0,0,6.5);cy=new T.CylinderGeometry(1.15,.3,5,10);cy.rotateX(Math.PI/2);cy.rotateX(.12);B.add(cy,0,.3,-8.9);
+    [-1,1].forEach(function(s){B.quad([s*.8,-.45,3.2],[s*9.2,.35,-3],[s*9.2,.35,-4.4],[s*.8,-.45,-1.9]);B.quad([s*.8,-.75,3],[s*9.2,.35,-3],[s*9.2,.35,-4.4],[s*.8,-.75,-1.8]);B.quad([s*.3,.6,-8.6],[s*3.7,.9,-11],[s*3.7,.9,-11.9],[s*.3,.6,-10.8]);var e=new T.CylinderGeometry(.62,.5,2.6,8);e.rotateX(Math.PI/2);F.add(e,s*3.3,-1.05,1.5);F.quad([s*9.2,.35,-3],[s*9.5,1.6,-4.2],[s*9.5,1.6,-4.8],[s*9.2,.35,-4.4])});
+    F.quad([.12,.8,-7.4],[.12,4.9,-10.9],[.12,4.9,-12.3],[.12,.8,-11]);F.quad([-.12,.8,-7.4],[-.12,4.9,-10.9],[-.12,4.9,-12.3],[-.12,.8,-11]);
+    var park=[];for(i=0;i<8;i++)if(i!==5)park.push([-67+i*19,38,0]);for(i=0;i<6;i++)if(i!==2)park.push([-98+i*22,6,Math.PI]);[[128,-4,0],[128,45,Math.PI],[152,20,-Math.PI/2]].forEach(function(p){park.push(p)});park.push([40,-86,Math.PI/2],[-60,-30,Math.PI/2]);
+    var n=park.length+2,bi=new T.InstancedMesh(B.geo(),planeTM,n),fi=new T.InstancedMesh(F.geo(),carStripeM,n);bi.frustumCulled=fi.frustumCulled=false;g.add(bi,fi);
+    park.forEach(function(p,i){var w=L(p[0],p[1],1.75);o.position.set(w[0],w[1],w[2]);o.rotation.set(0,p[2]+Math.PI/3,0);o.updateMatrix();bi.setMatrixAt(i,o.matrix);fi.setMatrixAt(i,o.matrix)});
+    function path(p){var c=new T.CatmullRomCurve3(p.map(function(q){return new T.Vector3(q[0],q[1],q[2])}),false,'centripetal');c.arcLengthDivisions=400;return {c:c,len:c.getLength()}}
+    var up=path([L(-160,-58,1.75),L(-60,-58,1.75),L(40,-58,1.75),L(110,-58,2.4),L(230,-58,26),[-385,66,-740],[-130,122,-800],[180,178,-700],[480,236,-430],[760,300,0],[1000,350,450]]),
+        dn=path([L(-1000,-112,136),L(-700,-112,88),L(-400,-112,40),L(-200,-112,8),L(-140,-112,1.9),L(-40,-112,1.75),L(80,-112,1.75),L(150,-112,1.75)]);
+    var gl=[0,1].map(function(){var q=new T.Sprite(headGlowM);q.scale.set(15,15,1);g.add(q);return q}),pv=new T.Vector3(),pt=new T.Vector3();
+    function put(k,w,u,show){var i=park.length+k;if(show){w.c.getPointAt(u,pv);w.c.getTangentAt(u,pt);var a=w.c.getTangentAt(Math.min(1,u+.02)),bank=clamp((a.x*pt.z-a.z*pt.x)*4,-.45,.45);o.position.copy(pv);o.scale.set(1,1,1);o.lookAt(pv.x+pt.x,pv.y+pt.y+(k&&pv.y>3?.12:0),pv.z+pt.z);o.rotateZ(-bank)}else o.scale.set(0,0,0);o.updateMatrix();bi.setMatrixAt(i,o.matrix);fi.setMatrixAt(i,o.matrix);gl[k].visible=show;if(show)gl[k].position.copy(pv).addScaledVector(pt,9)}
+    // take-off: 5 s on the line, 8 s of roll, then a steady climb round behind the skyline. Landing: a steady approach that brakes on the runway
+    planes=function(t){var V=46,a=(t+14)%74,s=a<5?0:a<13?V*(a-5)*(a-5)/16:V*4+V*(a-13);put(0,up,Math.min(1,s/up.len),s<up.len);
+      var b=(t+20)%62,ro=280,ap=dn.len-ro,tb=ap/V,td=2*ro/V,q=b<tb?V*b:b<tb+td?ap+V*(b-tb)-V*(b-tb)*(b-tb)/(2*td):dn.len;put(1,dn,Math.min(1,q/dn.len),b<tb+td+5);
+      bi.instanceMatrix.needsUpdate=fi.instanceMatrix.needsUpdate=true}}
   var carAM=new T.MeshBasicMaterial({fog:true}),carBM=new T.MeshBasicMaterial({fog:true});
   // ===== THE SCI-FI LAYER =====
   // Stars, a moon with a ring and a small moon of its own, and gyroscope rings round the Petronas and Merdeka crowns. (A dragon of light was here;
@@ -438,9 +481,11 @@
 
   // ===== RAIL: three elevated lines, laid over the streets by tools/plan-city.py (it prints RAILS: x,z pairs in world units) =====
   // loop = the Sky-Line round Petronas, Bukit Nanas, Merdeka 118 and TRX (the flight chases it); east and west cross the city and shuttle end to end.
-  var RAILS={"loop":[62,-19,56,-18,49,-19,39,-24,25,-28,11,-28,-3,-23,-14,-14,-24,-3,-29,11,-31,24,-34,34,-38,42,-45,49,-57,53,-72,55,-87,55,-103,55,-119,55,-134,54,-149,50,-161,43,-171,32,-177,20,-178,7,-176,-5,-170,-16,-160,-24,-149,-28,-137,-27,-123,-28,-109,-35,-95,-42,-81,-49,-69,-56,-59,-66,-52,-78,-46,-92,-38,-102,-28,-109,-17,-111,-4,-111,9,-105,23,-99,37,-93,51,-84,63,-75,71,-64,76,-51,76,-38,73,-28,68,-23],"east":[-15,381,-7,366,1,351,6,336,9,321,8,304,7,288,6,271,10,256,15,242,15,225,10,209,5,193,4,176,4,159,4,143,4,128,8,117,16,109,26,102,39,100,53,103,68,104,84,103,99,100,114,93,127,84,139,73,150,61,160,49,169,36,174,21,176,6,176,-9,179,-25,184,-38,185,-52,184,-65,186,-79,193,-92,199,-107,205,-122,213,-136,222,-149,234,-160,245,-172,258,-183,271,-193,285,-201],"west":[-380,36,-364,32,-348,27,-332,22,-317,18,-302,18,-287,22,-273,28,-261,35,-252,36,-246,35,-240,32,-236,26,-233,17,-232,3,-229,-12,-222,-27,-214,-41,-203,-54,-193,-67,-182,-80,-172,-94,-163,-108,-155,-122,-149,-137,-145,-152,-141,-165,-134,-174,-125,-180,-113,-184,-98,-186,-83,-190,-69,-194,-55,-197,-44,-203,-37,-213,-32,-224,-29,-238,-23,-252,-15,-266,-5,-279,6,-292,16,-305,27,-318,36,-331,42,-345,44,-360,44,-375]};
+  var RAILS={"loop":[63,-16,57,-15,51,-17,39,-24,26,-28,12,-28,-2,-24,-13,-15,-23,-4,-28,9,-31,23,-32,34,-37,42,-44,48,-54,53,-69,55,-84,55,-100,55,-116,55,-131,55,-146,52,-158,45,-169,35,-177,23,-180,11,-178,-2,-172,-12,-164,-22,-153,-27,-142,-27,-129,-27,-114,-31,-99,-38,-84,-44,-70,-50,-55,-56,-42,-64,-31,-74,-20,-84,-13,-95,-9,-105,-7,-107,-5,-109,-1,-110,3,-109,12,-104,26,-98,39,-92,52,-84,64,-75,72,-64,78,-51,78,-36,74,-24,69,-18],"east":[-15,381,-7,366,1,351,6,336,9,321,8,304,7,288,6,271,10,256,15,242,15,225,10,209,5,193,4,176,4,159,4,143,4,128,8,117,16,109,26,102,39,100,53,103,68,104,84,103,99,100,114,93,127,84,139,73,150,61,160,49,169,36,174,21,176,6,176,-9,179,-25,184,-38,185,-52,184,-65,186,-79,193,-92,199,-107,205,-122,213,-136,222,-149,234,-160,245,-172,258,-183,271,-193,285,-201],"west":[-380,36,-364,32,-348,27,-332,22,-317,18,-302,18,-287,22,-273,28,-261,35,-252,36,-246,35,-240,31,-236,26,-233,17,-232,2,-228,-13,-222,-27,-213,-41,-203,-54,-192,-67,-182,-81,-172,-94,-162,-108,-153,-121,-147,-136,-143,-149,-140,-154,-137,-157,-133,-158,-129,-158,-124,-156,-112,-153,-99,-155,-85,-159,-71,-164,-57,-171,-46,-180,-38,-192,-33,-206,-31,-221,-28,-237,-23,-252,-15,-266,-5,-279,6,-292,16,-305,27,-318,36,-331,42,-345,44,-360,44,-375],"ktm":[-20,960,-17,936,-15,912,-15,888,-16,864,-18,840,-21,817,-26,793,-31,770,-38,747,-46,724,-55,702,-65,680,-76,658,-88,638,-101,618,-115,598,-130,580,-146,562,-163,545,-181,529,-199,513,-218,498,-237,483,-256,469,-275,454,-294,440,-313,425,-332,410,-350,395,-368,378,-385,362,-402,344,-417,326,-432,307,-446,287,-458,267,-469,246,-479,224,-488,202,-496,179,-502,156,-507,132,-511,109,-514,85,-517,61,-519,37,-522,13,-524,-11,-527,-35,-531,-58,-535,-82,-539,-106,-544,-129,-548,-153,-549,-177,-545,-200,-535,-222,-521,-242,-507,-261,-494,-281,-481,-302,-470,-323,-459,-344,-448,-365,-437,-387,-426,-408,-416,-430,-406,-452,-396,-474,-387,-496,-378,-518,-369,-540,-361,-563,-354,-586,-346,-609,-340,-632,-333,-655,-328,-678,-322,-702,-318,-725,-313,-749,-310,-773,-307,-796,-304,-820,-302,-844,-300,-868,-300,-892,-299,-916,-299,-940]};
   function railCurve(k,y,closed){var q=RAILS[k],p=[];for(var i=0;i<q.length;i+=2)p.push(new T.Vector3(q[i],y,q[i+1]));return new T.CatmullRomCurve3(p,closed,'centripetal')}
-  var skyCurve=railCurve('loop',22,true),ringCurve=railCurve('east',15,false),mrtCurve=railCurve('west',15,false);
+  var skyCurve=railCurve('loop',22,true),ringCurve=railCurve('east',15,false),mrtCurve=railCurve('west',15,false),ktmCurve=railCurve('ktm',1.75,false),ktmLen=ktmCurve.getLength();
+  // KTM: the ordinary railway, at ground level outside the ring road, two tracks. It comes out of the hills in the south, passes KLIA and goes back into them in the north.
+  var ktmT=[-1,1].map(function(s){var p=[],q=new T.Vector3(),t=new T.Vector3();for(var i=0;i<=120;i++){ktmCurve.getPointAt(i/120,q);ktmCurve.getTangentAt(i/120,t);p.push(new T.Vector3(q.x-t.z*2*s,1.75,q.z+t.x*2*s))}return new T.CatmullRomCurve3(p,false,'centripetal')});
   var skyLen=skyCurve.getLength(),ringLen=ringCurve.getLength(),mrtLen=mrtCurve.getLength();
   var tgtV=new T.Vector3(),chH=new T.Vector3(),chT=new T.Vector3(),chS=new T.Vector3(),chP=new T.Vector3(),chL=new T.Vector3();
 
@@ -466,9 +511,13 @@
     for(i=0;i<=n;i++){var u=closed?(i%n)/n:i/n;curve.getPointAt(u,p);curve.getTangentAt(u,tg);var l=Math.hypot(tg.x,tg.z)||1,sx=-tg.z/l,sz=tg.x/l;for(j=0;j<m;j++)P.push(p.x+sx*prof[j][0],p.y+prof[j][1],p.z+sz*prof[j][0])}
     for(i=0;i<n;i++)for(j=0;j<m;j++){var a=i*m+j,b=i*m+(j+1)%m;I.push(a,b,a+m,b,b+m,a+m)}
     var q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.setIndex(I);q.computeVertexNormals();return q}
+  scene.add(new T.Mesh(sweep(ktmCurve,ts(ktmLen/9),[[-5.4,-2.2],[-4,-1.42],[4,-1.42],[5.4,-2.2]],false),deckTM));
+  [-2.75,-1.25,1.25,2.75].forEach(function(x){scene.add(new T.Mesh(sweep(ktmCurve,ts(ktmLen/9),[[x-.12,-1.42],[x+.12,-1.42],[x+.12,-1.2],[x-.12,-1.2]],false),railM))});
+  (function(){var n=Math.round(ktmLen/28),post=new T.InstancedMesh(new T.BoxGeometry(.28,5,.28),pierTM,n*2),arm=new T.InstancedMesh(new T.BoxGeometry(9.4,.22,.22),pierTM,n),o=new T.Object3D(),q=new T.Vector3(),t=new T.Vector3();post.frustumCulled=arm.frustumCulled=false; // the masts for the wires
+    for(var i=0;i<n;i++){ktmCurve.getPointAt((i+.5)/n,q);ktmCurve.getTangentAt((i+.5)/n,t);o.position.set(q.x,4.7,q.z);o.lookAt(q.x+t.x,4.7,q.z+t.z);o.updateMatrix();arm.setMatrixAt(i,o.matrix);[-1,1].forEach(function(s,k){o.position.set(q.x-t.z*4.6*s,2.3,q.z+t.x*4.6*s);o.updateMatrix();post.setMatrixAt(i*2+k,o.matrix)})}scene.add(post,arm)})();
   [[skyCurve,skyLen,true],[ringCurve,ringLen,false],[mrtCurve,mrtLen,false]].forEach(function(l){
     scene.add(new T.Mesh(sweep(l[0],Math.round(l[1]/3.2),GIRDER,l[2]),deckTM));
-    [-2.12,2.12].forEach(function(x){scene.add(new T.Mesh(sweep(l[0],Math.round(l[1]/3.2),[[x-.13,-.74],[x+.13,-.74],[x+.13,-.5],[x-.13,-.5]],l[2]),railM))})});
+      [-2.12,2.12].forEach(function(x){scene.add(new T.Mesh(sweep(l[0],Math.round(l[1]/3.2),[[x-.13,-.74],[x+.13,-.74],[x+.13,-.5],[x-.13,-.5]],l[2]),railM))})});
 
   // STATIONS: 6 clean KL transit hubs (defined before piers/arches so piers & arches never stab through a station)
   var CARL=6.4,CARGAP=.7,DWELL=4.5;
@@ -477,7 +526,8 @@
     {c:skyCurve,s:paramNear(skyCurve,18,-28),n:'KLCC'},{c:skyCurve,s:paramNear(skyCurve,-181,6),n:'Bukit Nanas'},
     {c:skyCurve,s:paramNear(skyCurve,-98,-41),n:'Merdeka'},{c:skyCurve,s:paramNear(skyCurve,34,-88),n:'TRX'},
     {c:ringCurve,s:.06,n:'Sentul'},{c:ringCurve,s:paramNear(ringCurve,62,110),n:'KLCC Park'},{c:ringCurve,s:.94,n:'Ampang'},
-    {c:mrtCurve,s:.05,n:'KL Sentral'},{c:mrtCurve,s:paramNear(mrtCurve,-190,-70),n:'Chinatown'},{c:mrtCurve,s:.95,n:'Cheras'}
+    {c:mrtCurve,s:.05,n:'KL Sentral'},{c:mrtCurve,s:paramNear(mrtCurve,-190,-70),n:'Chinatown'},{c:mrtCurve,s:.95,n:'Cheras'},
+    {c:ktmCurve,s:paramNear(ktmCurve,-478,-311),n:'KLIA',w:2.2,far:1},{c:ktmCurve,s:paramNear(ktmCurve,-512,90),n:'Subang Jaya',w:2.2,far:1},{c:ktmCurve,s:paramNear(ktmCurve,-250,470),n:'Kajang',w:2.2,far:1}
   ];
   function nearStation(curve,u){
     for(var i=0;i<STAT.length;i++){
@@ -506,9 +556,9 @@
       var pp=st.c.getPointAt(st.s),tg=st.c.getTangentAt(st.s),LS=31;o.position.copy(pp);o.lookAt(pp.clone().add(tg));o.updateMatrix();st.pos=pp.clone();
       function add(geo,k,x,y,z){var a=geo.index?geo.toNonIndexed():geo,q=a.attributes.position;for(var i=0;i<q.count;i++){v.set(q.getX(i)+x,q.getY(i)+y,q.getZ(i)+z).applyMatrix4(o.matrix);B[k][1].push(v.x,v.y,v.z)}}
       var pf=new T.BoxGeometry(3.3,1.5,LS),lp=new T.BoxGeometry(.2,.16,LS-1),shell=new T.CylinderGeometry(6.6,6.6,LS-3,10,1,true,-1.02,2.04),rib=new T.BoxGeometry(.4,3.4,.55),leg=new T.BoxGeometry(1.5,pp.y-3,1.9),beam=new T.BoxGeometry(12,1.3,2.2);
-      shell.rotateX(-Math.PI/2);
-      [-1,1].forEach(function(s){add(pf,0,s*4,-1.55,0);add(lp,3,s*2.45,-.75,0);[-11.5,-4,4,11.5].forEach(function(z){add(rib,1,s*5.35,.8,z)});[-9,9].forEach(function(z){add(leg,1,s*4.4,-(pp.y+2.8)/2-.6,z)})});
-      [-9,9].forEach(function(z){add(beam,1,0,-2.9,z)});add(shell,2,0,-1.2,0);add(new T.BoxGeometry(.9,.16,LS-5),3,0,4.7,0)});
+      shell.rotateX(-Math.PI/2);var W=st.w||0,low=pp.y<6;if(W){shell.scale(1.35,1.12,1)}
+      [-1,1].forEach(function(s){add(pf,0,s*(4+W),-1.55,0);add(lp,3,s*(2.45+W),-.75,0);[-11.5,-4,4,11.5].forEach(function(z){add(rib,1,s*(5.35+W),.8,z)});if(!low)[-9,9].forEach(function(z){add(leg,1,s*4.4,-(pp.y+2.8)/2-.6,z)})});
+      if(!low)[-9,9].forEach(function(z){add(beam,1,0,-2.9,z)});add(shell,2,0,-1.2,0);add(new T.BoxGeometry(.9,.16,LS-5),3,0,W?5.3:4.7,0)});
     B.forEach(function(b){var q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(b[1],3));q.computeVertexNormals();scene.add(new T.Mesh(q,b[0]))})})();
 
   // TRAINS: Sky-Line Express, Underground MRT Express, and KLCC Ring
@@ -516,9 +566,11 @@
     {c:skyCurve,len:skyLen,cars:5,sp:38,off:0,hero:false,name:'Sky-Line Express'},
     {c:mrtCurve,len:mrtLen,cars:5,sp:34,off:.08,hero:false,pp:true,name:'West Line'},
     {c:ringCurve,len:ringLen,cars:5,sp:34,off:.3,hero:false,pp:true,name:'East Line'},
+    {c:ktmT[0],len:ktmLen,cars:6,sp:48,off:.16,hero:false,pp:true,name:'KTM Komuter'},
+    {c:ktmT[1],len:ktmLen,cars:6,sp:48,off:.42,hero:false,pp:true,name:'KLIA Express'},
     {c:skyCurve,len:skyLen,cars:5,sp:38,off:.5,hero:false,name:'Sky-Line 02'}
   ];
-  if(PERF.tier==='low')trains=trains.slice(0,4);
+  if(PERF.tier==='low')trains=trains.slice(0,5);
   else if(PERF.tier==='mid')trains=trains.slice(0,6);
   var nCars=0,nMid=0,TRAIL_N=PERF.trails?6:0;
   trains.forEach(function(t,ti){t.i0=nCars;nCars+=t.cars;t.m0=nMid;nMid+=t.cars-2;t.k0=ti*2;t.t0=ti*TRAIL_N;t.dir=t.sp<0?-1:1;t.headP=new T.Vector3();t.headT=new T.Vector3(0,0,1);
@@ -723,7 +775,7 @@
     sky1:['#fcfeff','#3a60a2','#050a1a'],skyM:['#e4f0fa','#eea25f','#141f52'],sky3:['#e4f0fa','#ffd79a','#6a4030'],fog:['#e4f0fa','#f1b27c','#3f2f41'],
     sunC:['#ffffff','#ffd9a4','#b0b4ff'],litC:['#f8fcff','#fff1d2','#f8fcff'],sunGlow:['#ffe6b0','#ffae55','#ffae55'],sunDisc:['#fffdf2','#fffbe8','#fffbe8'],
     star:['#5c92dc','#ffffff','#ffffff'],moon:['#5c92dc','#eac9aa','#c4cfee'],moon2:['#8ab2e6','#e2c6ac','#cfd8f2'],halo:['#ffffff','#ffd6a0','#9dbbff'],moonRing:['#5c92dc','#e9c9a4','#bcd2ff'],
-    tree:['#3f78c8','#51665f','#0b2136'],roof:['#a9c8f2','#b7a29a','#16305f'],carA:['#ffffff','#fff0c8','#ffeec2'],carB:['#1f56bd','#ff9a4a','#ff5a3c'],
+    tree:['#3f78c8','#51665f','#0b2136'],roof:['#a9c8f2','#b7a29a','#16305f'],road:['#f1f7ff','#cca37a','#1b2140'],plane:['#3a78dc','#fff0da','#c9d8f4'],edge:['#8fb6ec','#ffd9a0','#d09a5c'],mark:['#5f94e6','#fff0cf','#a9c0ec'],carA:['#ffffff','#fff0c8','#ffeec2'],carB:['#1f56bd','#ff9a4a','#ff5a3c'],
     rail:['#2f7fe0','#ffcf8a','#7fd3ff'],deck:['#86aee6','#8d84a6','#16264e'],portal:['#4c82d1','#c29f90','#3d79e0'],trail:['#3a84ea','#ffbe6b','#ffd480'],
     pillar:['#7ba6e2','#857ea2','#121d42'],stPlat:['#5c92dc','#9a8cbd','#10183a'],stPost:['#5c92dc','#9a8cbd','#7fd3ff'],stCan:['#ffffff','#ffe9c8','#7fd3ff'],
     carBody:['#f6fbff','#fff0da','#1b3d73'],carWin:['#0b2a6b','#5a4a88','#fff1b8'],carStripe:['#1559c9','#e0842a','#7fd3ff'],headGlow:['#ffffff','#ffe2a8','#fff0c0'],
@@ -741,7 +793,7 @@
   function cmix(k,o){mixc(o||cc(k),TA[k],TBb[k],TF);return o||CC[k]}
   function nn(k){return TA[k]+(TBb[k]-TA[k])*TF}
   function vmix(k,o){var a=TA[k],b=TBb[k];o.set(a[0]+(b[0]-a[0])*TF,a[1]+(b[1]-a[1])*TF,a[2]+(b[2]-a[2])*TF);return o}
-  var ROLES=['far','mid','near','ground','glass2','ring','orb','tree','deck','pillar','roof'],addNow=null,starSwap=null,beaconK=.45,beaconAdd=false,cssOn=false,cssAt=0,cssTimer=0,cssLast='',tDirty=true,tLast=-1;
+  var ROLES=['far','mid','near','ground','glass2','ring','orb','tree','deck','pillar','roof','road','plane'],addNow=null,starSwap=null,beaconK=.45,beaconAdd=false,cssOn=false,cssAt=0,cssTimer=0,cssLast='',tDirty=true,tLast=-1;
   scene.fog=new T.Fog(0xe4f0fa,620,1700);
   var fogN0=620,fogF0=1700; // base fog (applyTime sets them); the finale pushes it back
   function setAdd(add){ // the additive glow materials: normal blending by day and golden hour, additive from t 1.5
@@ -764,7 +816,7 @@
     TU.uLitMix.value=nn('litMix');TU.uHazeK.value=nn('hazeK');TU.uSunAmt.value=nn('sunAmt');TU.uGold.value=nn('gold');TU.uWrap.value=nn('wrap');TU.uGlint.value=nn('glint');
     cmix('litC',TU.uLitC.value);cmix('sunC',sun.color);cityU.uNight.value=nn('nightU');cityU.uGoldF.value=nn('gold');
     ftnM.blending=add?T.AdditiveBlending:T.NormalBlending;ftnPoolM.color.setHex(night?0x081a38:(t>.5?0x5c4844:0x2d7ab8));ftnRimM.color.setHex(night?0x111e38:(t>.5?0x5c4c58:0x6a84a4));
-    carAM.color.copy(cmix('carA'));carBM.color.copy(cmix('carB'));
+    carAM.color.copy(cmix('carA'));carBM.color.copy(cmix('carB'));edgeM.color.copy(cmix('edge'));markM.color.copy(cmix('mark'));
     tower.emissive.copy(cmix('glass'));tower.emissiveIntensity=nn('towEm');glassM.emissive.copy(CC.ring);glassM.emissiveIntensity=nn('glassEm');
     glassModelM.emissive.copy(CC.ring);glassModelM.emissiveIntensity=nn('gmEm');ringM.color.copy(CC.ring);specks.material.color.copy(CC.ring);baseAmb=amb.intensity=nn('amb');
     // sci-fi layer: stars (white and additive from golden hour on; faint blue dots by day), moon, sun, night creases, beacons
@@ -825,6 +877,9 @@
     'Sentul':'Sentul · Northern end of the East Line',
     'KLCC Park':'KLCC Park · Lake Symphony, with the towers behind',
     'Ampang':'Ampang · Eastern end of the East Line',
+    'KLIA':'KLIA · The airport station on the KTM line, right outside the terminal',
+    'Subang Jaya':'Subang Jaya · KTM Komuter, west of the ring road',
+    'Kajang':'Kajang · KTM Komuter, south of the city (and yes, satay)',
     'KL Sentral':'KL Sentral · Malaysia national rail interchange',
     'Chinatown':'Chinatown · Petaling Street, in the shadow of Merdeka 118',
     'Cheras':'Cheras · Southern end of the West Line'
@@ -906,7 +961,7 @@
     trace(ringCurve,'rgba(127,211,255,.6)',1.6,false);
     g.font='600 8.5px "JetBrains Mono",monospace';g.textAlign='center';
     for(var s=0;s<STAT.length;s++){
-      var st=STAT[s],sx2=mx(st.pos.x),sy2=my(st.pos.z);
+      if(STAT[s].far)continue;var st=STAT[s],sx2=mx(st.pos.x),sy2=my(st.pos.z);
       g.beginPath();g.arc(sx2,sy2,3.4,0,6.2832);g.fillStyle='#7fd3ff';g.fill();
       g.fillStyle='rgba(234,242,255,.88)';g.fillText(st.n,sx2,sy2-6);
     }
@@ -1051,7 +1106,7 @@
         var r=flyMapCv.getBoundingClientRect(),ux=(ev.clientX-r.left)*(220/Math.max(1,r.width)),uy=(ev.clientY-r.top)*(220/Math.max(1,r.height));
         var best=null,bd=24,sc=220/720;
         for(var s=0;s<STAT.length;s++){
-          var sx2=110+(STAT[s].pos.x-GC[0])*sc,sy2=110+(STAT[s].pos.z-GC[1])*sc,dd=Math.hypot(ux-sx2,uy-sy2);
+          if(STAT[s].far)continue;var sx2=110+(STAT[s].pos.x-GC[0])*sc,sy2=110+(STAT[s].pos.z-GC[1])*sc,dd=Math.hypot(ux-sx2,uy-sy2);
           if(dd<bd){bd=dd;best=STAT[s]}
         }
         if(best){setTour(false);glideToStation(best)}

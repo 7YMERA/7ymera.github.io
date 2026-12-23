@@ -7,6 +7,13 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 23 Dec 2026 (latest) · Highways, KTM and KLIA round the city
+
+- **Why:** the owner found it awkward that the roads just ended, asked for clover highways, bypasses, KTM and an airport like KLIA, and spotted the river running under Merdeka 118.
+- **Now:** ring road, eight highways, five cloverleafs, KTM with two trains and three stations, suburbs, lakes and KLIA (README, "The master plan"). The hills start further out. The river bends round Merdeka 118.
+- Plan files are now `plan-2*` (`plan-1*` removed). Cost against 3.3: about 60,000 more triangles, 17 more draw calls, one more texture (450 KB).
+- **Open:** frame rate on a real phone is not measured.
+
 ## 23 Dec 2026 (late night) · The city gets a master plan
 
 - **Why:** the owner found the cityscape ugly: about a hundred buildings loose on an olive satellite photo, no streets, a rail line on stilts, a disc for a pond, cones for trees.
