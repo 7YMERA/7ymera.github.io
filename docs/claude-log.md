@@ -7,7 +7,16 @@ where the last chat stopped without re-reading everything.
 
 ---
 
-## 23 Dec 2026 (latest) · Highways, KTM and KLIA round the city
+## 24 Dec 2026 · CV and portfolio brought up to December
+
+- **Why:** the owner asked for the last three months of work to show on the CV, LinkedIn and this site.
+- **Now:** the axrail.ai role, summary and testing skills are rewritten in `tools/cv/cv.html` (no client names, no figures from work); the sector tile and the BA fit text say five sectors; KTM Selat and LRT Laluan Ipoh are on the CV and in Journey.
+- Jalan Kita is on the CV and in Journey. The owner's framing: a dream he wants to achieve, not a political manifesto. Link the live site only, never its repo.
+- **For the site builder (this branch, `draft/dec-2026-portfolio-update`):** 1. Read the diff and merge it into `main` when the owner says go; the cache key here is `20261224a`. 2. Consider full Work cards for Jalan Kita, KTM Selat and LRT Laluan Ipoh; they only have Journey entries so far. 3. Refresh `pulse-data.json` and the "677 commits, 14 repositories" text, still from 14 Nov. 4. Make the TaskMatch release count agree: 13 on the portfolio, 14 on the CV.
+- **New page the owner wants, for the site builder:** one page where all his active sites live, each a click away. Big obvious cards (picture, name, one line, status), whole card clickable, opens in a new tab, linked from the main menu. Live now: TaskMatch (taskmatch-umber.vercel.app), MyLokalEvent (mylokalevent.vercel.app), KakiLima (kakilima-iota.vercel.app), Jalan Kita (jalankita-my.vercel.app), KTM Selat (ktmselat-my.vercel.app), LRT Laluan Ipoh (lrtlaluanipoh-my.vercel.app). Check each loads first, and ask the owner before listing JumaatFinder or the SMK Subang dashboard, which is a real school's site. Add it to `sitemap.xml` and the palette.
+- **Keep out:** client names, test or defect figures from work, and any mention of AI evaluation or freelance rating work.
+
+## 23 Dec 2026 · Highways, KTM and KLIA round the city
 
 - **Why:** the owner found it awkward that the roads just ended, asked for clover highways, bypasses, KTM and an airport like KLIA, and spotted the river running under Merdeka 118.
 - **Now:** ring road, eight highways, five cloverleafs, KTM with two trains and three stations, suburbs, lakes and KLIA (README, "The master plan"). The hills start further out. The river bends round Merdeka 118.

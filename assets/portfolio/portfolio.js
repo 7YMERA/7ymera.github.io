@@ -212,7 +212,7 @@
   var ROLE_FIT = {
     ba: {
       keys: ['Requirements elicitation', 'FRD / FSD', 'Process mapping', 'Gap & issue tracking', 'AI use-case discovery', 'SQL', 'Data modelling (3NF)', 'Power BI', 'UAT planning', 'End-to-end test cases', 'Postman API testing', 'Claude', 'ChatGPT', 'Gemini', 'Statistics'],
-      msg: '<strong>Business Analyst fit:</strong> Daily BA in a Solution Architect team across 6 sectors — requirements, BPMN, 3NF ERDs, UAT packs, and live prototypes.',
+      msg: '<strong>Business Analyst fit:</strong> Daily BA in a Solution Architect team across 5 sectors: requirements, functional specs, UAT packs and live prototypes.',
       links: [['SLB 9 Charts & ERD', '/notes/slb-design.html'], ['SMK Subang Spec', '/notes/smk-dashboard.html'], ['Download CV', '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261119a']]
     },
     se: {
