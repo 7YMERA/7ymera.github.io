@@ -21,6 +21,7 @@
     { g: 'My sites', t: 'LRT Laluan Ipoh', k: 'Opens in a new tab', href: 'https://lrtlaluanipoh-my.vercel.app', ext: 1 },
     { g: 'My sites', t: 'KTM Selat', k: 'Opens in a new tab', href: 'https://ktmselat-my.vercel.app', ext: 1 },
     { g: 'My sites', t: 'Jalan Kita', k: 'Opens in a new tab', href: 'https://jalankita-my.vercel.app', ext: 1 },
+    { g: 'My sites', t: 'Halcyon', k: 'Opens in a new tab', href: 'https://halcyon-xmr.vercel.app', ext: 1 },
     { g: 'My sites', t: 'KakiLima', k: 'Opens in a new tab', href: 'https://kakilima-my.vercel.app', ext: 1 },
     { g: 'My sites', t: 'MyLokalEvent', k: 'Opens in a new tab', href: 'https://mylokalevent.vercel.app', ext: 1 },
     { g: 'My sites', t: 'TaskMatch', k: 'Opens in a new tab', href: 'https://taskmatch-umber.vercel.app', ext: 1 },

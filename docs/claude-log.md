@@ -10,10 +10,10 @@ where the last chat stopped without re-reading everything.
 ## 24 Dec 2026 (later) · My sites page, December numbers
 
 - **Merged** `draft/dec-2026-portfolio-update` into `main` (fast-forward, reviewed: no phone, client names or work figures).
-- **New `/sites/` page:** both CVs and six live sites as whole-card links, newest first (by when each project started). In every page's menu, both Ctrl K palettes, the sitemap and `tools/check.js`. Both CVs are in the palettes too.
+- **New `/sites/` page:** both CVs and seven live sites as whole-card links, newest first (by when each project started). In every page's menu, both Ctrl K palettes, the sitemap and `tools/check.js`. Both CVs are in the palettes too.
 - **KakiLima moved** to kakilima-my.vercel.app (the old address is a 404). Replaced everywhere, and both CV PDFs rebuilt with only that change.
 - **Numbers:** 1,231 commits in 16 public repositories on 24 Dec, counted from full clones, bot commits left out. The old 677 / 14 also covered some private repositories. TaskMatch is at 14 releases (its README table). The live feed skips the Jalan Kita repo.
-- **Open:** the owner decides whether JumaatFinder, Halcyon, the Join Atlas or the two school sites join the page.
+- **Owner's choice:** the two school sites, JumaatFinder and the Join Atlas stay off the My sites page.
 
 ## 24 Dec 2026 · CV and portfolio brought up to December
 

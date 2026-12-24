@@ -34,3 +34,10 @@
   .ms-body { padding: 16px 18px 20px; }
   .ms-cv { padding: 14px; }
 }
+/* an odd last card fills its row: picture on the left, words on the right */
+@media (min-width: 701px) {
+  .ms-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ms-grid > li:last-child:nth-child(odd) .ms-card { display: grid; grid-template-columns: 1fr 1fr; }
+  .ms-grid > li:last-child:nth-child(odd) .ms-card img { border-bottom: 0; border-right: 2px solid var(--line); }
+  .ms-grid > li:last-child:nth-child(odd) .ms-body { align-content: center; grid-template-rows: auto auto auto; padding: 28px 32px; }
+}
