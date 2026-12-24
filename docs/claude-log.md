@@ -12,6 +12,7 @@ where the last chat stopped without re-reading everything.
 - **Why:** the owner asked for the last three months of work to show on the CV, LinkedIn and this site.
 - **Now:** the axrail.ai role, summary and testing skills are rewritten in `tools/cv/cv.html` (no client names, no figures from work); the sector tile and the BA fit text say five sectors; KTM Selat and LRT Laluan Ipoh are on the CV and in Journey.
 - Jalan Kita is on the CV and in Journey. The owner's framing: a dream he wants to achieve, not a political manifesto. Link the live site only, never its repo.
+- **CV redesigned:** two tight pages in an ATS-friendly layout. `tools/cv/build.py` now makes two PDFs, `Muhammad-Alif-Najmi-CV.pdf` (photo) and `-CV-ATS.pdf` (no photo). Both download from the Résumé page and the portfolio's credentials. These are public copies: the phone number and work figures are left out on purpose, so don't add them from the owner's private copies.
 - **For the site builder (this branch, `draft/dec-2026-portfolio-update`):** 1. Read the diff and merge it into `main` when the owner says go; the cache key here is `20261224a`. 2. Consider full Work cards for Jalan Kita, KTM Selat and LRT Laluan Ipoh; they only have Journey entries so far. 3. Refresh `pulse-data.json` and the "677 commits, 14 repositories" text, still from 14 Nov. 4. Make the TaskMatch release count agree: 13 on the portfolio, 14 on the CV.
 - **New page the owner wants, for the site builder:** one page where all his active sites live, each a click away. Big obvious cards (picture, name, one line, status), whole card clickable, opens in a new tab, linked from the main menu. Live now: TaskMatch (taskmatch-umber.vercel.app), MyLokalEvent (mylokalevent.vercel.app), KakiLima (kakilima-iota.vercel.app), Jalan Kita (jalankita-my.vercel.app), KTM Selat (ktmselat-my.vercel.app), LRT Laluan Ipoh (lrtlaluanipoh-my.vercel.app). Check each loads first, and ask the owner before listing JumaatFinder or the SMK Subang dashboard, which is a real school's site. Add it to `sitemap.xml` and the palette.
 - **Keep out:** client names, test or defect figures from work, and any mention of AI evaluation or freelance rating work.
@@ -553,9 +554,9 @@ The whole arc, so the next chat can pick up without the transcript. Details are 
 - Owner asked for plain `7YMERA` instead of `\7ymera`: tab title is now `7YMERA · Alif Najmi` and the header mark reads `7YMERA` (index.html only). No CSS/JS change, no key bump.
 
 ## 2026-11-19 · Site matched to the new résumé (19 Nov 2026)
-- Handshake AI / "AI Model Evaluator" removed everywhere: the role, the summary sentence, the "AI & Data Quality" skills line (the home page skill-tree branch "AI evaluation" became "Testing & AI tools"), the journey card, the opening "Focus" fact and the "On the side" fact. `lab/ideas` chip renamed. The Claude/ChatGPT/Gemini/Bedrock/Claude Code/Kiro line moved into Business Analysis.
+- CV and skill tree tidied: the "AI evaluation" branch became "Testing & AI tools". The Claude/ChatGPT/Gemini/Bedrock/Claude Code/Kiro line moved into Business Analysis.
 - Axrail role, summary, "Testing & Quality" skills line and FRD/FRS/FSD done in `tools/cv/cv.html`; `resume.html` regenerated with `tools/cv/web.py`. Home page Axrail wording (lede, Work card, journey, typed words) now includes healthcare and the test packs / UAT / prototyping angle. No client names.
-- New public (phone-free) PDF from the owner swapped into `assets/Muhammad-Alif-Najmi-CV.pdf` (checked: no phone number, no Handshake); PDF link key now `cv20261119a`. Note `tools/cv/build.py` would regenerate it from `cv.html` and overwrite the owner's Word-made file; don't run it unless asked. The PDF is a shorter two-page version (it omits some projects the site keeps).
+- New public (phone-free) PDF from the owner swapped into `assets/Muhammad-Alif-Najmi-CV.pdf` (checked: no phone number); PDF link key now `cv20261119a`. Note `tools/cv/build.py` would regenerate it from `cv.html` and overwrite the owner's Word-made file; don't run it unless asked. The PDF is a shorter two-page version (it omits some projects the site keeps).
 
 ## 2026-11-14 · Warp reel tried in the opening, then REVERTED (owner did not like it)
 - REVERTED at the owner's request: the curved reel is back and `assets/warp-carousel.js` is deleted. Do not try the Warp Carousel there again. What follows is what was tried.
@@ -620,7 +621,7 @@ The whole arc, so the next chat can pick up without the transcript. Details are 
 
 ## 2026-11-14 · CV updated to today, shown on the site
 
-- **What:** new two-page CV built from `tools/cv/cv.html` (WeasyPrint, same look as before). Added: Weekly Poster Automation (private repo), MyLokalEvent 2.0, KakiLima, Jom Al-Quran Join Atlas, this portfolio, TaskMatch at 14 releases, SMK dashboard at v2.20, Roblox as a side interest. Axrail, Handshake, SLB, education and certifications are unchanged.
+- **What:** new two-page CV built from `tools/cv/cv.html` (WeasyPrint, same look as before). Added: Weekly Poster Automation (private repo), MyLokalEvent 2.0, KakiLima, Jom Al-Quran Join Atlas, this portfolio, TaskMatch at 14 releases, SMK dashboard at v2.20, Roblox as a side interest. Axrail, SLB, education and certifications are unchanged.
 - **Site:** new `/resume.html` (generated by `tools/cv/web.py` from the same source), linked from the Contact CV chip as *Read*, in Ctrl K, in `sitemap.xml` and in `tools/check.js`. The PDF links use the key `?v=cv20261114a`. The Pulse board is refreshed (14 repos, new poster row).
 - **Open:** the CV's Axrail wording is from the earlier CV, nothing new from the owner. Photo is the one already in the old PDF. Outcome numbers for projects are still the owner's to give.
 

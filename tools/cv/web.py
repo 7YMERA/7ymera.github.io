@@ -15,6 +15,6 @@ def sub(pattern, new, text):
     return out
 page = sub(r'(?<=<div class="cv-body">\n).*?(?=\n    </div>\n  </div>\n</main>)', body, page)
 page = sub(r'(?<=Updated )\w{3} \d{4}', datetime.date.today().strftime('%b %Y'), page)
-page = sub(r'(?<=CV\.pdf\?v=)\w+', V, page)
+page = sub(r'(?<=\.pdf\?v=)\w+', V, page)
 (root / 'resume.html').write_text(page)
 print('wrote resume.html, cv key', V)

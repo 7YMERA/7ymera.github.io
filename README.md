@@ -524,7 +524,7 @@ play/index.html          the games page, scripts in assets/play/
 lab/index.html           the lab page (satellite hero + experiments), same scripts plus assets/home/sat/
 flight/index.html        the drone flight on its own (panel on H)
 lab/                     index.html, plus glass.html and liquid-glass.html (opened inside the lab cabinets)
-resume.html              the on-site résumé, generated from tools/cv/cv.html (do not hand-edit)
+resume.html              the on-site résumé, its CV text comes from tools/cv/cv.html (tools/cv/web.py)
 404.html                 the "Signal lost" page GitHub Pages serves for a missing URL (root-absolute URLs only)
 sitemap.xml, robots.txt, feed.xml, site.webmanifest   for search engines, feed readers and home-screen icons
 notes/                   the notes, plus notes/index.html
@@ -580,4 +580,4 @@ docs/screens/            screenshots used in this README
 
 ## The CV (PDF and `/resume.html`)
 
-One source: `tools/cv/cv.html`. Edit that, then run `pip install weasyprint` (once), `python3 tools/cv/build.py` (writes `assets/Muhammad-Alif-Najmi-CV.pdf`, two Letter pages, Carlito) and `python3 tools/cv/web.py` (writes `resume.html`, the same text in the site's look). Bump the `?v=cv...` key on the CV links in `index.html` and `tools/cv/web.py` after changing the PDF. The Axrail and Handshake entries are the owner's own words from the earlier CV; change them only when asked. The CV's private project (the weekly poster automation) is named without a link and without any school names.
+One source: `tools/cv/cv.html`. Edit that, then run `pip install weasyprint` (once), `python3 tools/cv/build.py` (writes `assets/Muhammad-Alif-Najmi-CV.pdf` with the photo and `-CV-ATS.pdf` without it, two A4 pages, Carlito) and `python3 tools/cv/web.py` (refreshes the CV text inside `resume.html`). After changing a PDF, bump the `?v=cv...` key on the CV links in `portfolio/index.html` and `assets/portfolio/portfolio.js`. The CV is public: no phone number, no client names and no figures from work. Change the axrail.ai entry only when asked. The private project (the weekly poster automation) is named without a link and without any school names.
