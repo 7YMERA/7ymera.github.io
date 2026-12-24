@@ -163,7 +163,7 @@ The old home page's content, reordered for someone with 30 seconds: Download CV,
 
 ### `/sites/` · My sites (`sites/index.html`, `assets/sites.css`)
 
-Both CVs, then one big card per live site; the whole card opens the site in a new tab. To add a site: copy a card, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is described as a dream and links to its live site only; KTM Selat and LRT Laluan Ipoh are labelled independent concepts.
+Both CVs, then one big card per live site, newest first; the whole card opens the site in a new tab. To add a site: copy a card, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is described as a dream and links to its live site only; KTM Selat and LRT Laluan Ipoh are labelled independent concepts.
 
 ### `/play/` · the games (`play/index.html`, `assets/play/`)
 
