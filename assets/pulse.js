@@ -58,6 +58,7 @@ var PULSE_BASE=(document.currentScript&&document.currentScript.src||'').replace(
     var go = function (ev) {
       var out = [];
       ev.forEach(function (e) {
+        if (/jalankita/.test(e.repo.name)) return; // its repo is not linked or quoted here (owner's choice)
         var repo = e.repo.name.split('/')[1];
         if (e.type === 'PushEvent' && e.payload.commits && e.payload.commits.length) {
           var m = e.payload.commits[e.payload.commits.length - 1].message.split('\n')[0];
@@ -78,7 +79,7 @@ var PULSE_BASE=(document.currentScript&&document.currentScript.src||'').replace(
       .catch(function () {});
   }
 
-  fetch(PULSE_BASE+'pulse-data.json?v=20261108b').then(function (r) { return r.json(); }).then(function (d) {
+  fetch(PULSE_BASE+'pulse-data.json?v=20261224b').then(function (r) { return r.json(); }).then(function (d) {
     heat(d.heat); snapshot(d); live(d);
   }).catch(function () { if (feed) feed.appendChild(el('li', 'pl-item', 'Activity is unavailable right now.')); });
   counters();

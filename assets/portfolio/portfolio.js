@@ -115,9 +115,9 @@
   var items = [
     ['Me', '#me', 'section'], ['At a glance', '#glance', 'section'], ['Selected work', '#work', 'section'], ['Experience and education timeline', '#journey', 'section'], ['Skills', '#toolkit', 'section'], ['Credentials and profiles', '#credentials', 'section'], ['What I studied at UTP', '#studied', 'section'], ['Status report and activity', '#pulse', 'section'], ['Why I do this', '#why', 'section'], ['Notes', '#notes', 'section'], ['Contact', '#contact', 'section'],
     ['SMK Subang data dashboard', '#p-smk', 'project'], ['TaskMatch v2', '#p-taskmatch', 'project'], ['MyLokalEvent v2', '#p-mle', 'project'], ['IT Asset Disposal (SLB)', '#p-slb', 'project'], ['KakiLima', '#p-kakilima', 'project'], ['JumaatFinder', '#p-jumaat', 'project'], ['EagleSan Sandbox (Roblox)', '#p-roblox', 'project'],
-    ['Download CV (PDF)', '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261224a', 'cv'], ['Email Alif', 'mailto:alifnajmx@gmail.com', 'contact'], ['LinkedIn', 'https://www.linkedin.com/in/muhammad-alif-najmi-md-hisamudin', 'link'], ['GitHub', 'https://github.com/7YMERA', 'link'], ['Credly badges', 'https://www.credly.com/users/muhammad-alif-najmi-md-hisamudin', 'link'], ['AWS badges', 'https://skillsprofile.skillbuilder.aws/user/najmi/certification-badges', 'link'], ['Kracked Devs', 'https://krackeddevs.com/profile/alifnajmx', 'link'], ['Résumé (read online)', '/resume.html', 'link'],
-    ['Try TaskMatch demo', 'https://taskmatch-umber.vercel.app', 'live'], ['Visit MyLokalEvent', 'https://mylokalevent.vercel.app', 'live'], ['Visit KakiLima', 'https://kakilima-iota.vercel.app', 'live'], ['Click through the IT Asset Disposal app', '/notes/slb-screens.html', 'live'],
-    ['Home', '/', 'page'], ['Play (games and toys)', '/play/', 'page'], ['Lab (satellites, shaders, SQL, Score Lab)', '/lab/', 'page'], ['Tidepool Liquid UI (WebGL water card & checkout)', '/lab/#tidepool', 'lab'], ['KL Ride · City Lens (Draggable KL map & live fleet)', '/lab/#goride', 'lab'], ['Fly the drone view', '/#enter', 'page'], ['All notes', '/notes/', 'note'],
+    ['Download CV (with photo)', '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261224b', 'cv'], ['Download CV, ATS version (no photo)', '/assets/Muhammad-Alif-Najmi-CV-ATS.pdf?v=cv20261224b', 'cv'], ['Email Alif', 'mailto:alifnajmx@gmail.com', 'contact'], ['LinkedIn', 'https://www.linkedin.com/in/muhammad-alif-najmi-md-hisamudin', 'link'], ['GitHub', 'https://github.com/7YMERA', 'link'], ['Credly badges', 'https://www.credly.com/users/muhammad-alif-najmi-md-hisamudin', 'link'], ['AWS badges', 'https://skillsprofile.skillbuilder.aws/user/najmi/certification-badges', 'link'], ['Kracked Devs', 'https://krackeddevs.com/profile/alifnajmx', 'link'], ['Résumé (read online)', '/resume.html', 'link'],
+    ['Try TaskMatch demo', 'https://taskmatch-umber.vercel.app', 'live'], ['Visit MyLokalEvent', 'https://mylokalevent.vercel.app', 'live'], ['Visit KakiLima', 'https://kakilima-my.vercel.app', 'live'], ['Visit Jalan Kita', 'https://jalankita-my.vercel.app', 'live'], ['Visit KTM Selat (independent concept)', 'https://ktmselat-my.vercel.app', 'live'], ['Visit LRT Laluan Ipoh (independent concept)', 'https://lrtlaluanipoh-my.vercel.app', 'live'], ['Click through the IT Asset Disposal app', '/notes/slb-screens.html', 'live'],
+    ['Home', '/', 'page'], ['My sites (live projects and both CVs)', '/sites/', 'page'], ['Play (games and toys)', '/play/', 'page'], ['Lab (satellites, shaders, SQL, Score Lab)', '/lab/', 'page'], ['Tidepool Liquid UI (WebGL water card & checkout)', '/lab/#tidepool', 'lab'], ['KL Ride · City Lens (Draggable KL map & live fleet)', '/lab/#goride', 'lab'], ['Fly the drone view', '/#enter', 'page'], ['All notes', '/notes/', 'note'],
     ['Note: Building this site (3D KL, zero frameworks)', '/notes/portfolio-site.html', 'note'], ['Note: Nine charts before one screen (SLB data model)', '/notes/slb-design.html', 'note'], ['Note: A dashboard 150 teachers actually open', '/notes/smk-dashboard.html', 'note'], ['Note: From coursework to something people could trust', '/notes/mylokalevent-v2.html', 'note'], ['Note: Accessible first, in four languages', '/notes/kakilima.html', 'note'], ['Note: Where can I solat Jumaat from here?', '/notes/jumaatfinder.html', 'note'], ['Note: One VPC, two departments, $56 (AWS coursework)', '/notes/aws-two-departments.html', 'note'], ['Note: A whole company in 49 tables (SQL playground)', '/notes/database.html', 'note'], ['Note: Jom Al-Quran, 56 tables (SQL playground)', '/notes/jom-al-quran.html', 'note'], ['Note: Rebuilding my FYP properly', '/notes/taskmatch-v2.html', 'note'], ['Note: From reply-all to Power Apps', '/notes/slb-power-apps.html', 'note'], ['Note: Four years, one walk across the stage', '/notes/convocation-2026.html', 'note'],
     ['Keyboard shortcuts', '#do-keys', 'action'], ['Sound on or off', '#do-sound', 'action'], ['Share this site', '#do-share', 'action']
   ];
@@ -132,7 +132,7 @@
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = it[1]; a.className = k === sel ? 'on' : '';
       if (it[1].indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
-      if (it[2] === 'cv') a.setAttribute('download', 'Muhammad-Alif-Najmi-CV.pdf');
+      if (it[2] === 'cv') a.setAttribute('download', it[1].split('/').pop().split('?')[0]);
       a.innerHTML = '<b></b><span></span>'; a.firstChild.textContent = it[0]; a.lastChild.textContent = it[2];
       a.addEventListener('click', close);
       li.appendChild(a); ql.appendChild(li);
@@ -184,7 +184,7 @@
       st: 'Weighted fit scoring & API contracts',
       sd: 'Specified a 100-point transparent fit formula (skills, proven history, capacity, track record) with self-tuning weights and role-based audit rules.',
       ot: 'Production v2 with CI & live demo',
-      od: 'Rebuilt from UTP FYP into Next.js + FastAPI + Supabase with 13 releases, pytest CI, and zero-login public demo.',
+      od: 'Rebuilt from UTP FYP into Next.js + FastAPI + Supabase with 14 releases, pytest CI, and zero-login public demo.',
       href: '/notes/taskmatch-v2.html', lbl: 'Read the TaskMatch v2 story \u2192'
     }
   };
@@ -213,7 +213,7 @@
     ba: {
       keys: ['Requirements elicitation', 'FRD / FSD', 'Process mapping', 'Gap & issue tracking', 'AI use-case discovery', 'SQL', 'Data modelling (3NF)', 'Power BI', 'UAT planning', 'End-to-end test cases', 'Postman API testing', 'Claude', 'ChatGPT', 'Gemini', 'Statistics'],
       msg: '<strong>Business Analyst fit:</strong> Daily BA in a Solution Architect team across 5 sectors: requirements, functional specs, UAT packs and live prototypes.',
-      links: [['SLB 9 Charts & ERD', '/notes/slb-design.html'], ['SMK Subang Spec', '/notes/smk-dashboard.html'], ['Download CV', '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261224a']]
+      links: [['SLB 9 Charts & ERD', '/notes/slb-design.html'], ['SMK Subang Spec', '/notes/smk-dashboard.html'], ['Download CV', '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261224b']]
     },
     se: {
       keys: ['AI use-case discovery', 'Requirements elicitation', 'Process mapping', 'SQL', 'PostgreSQL', 'Row-level security', 'Data modelling (3NF)', 'Python', 'FastAPI', 'Power Apps', 'Power Automate', 'SharePoint', 'Supabase', 'AWS (VPC, IAM)', 'Amazon Bedrock', 'Postman API testing', 'Networking', 'Security & encryption'],

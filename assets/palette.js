@@ -10,10 +10,20 @@
     { g: 'Pages', t: 'Home — Orbit, Descent & KL Flight', k: '/', href: '/' },
     { g: 'Pages', t: 'Portfolio — Work, Skills, Experience & CV', k: '/portfolio/', href: '/portfolio/' },
     { g: 'Pages', t: 'Lab — Satellites, Shaders, Score Lab & SQL', k: '/lab/', href: '/lab/' },
+    { g: 'Pages', t: 'My sites — Live projects &amp; both CVs', k: '/sites/', href: '/sites/' },
     { g: 'Pages', t: 'Play — Arcade Hall & Flight Log', k: '/play/', href: '/play/' },
     { g: 'Pages', t: 'Notes — 13 Technical Write-ups', k: '/notes/', href: '/notes/' },
     { g: 'Pages', t: 'Flight Viewer — Standalone 3D KL City', k: '/flight/', href: '/flight/' },
     { g: 'Pages', t: 'Resume / Printable CV', k: '/resume.html', href: '/resume.html' },
+    // CVs (public copies) and live sites
+    { g: 'CV', t: 'Download CV (with photo)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261224b', dl: 'Muhammad-Alif-Najmi-CV.pdf' },
+    { g: 'CV', t: 'Download CV, ATS version (no photo, for job portals)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV-ATS.pdf?v=cv20261224b', dl: 'Muhammad-Alif-Najmi-CV-ATS.pdf' },
+    { g: 'My sites', t: 'TaskMatch', k: 'Opens in a new tab', href: 'https://taskmatch-umber.vercel.app', ext: 1 },
+    { g: 'My sites', t: 'MyLokalEvent', k: 'Opens in a new tab', href: 'https://mylokalevent.vercel.app', ext: 1 },
+    { g: 'My sites', t: 'KakiLima', k: 'Opens in a new tab', href: 'https://kakilima-my.vercel.app', ext: 1 },
+    { g: 'My sites', t: 'Jalan Kita', k: 'Opens in a new tab', href: 'https://jalankita-my.vercel.app', ext: 1 },
+    { g: 'My sites', t: 'KTM Selat', k: 'Opens in a new tab', href: 'https://ktmselat-my.vercel.app', ext: 1 },
+    { g: 'My sites', t: 'LRT Laluan Ipoh', k: 'Opens in a new tab', href: 'https://lrtlaluanipoh-my.vercel.app', ext: 1 },
     // Lab & Games
     { g: 'Lab & Games', t: 'NASA Satellite X-Ray Inspector', k: 'Lab', href: '/lab/#satellite' },
     { g: 'Lab & Games', t: 'Score Lab — Live Web Audio Stem Mixer', k: 'Lab', href: '/lab/#scorelab' },
@@ -124,6 +134,8 @@
     var it = shown[i]; if (!it) return;
     close();
     if (it.act) { it.act(); return; }
+    if (it.dl) { var a = d.createElement('a'); a.href = it.href; a.download = it.dl; d.body.appendChild(a); a.click(); a.remove(); return; }
+    if (it.ext) { window.open(it.href, '_blank', 'noopener'); return; }
     if (it.href) location.href = it.href;
   }
 

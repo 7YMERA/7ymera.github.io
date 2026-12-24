@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages. There is no framework, n
 
 ![The front page today: the liquid glass \7 reveal](docs/screens/v3-home-reveal.webp)
 
-The site has three pages: **[`/`](https://7ymera.github.io)** (the cinematic front page), **[`/portfolio/`](https://7ymera.github.io/portfolio/)** (for recruiters) and **[`/play/`](https://7ymera.github.io/play/)** (games and labs). The drone flight also stands alone at [`/flight/`](https://7ymera.github.io/flight/).
+The site's main pages are: **[`/`](https://7ymera.github.io)** (the cinematic front page), **[`/portfolio/`](https://7ymera.github.io/portfolio/)** (for recruiters) and **[`/play/`](https://7ymera.github.io/play/)** (games and labs), plus **[`/sites/`](https://7ymera.github.io/sites/)** (every live site and both CVs). The drone flight also stands alone at [`/flight/`](https://7ymera.github.io/flight/).
 
 ---
 
@@ -109,6 +109,7 @@ The site splits into a front page, a recruiter portfolio and a play page. The ci
 | **3.4** | 22 Nov | **Gate and lab.** A cinematic **Get started** gate on `/` over a realistic NASA Earth (it unlocks the sound with a power-up cue). The satellite inspector moved to a new **`/lab/`** page that opens on it; `/play/` is games only. Performance pass: one scroll dispatcher, deferred city models, sky on a fixed layer, DPR 1.5, no animated blur; sound keeps one AudioContext, shorter reverbs, gated noise loops. | this commit |
 | **3.5** | 22 Nov | **One shot.** The `\7` glass now sits on the HD NASA Earth: the gate hands its live Earth to the reveal, the glass refracts it, and scrolling flies the same Earth to "408 km up" and down onto Malaysia, the gold outline and rail lines drawn on the real map, into the drone flight. Gate on every visit, cosmos sky on the portfolio, SQL toys in the lab. | this commit |
 | **3.6** | 23 Dec | **The mark is the gate.** The orb, boot log and code tunnel are gone. The `\7` hangs backlit over the Earth, the pointer moves the light, and one press draws it in and strikes; the glass then forms around that same mark with no cut. New launch sound composed to the same timeline. | this commit |
+| **3.7** | 24 Dec | **My sites.** A new page at `/sites/` with both CVs and every live site as a big card, in the menu and the Ctrl K palette. A second CV without the photo for job portals. | this commit |
 
 Tried and dropped along the way (still in git history): a clothes-rail project gallery (`5c68a02`), a ring and then a conveyor of floating screens, a Masjid Negara you could fly into, and a 5 second phone loading screen. The longer story of the 3D city is in *The 3D city and the flight* below.
 
@@ -159,6 +160,10 @@ The old home page's content, reordered for someone with 30 seconds: Download CV,
 | ![What UTP put me through](docs/screens/utp.webp) | ![Skill tree](docs/screens/skill-tree.webp) |
 | **Selected work** | **Journey** |
 | ![Selected work](docs/screens/work.webp) | ![Journey](docs/screens/journey.webp) |
+
+### `/sites/` · My sites (`sites/index.html`, `assets/sites.css`)
+
+Both CVs, then one big card per live site; the whole card opens the site in a new tab. To add a site: copy a card, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is described as a dream and links to its live site only; KTM Selat and LRT Laluan Ipoh are labelled independent concepts.
 
 ### `/play/` · the games (`play/index.html`, `assets/play/`)
 
@@ -520,6 +525,7 @@ The note pages share one template. Their themed SVG diagrams (flowcharts, sequen
 ```
 index.html               the front page (chapters listed above), scripts in assets/home/
 portfolio/index.html     the recruiter page, scripts in assets/portfolio/
+sites/index.html         "My sites": the two CVs and one card per live site (assets/sites.css, pictures in assets/sites/)
 play/index.html          the games page, scripts in assets/play/
 lab/index.html           the lab page (satellite hero + experiments), same scripts plus assets/home/sat/
 flight/index.html        the drone flight on its own (panel on H)

@@ -1774,3 +1774,7 @@ header.top .k-btn .k-label { display: none !important; }
   header.top .nav a { padding: 5px 4px; font-size: .73rem; }
   header.top .icon-btn, header.top .k-btn { height: 28px; min-width: 28px; width: 28px; }
 }
+
+/* Six items in the menu: on phones the logo is the way home, so the word Home goes and the rest fit beside the buttons */
+@media (max-width: 760px) { header.top .nav a[href="/"] { display: none; } }
+@media (max-width: 380px) { header.top .nav a { padding: 5px 3px; font-size: .7rem; } }
