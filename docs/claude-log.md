@@ -7,6 +7,11 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (videos) · GIFs in both READMEs
+
+- **What:** the README and the GitHub profile show short GIFs of the three main websites, the reactor, the street and the arcade (`docs/videos/`). They stack in one column, so they stay large on phones.
+- **Open:** KakiLima is now the safer streets plan (no longer broken pavement reports) and Mind the Train has a fourth line, LRT Elmina. The READMEs say so. `/sites/`, the street section on Home, the palettes, the portfolio and the CV still have the old wording.
+
 ## 26 Dec 2026 (later) · Three main websites, the rest are side projects
 
 - **Why:** the owner's prime sites are 7ymera.github.io, KakiLima and Mind the Train. `/sites/` gives them the rail line; Jalan Kita, Halcyon, MyLokalEvent and TaskMatch are small rows under *Side projects*. Same order in both palettes, the street section on Home, the README and the GitHub profile.

@@ -2,13 +2,25 @@
 
 Portfolio and notes of **Muhammad Alif Najmi**, business analyst at [axrail.ai](https://axrail.ai) and Computer Science graduate of Universiti Teknologi PETRONAS. Live at **<https://7ymera.github.io>**.
 
-**My three main websites**
+## My three main websites
 
-| | |
-|---|---|
-| **[7ymera.github.io](https://7ymera.github.io)** | This one: a 3D Kuala Lumpur, my work, games and a lab. |
-| **[KakiLima](https://kakilima-my.vercel.app)** | Report broken pavements and unsafe crossings, in four languages. |
-| **[Mind the Train](https://mindthetrain-my.vercel.app)** | Three railways Malaysia could have. Independent concepts, not official projects. |
+### [7ymera.github.io](https://7ymera.github.io)
+
+[![Flying round the Petronas Twin Towers, past a nuclear plant by the sea, then over Kuala Lumpur at night](docs/videos/kuala-lumpur.gif)](https://7ymera.github.io)
+
+This one: a 3D Kuala Lumpur, my work, games and a lab.
+
+### [KakiLima](https://kakilima-my.vercel.app)
+
+[![People cross a road on a raised crossing and carry on along a level pavement](docs/videos/kakilima.gif)](https://kakilima-my.vercel.app)
+
+My plan for safer Malaysian streets. Scroll to cross the road.
+
+### [Mind the Train](https://mindthetrain-my.vercel.app)
+
+[![A long train pulls into a platform, one carriage for each imagined line](docs/videos/mind-the-train.gif)](https://mindthetrain-my.vercel.app)
+
+Four railways Malaysia could have. Independent concepts, not official projects.
 
 Side projects: [Jalan Kita](https://jalankita-my.vercel.app), [Halcyon](https://halcyon-xmr.vercel.app), [MyLokalEvent](https://mylokalevent.vercel.app), [TaskMatch](https://taskmatch-umber.vercel.app).
 
@@ -17,6 +29,20 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages. There is no framework, n
 > **AI agents:** start with [`CLAUDE.md`](CLAUDE.md) and the latest entry in [`docs/claude-log.md`](docs/claude-log.md), then read only the README section you need.
 
 ![The front page today: the liquid glass \7 reveal](docs/screens/v3-home-reveal.webp)
+
+### See it move
+
+**Power the city**, in the [lab](https://7ymera.github.io/lab/#reactor)
+
+![The toy reactor starts and Kuala Lumpur lights up](docs/videos/reactor.gif)
+
+**Fix this street**, on the [front page](https://7ymera.github.io/#street)
+
+![A street gains a crossing, trees, a bus lane and a train](docs/videos/street.gif)
+
+**An arcade on a train**, on the [play page](https://7ymera.github.io/play/)
+
+![An arcade cabinet inside a moving train](docs/videos/play.gif)
 
 The site's main pages are: **[`/`](https://7ymera.github.io)** (the cinematic front page), **[`/portfolio/`](https://7ymera.github.io/portfolio/)** (for recruiters) and **[`/play/`](https://7ymera.github.io/play/)** (games and labs), plus **[`/sites/`](https://7ymera.github.io/sites/)** (every live site and both CVs). The drone flight also stands alone at [`/flight/`](https://7ymera.github.io/flight/).
 
@@ -599,6 +625,7 @@ assets/
   Muhammad-Alif-Najmi-CV.pdf   owner-supplied (Word), 19 Nov 2026
 tools/cv/                cv.html (the one source for the CV), build.py (PDF, needs weasyprint), web.py (resume.html), photo.jpg
 docs/screens/            screenshots used in this README
+docs/videos/             GIFs used in this README (12 fps, up to 720 px wide, keep each under about 7 MB)
 ```
 
 ## Editing the site
