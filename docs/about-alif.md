@@ -29,6 +29,6 @@ This repo is public: keep private details out, and add only things he has said h
 - Make it fun to touch: something to pull, drag or switch on, not only read.
 - Reuse what he already built (Jalan Kita has a big set of Blender models) before making it again.
 - 3D in Blender beats flat drawings.
-- Memes are welcome. Redraw them instead of pasting screenshots of real people's posts.
+- Memes are welcome. Use the image he sends as is, with his own caption. Don't redraw it.
 - Plain English. No slogans.
 - Show him new work before it goes live.
