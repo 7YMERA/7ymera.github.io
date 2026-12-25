@@ -7,6 +7,12 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 · Mind the Train replaces two sites, and the music follows the jingle (in 4.2)
+
+- **Mind the Train:** KTM Selat and LRT Laluan Ipoh are now one site with a Melaka tram, https://mindthetrain-my.vercel.app. One card, one palette entry, one CV line; both PDFs rebuilt. The old `ktmselat-my` address is a 404 and `lrtlaluanipoh-my` is an old copy: link to neither. History pages keep the old names and pictures.
+- **Sound:** the owner asked for the audio and the opening button to follow the jingle's high pitch. In `sfx.js`: the press is two glass taps (E7, B7), the orbit pad and choir sit an octave up, and `glassBell` (the jingle's bell) doubles the signature, each new orbit chord (`echoJingle`), the dive and the landing. The jingle itself is untouched.
+- **Open:** measured, not heard by the agent.
+
 ## 25 Dec 2026 (night) · 4.2: the flight goes to the sea, why nuclear, Play on a train
 
 - **Why:** the owner asked for the reactor in the drone view by the sea, one logical route past every landmark, the old intro jingle back, a new Play, and his Instagram stories (nuclear, trains, buses) worked into the site, fact-checked.

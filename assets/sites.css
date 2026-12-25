@@ -34,13 +34,6 @@
   .ms-body { padding: 16px 18px 20px; }
   .ms-cv { padding: 14px; }
 }
-/* an odd last card fills its row: picture on the left, words on the right */
-@media (min-width: 701px) {
-  .ms-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .ms-grid > li:last-child:nth-child(odd) .ms-card { display: grid; grid-template-columns: 1fr 1fr; }
-  .ms-grid > li:last-child:nth-child(odd) .ms-card img { border-bottom: 0; border-right: 2px solid var(--line); }
-  .ms-grid > li:last-child:nth-child(odd) .ms-body { align-content: center; grid-template-rows: auto auto auto; padding: 28px 32px; }
-}
 
 /* 4.0: the page is a rail line. Cards sit left and right of one track, each a station, and a train runs down it as you scroll (sites-line.js). */
 .ms-head h1 small { display: block; margin-top: 10px; font: 600 1.125rem/1.3 var(--f-body); letter-spacing: 0; color: var(--accent); }

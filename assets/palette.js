@@ -20,10 +20,9 @@
     { g: 'Pages', t: 'Flight Viewer — Standalone 3D KL City', k: '/flight/', href: '/flight/' },
     { g: 'Pages', t: 'Resume / Printable CV', k: '/resume.html', href: '/resume.html' },
     // CVs (public copies) and live sites
-    { g: 'CV', t: 'Download CV (with photo)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261224b', dl: 'Muhammad-Alif-Najmi-CV.pdf' },
-    { g: 'CV', t: 'Download CV, ATS version (no photo, for job portals)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV-ATS.pdf?v=cv20261224b', dl: 'Muhammad-Alif-Najmi-CV-ATS.pdf' },
-    { g: 'My sites', t: 'LRT Laluan Ipoh', k: 'Opens in a new tab', href: 'https://lrtlaluanipoh-my.vercel.app', ext: 1 },
-    { g: 'My sites', t: 'KTM Selat', k: 'Opens in a new tab', href: 'https://ktmselat-my.vercel.app', ext: 1 },
+    { g: 'CV', t: 'Download CV (with photo)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261226a', dl: 'Muhammad-Alif-Najmi-CV.pdf' },
+    { g: 'CV', t: 'Download CV, ATS version (no photo, for job portals)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV-ATS.pdf?v=cv20261226a', dl: 'Muhammad-Alif-Najmi-CV-ATS.pdf' },
+    { g: 'My sites', t: 'Mind the Train (three concept rail lines)', k: 'Opens in a new tab', href: 'https://mindthetrain-my.vercel.app', ext: 1 },
     { g: 'My sites', t: 'Jalan Kita', k: 'Opens in a new tab', href: 'https://jalankita-my.vercel.app', ext: 1 },
     { g: 'My sites', t: 'Halcyon', k: 'Opens in a new tab', href: 'https://halcyon-xmr.vercel.app', ext: 1 },
     { g: 'My sites', t: 'KakiLima', k: 'Opens in a new tab', href: 'https://kakilima-my.vercel.app', ext: 1 },

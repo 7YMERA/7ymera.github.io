@@ -5,7 +5,7 @@ This repo is public: keep private details out, and add only things he has said h
 
 ## What he is into
 
-- **Trains.** KTM, LRT, MRT, stations, rail maps, station chimes. He designed two railways of his own: KTM Selat and LRT Laluan Ipoh (independent concepts, never call them official).
+- **Trains.** KTM, LRT, MRT, stations, rail maps, station chimes. He designed three railways of his own, together on one site, Mind the Train: KTM Selat, LRT Laluan Ipoh and the Melaka Heritage Line tram (independent concepts, never call them official).
 - **More buses.** He would rather catch the bus than pay for a Grab, and wants buses often enough to be the easy choice. He also cheers for the ECRL.
 - **Safe streets.** Wide pavements, real crossings, shade, bus and bike lanes, slower cars. KakiLima and Jalan Kita come from this. Jalan Kita is a dream he wants to achieve, not a political manifesto.
 - **Nuclear energy.** "I love the concept of a limitless energy coming from a single rock that gives out zero pollution." Be enthusiastic and accurate: no carbon while running, a little long-lived waste. It is cheap to run and expensive to build. He knows Selangor is studying its coast for a plant, and he wants the reactor by the sea.
@@ -31,7 +31,7 @@ This repo is public: keep private details out, and add only things he has said h
 - Reuse what he already built (Jalan Kita has a big set of Blender models) before making it again.
 - 3D in Blender beats flat drawings.
 - Reuse the model the site already has (one Merdeka 118, not two).
-- The high jingle from the old hyperdrive intro is his favourite sound on the site. Keep it.
+- The high jingle from the old hyperdrive intro is his favourite sound on the site. Keep it, and keep the music and the opening button up at its pitch.
 - Fact-check him. He asked for it.
 - Memes are welcome. Use the image he sends as is, with his own caption. Don't redraw it.
 - Plain English. No slogans.
