@@ -42,7 +42,9 @@
     var L = 620, x = mod(t * 170, VW + L + 500) - L, i, j;
     for (i = 0; i < 4; i++) { var cx = x + i * 154; R(cx, y - 40, 148, 38, i === 3 ? 14 : 5, '#f4f7fc'); R(cx + 3, y - 14, 142, 6, 2, '#ffb52e'); for (j = 0; j < 5; j++) R(cx + 10 + j * 27, y - 33, 20, 14, 3, dark ? '#ffe2a0' : '#2f5fae'); }
   }
+  var paint3 = null; box._hook = function (f) { if (!paint3) { paint3 = f; VW = 1300; } if (W) draw(); };   // street-3d.js takes over the drawing
   function draw() {
+    if (paint3) { paint3({ P: P, t: t, cy: cy, cars: cars, bus: bus, bikes: bikes, VW: VW, keep: keep(), people: people() }); return; }
     var dark = root.getAttribute('data-theme') === 'dark', i, x, y;
     g.setTransform(S, 0, 0, S, 0, 0);
     var sky = g.createLinearGradient(0, 0, 0, 400); sky.addColorStop(0, dark ? '#071430' : '#a9cdf7'); sky.addColorStop(1, dark ? '#1d3b78' : '#e8f2ff'); g.fillStyle = sky; g.fillRect(0, 0, VW, 620);
@@ -109,7 +111,7 @@
   box._cars = function () { return { walking: cy % 11 > .3 && cy % 11 < 4.8 && P.cross > .5, on: busy() ? 1 : 0 }; };
   function wake() { if (calm) { still(); return; } if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } }
   function still() { KEYS.forEach(function (k) { P[k] = on[k] ? 1 : 0; }); t = 7; if (W) { draw(); tally(); } }
-  function size() { var r = cv.getBoundingClientRect(), q = Math.min(devicePixelRatio || 1, 1.5); if (!r.width) return; W = r.width; H = r.height; cv.width = W * q; cv.height = H * q; S = H * q / 620; VW = cv.width / S; if (calm) still(); else draw(); }
+  function size() { var r = cv.getBoundingClientRect(), q = Math.min(devicePixelRatio || 1, 1.5); if (!r.width) return; W = r.width; H = r.height; cv.width = W * q; cv.height = H * q; S = H * q / 620; VW = paint3 ? 1300 : cv.width / S; if (calm) still(); else draw(); }
   function sync(msg) {
     var n = 0; btns.forEach(function (b) { var v = on[b.dataset.fix]; if (v) n++; b.setAttribute('aria-pressed', String(v)); });
     all.textContent = n === 7 ? 'Put it back' : 'Fix it all'; box.classList.toggle('done', n === 7);

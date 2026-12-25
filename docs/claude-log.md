@@ -7,6 +7,13 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 25 Dec 2026 (later) · 4.1: buildings in Blender, a 3D reactor, and Jalan Kita's street
+
+- **Why:** the owner asked for the buildings he loves, a Blender reactor, the street game made from what Jalan Kita has, and his self-driving car meme.
+- **New:** `/buildings/`, `tools/blender/` (models as Python code), `assets/models/`, `assets/model-kit.js`, `lab-reactor-3d.js`, `street-3d.js`, `self-driving.js`, soundtrack `build` (Kota Lama).
+- **Know this:** Jalan Kita sends `X-Frame-Options: DENY`, so its builder is linked, not embedded. The meme was redrawn because the original shows a real person's post. `/buildings/` is not in the menu (seven items is full): it is reached from Home, Story and Ctrl K.
+- **Open:** most models were made without photos (Wikimedia was rate-limiting), so the owner should check them. Not measured on a real phone.
+
 ## 25 Dec 2026 · 4.0: a street to fix, the story page, and a nuclear reactor in the lab
 
 - **Why:** the owner wanted his passions (trains, safe streets, nuclear energy) visible, a page for the site's whole history, music that fits My sites, and a cooler lab, with every page keeping its core idea.

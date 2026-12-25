@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buildings I love · Alif Najmi</title>
+<meta name="description" content="Nine buildings Alif Najmi loves, modelled in Blender: Bangunan Sultan Abdul Samad, a Malay house, Masjid Putra, Merdeka 118 and a housing idea.">
+<meta property="og:title" content="Buildings I love · Alif Najmi">
+<meta property="og:description" content="Nine buildings Alif Najmi loves, modelled in Blender: Bangunan Sultan Abdul Samad, a Malay house, Masjid Putra, Merdeka 118 and a housing idea.">
+<meta property="og:image" content="https://7ymera.github.io/assets/buildings/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D model of Bangunan Sultan Abdul Samad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7ymera.github.io/buildings/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://7ymera.github.io/buildings/">
+<meta name="theme-color" content="#0b2a6b">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261225b">
+<link rel="stylesheet" href="/assets/scene.css?v=20261225b">
+<link rel="stylesheet" href="/assets/fx.css?v=20261225b">
+<link rel="stylesheet" href="/assets/cursor.css?v=20261225b">
+<link rel="stylesheet" href="/assets/buildings.css?v=20261225b">
+<link rel="stylesheet" href="/assets/liquid-water.css?v=20261225b">
+<link rel="stylesheet" href="/assets/palette.css?v=20261225b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Buildings I love", "url": "https://7ymera.github.io/buildings/", "description": "Nine buildings Alif Najmi loves, modelled in Blender: Bangunan Sultan Abdul Samad, a Malay house, Masjid Putra, Merdeka 118 and a housing idea."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the buildings</a>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="7YMERA, home"><span class="badge av"><img src="/assets/icons/7ymera-glass-128.png" alt="" width="32" height="32" decoding="async"></span><span class="mark-t">7YMERA</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/sites/">My sites</a>
+      <a href="/play/">Play</a>
+      <a href="/lab/">Lab</a>
+      <a href="/notes/">Notes</a>
+      <a href="/story/">Story</a>
+    </nav>
+    <button class="icon-btn sfx-btn" id="sfx-btn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on"><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="bd">
+  <section class="bd-head" aria-labelledby="bd-h1"><h1 id="bd-h1">Buildings I love</h1><p>From a house on stilts to 678.9 metres of glass, and one I made up. Nine models, made in Blender. Turn them, build them, switch the lights on.</p></section>
+  <section class="bd-show" aria-label="3D model">
+    <div class="bd-stage busy" id="bd-stage"><img src="/assets/buildings/sas.webp" alt="Bangunan Sultan Abdul Samad" width="1200" height="800" decoding="async"><canvas tabindex="0" role="img" aria-label="3D model of the chosen building. Drag, or use the arrow keys, to turn it."></canvas></div>
+    <div class="bd-side"><div role="status"><h2 id="bd-name">Bangunan Sultan Abdul Samad</h2><p class="bd-when" id="bd-when">Kuala Lumpur, 1897</p><p id="bd-text">Brick arches, copper domes and a 41 metre clock tower facing Dataran Merdeka. Drawn by A. C. Norman, R. A. J. Bidwell and A. B. Hubback as government offices.</p></div>
+      <label class="bd-lever"><span>Build it from the ground</span><input id="bd-build" type="range" min="0" max="100" value="100" step="1"></label>
+      <div class="bd-btns"><button type="button" class="bd-btn bd-go" id="bd-ride" hidden>Cycle to the roof</button><button type="button" class="bd-btn" id="bd-night" aria-pressed="false">Switch to night</button><button type="button" class="bd-btn" id="bd-line" aria-pressed="false">Line up all nine</button></div></div>
+  </section>
+  <ul class="bd-list" aria-label="Choose a building"><li><button type="button" class="bd-pick" data-b="rumah" data-when="Traditional" data-text="The Malay house, and where I would start any list. Stilts for air and floods, a steep roof for heavy rain, long windows and carved panels that let the breeze through." aria-pressed="false"><img src="/assets/buildings/rumah.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Rumah Melayu</b><small>Traditional</small></span></button></li><li><button type="button" class="bd-pick" data-b="sas" data-when="Kuala Lumpur, 1897" data-text="Brick arches, copper domes and a 41 metre clock tower facing Dataran Merdeka. Drawn by A. C. Norman, R. A. J. Bidwell and A. B. Hubback as government offices." aria-pressed="false"><img src="/assets/buildings/sas.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Bangunan Sultan Abdul Samad</b><small>Kuala Lumpur, 1897</small></span></button></li><li><button type="button" class="bd-pick" data-b="penang" data-when="George Town, 1903" data-text="Tall white columns facing the padang and the sea. Edwardian Baroque with Palladian manners, and it still looks after a city." aria-pressed="false"><img src="/assets/buildings/penang.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Penang City Hall</b><small>George Town, 1903</small></span></button></li><li><button type="button" class="bd-pick" data-b="ipoh" data-when="Ipoh, 1916" data-text="A. B. Hubback again, this time in white: arcades, columns and a long front made for walking past slowly." aria-pressed="false"><img src="/assets/buildings/ipoh.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Ipoh Town Hall</b><small>Ipoh, 1916</small></span></button></li><li><button type="button" class="bd-pick" data-b="medan" data-when="Kuala Lumpur, 1937" data-text="Old KL. Shophouses with five-foot ways, the 1937 clock tower and the Art Deco Central Market. They are a short walk apart in real life. Here they share a square." aria-pressed="false"><img src="/assets/buildings/medan.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Medan Pasar and Pasar Seni</b><small>Kuala Lumpur, 1937</small></span></button></li><li><button type="button" class="bd-pick" data-b="bnm" data-when="Kuala Lumpur, 1970" data-text="Brutalism done properly. Raw concrete, ribbon windows and big curved stair towers, by Nik Mohamed Mahmood." aria-pressed="false"><img src="/assets/buildings/bnm.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Bank Negara Malaysia</b><small>Kuala Lumpur, 1970</small></span></button></li><li><button type="button" class="bd-pick" data-b="putra" data-when="Putrajaya, 1999" data-text="Rose granite domes on the edge of a lake, and a 116 metre minaret in five tiers. It holds about 15,000 people." aria-pressed="false"><img src="/assets/buildings/putra.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Masjid Putra</b><small>Putrajaya, 1999</small></span></button></li><li><button type="button" class="bd-pick" data-b="m118" data-when="Kuala Lumpur, 678.9 metres" data-text="The future, folded out of triangles of glass that echo songket. Designed by Fender Katsalidis. Look at it at night." aria-pressed="false"><img src="/assets/buildings/m118.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Merdeka 118</b><small>Kuala Lumpur, 678.9 metres</small></span></button></li><li><button type="button" class="bd-pick" data-b="rumpun" data-when="An idea, not a real project" data-text="What if a kampung went up instead of out? Inspired by 8 House in Copenhagen by BIG. One street climbs the roof to the eleventh floor, so you can cycle to your front door. Shade, a pond and a futsal court in the middle, and the LRT outside." aria-pressed="false"><img src="/assets/buildings/rumpun.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span><b>Rumah Rumpun</b><small>An idea, not a real project</small></span></button></li></ul>
+  <p class="bd-note">These are simplified models, made from photos, published sizes and memory. They are not surveys, and details are missing. No architect, bank or mosque had anything to do with them.</p>
+  <nav class="bd-next" aria-label="Keep going"><a href="/#street">Fix a street</a><a href="/lab/#reactor">Power the city</a><a href="/sites/">Ride the line</a></nav>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('theme-btn').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+<script src="/assets/sfx.js?v=20261225b" defer></script>
+<script src="/assets/fx.js?v=20261225b" defer></script>
+<script src="/assets/cursor.js?v=20261225b" defer></script>
+<script src="/assets/passport.js?v=20261225b" defer></script>
+<script src="/assets/palette.js?v=20261225b" defer></script>
+<script>window.ROOF_PATH=[[-25.0,-42.7,3.7],[-21.66,-42.7,4.05],[-18.31,-42.7,4.4],[-14.97,-42.7,4.76],[-11.63,-42.7,5.11],[-8.28,-42.7,5.46],[-4.94,-42.7,5.81],[-1.59,-42.7,6.17],[1.75,-42.7,6.52],[5.09,-42.7,6.87],[8.44,-42.7,7.22],[11.78,-42.7,7.57],[15.12,-42.7,7.93],[18.47,-42.7,8.28],[21.81,-42.7,8.63],[25.18,-42.7,8.98],[29.09,-42.22,9.34],[32.8,-40.89,9.69],[36.12,-38.77,10.04],[38.89,-35.97,10.39],[40.97,-32.63,10.75],[42.26,-28.91,11.1],[42.7,-25.0,11.45],[42.7,-21.66,11.8],[42.7,-18.31,12.15],[42.7,-14.97,12.51],[42.7,-11.63,12.86],[42.7,-8.28,13.21],[42.7,-4.94,13.56],[42.7,-1.59,13.92],[42.7,1.75,14.27],[42.7,5.09,14.62],[42.7,8.44,14.97],[42.7,11.78,15.32],[42.7,15.12,15.68],[42.7,18.47,16.03],[42.7,21.81,16.38],[42.7,25.18,16.73],[42.22,29.09,17.09],[40.89,32.8,17.44],[38.77,36.12,17.79],[35.97,38.89,18.14],[32.63,40.97,18.5],[28.91,42.26,18.85],[25.0,42.7,19.2],[21.66,42.7,19.55],[18.31,42.7,19.9],[14.97,42.7,20.26],[11.63,42.7,20.61],[8.28,42.7,20.96],[4.94,42.7,21.31],[1.59,42.7,21.67],[-1.75,42.7,22.02],[-5.09,42.7,22.37],[-8.44,42.7,22.72],[-11.78,42.7,23.08],[-15.12,42.7,23.43],[-18.47,42.7,23.78],[-21.81,42.7,24.13],[-25.18,42.7,24.48],[-29.09,42.22,24.84],[-32.8,40.89,25.19],[-36.12,38.77,25.54],[-38.89,35.97,25.89],[-40.97,32.63,26.25],[-42.26,28.91,26.6],[-42.7,25.0,26.95],[-42.7,21.66,27.3],[-42.7,18.31,27.65],[-42.7,14.97,28.01],[-42.7,11.63,28.36],[-42.7,8.28,28.71],[-42.7,4.94,29.06],[-42.7,1.59,29.42],[-42.7,-1.75,29.77],[-42.7,-5.09,30.12],[-42.7,-8.44,30.47],[-42.7,-11.78,30.83],[-42.7,-15.12,31.18],[-42.7,-18.47,31.53],[-42.7,-21.81,31.88],[-42.7,-25.18,32.23],[-42.22,-29.09,32.59],[-40.89,-32.8,32.94],[-38.77,-36.12,33.29],[-35.97,-38.89,33.64],[-32.63,-40.97,34.0],[-28.91,-42.26,34.35]];</script>
+<script src="/assets/model-kit.js?v=20261225b" defer></script>
+<script src="/assets/buildings.js?v=20261225b" defer></script>
+</body>
+</html>

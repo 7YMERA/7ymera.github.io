@@ -1,0 +1,23 @@
+/* buildings.css: /buildings/ */
+.bd { width: min(1320px, 100% - 40px); margin: 0 auto; padding: 34px 0 90px; }
+.bd-head h1 { font: 800 clamp(2.9rem, 8vw, 6.4rem)/.94 var(--f-display); letter-spacing: -.04em; color: #0b2a6b; margin: 0; }
+.bd-head p { max-width: 38em; margin: 16px 0 26px; font-size: clamp(1.06rem, 1.5vw, 1.25rem); line-height: 1.55; color: #1c3563; }
+.bd-show { display: grid; grid-template-columns: minmax(0, 1fr) 340px; border-radius: 22px; overflow: hidden; border: 2px solid #0b2a6b; background: #071630; scroll-margin-top: 76px; }
+.bd-stage { position: relative; height: min(74vh, 700px); min-height: 460px; background: #cfe4f8; overflow: hidden; scroll-margin-top: 76px; }
+.bd-stage img, .bd-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .bd-stage img { object-fit: cover; } .bd-stage canvas { opacity: 0; transition: opacity .5s; touch-action: pan-y; cursor: grab; } .bd-stage canvas:active { cursor: grabbing; }
+.bd-stage.on:not(.busy) canvas { opacity: 1; } .bd-stage canvas:focus-visible { outline: 4px solid #ffb52e; outline-offset: -4px; }
+.bd-side { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 26px 24px; color: #dbe7fb; }
+.bd-side h2 { font: 800 1.95rem/1.04 var(--f-display); letter-spacing: -.02em; color: #fff; margin: 0; } .bd-when { color: #ffd27a; font-weight: 700; margin: 8px 0 12px; } #bd-text { font-size: 1.04rem; line-height: 1.55; margin: 0; }
+.bd-lever { display: grid; gap: 2px; font-weight: 700; color: #fff; } .bd-lever input { width: 100%; height: 48px; margin: 0; accent-color: #ffd27a; cursor: grab; }
+.bd-btns { display: grid; gap: 10px; } .bd-btn { min-height: 56px; border-radius: 13px; border: 2px solid #8fd6ff; background: transparent; color: #fff; font: 800 1.1rem var(--f-display); cursor: pointer; } .bd-btn[hidden] { display: none !important; } .bd-btn:hover, .bd-btn[aria-pressed="true"] { background: #8fd6ff; color: #06142f; } .bd-btn.bd-go { background: #ffd27a; border-color: #ffd27a; color: #1b1305; } .bd-btn.bd-go:hover { background: #fff; border-color: #fff; }
+.bd-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; }
+.bd-pick { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; border: 2px solid #0b2a6b; border-radius: 14px; overflow: hidden; background: #fff; color: #0b2a6b; cursor: pointer; transition: transform .2s; } .bd-pick:hover { transform: translateY(-4px); }
+.bd-pick img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; } .bd-pick span { padding: 10px 11px 13px; display: grid; gap: 4px; } .bd-pick b { font: 800 1rem/1.12 var(--f-display); } .bd-pick small { font-family: var(--f-body, "Albert Sans", sans-serif); font-size: .82rem; line-height: 1.3; color: #3b5585; }
+.bd-pick[aria-pressed="true"] { background: #0b2a6b; color: #fff; box-shadow: 0 0 0 4px #ffb52e; } .bd-pick[aria-pressed="true"] small { color: #c9d9f5; }
+.bd-note { max-width: 46em; margin: 24px 0; color: #1c3563; line-height: 1.55; }
+.bd-next { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .bd-next a { padding: 22px; border-radius: 14px; background: #0b2a6b; color: #fff; font: 800 1.25rem var(--f-display); text-decoration: none; } .bd-next a:hover { background: #ffb52e; color: #14100a; }
+.no-gl .bd-lever, .no-gl .bd-btns { display: none; }
+:root[data-theme="dark"] .bd-head h1 { color: #eaf2ff; } :root[data-theme="dark"] .bd-head p, :root[data-theme="dark"] .bd-note { color: #c2d3f0; } :root[data-theme="dark"] .bd-show, :root[data-theme="dark"] .bd-pick { border-color: #35599a; } :root[data-theme="dark"] .bd-pick:not([aria-pressed="true"]) { background: #0a1a3a; color: #eaf2ff; } :root[data-theme="dark"] .bd-pick:not([aria-pressed="true"]) small { color: #a9c0e6; }
+@media (max-width: 1180px) { .bd-list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .bd-show { grid-template-columns: 1fr; } .bd-stage { height: 56vh; min-height: 380px; } }
+@media (max-width: 640px) { .bd { width: calc(100% - 28px); padding-top: 22px; } .bd-side { padding: 20px 16px; } .bd-list { grid-template-columns: 1fr 1fr; } .bd-next { grid-template-columns: 1fr; } }

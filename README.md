@@ -39,7 +39,7 @@ The REQ-001 card and the teal-and-gold palette survived. (The "I write the spec.
 
 ## Version history
 
-**Current version: 4.0.** Numbering: the first number changes when the site changes character (1.0 was a static page, 2.0 became the 3D city). The second number goes up for a major overhaul or a notable new feature. Small fixes and tweaks do not get a number; they live in [`docs/claude-log.md`](docs/claude-log.md). Dates come from the work log. Commit ids are on `main`: `git show <id>`.
+**Current version: 4.1.** Numbering: the first number changes when the site changes character (1.0 was a static page, 2.0 became the 3D city). The second number goes up for a major overhaul or a notable new feature. Small fixes and tweaks do not get a number; they live in [`docs/claude-log.md`](docs/claude-log.md). Dates come from the work log. Commit ids are on `main`: `git show <id>`.
 
 ### Early versions (1.x): one flat page, October to early November 2026
 
@@ -110,7 +110,8 @@ The site splits into a front page, a recruiter portfolio and a play page. The ci
 | **3.8** | 23 Dec | **Kuala Lumpur gets a master plan.** Streets, boulevards with traffic, parks, a shaped Lake Symphony, a drawn river, 442 infill blocks, 1774 trees and three elevated lines, all planned round the real buildings (`tools/plan-city.py`) and coloured per theme. | `c6ff6b7` |
 | **3.9** | 23 Dec | **The city gets its region.** A ring road, eight highways, five cloverleafs, a KTM line with two trains, suburbs and new towns, lakes, and KLIA with aircraft that take off behind the skyline and land. The river now bends round Merdeka 118. | `4a6aa4b` |
 | **3.10** | 24 Dec | **My sites.** A new page at `/sites/` with both CVs and every live site as a big card, in the menu and the Ctrl K palette. A second CV without the photo for job portals. | `4707068` |
-| **4.0** | 25 Dec | **The things I care about.** *Fix this street* on the front page (safe streets and trains, `assets/home/street.js`), `/story/` with the whole history, a version dial and October against December, My sites as a rail line, a toy nuclear reactor in the lab, with a mixer (55 mixes) and a table of elements, a score board on Play, *Pick one for me* and read ticks on Notes, and two new soundtracks (*Next Stop*, *Version History*). | this commit |
+| **4.0** | 25 Dec | **The things I care about.** *Fix this street* on the front page (safe streets and trains, `assets/home/street.js`), `/story/` with the whole history, a version dial and October against December, My sites as a rail line, a toy nuclear reactor in the lab, with a mixer (55 mixes) and a table of elements, a score board on Play, *Pick one for me* and read ticks on Notes, and two new soundtracks (*Next Stop*, *Version History*). | `e09e5f2` |
+| **4.1** | 25 Dec | **Buildings, in Blender.** `/buildings/` with nine models (build from the ground, night, line-up at real size, a ride to the roof), the lab reactor as a 3D model, *Fix this street* rebuilt from Jalan Kita's models, a self-driving car joke on My sites, one new soundtrack (*Kota Lama*). | this commit |
 
 Tried and dropped along the way (still in git history): a clothes-rail project gallery (`5c68a02`), a ring and then a conveyor of floating screens, a Masjid Negara you could fly into, and a 5 second phone loading screen. The longer story of the 3D city is in *The 3D city and the flight* below.
 
@@ -183,6 +184,14 @@ An arcade hall, games only. Last Train plays itself behind the title, and the he
 ### Home · Fix this street (`#street`, `assets/home/street.js`, `assets/street.css`)
 
 A Malaysian street on one 2D canvas and seven switches (pavement, crossing, trees, 30, bus lane, bike lane, train). Each switch eases a value in `P` and the drawing follows. The number on it is the number of people drawn, not a statistic: don't add invented figures. Cars stop before anyone steps onto the crossing. `/#street` opens on it and skips the gate.
+
+Since 4.1 the picture is 3D: `street-3d.js` places Jalan Kita's own models (`assets/models/street/`) and `street.js` keeps the switches and the traffic rules. The 2D drawing is the fallback.
+
+### `/buildings/` · Buildings I love (`buildings/index.html`, `assets/buildings.js`, `assets/buildings.css`)
+
+Nine models in metres, each loaded only when picked. `assets/model-kit.js` is the shared 3D stage (three r128, glTF loader, day and night), also used by the reactor and the street.
+**To change a model:** edit `tools/blender/buildings.py` (or `reactor.py`), run it with a Python that has `bpy` (`pip install bpy`), then compress: `gltfpack -i x.glb -o assets/models/x.glb -cc -kn -km -vp 14`. Materials called `win*` and `lamp` light up at night; `rods__`, `turbine__` and `train__` parts move. The roof ride uses the `path` in `rumpun.json`, pasted into the page as `ROOF_PATH`.
+The models are simplified. Bank Negara and Sultan Abdul Samad were checked against photos, the rest against written sources only. Keep the note that says so.
 
 ### `/story/` · the story so far (`story/index.html`, `assets/story.css`, `assets/story.js`)
 

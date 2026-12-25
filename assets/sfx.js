@@ -58,6 +58,7 @@
     if (p.indexOf('/notes') === 0) return 'notes';
     if (p.indexOf('/sites') === 0) return 'sites';
     if (p.indexOf('/story') === 0) return 'story';
+    if (p.indexOf('/buildings') === 0) return 'build';
     return 'home';
   })();
   var TRACK_META = {
@@ -67,7 +68,8 @@
     lab:       { title: 'The Grid · Lab Pulse',    sub: 'Dark analog sci-fi synth · 118 bpm' },
     notes:     { title: 'Quiet Study · 64 BPM',    sub: 'Felt piano & warm ambient air' },
     sites:     { title: 'Next Stop · 104 BPM',     sub: 'Rolling train groove & station chimes' },
-    story:     { title: 'Version History · 92 BPM', sub: 'Starts as one chip voice, ends as a band' }
+    story:     { title: 'Version History · 92 BPM', sub: 'Starts as one chip voice, ends as a band' },
+    build:     { title: 'Kota Lama · 84 BPM',       sub: 'Bronze bells, hand drums & old brick' }
   };
   var TAB_PROG = {
     portfolio: 'D:m9 G:69 C:maj9 A:m11 F:maj9 E:m7 D:m9 G:sus4'.split(' ').map(chord),
@@ -75,7 +77,8 @@
     lab:       'D:m9 Bb:maj9 F:maj9 C:add9 D:m9 G:m9 Bb:maj9 A:7sus'.split(' ').map(chord),
     notes:     'C:maj9 A:m9 F:maj9 G:69 E:m7 A:m9 D:m9 G:sus4'.split(' ').map(chord),
     sites:     'E:maj9 C#:m9 A:maj9 B:sus4 E:maj9 G#:m7 A:maj9 B:69'.split(' ').map(chord),
-    story:     'G:maj9 D:69 E:m9 C:maj9 G:add9 B:m7 C:maj9 D:sus4'.split(' ').map(chord)
+    story:     'G:maj9 D:69 E:m9 C:maj9 G:add9 B:m7 C:maj9 D:sus4'.split(' ').map(chord),
+    build:     'A:m9 F:maj9 C:add9 G:sus4 A:m9 D:m9 F:maj9 E:7sus'.split(' ').map(chord)
   };
   var HOMEKEY = 6;   // the city score is written in C (A minor) and sounds in F# (D# minor): a lift of a whole step over the orbit, set up by the dive's last chord
   var progCache = {};
@@ -695,6 +698,7 @@
       if (trk === 'notes') return 64;
       if (trk === 'sites') return 104;
       if (trk === 'story') return 92;
+      if (trk === 'build') return 84;
       return T <= 1 ? lerp(88, 80, T) : lerp(80, 70, T - 1);
     }
     function bassMidi(pc) { var m = 36 + (((pc - 36) % 12) + 12) % 12; if (env.T > 1.6 && m >= 41) m -= 12; return m; }
@@ -806,6 +810,16 @@
         if (era > 1) { vl.forEach(function (m, j) { felt(S(0) + j * .03, m, sd * 12, .5, (j - 1.5) * .3, bKeys); }); clap(S(4), .3); clap(S(12), .36); }
         if (era > 2) { lead(S(0), vl[3] + 12, sd * 7, .5, .1); lead(S(8), vl[2] + 12, sd * 6, .42, -.1); if (bar % 2 === 0) bell(S(0), vl[1] + 24, .3, -.4, 3.4, bAir); }
         st.lastSeg = 'Version ' + (era + 1) + '.x';
+      } else if (trk === 'build') {
+        // Kota Lama · 84 BPM (Buildings): interlocking bronze bells on five notes, a low gong every four bars, and hand drums that join after the first eight
+        var pel = [69, 72, 74, 76, 79, 81], fig = [0, 2, 3, 2, 4, 3, 1, 2], sec = Math.floor(bar / 8) % 3;
+        for (k = 0; k < 8; k++) if (sec || k % 2 === 0) bell(S(k * 2), pel[(fig[k] + (bar % 4 === 3 ? 1 : 0)) % 6], k % 4 ? .2 : .3, k % 2 ? .5 : -.5, 1.8, bAir);
+        if (sec === 2) for (k = 0; k < 4; k++) bell(S(k * 4 + 1), pel[(fig[k * 2] + 2) % 6] + 12, .13, k % 2 ? -.7 : .7, 1.2, bAir);
+        if (bar % 4 === 0) bell(S(0), 45, .55, 0, 7, bAir);
+        vl.forEach(function (m, j) { felt(S(0) + j * .05, m, sd * 13, .4 - j * .03, (j - 1.5) * .28, bKeys); }); bassNote(S(0), rt, sd * 7, .5); bassNote(S(10), rt + 7, sd * 4, .36);
+        if (sec) { kick(S(0), .46); kick(S(6), .28); kick(S(10), .34); [3, 4, 7, 11, 12, 14].forEach(function (x, j) { rim(S(x), j % 2 ? .34 : .2); }); }
+        if (bar % 8 === 6) lead(S(0), pel[3], sd * 10, .4, .15);
+        st.lastSeg = ['Courtyard', 'Arcade', 'Dome'][sec];
       } else {
         // Quiet Study · 64 BPM (Notes): calm felt piano, zero drums, generous breathing space
         vl.forEach(function (m, j) { felt(S(0) + j * .04, m, sd * 14, .52 - j * .04, (j - 1.5) * .28, bKeys); });

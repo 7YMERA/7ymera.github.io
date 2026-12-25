@@ -13,6 +13,7 @@
     { g: 'Pages', t: 'The story so far — Every version of this site', k: '/story/', href: '/story/' },
     { g: 'Pages', t: 'Fix this street — Safe streets &amp; trains', k: '/#street', href: '/#street' },
     { g: 'Pages', t: 'Nuclear reactor — Power the city', k: '/lab/#reactor', href: '/lab/#reactor' },
+    { g: 'Pages', t: 'Buildings I love — Nine 3D models', k: '/buildings/', href: '/buildings/' },
     { g: 'Pages', t: 'My sites — Live projects &amp; both CVs', k: '/sites/', href: '/sites/' },
     { g: 'Pages', t: 'Play — Arcade Hall & Flight Log', k: '/play/', href: '/play/' },
     { g: 'Pages', t: 'Notes — 13 Technical Write-ups', k: '/notes/', href: '/notes/' },

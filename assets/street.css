@@ -24,3 +24,9 @@
 .st :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 900px) { .st-fix, .st-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .st-fix button { padding: 10px 12px; font-size: 1rem; } .st-links { grid-template-columns: 1fr; } #st-all { grid-column: auto; } .st-stage canvas { height: 420px; } }
+
+.st-3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; } .st-3d.on { opacity: 1; } .st-stage { position: relative; } .st-n { z-index: 2; }
+.st-full { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; margin-top: 14px; padding: 22px 24px; border-radius: 16px; background: #ffb52e; color: #14100a; text-decoration: none; } .st-full b { font: 800 1.4rem var(--f-display); } .st-full:hover { background: #ffd27a; }
+.bd-door { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: min(1240px, 100% - 40px); margin: 0 auto 80px; border-radius: 22px; overflow: hidden; border: 2px solid #0b2a6b; background: #071630; text-decoration: none; color: #dbe7fb; }
+.bd-door img { width: 100%; height: clamp(150px, 24vw, 320px); object-fit: cover; display: block; transition: transform .5s; } .bd-door:hover img { transform: scale(1.04); } .bd-door span { grid-column: 1 / -1; position: relative; background: #071630; padding: 22px 26px 26px; font-size: 1.1rem; } .bd-door b { display: block; font: 800 clamp(1.9rem, 4vw, 3rem)/1 var(--f-display); letter-spacing: -.03em; color: #fff; margin-bottom: 8px; }
+@media (max-width: 640px) { .bd-door { width: calc(100% - 28px); margin-bottom: 50px; } }
