@@ -7,6 +7,11 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (KakiLima) · KakiLima and Jalan Kita are one site
+
+- **Why:** the owner merged them. Jalan Kita is now the plan inside KakiLima (`/jalan-kita`), the street builder is at `/3d/play`, and the old Jalan Kita address is going away. Links, both palettes, My sites, the Journey, the CV and both PDFs list one site.
+- **Open:** the KakiLima card on Home, its card in the portfolio, the note and the Story caption still describe the older reporting site in four languages.
+
 ## 26 Dec 2026 (later) · Three main websites, the rest are side projects
 
 - **Why:** the owner's prime sites are 7ymera.github.io, KakiLima and Mind the Train. `/sites/` gives them the rail line; Jalan Kita, Halcyon, MyLokalEvent and TaskMatch are small rows under *Side projects*. Same order in both palettes, the street section on Home, the README and the GitHub profile.
