@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261224b">
-<link rel="stylesheet" href="../assets/scene.css?v=20261224b">
+<link rel="stylesheet" href="../assets/site.css?v=20261225a">
+<link rel="stylesheet" href="../assets/scene.css?v=20261225a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -33,6 +33,7 @@
  "headline": "Building this site",
  "description": "How this portfolio grew from one static page into a 3D Kuala Lumpur you can fly through, in plain HTML, CSS and JavaScript with no build step.",
  "datePublished": "2026-11-22",
+  "dateModified": "2026-12-25",
  "author": {
   "@type": "Person",
   "name": "Alif Najmi",
@@ -69,11 +70,30 @@
       <span><a class="back" href="../portfolio/#me">← Back to Alif</a> · <a class="back" href="index.html">All notes</a></span>
       <span class="eyebrow">Notes · Side project · Pinned</span>
       <h1>Building this site</h1>
-      <p class="meta">22 November 2026 · 5 min read</p>
+      <p class="meta">22 November 2026, updated 25 December 2026 · 6 min read</p>
     </div>
 
     <div class="post-body">
-      <p>This site is the project I have touched most. It started on 25 October 2026 as one static page, and four weeks and a few hundred commits later it is a 3D Kuala Lumpur you fall into from orbit, a portfolio for recruiters, a room of games, and these notes. It is still plain HTML, CSS and JavaScript on GitHub Pages: no framework, no build step, nothing to install. You edit a file, push, and it is live in a minute.</p>
+      <p>This site is the project I have touched most. It started on 25 October 2026 as one static page, and two months and a few hundred commits later it is a 3D Kuala Lumpur you fall into from orbit, a portfolio for recruiters, a room of games, and these notes. It is still plain HTML, CSS and JavaScript on GitHub Pages: no framework, no build step, nothing to install. You edit a file, push, and it is live in a minute.</p>
+
+      <h2>Then and now</h2>
+      <p>October on the left, December on the right. Pick a section, then drag the line.</p>
+      <div class="cmp tn" data-cmp data-now="December">
+          <div class="cmp-tabs" role="tablist" aria-label="Parts of the site to compare">
+            <button type="button" role="tab" id="tn-tab-1" aria-controls="tn-panel" tabindex="0" aria-selected="true" data-v1="../assets/notes/site/2026-10-first-version.webp" data-v2="../assets/notes/site/then-now-home-now.webp" data-what="front page" data-note="From one tidy page to a short film: the mark over the Earth, then a fall through the clouds into Kuala Lumpur. It gained a mood, and lost the quick answer the first page gave, so the portfolio now does that job.">Front page</button>
+            <button type="button" role="tab" id="tn-tab-2" aria-controls="tn-panel" tabindex="-1" aria-selected="false" data-v1="../assets/notes/site/then-now-work-then.webp" data-v2="../assets/notes/site/then-now-work-now.webp" data-what="project section" data-note="From two coursework rebuilds to seven projects, led by the one 150 teachers use every day. Each card now opens with the problem and the outcome.">Projects</button>
+            <button type="button" role="tab" id="tn-tab-3" aria-controls="tn-panel" tabindex="-1" aria-selected="false" data-v1="../assets/notes/site/then-now-journey-then.webp" data-v2="../assets/notes/site/then-now-journey-now.webp" data-what="timeline" data-note="From a plain list to a colour-coded timeline over the city. Scrolling turns the day to golden hour, so you can feel how far down you are.">Journey</button>
+            <button type="button" role="tab" id="tn-tab-4" aria-controls="tn-panel" tabindex="-1" aria-selected="false" data-v1="../assets/notes/site/then-now-toolkit-then.webp" data-v2="../assets/notes/site/then-now-toolkit-now.webp" data-what="skills section" data-note="From rows of tags to a skill tree. Every skill shows where it came from, and you can filter it by the role you are hiring for.">Skills</button>
+          </div>
+          <div class="ba" role="tabpanel" id="tn-panel" aria-labelledby="tn-tab-1">
+            <img class="after" src="../assets/notes/site/then-now-home-now.webp" alt="December front page" width="1200" height="750" loading="lazy">
+            <img class="before" src="../assets/notes/site/2026-10-first-version.webp" alt="October front page" width="1200" height="750" loading="lazy">
+            <span class="tag l">Then · October</span><span class="tag r">Now · December</span>
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the October front page with December">
+          </div>
+          <p class="cmp-note">From one tidy page to a short film: the mark over the Earth, then a fall through the clouds into Kuala Lumpur. It gained a mood, and lost the quick answer the first page gave, so the portfolio now does that job.</p>
+      </div>
 
       <h2>Version 1: one page</h2>
       <p>The first version was a manifesto, a "REQ-001 · Hire Alif" user-story card, three case studies and a timeline, in teal and gold. Over the next two weeks it grew a curtain opening, an aurora behind everything, glass folders for each project, a coverflow of my UTP subjects and live SQL playgrounds you can run in the browser.</p>
@@ -99,6 +119,9 @@
         <figure class="shot"><img src="../assets/notes/site/v3-home-descent.webp" alt="The descent from orbit" width="1300" height="800" loading="lazy" decoding="async"><figcaption>The descent, from 408 km.</figcaption></figure>
         <figure class="shot"><img src="../assets/notes/site/v3-play.webp" alt="The play page" width="1300" height="800" loading="lazy" decoding="async"><figcaption>The play page.</figcaption></figure>
       </div>
+
+      <h2>December: a new way in, and a home for everything</h2>
+      <p>The opening became the \7 mark lit from behind, with one button. The fall into the city now goes through real cloud, and Kuala Lumpur got planned streets, parks, highways and rail lines instead of loose buildings. <a href="/sites/">My sites</a> then gathered every live project and both versions of my CV on one page.</p>
 
       <h2>What I learned</h2>
       <ul>
@@ -130,6 +153,7 @@
   });
 })();
 </script>
-<script src="../assets/reader.js?v=20261224b" defer></script>
+<script src="/assets/compare.js?v=20261225a" defer></script>
+<script src="../assets/reader.js?v=20261225a" defer></script>
 </body>
 </html>

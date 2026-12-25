@@ -1778,3 +1778,12 @@ header.top .k-btn .k-label { display: none !important; }
 /* Six items in the menu: on phones the logo is the way home, so the word Home goes and the rest fit beside the buttons */
 @media (max-width: 760px) { header.top .nav a[href="/"] { display: none; } }
 @media (max-width: 380px) { header.top .nav a { padding: 5px 3px; font-size: .7rem; } }
+
+/* Then and now, in the "Building this site" note: the slider as wide as the article, with big tabs and a grip you can't miss */
+.tn { margin: 18px 0 34px; }
+.tn .cmp-tabs { justify-self: stretch; }
+.tn .cmp-tabs button { flex: 1 1 auto; min-height: 48px; font-size: 1rem; font-weight: 600; }
+.tn .ba .handle { width: 3px; }
+.tn .ba .handle::after { width: 52px; height: 52px; font-size: 1.3rem; }
+.tn .ba img { margin: 0; border: 0; border-radius: 0; max-width: none; box-shadow: none; }
+.tn .cmp-note { font-size: 1.0313rem; }
