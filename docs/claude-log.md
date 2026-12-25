@@ -7,6 +7,11 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (later) · Three main websites, the rest are side projects
+
+- **Why:** the owner's prime sites are 7ymera.github.io, KakiLima and Mind the Train. `/sites/` gives them the rail line; Jalan Kita, Halcyon, MyLokalEvent and TaskMatch are small rows under *Side projects*. Same order in both palettes, the street section on Home, the README and the GitHub profile.
+- **Left alone:** the portfolio's work section and the CV, which are for recruiters.
+
 ## 26 Dec 2026 · Mind the Train replaces two sites, and the music follows the jingle (in 4.2)
 
 - **Mind the Train:** KTM Selat and LRT Laluan Ipoh are now one site with a Melaka tram, https://mindthetrain-my.vercel.app. One card, one palette entry, one CV line; both PDFs rebuilt. The old `ktmselat-my` address is a 404 and `lrtlaluanipoh-my` is an old copy: link to neither. History pages keep the old names and pictures.

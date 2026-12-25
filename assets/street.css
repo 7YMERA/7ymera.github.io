@@ -30,3 +30,6 @@
 .bd-door { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: min(1240px, 100% - 40px); margin: 0 auto 80px; border-radius: 22px; overflow: hidden; border: 2px solid #0b2a6b; background: #071630; text-decoration: none; color: #dbe7fb; }
 .bd-door img { width: 100%; height: clamp(150px, 24vw, 320px); object-fit: cover; display: block; transition: transform .5s; } .bd-door:hover img { transform: scale(1.04); } .bd-door span { grid-column: 1 / -1; position: relative; background: #071630; padding: 22px 26px 26px; font-size: 1.1rem; } .bd-door b { display: block; font: 800 clamp(1.9rem, 4vw, 3rem)/1 var(--f-display); letter-spacing: -.03em; color: #fff; margin-bottom: 8px; }
 @media (max-width: 640px) { .bd-door { width: calc(100% - 28px); margin-bottom: 50px; } }
+
+.st-links.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; } .st-also { margin-top: 16px; color: var(--muted); } .st-also a { display: inline-block; padding: 10px 0; font-weight: 600; }
+@media (max-width: 520px) { .st-links.two { grid-template-columns: 1fr; } }

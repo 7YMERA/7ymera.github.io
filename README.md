@@ -2,6 +2,16 @@
 
 Portfolio and notes of **Muhammad Alif Najmi**, business analyst at [axrail.ai](https://axrail.ai) and Computer Science graduate of Universiti Teknologi PETRONAS. Live at **<https://7ymera.github.io>**.
 
+**My three main websites**
+
+| | |
+|---|---|
+| **[7ymera.github.io](https://7ymera.github.io)** | This one: a 3D Kuala Lumpur, my work, games and a lab. |
+| **[KakiLima](https://kakilima-my.vercel.app)** | Report broken pavements and unsafe crossings, in four languages. |
+| **[Mind the Train](https://mindthetrain-my.vercel.app)** | Three railways Malaysia could have. Independent concepts, not official projects. |
+
+Side projects: [Jalan Kita](https://jalankita-my.vercel.app), [Halcyon](https://halcyon-xmr.vercel.app), [MyLokalEvent](https://mylokalevent.vercel.app), [TaskMatch](https://taskmatch-umber.vercel.app).
+
 Plain HTML, CSS and JavaScript, served by GitHub Pages. There is no framework, no build step and nothing to install: edit a file, push to `main`, and the site updates in a minute or two.
 
 > **AI agents:** start with [`CLAUDE.md`](CLAUDE.md) and the latest entry in [`docs/claude-log.md`](docs/claude-log.md), then read only the README section you need.
@@ -166,7 +176,7 @@ The old home page's content, reordered for someone with 30 seconds: Download CV,
 
 ### `/sites/` · My sites (`sites/index.html`, `assets/sites.css`)
 
-Both CVs, then one big card per live site, newest first; the whole card opens the site in a new tab. To add a site: copy a card, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is described as a dream and links to its live site only; KTM Selat and LRT Laluan Ipoh are labelled independent concepts.
+Both CVs, then the owner's three main sites as stations on the line (7ymera.github.io, KakiLima, Mind the Train), then everything else as small rows under *Side projects* (`.sp`). He chose the three on 26 Dec 2026: don't promote another without asking. To add a side project: copy a row, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is described as a dream and links to its live site only; the Mind the Train lines are labelled independent concepts.
 
 ### `/play/` · the games (`play/index.html`, `assets/play/`)
 

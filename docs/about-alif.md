@@ -14,6 +14,10 @@ This repo is public: keep private details out, and add only things he has said h
 - **Space, games and sound.** Orbit views, small arcade games, music that fits the page it plays on.
 - **Learning Mandarin**, one weekly class at a time.
 
+## His three main websites
+
+7ymera.github.io, kakilima-my.vercel.app and mindthetrain-my.vercel.app (his choice, 26 Dec 2026). Everything else he has built is a side project: list it, but smaller and after these.
+
 ## Where it shows on the site
 
 | Passion | Where |
