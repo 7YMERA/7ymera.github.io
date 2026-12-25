@@ -7,10 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (KakiLima) · KakiLima and Jalan Kita are one site
+
+- **Why:** the owner merged them. Jalan Kita is now the plan inside KakiLima (`/jalan-kita`), the street builder is at `/3d/play`, and the old Jalan Kita address is going away. Links, both palettes, My sites, the Journey, the CV and both PDFs list one site.
+- **Open:** the KakiLima card on Home, its card in the portfolio, the note and the Story caption still describe the older reporting site in four languages.
+
 ## 26 Dec 2026 (videos) · GIFs in both READMEs
 
 - **What:** the README and the GitHub profile show short GIFs of the three main websites, the reactor, the street and the arcade (`docs/videos/`). They stack in one column, so they stay large on phones.
-- **Open:** KakiLima is now the safer streets plan (no longer broken pavement reports) and Mind the Train has a fourth line, LRT Elmina. The READMEs say so. `/sites/`, the street section on Home, the palettes, the portfolio and the CV still have the old wording.
+- **Open:** Mind the Train has a fourth line, LRT Elmina. The READMEs say so. The rest of the site and the CV still say three lines.
 
 ## 26 Dec 2026 (later) · Three main websites, the rest are side projects
 
