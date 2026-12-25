@@ -24,7 +24,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 | Buildings page, Blender models, shared 3D stage | `buildings/index.html`, `assets/buildings.js`, `.css`; `assets/models/`, made by `tools/blender/`; `assets/model-kit.js`, with `assets/lab-reactor-3d.js` and `assets/home/street-3d.js` |
 | Before/after sliders | `assets/compare.js` (portfolio cards and `/story/`) |
 | Lab look, nuclear reactor, mixer; My sites rail line | `assets/lab.css`, `assets/lab-reactor.js`, `assets/lab-mixer.js`; `assets/sites.css`, `assets/sites-line.js` |
-| Games and labs | `play/index.html`, `assets/play/`, `arcade.js`, `halcyon.js` |
+| Games and labs | `play/index.html`, `assets/play/` (the 3D arcade hero is `hall-3d.js`, `hall.css`), `arcade.js`, `halcyon.js` |
 | Time of day, view picker | `assets/scene.js` (`SceneTime`), `assets/timeofday.js` |
 | Music, cursor | `assets/sfx.js`, `assets/cursor.js` |
 | All styles (later rules override earlier ones, so append, don't hunt) | `assets/site.css` |
@@ -34,7 +34,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 | Join Atlas (Jom Al-Quran note) | `assets/join-atlas.js`, `.css` |
 | Notes (blog posts) | `notes/*.html`, listed in `notes/index.html`. Edit the HTML directly. |
 | README screenshots | `docs/screens/` |
-| 3D city, scroll flight, HUD | scene `assets/scene.js`, its shader text `assets/scene-glsl.js` (load it first), styles `assets/scene.css` (also skins the notes pages), models and textures `assets/city/` (the page itself is `index.html`) |
+| 3D city, scroll flight, HUD | scene `assets/scene.js`, its shader text `assets/scene-glsl.js` (load it first), styles `assets/scene.css` (also skins the notes pages), models and textures `assets/city/` (outer landmarks: `landmarks.json`, made by `tools/blender/landmarks.py`) (the page itself is `index.html`) |
 | Flight on its own (view and debug) | `/flight/`: `flight/index.html`, panel on **H**. Keep its `#enter` block in step with `index.html`. |
 | Notes reading aids (progress, contents, zoom) | `assets/reader.js`, styles under the READER banner at the end of `site.css` |
 | Search and feeds (hand-written: update when you add a note) | `sitemap.xml`, `feed.xml`, `robots.txt` |

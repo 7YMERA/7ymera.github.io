@@ -7,6 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 25 Dec 2026 (night) · 4.2: the flight goes to the sea, why nuclear, Play on a train
+
+- **Why:** the owner asked for the reactor in the drone view by the sea, one logical route past every landmark, the old intro jingle back, a new Play, and his Instagram stories (nuclear, trains, buses) worked into the site, fact-checked.
+- **Flight:** new coast, plant, Putrajaya, Penang, Ipoh and old KL (`landmarks.json`), 11 captions, `.enter` is 1870vh. `/flight/#reactor` opens at the plant.
+- **Lab:** `#why-nuclear`, every figure sourced. "Cheaper" is marked half true: running is cheap, building is not. **My sites:** ECRL ticket line above the self-driving meme.
+- **Also:** Merdeka 118 is the city's own model everywhere; the reactor no longer breaks when a material is missing.
+- **Jalan Kita:** a "more buses" page is on that repo's branch `suggestion/more-buses`, not merged.
+- **Open:** not tried on a real phone. The jingle has not been heard by the agent, only measured.
+
 ## 25 Dec 2026 (later) · 4.1: buildings in Blender, a 3D reactor, and Jalan Kita's street
 
 - **Why:** the owner asked for the buildings he loves, a Blender reactor, the street game made from what Jalan Kita has, and his self-driving car meme.
@@ -87,7 +96,7 @@ where the last chat stopped without re-reading everything.
 ## 23 Dec 2026 (later) · Glass ENTER capsule, and no more bells
 
 - **Button:** the plain "Press to enter" text is now a glass capsule (`.gate-btn`, `capsule()` in gate.js): loading fill, rim glint and letters lit from where the light is, drawn up into the mark on press.
-- **Sound:** the owner's note: the jingle belonged to the old hyperdrive. The `glass` cue is deleted and `gate-launch` now runs to about 6 s: after the strike, slow voices start flat and bend up into E add9 while the picture melts (1.95 to 3.05 s), then a soft low settle. The glass zone's high shimmer and random bells are now a warm pad on the same chord. Keep the intro free of bells.
+- **Sound:** the owner's note: the jingle belonged to the old hyperdrive. The `glass` cue is deleted and `gate-launch` now runs to about 6 s: after the strike, slow voices start flat and bend up into E add9 while the picture melts (1.95 to 3.05 s), then a soft low settle. The glass zone's high shimmer and random bells are now a warm pad on the same chord. (Undone on 25 Dec: the owner asked for the old jingle back.)
 - Cache key `20261223c`.
 
 ---

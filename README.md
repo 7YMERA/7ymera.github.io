@@ -39,7 +39,7 @@ The REQ-001 card and the teal-and-gold palette survived. (The "I write the spec.
 
 ## Version history
 
-**Current version: 4.1.** Numbering: the first number changes when the site changes character (1.0 was a static page, 2.0 became the 3D city). The second number goes up for a major overhaul or a notable new feature. Small fixes and tweaks do not get a number; they live in [`docs/claude-log.md`](docs/claude-log.md). Dates come from the work log. Commit ids are on `main`: `git show <id>`.
+**Current version: 4.2.** Numbering: the first number changes when the site changes character (1.0 was a static page, 2.0 became the 3D city). The second number goes up for a major overhaul or a notable new feature. Small fixes and tweaks do not get a number; they live in [`docs/claude-log.md`](docs/claude-log.md). Dates come from the work log. Commit ids are on `main`: `git show <id>`.
 
 ### Early versions (1.x): one flat page, October to early November 2026
 
@@ -112,6 +112,7 @@ The site splits into a front page, a recruiter portfolio and a play page. The ci
 | **3.10** | 24 Dec | **My sites.** A new page at `/sites/` with both CVs and every live site as a big card, in the menu and the Ctrl K palette. A second CV without the photo for job portals. | `4707068` |
 | **4.0** | 25 Dec | **The things I care about.** *Fix this street* on the front page (safe streets and trains, `assets/home/street.js`), `/story/` with the whole history, a version dial and October against December, My sites as a rail line, a toy nuclear reactor in the lab, with a mixer (55 mixes) and a table of elements, a score board on Play, *Pick one for me* and read ticks on Notes, and two new soundtracks (*Next Stop*, *Version History*). | `e09e5f2` |
 | **4.1** | 25 Dec | **Buildings, in Blender.** `/buildings/` with nine models (build from the ground, night, line-up at real size, a ride to the roof), the lab reactor as a 3D model, *Fix this street* rebuilt from Jalan Kita's models, a self-driving car joke on My sites, one new soundtrack (*Kota Lama*). | this commit |
+| **4.2** | 25 Dec | **The flight goes to the sea.** The drone now visits every landmark in one route: old KL, the towers, Masjid Putra, KLIA, a nuclear plant on the Selat Melaka coast, Penang and Ipoh, then home. *Why I like a hot rock* in the lab, with sources. Play is an arcade on a train, the old intro jingle is back, and one Merdeka 118 model is used everywhere. |
 
 Tried and dropped along the way (still in git history): a clothes-rail project gallery (`5c68a02`), a ring and then a conveyor of floating screens, a Masjid Negara you could fly into, and a 5 second phone loading screen. The longer story of the 3D city is in *The 3D city and the flight* below.
 
@@ -169,6 +170,8 @@ Both CVs, then one big card per live site, newest first; the whole card opens th
 
 ### `/play/` · the games (`play/index.html`, `assets/play/`)
 
+**Since 4.2** the hero is a 3D arcade on a train (`assets/play/hall-3d.js`, `hall.css`; model `assets/models/arcade.glb` from `tools/blender/arcade.py`).
+
 An arcade hall, games only. Last Train plays itself behind the title, and the hero slideshow turns through the four games (`HS` in `play.js`). Every cabinet below has a live preview and opens full screen (Esc or Back closes it, `#stack` style links open one directly). Best scores are kept on the device; games take touch, keyboard and a gamepad (`pad.js`). The experiments moved to `/lab/`: a big **The lab** card (and a hero button) links there, and the SQL data toys moved there too; old links such as `/play/#sat`, `/play/#anatomy` or `/play/#sql-company` redirect to `/lab/#...` with a small inline script in the page head. `play.js` serves both pages: `<body data-page="play|lab">` picks which cabinets (`LAB_IDS` in `play.js`) and whether the hero exists.
 
 | Cabinet | What it is | File |
@@ -198,6 +201,8 @@ The models are simplified. Bank Negara and Sultan Abdul Samad were checked again
 Every version as a chapter (`data-v`, `data-d`, `--ca` for its colour), a sticky dial that follows the scroll and can be dragged, the October and December sliders (`assets/compare.js`), the cutting room, the sources and how it is made. All of it comes from the work log and this table. Add a chapter for a big version, and raise the dial's `max` (story.js does it from the chapter count).
 
 ### `/lab/` · the lab (`lab/index.html`, `assets/play/`)
+
+**Since 4.2** `#why-nuclear` sits under the reactor: the owner's meme, deaths per TWh, his Instagram claims checked against sources, and where Malaysia is. Keep every figure linked to its source, and don't call a site chosen: Selangor is only studying its coast.
 
 **Since 4.0** the page has a toy **nuclear reactor** (`#reactor`, `assets/lab-reactor.js`: a lever lifts the control rods, the core glows blue, KL lights up; heat pushes back and it scrams itself), a **mixer** (`#mixer`, `assets/lab-mixer.js`: pick two elements, 55 mixes, found ones saved on the device) and one table of eleven elements (`assets/lab.css`), each still a `.cab` that opens the same stage. The experiments, split off `/play/`. It **starts with the satellite inspector**: the first screen is the live inspector, not a card you open. Below it, five cabinets (Orbit, Particle lab, Glass lab, Skyline anatomy, Liquid glass lab) open full screen exactly as on `/play/` (same `play.js`, `play.css`, stage dialog; `/lab/#anatomy` opens one directly), then a second bay, **Data toys** (Company SQL, Jom Al-Quran SQL, Join Atlas; `#sql-company`, `#sql-jom`, `#atlas`), and a big **The games** card links back to `/play/`. `play/index.html` therefore no longer loads `join-atlas.css` or any SQL script: `mountSql()` in `play.js` fetches the playground markup from the database notes only when a data toy is opened (so on `/lab/` it loads `db-playground.js` / `join-atlas.js` lazily, and sql.js from cdnjs after that). `/lab/` loads `join-atlas.css`. **Immersive views:** every lab cabinet and every game on `/play/` fills the whole view under a dark header (`.stage[data-v]` rules at the end of `play.css`, `data-v` set in `show()`): the canvas or experiment is the background and the tabs, option pills, caption and stratum panel float over it as near-solid dark panels (no `backdrop-filter`); the two glass labs do the same inside their iframes via `?embed=1`. Last Train fits its 270-unit-high scene to the canvas (visible width 640 to 1000 units, sky and ground extended, same speeds); the SQL toys keep the normal light layout. `Lab` sits between Play and Notes in the nav.
 
@@ -448,7 +453,7 @@ A `.skp` file cannot be read here: export it from SketchUp as OBJ, DAE or glTF f
 
 ### Changing the flight
 
-- **Longer or shorter:** change `height` on `html.gl .enter` in `assets/scene.css` (currently `780vh`).
+- **Longer or shorter:** change `height` on `html.gl .enter` in `assets/scene.css` (currently `1870vh`).
 - **More time somewhere:** raise that waypoint's slow factor (last number) in `KF` in `assets/scene.js`.
 - **Different route:** edit `KF`. Camera and look-at share the same knots (uniform Catmull-Rom), so they stay in step. Open the page with `?dbg` to get `window.__scene` (camera, scene, `rideP`, `rideU`, `draw(c)`) for checking: sample `rideP` and raycast from each point to measure clearance (the current route stays at least 7 units from every wall; that is the width of the gap).
 - **Where the flight sits:** the `<section class="enter" id="enter">` block in `index.html`, just before `<section class="contact">`. Move the block to move the flight.
@@ -459,6 +464,8 @@ A `.skp` file cannot be read here: export it from SketchUp as OBJ, DAE or glTF f
 - **One planner, run by hand:** `tools/plan-city.py` reads the footprints of what really stands in the scene and writes `assets/city/plan-2.png` (three distance fields: street, water, green) and `plan-2.json` (infill blocks, trees, boulevards). It also prints `RAILS`, which is pasted into `scene.js`. Its header says how to make the export it needs. Streets run half way between buildings, so none crosses one; blocks and trees keep clear of the camera path and the rail. Run it again if `LAY`, the flight or the city mesh changes, and give the files a new number.
 - **The ground** is drawn from the plan in the shader (`scene-glsl.js`, search `uPlan`). Every colour is a finished colour in threes, `TRI(day, golden hour, night)`: change those to restyle it. `gFlat` keeps the building light off it.
 - **The region** (out to 1000 units) is the second half of the planner: `plan-2-region.png` holds the same three fields, coarser, and the shader takes the smaller of the two. Streets are only drawn round lived-in blocks, so none ends in a field. Bridges, cloverleaf loops and piers are 3D (`region()` in `scene.js`, from `decks`, `loops`, `piers`); everything flat is drawn on the ground. The hills start at `hillFrom()` (planner: `hillStart`), further out round the airport.
+- **The coast and the outer landmarks (4.2):** `coastD()` in `scene.js` and `cd` / `sea` in `scene-glsl.js` are the same line, 905 units out past KLIA: change both. `MARKS` holds each landmark's place, `PLOTS` clears the city under it, and `landmarks()` loads `assets/city/landmarks.json`, made by `tools/blender/landmarks.py` (light versions of the buildings page models, plus the plant). The plant has no cooling towers because the sea cools it.
+- **Real distance in the shader:** three.js does not fill `cameraPosition` for the city material, so use `fogDepth` when you need the distance from the camera.
 - **KLIA** stands at (-610, -330), in its own frame: x along the runways, z towards the city (`AIR`, `AU`, `AV` in the planner). It was put there because the opening shot and the last panorama look that way. `planes(t)` moves one take-off (every 74 s) and one landing (every 62 s).
 - **KTM:** `RAILS.ktm`, at ground level, two tracks, in and out of the hills. Stations marked `far` stay off the mini map.
 - **The river** is one function, `riverX`, in the planner and once in `clearPlots()`: keep the two the same.

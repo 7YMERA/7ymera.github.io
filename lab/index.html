@@ -30,18 +30,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261225c">
-<link rel="stylesheet" href="/assets/fx.css?v=20261225c">
-<link rel="stylesheet" href="/assets/cursor.css?v=20261225c">
-<link rel="stylesheet" href="/assets/arcade.css?v=20261225c">
-<link rel="stylesheet" href="/assets/halcyon.css?v=20261225c">
-<link rel="stylesheet" href="/assets/join-atlas.css?v=20261225c">
-<link rel="stylesheet" href="/assets/play/play.css?v=20261225c">
-<link rel="stylesheet" href="/assets/play/anatomy.css?v=20261225c">
-<link rel="stylesheet" href="/assets/play/sat.css?v=20261225c">
-<link rel="stylesheet" href="/assets/goride.css?v=20261225c">
-<link rel="stylesheet" href="/assets/lab.css?v=20261225c">
-<link rel="stylesheet" href="/assets/palette.css?v=20261225c">
+<link rel="stylesheet" href="/assets/site.css?v=20261225d">
+<link rel="stylesheet" href="/assets/fx.css?v=20261225d">
+<link rel="stylesheet" href="/assets/cursor.css?v=20261225d">
+<link rel="stylesheet" href="/assets/arcade.css?v=20261225d">
+<link rel="stylesheet" href="/assets/halcyon.css?v=20261225d">
+<link rel="stylesheet" href="/assets/join-atlas.css?v=20261225d">
+<link rel="stylesheet" href="/assets/play/play.css?v=20261225d">
+<link rel="stylesheet" href="/assets/play/anatomy.css?v=20261225d">
+<link rel="stylesheet" href="/assets/play/sat.css?v=20261225d">
+<link rel="stylesheet" href="/assets/goride.css?v=20261225d">
+<link rel="stylesheet" href="/assets/lab.css?v=20261225d">
+<link rel="stylesheet" href="/assets/palette.css?v=20261225d">
 <script>/* #sat is the hero itself */if(location.hash==="#sat")location.replace("#satellite");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Lab","url":"https://7ymera.github.io/lab/","description":"Experiments by Alif Najmi: a NASA satellite inspector, a globe, particles, exploded landmarks and glass shaders.","isPartOf":{"@type":"WebSite","name":"Alif Najmi","url":"https://7ymera.github.io/"}}</script>
 </head>
@@ -114,6 +114,33 @@
       <div class="nk-dock"><label class="nk-lever"><span>Control rods</span><input id="nk-rods" type="range" min="0" max="100" value="0" step="1" aria-valuetext="0 percent out"><span class="nk-ends"><i>All in</i><i>All out</i></span></label>
         <button class="nk-btn" id="nk-auto" type="button">Light the city</button><button class="nk-btn nk-scram" id="nk-scram" type="button">SCRAM</button></div>
       <p class="nk-fine">A toy, not a simulator. The honest part: it makes no carbon while it runs, and what is left over is small and solid, and has to be looked after for a very long time.</p>
+    </section>
+
+    <section class="nw" id="why-nuclear" aria-labelledby="nw-h">
+      <h2 id="nw-h">Why I like a hot rock</h2>
+      <div class="nw-top">
+        <img src="/assets/sites/nuclear-meme.webp" width="365" height="472" loading="lazy" decoding="async" alt="Meme in two halves. Top: How people think nuclear energy works, with a cartoon bomb wired to a battery and a scientist in front of a mushroom cloud. Bottom: How it really works, a photo of a pot of boiling water captioned: lol the water is really hot.">
+        <div><h3>Deaths for the same amount of electricity</h3>
+          <p>Accidents and air pollution together, per terawatt-hour.</p>
+          <ol class="nw-bars"><li><span>Coal</span><i style="--w:1.0000"></i><b>24.6</b></li><li><span>Oil</span><i style="--w:0.7486"></i><b>18.4</b></li><li><span>Gas</span><i style="--w:0.1145"></i><b>2.8</b></li><li><span>Hydropower</span><i style="--w:0.0528"></i><b>1.3</b></li><li><span>Wind</span><i style="--w:0.0014"></i><b>0.04</b></li><li class="me"><span>Nuclear</span><i style="--w:0.0012"></i><b>0.03</b></li><li><span>Solar</span><i style="--w:0.0008"></i><b>0.02</b></li></ol>
+          <p class="nw-src">Coal also puts out more than a hundred times the greenhouse gas. <a href="https://ourworldindata.org/safest-sources-of-energy" target="_blank" rel="noopener">Our World in Data</a></p></div>
+      </div>
+      <h3>I fact-checked my own Instagram stories</h3>
+      <dl class="nw-fc">
+        <div><dt>“417 to 440 active power plants across 31-32 countries”</dt><dd><b>Close.</b> Those are reactors, and one plant can have several. The IAEA counts 419 running in 31 countries, with 21 more paused. <a href="https://cnpp.iaea.org/public/" target="_blank" rel="noopener">IAEA</a></dd></div>
+        <div><dt>“Only 2 deadly disasters ever happened”</dt><dd><b>Two at the top of the scale.</b> Chernobyl killed about 30 people within months, and a UN-backed estimate puts later cancer deaths at up to 4,000. At Fukushima one death is officially tied to radiation. The evacuation is linked to more than 2,300. <a href="https://en.wikipedia.org/wiki/List_of_nuclear_and_radiation_accidents_by_death_toll" target="_blank" rel="noopener">Chernobyl</a>, <a href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident" target="_blank" rel="noopener">Fukushima</a></dd></div>
+        <div><dt>“That’s literally just steam”</dt><dd><b>True.</b> The cloud over a cooling tower is water. A plant by the sea often has no tower at all, like the one in my city.</dd></div>
+        <div><dt>“Nuclear energy = cheaper energy”</dt><dd><b>Half true.</b> In the US a reactor that is already paid off runs for $26 to $36 per MWh, and coal for $34 to $69. Building a new one is the expensive part: $175 to $255, against $72 to $177 for new coal. <a href="https://lailluminator.com/wp-content/uploads/2026/08/lazards-lcoe-2026.pdf" target="_blank" rel="noopener">Lazard, 2026</a></dd></div>
+      </dl>
+      <h3>Where Malaysia is</h3>
+      <p class="nw-lead">Coal is a big reason, but not the only one. Gas is a risky thing to lean on, and data centres need power day and night.</p>
+      <ol class="nw-my">
+        <li><b>2025</b><span>The 13th Malaysia Plan aims for nuclear power from 2031. <a href="https://theedgemalaysia.com/node/764741" target="_blank" rel="noopener">The Edge</a></span></li>
+        <li><b>October 2026</b><span>The government gives itself 12 months to finish four studies before it decides. <a href="https://www.bernama.com/en/general/news.php?id=2625919" target="_blank" rel="noopener">Bernama</a></span></li>
+        <li><b>November 2026</b><span>Selangor looks at its coast from Kuala Langat to Sabak Bernam, because a plant needs seawater to cool it. No site is chosen. <a href="https://mediaselangor.com/en/2026/11/408147" target="_blank" rel="noopener">Media Selangor</a></span></li>
+        <li><b>2044</b><span>The last coal power is due to switch off. <a href="https://www.thevibes.com/articles/news/114443/deputy-prime-minister-ii-coal-power-to-be-halved-by-2035-and-fully-retired-by-2044" target="_blank" rel="noopener">The Vibes</a></span></li>
+      </ol>
+      <a class="nw-fly" href="/flight/#reactor">Fly to my reactor by the sea</a>
     </section>
 
     <section class="rx" id="mixer" aria-labelledby="rx-h">
@@ -386,23 +413,23 @@
   paint();
 })();
 </script>
-<script src="/assets/sfx.js?v=20261225c" defer></script>
-<script src="/assets/fx.js?v=20261225c" defer></script>
-<script src="/assets/cursor.js?v=20261225c" defer></script>
-<script src="/assets/halcyon.js?v=20261225c" defer></script>
-<script src="/assets/play/anatomy.js?v=20261225c" defer></script>
-<script src="/assets/play/scorelab.js?v=20261225c" defer></script>
+<script src="/assets/sfx.js?v=20261225d" defer></script>
+<script src="/assets/fx.js?v=20261225d" defer></script>
+<script src="/assets/cursor.js?v=20261225d" defer></script>
+<script src="/assets/halcyon.js?v=20261225d" defer></script>
+<script src="/assets/play/anatomy.js?v=20261225d" defer></script>
+<script src="/assets/play/scorelab.js?v=20261225d" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
-<script src="/assets/home/sat/satellite.js?v=20261225c" defer></script>
-<script src="/assets/goride.js?v=20261225c" defer></script>
-<script src="/assets/play/pad.js?v=20261225c" defer></script>
-<script src="/assets/model-kit.js?v=20261225c" defer></script>
-<script src="/assets/lab-reactor.js?v=20261225c" defer></script>
-<script src="/assets/lab-reactor-3d.js?v=20261225c" defer></script>
-<script src="/assets/lab-mixer.js?v=20261225c" defer></script>
-<script src="/assets/play/play.js?v=20261225c" defer></script>
-<script src="/assets/passport.js?v=20261225c" defer></script>
-<script src="/assets/palette.js?v=20261225c" defer></script>
+<script src="/assets/home/sat/satellite.js?v=20261225d" defer></script>
+<script src="/assets/goride.js?v=20261225d" defer></script>
+<script src="/assets/play/pad.js?v=20261225d" defer></script>
+<script src="/assets/model-kit.js?v=20261225d" defer></script>
+<script src="/assets/lab-reactor.js?v=20261225d" defer></script>
+<script src="/assets/lab-reactor-3d.js?v=20261225d" defer></script>
+<script src="/assets/lab-mixer.js?v=20261225d" defer></script>
+<script src="/assets/play/play.js?v=20261225d" defer></script>
+<script src="/assets/passport.js?v=20261225d" defer></script>
+<script src="/assets/palette.js?v=20261225d" defer></script>
 <script>
 (function () {
   var h = document.getElementById('sat-hero');

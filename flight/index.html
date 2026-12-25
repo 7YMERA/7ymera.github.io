@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261225c">
-<link rel="stylesheet" href="../assets/scene.css?v=20261225c">
-<link rel="stylesheet" href="../assets/timeofday.css?v=20261225c">
-<link rel="stylesheet" href="/assets/palette.css?v=20261225c">
+<link rel="stylesheet" href="../assets/site.css?v=20261225d">
+<link rel="stylesheet" href="../assets/scene.css?v=20261225d">
+<link rel="stylesheet" href="../assets/timeofday.css?v=20261225d">
+<link rel="stylesheet" href="/assets/palette.css?v=20261225d">
 <style>
 /* Flight-only page: the scene is the page. Nothing but the debug panel (opt-in) sits on top of it. */
 html.gl body{margin:0;background:var(--sky-mid)} /* the sky gradient is #skybg (scene.css), a fixed layer; a fixed body background repaints on every scroll */
@@ -36,7 +36,7 @@ html.fp-on .fp{display:grid}
 .fp kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
 </style>
 </head>
-<body>
+<body id="reactor">
 <canvas id="gl" aria-hidden="true"></canvas>
 <main>
   <h1 class="sr-only">The flight over Kuala Lumpur</h1>
@@ -52,12 +52,17 @@ html.fp-on .fp{display:grid}
         </div>
       </div>
       <div class="ride-caps" aria-live="polite">
-      <p class="ride-cap" data-from="0.012" data-to="0.2"><b>KLCC Park &amp; Petronas</b><span>452 m. Swoop across the Klang Valley into KLCC Park, skim the Lake Symphony fountains, and spiral up both towers.</span></p>
-      <p class="ride-cap" data-from="0.2" data-to="0.35"><b>The Skybridge</b><span>Line up dead-center and thread straight through the canyon gap between the twin towers.</span></p>
-      <p class="ride-cap" data-from="0.35" data-to="0.45"><b>Bukit Nanas &amp; Menara KL</b><span>421 m. Sweep above the forest canopy and orbit the illuminated sky-pod before diving toward the river.</span></p>
-      <p class="ride-cap" data-from="0.45" data-to="0.75"><b>Klang River &amp; Merdeka 118</b><span>678.9 m, the tallest in Malaysia. Skim the shimmering river bend, corkscrew up its faceted spine, and peer straight over the spire.</span></p>
-      <p class="ride-cap" data-from="0.75" data-to="0.85"><b>The Exchange 106</b><span>445 m. Soar off Merdeka's peak, bank around the glowing diamond crown, and waterfall-dive down its glass face.</span></p>
-      <p class="ride-cap" data-from="0.85" data-to="1.01"><b>Sky-Rail &amp; Klang Valley</b><span>Race beside the elevated viaduct, then pull out across all four landmarks, river, parks, and Titiwangsa foothills.</span></p>
+      <p class="ride-cap" data-from="0.012" data-to="0.091"><b>KLCC Park &amp; Petronas</b><span>452 m. In over KLCC Park and its fountains, then round and up both towers.</span></p>
+      <p class="ride-cap" data-from="0.091" data-to="0.182"><b>The Skybridge</b><span>Straight through the gap between the twin towers.</span></p>
+      <p class="ride-cap" data-from="0.182" data-to="0.273"><b>Bukit Nanas &amp; Menara KL</b><span>421 m, on a hill of real rainforest in the middle of the city.</span></p>
+      <p class="ride-cap" data-from="0.273" data-to="0.364"><b>Old KL</b><span>Bank Negara, Bangunan Sultan Abdul Samad and Medan Pasar, where the river meets the city it started.</span></p>
+      <p class="ride-cap" data-from="0.364" data-to="0.455"><b>Merdeka 118</b><span>678.9 m, the tallest in Malaysia. Round its glass facets and over the spire.</span></p>
+      <p class="ride-cap" data-from="0.455" data-to="0.545"><b>Exchange 106 &amp; the Sky-Rail</b><span>445 m. Down the glass, then beside the train.</span></p>
+      <p class="ride-cap" data-from="0.545" data-to="0.636"><b>Putrajaya</b><span>Masjid Putra on its lake. On the way out, Rumah Rumpun: my idea for a housing block you can cycle to the roof of.</span></p>
+      <p class="ride-cap" data-from="0.636" data-to="0.727"><b>KLIA</b><span>Between the terminal and the runways, with planes coming and going.</span></p>
+      <p class="ride-cap" data-from="0.727" data-to="0.818"><b>The Selat Melaka</b><span>A kampung, then a nuclear plant by the sea. Selangor is studying this coast for a real one, and no site is chosen. This one is mine.</span></p>
+      <p class="ride-cap" data-from="0.818" data-to="0.909"><b>Up the coast</b><span>Penang City Hall on the seafront, then Ipoh Town Hall below the hills.</span></p>
+      <p class="ride-cap" data-from="0.909" data-to="1.010"><b>Home</b><span>Back to KL, along the wires from the plant.</span></p>
     </div>
       <p class="ride-hint">Keep scrolling</p>
     <button class="fly-again" id="fly-again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><b>Fly it again in dark mode</b></button>
@@ -81,10 +86,10 @@ html.fp-on .fp{display:grid}
 </aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
-<script src="../assets/scrollbus.js?v=20261225c" defer></script>
-<script src="../assets/scene-glsl.js?v=20261225c" defer></script>
-<script src="../assets/scene.js?v=20261225c" defer></script>
-<script src="../assets/timeofday.js?v=20261225c" defer></script>
+<script src="../assets/scrollbus.js?v=20261225d" defer></script>
+<script src="../assets/scene-glsl.js?v=20261225d" defer></script>
+<script src="../assets/scene.js?v=20261225d" defer></script>
+<script src="../assets/timeofday.js?v=20261225d" defer></script>
 <script>
 /* The viewer: everything here is optional. Without it, scrolling flies the route. */
 (function(){
@@ -129,11 +134,12 @@ html.fp-on .fp{display:grid}
   addEventListener('touchstart',function(){if(playing)setPlay(false)},{passive:true});
   if(q.has('panel'))panel(true);
   if(q.has('ui'))setUi(true);
+  if(location.hash==='#reactor'){var tries=0;(function wait(){var S=window.__scene;if(S&&S.KI()&&S.KI().re2){go(S.KI().re2);S.set(S.KI().re2);return}if(tries++<80)setTimeout(wait,150)})()}
   var m=/t=([0-9.]+)/.exec(location.hash);if(m)addEventListener('load',function(){setTimeout(function(){go(parseFloat(m[1]))},300)});
   requestAnimationFrame(tick);
 })();
 </script>
-<script src="/assets/passport.js?v=20261225c" defer></script>
-<script src="/assets/palette.js?v=20261225c" defer></script>
+<script src="/assets/passport.js?v=20261225d" defer></script>
+<script src="/assets/palette.js?v=20261225d" defer></script>
 </body>
 </html>

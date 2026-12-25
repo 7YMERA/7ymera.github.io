@@ -21,8 +21,9 @@ toonShade:`#include <aomap_fragment>
 toonHaze:`#ifdef USE_FOG
         float hf=smoothstep(fogNear,fogFar,fogDepth);
         float hy=max(vWP.y,0.0);
-        float hz=smoothstep(260.0,1700.0,distance(vWP,cameraPosition))*uHazeK*mix(0.15,1.0,exp(-hy/100.0));
-        float he=smoothstep(uEdge.x,uEdge.y,length(vWP.xz))*exp(-hy/70.0);
+        float od=distance(vWP,cameraPosition),dd=mix(od,min(od,fogDepth),smoothstep(480.0,640.0,length(vWP.xz))); /* three.js never fills cameraPosition for this material, so od is the distance from the city centre; dd is the real distance once we are out of town */
+        float hz=smoothstep(260.0,1700.0,dd)*uHazeK*mix(0.15,1.0,exp(-hy/100.0));
+        float he=smoothstep(uEdge.x,uEdge.y,length(vWP.xz))*exp(-hy/70.0)*smoothstep(170.0,900.0,fogDepth); /* clear again when the drone is out there itself */
         float ht=1.0-(1.0-hf)*(1.0-hz)*(1.0-he);
         float sy=1.0-gl_FragCoord.y/uRes.y; /* the CSS gradient: sky1 to sky2 at uStop, then to sky3 (day: uStop is 1 and sky3 equals sky2, so the third stop never shows). Blended by SceneTime between day, golden hour and night. */
         vec3 skyc=mix(mix(uSky1,uSky2,clamp(sy/uStop,0.0,1.0)),uSky3,clamp((sy-uStop)/max(1.0-uStop,0.0001),0.0,1.0));
@@ -43,7 +44,7 @@ facadeBody:`#include <emissivemap_fragment>
         vec2 fuv=(onX?vWP.xy:vWP.zy)/6.0;
         float hq=onX?vWP.x:vWP.z;
         float dl=dot(texture2D(uDay,fuv).rgb,vec3(0.333));
-        float gd=distance(vWP,cameraPosition);float gk=mix(0.3*(1.0-smoothstep(70.0,420.0,gd)),0.75*(1.0-0.6*smoothstep(500.0,1200.0,gd)),uNight)*(1.0-uGlass); /* day: faint grid that clears with distance, so far blocks are clean tones; night keeps its grid. (The glass parts of the landmarks have no day grid.) */
+        float gd=distance(vWP,cameraPosition);gd=mix(gd,min(gd,fogDepth),smoothstep(480.0,640.0,length(vWP.xz)));float gk=mix(0.3*(1.0-smoothstep(70.0,420.0,gd)),0.75*(1.0-0.6*smoothstep(500.0,1200.0,gd)),uNight)*(1.0-uGlass); /* day: faint grid that clears with distance, so far blocks are clean tones; night keeps its grid. (The glass parts of the landmarks have no day grid.) */
         float bktDist=distance(vWP.xz,uCut[3].xy);
         float bktHill=smoothstep(50.0,42.0,bktDist)*smoothstep(6.0,10.5,bktDist)*(1.0-step(24.5,vWP.y))*smoothstep(0.18,0.45,abs(fn.y));
         float bktTop=smoothstep(12.0,8.0,bktDist)*smoothstep(20.0,22.2,vWP.y)*(1.0-step(24.5,vWP.y))*(1.0-wall);
@@ -64,8 +65,11 @@ facadeBody:`#include <emissivemap_fragment>
           vec3 pd=(texture2D(uRegion,(vWP.xz+1000.0)/2000.0).rgb*255.0-128.0)/8.0; /* the region (motorways, suburbs, airport), joined with the city's own finer plan */
           if(max(abs(vWP.x),abs(vWP.z))<428.0)pd=min(pd,(texture2D(uPlan,(vWP.xz+430.0)/860.0).rgb*255.0-128.0)/12.0);
           float rr0=length(vWP.xz),inP=1.0-smoothstep(900.0,975.0,rr0),hk=smoothstep(1.0,7.0,vWP.y)*smoothstep(560.0,640.0,rr0),aa=clamp(gd*0.0011,0.10,1.6);
+          float cq=dot(vWP.xz,vec2(0.5,-0.866)),cd=dot(vWP.xz,vec2(-0.866,-0.5))-905.0+14.0*sin(cq*0.011+1.0)+6.0*sin(cq*0.031),sea=smoothstep(-aa,aa,cd); /* the Selat Melaka past the airport: cd is the distance out to sea (scene.js: coastD) */
+          inP*=1.0-smoothstep(-14.0,-8.0,cd);
           float hill=clamp(max(bktHill+bktTop,0.0),0.0,1.0);
           float street=(1.0-smoothstep(-aa,aa,pd.r))*inP*(1.0-hill),lawn=(1.0-smoothstep(-aa,aa,pd.b))*inP*(1.0-hk),wat=(1.0-smoothstep(-aa,aa,pd.g))*inP*(1.0-hk);
+          if(cd>-40.0){pd.g=min(pd.g,-cd);wat=max(wat,sea);}
           float n1=vn(vWP.xz/34.0),n2=vn(vWP.xz/7.0);
           vec3 land=TRI(vec3(0.775,0.850,0.950),vec3(0.450,0.440,0.590),vec3(0.046,0.070,0.165));
           vec3 kerb=TRI(vec3(0.860,0.915,0.980),vec3(0.560,0.520,0.610),vec3(0.068,0.100,0.220));
@@ -88,6 +92,7 @@ facadeBody:`#include <emissivemap_fragment>
           grs=mix(grs,pth,max(loopP,prom)*0.9);
           col=mix(col,grs,lawn);
           col=mix(col,mix(wood,g2,0.4*n2),hill);
+          col=mix(col,pth,smoothstep(-8.0,-5.0,cd)*(1.0-sea)); /* the beach */
           /* streets, with a line of light down the middle of the boulevards */
           col=mix(col,rd0,street);
           float mid=(1.0-smoothstep(0.16,0.16+aa,abs(pd.r+4.25)))*street*(1.0-smoothstep(260.0,620.0,gd));
@@ -96,7 +101,7 @@ facadeBody:`#include <emissivemap_fragment>
           float plz=0.0;for(int pi=0;pi<3;pi++){float dp=distance(vWP.xz,uCut[pi].xy);plz=max(plz,(1.0-smoothstep(uCut[pi].z*1.18,uCut[pi].z*1.22,dp))*(0.45+0.55*step(0.5,fract(dp/5.0))));}
           col=mix(col,kerb*1.02,plz*0.6*(1.0-street)*(1.0-wat)*(1.0-lawn)*(1.0-hill));
           /* water: deep in the middle, pale at the edge, a drawn shoreline and slow ripples; golden hour lies on it, the moon breaks up on it */
-          float dep=smoothstep(0.0,7.5,-pd.g),rp=vn(vec2(vWP.x*0.16+uTime*0.12,vWP.z*0.42-uTime*0.35)),rp2=vn(vec2(vWP.x*0.5-uTime*0.2,vWP.z*1.1+uTime*0.25));
+          float dep=mix(smoothstep(0.0,7.5,-pd.g),0.25*smoothstep(0.0,9.0,cd)+0.75*smoothstep(6.0,120.0,cd),step(0.0,cd)),rp=vn(vec2(vWP.x*0.16+uTime*0.12,vWP.z*0.42-uTime*0.35)),rp2=vn(vec2(vWP.x*0.5-uTime*0.2,vWP.z*1.1+uTime*0.25));
           float rip=smoothstep(0.60,0.66,rp*0.65+rp2*0.35)*(1.0-smoothstep(220.0,700.0,gd));
           vec3 wc0=mix(TRI(vec3(0.420,0.660,0.960),vec3(0.960,0.700,0.440),vec3(0.085,0.235,0.520)),TRI(vec3(0.130,0.380,0.840),vec3(0.270,0.340,0.590),vec3(0.018,0.075,0.235)),dep);
           wc0+=TRI(vec3(0.20,0.18,0.12),vec3(0.42,0.27,0.10),vec3(0.10,0.18,0.30))*rip*(0.35+0.65*dep);

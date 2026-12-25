@@ -163,6 +163,9 @@
     return Math.max(0,(KL_Y+.8)*(1-t)*Math.min(1.12,crag));
   }
   function hillFrom(x,z){var a=(Math.atan2(z,x)-Math.atan2(-330,-610)+3*Math.PI)%(2*Math.PI)-Math.PI;return 640+330*Math.exp(-a*a/.5184)} // where the range begins: further out round the airport (tools/plan-city.py: hillStart)
+  // THE COAST: past KLIA the land runs out into the Selat Melaka. coastD = distance out to sea (negative on land); the ground shader has the same line (scene-glsl.js: cd). coastK flattens the hills on the way there.
+  function coastD(x,z){var q=x*.5-z*.866;return -.866*x-.5*z-905+14*Math.sin(q*.011+1)+6*Math.sin(q*.031)}
+  function coastK(x,z){var t=clamp((coastD(x,z)+170)/150,0,1);return 1-t*t*(3-2*t)}
   var grN=96,grR=1350,grGeo=null,gr=(function(){
     var pos=[],idx=[],ix,iz;
     function mapC(u){var s=u<0?-1:1;return s*grR*Math.pow(Math.abs(u),1.22)}
@@ -173,7 +176,7 @@
         var h0=hillFrom(vx,vz);if(rad>h0){
           var hK=Math.min(1,(rad-h0)/420);hK=hK*hK*(3-2*hK);
           var ang=Math.atan2(vz,vx),ridge=Math.sin(ang*3+.6)*16+Math.cos(ang*5-1.1)*11+Math.sin(vx*.008+vz*.006)*14;
-          y=Math.max(y,(26+ridge)*hK);
+          y=Math.max(y,(26+ridge)*hK*coastK(vx,vz));
         }
         pos.push(vx,y,vz);
       }
@@ -186,6 +189,7 @@
     var m=new T.Mesh(grGeo,ground);m.position.y=-.2;return m;
   })();
   g.add(gr);
+  if(DIST){var seaFar=new T.Mesh(new T.PlaneGeometry(2600,5200),ground);seaFar.rotation.set(-Math.PI/2,0,Math.PI/6);seaFar.position.set(-.866*2210,-.6,-.5*2210);g.add(seaFar)} // open water beyond the edge of the terrain grid
   // Stylized tropical forest canopy trees across Bukit Nanas hill slopes & open KLCC Park perimeter
   // They come from the master plan (assets/city/plan-2.json, made by tools/plan-city.py) with the infill blocks and the traffic: see cityPlan() below.
   var treeM=mat('tree'),treeInst=null;
@@ -207,7 +211,7 @@
         var y=bukitH(vx,vz,(hs-.45));
         var h0=hillFrom(vx,vz);if(rad>h0){
           var hK=Math.min(1,(rad-h0)/420);hK=hK*hK*(3-2*hK);
-          y=Math.max(y,(12+hs*86)*hK);
+          y=Math.max(y,(12+hs*86)*hK*coastK(vx,vz));
         }
         pa[i+1]=y;
       }
@@ -239,8 +243,13 @@
   facade(bodyM); // all four landmarks share one material and the facade shader, so none is bluer than the rest
   facade(glassModelM,1); // their glass parts too (they were a flat cyan at night); the ground takes the shader for its real PBR terrain & street glow
   facade(ground,0,1);
+  // THE LANDMARKS FROM /buildings/ (assets/city/landmarks.json, made by tools/blender/landmarks.py), true to the same scale: [x, z, turn, height, plot radius to clear].
+  var SEAW=-2.0944; // facing the sea
+  var MARKS={sas:[-91,210,Math.PI/2,.25,26],medan:[-32,216,-Math.PI/2,.25,17],bnm:[-100,163,Math.PI/2,.25,19],putra:[332,508,0,.85,31],rumpun:[232,452,.35,.25,24],rumah:[-742,-451,SEAW,.1,20],reactor:[-698,-553,SEAW,.3,62],ipoh:[-528,-686,SEAW,.2,20],penang:[-550,-814,SEAW,.2,18]};
+  var PLOTS=Object.keys(MARKS).map(function(k){return [MARKS[k][0],MARKS[k][1],MARKS[k][4]]}).concat([[-126,190,20]]);
+  function onPlot(x,z,m){for(var i=0;i<PLOTS.length;i++)if(Math.hypot(x-PLOTS[i][0],z-PLOTS[i][1])<PLOTS[i][2]+(m||0))return true;return false}
   // ---- CLEARING THE PLOTS (district only) ----
-  var CLEAR=[['klcc',12.5,12.7,45],['kl',0,0,44],['mer',-2.3,1.9,59],['ex',-.1,-1.7,33]],BAKED=[[-217.4,303.3,59],[157.4,304.7,37],[-221.3,181.6,12],[-20,-115,9]];
+  var CLEAR=[['klcc',12.5,12.7,45],['kl',0,0,44],['mer',-2.3,1.9,59],['ex',-.1,-1.7,33]],BAKED=[[-217.4,303.3,59],[157.4,304.7,37],[-221.3,181.6,12],[-20,-115,9]].concat(DIST?PLOTS:[]);
   function clearPlots(pos,ix){ // pos in metres (the mesh is scaled by SC afterwards)
     var circ=CLEAR.map(function(c){var p=lp(c[0],c[1],c[2]);return [p[0]/SC,p[1]/SC,c[3]/SC]}).concat(BAKED.map(function(c){return [c[0]/SC,c[1]/SC,c[2]/SC]})),
       nV=pos.length/3,nT=ix.length/3,par=new Int32Array(nV),t,k,c;
@@ -298,6 +307,13 @@
     {name:'Merdeka 118',real:679,top:new T.Vector3(crown('mer')[0],194,crown('mer')[1]),cta:'Projects & Specs ↗',href:'/#projects'},
     {name:'Menara Kuala Lumpur',real:421,top:new T.Vector3(crown('kl')[0],(DIST?127:130)+KL_Y,crown('kl')[1]),cta:'Notes & Write-ups ↗',href:'/notes/'},
     {name:'The Exchange 106',real:445,top:new T.Vector3(crown('ex')[0],DIST?132:136,crown('ex')[1]),cta:'Open the Lab ↗',href:'/lab/'}]; // tops derived from LAY (crown axis, height as before)
+  // Labels only (no beam or halo): the places the longer flight passes. near = how close the drone must be before the label shows.
+  function mk(k,n,real,y,cta,href){var m=MARKS[k];return {name:n,real:real,top:new T.Vector3(m[0],y,m[1]),cta:cta,href:href,near:210}}
+  var LMX=!DIST?[]:[mk('sas','Bangunan Sultan Abdul Samad',41,14,'Buildings I love ↗','/buildings/#sas'),mk('medan','Medan Pasar & Pasar Seni',14,8,'Buildings I love ↗','/buildings/#medan'),mk('bnm','Bank Negara',58,20,'Buildings I love ↗','/buildings/#bnm'),
+    mk('putra','Masjid Putra',116,36,'Buildings I love ↗','/buildings/#putra'),mk('rumpun','Rumah Rumpun (my idea)',45,20,'Cycle to the roof ↗','/buildings/#rumpun'),{name:'KLIA',real:130,top:new T.Vector3(-642,46,-193),cta:'Departures: my sites ↗',href:'/sites/',near:330},
+    mk('rumah','Kampung houses',8,6,'Buildings I love ↗','/buildings/#rumah'),mk('reactor','The reactor by the sea',92,30,'Run one in the Lab ↗','/lab/#reactor'),mk('ipoh','Ipoh Town Hall',20,9,'Buildings I love ↗','/buildings/#ipoh'),mk('penang','Penang City Hall',18,9,'Buildings I love ↗','/buildings/#penang')];
+  LMX.forEach(function(l){if(l.name!=='KLIA')return;l.top.set(-610-112*.5+80*.866,46,-330+112*.866+80*.5)});
+  var HT=LM.concat(LMX);
   var fx=[],fxGroup=new T.Group();scene.add(fxGroup);
   function fade(){var w=4,h=64,d=new Uint8Array(w*h*4),y,x,p;
     for(y=0;y<h;y++){var f=y/(h-1),v=Math.round(255*(f<.35?1-(1-.604)*(f/.35):.604*(1-(f-.35)/.65)));
@@ -343,6 +359,7 @@
     function box(x,z,w,dp,y0,y1,c,s){var q=[[-w/2,-dp/2],[w/2,-dp/2],[w/2,dp/2],[-w/2,dp/2]].map(function(k){return [x+k[0]*c-k[1]*s,z+k[0]*s+k[1]*c]});
       for(var i=0;i<4;i++){var a=q[i],b=q[(i+1)%4];pos.push(a[0],y0,a[1],a[0],y1,a[1],b[0],y1,b[1],a[0],y0,a[1],b[0],y1,b[1],b[0],y0,b[1])}
       pos.push(q[0][0],y1,q[0][1],q[3][0],y1,q[3][1],q[2][0],y1,q[2][1],q[0][0],y1,q[0][1],q[2][0],y1,q[2][1],q[1][0],y1,q[1][1])}
+    d.blocks=d.blocks.filter(function(b){return !onPlot(b[0],b[1],4)});d.trees=d.trees.filter(function(b){return !onPlot(b[0],b[1],-3)});
     d.blocks.forEach(function(b,i){var x=b[0],z=b[1],w=b[2],dp=b[3],h=b[4],c=Math.cos(b[5]),s=Math.sin(b[5]),k=(i*37%10)/10;
       if(h>16){var p=Math.min(5,h*.2),m=h*(.62+.2*k);box(x,z,w,dp,-.3,p,c,s);box(x,z,w*.8,dp*.8,p,m,c,s);box(x,z,w*.6,dp*.62,m,h,c,s)} // a tower: podium, shaft, crown
       else{box(x,z,w,dp,-.3,h,c,s);if(h>6&&k>.3){var o=(k-.6)*w*.5;box(x+o*c,z+o*s,w*.42,dp*.46,h,h+1.5,c,s)}}});
@@ -363,7 +380,7 @@
         var f=(s-l.L[a])/Math.max(.01,l.L[b]-l.L[a]),A=l.q[a],B=l.q[b],dx=B[0]-A[0],dz=B[1]-A[1],e=Math.hypot(dx,dz)||1;dx/=e;dz/=e;
         var y0=A[2]||0;dm.position.set(A[0]+(B[0]-A[0])*f+dz*c.w*c.dir,.75+y0+((B[2]||0)-y0)*f,A[1]+(B[1]-A[1])*f-dx*c.w*c.dir);dm.rotation.set(0,Math.atan2(dx,dz),0);dm.scale.set(1,1,1);dm.updateMatrix();var w=c.dir>0?0:1;cm[w].setMatrixAt(n[w]++,dm.matrix)}
       cm[0].instanceMatrix.needsUpdate=cm[1].instanceMatrix.needsUpdate=true;planes(t)};
-    region(d,low);traffic(0);need=true;if(HOMEDS&&shown&&!raf)warmFrame()}).catch(function(){})});
+    region(d,low);landmarks(low);traffic(0);need=true;if(HOMEDS&&shown&&!raf)warmFrame()}).catch(function(){})});
   // ===== THE REGION: motorway bridges and cloverleafs, then KLIA (the same plan; what lies flat on the ground is drawn by the ground shader from plan-2-region.png) =====
   var roadTM=mat('road',{side:T.DoubleSide}),edgeM=new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),markM=new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),planeTM=mat('plane',{side:T.DoubleSide}),planes=function(){};
   function soup(){var P=[];return {tri:function(a,b,c){P.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2])},quad:function(a,b,c,d){this.tri(a,b,c);this.tri(a,c,d)},
@@ -406,6 +423,29 @@
     planes=function(t){var V=46,a=(t+14)%74,s=a<5?0:a<13?V*(a-5)*(a-5)/16:V*4+V*(a-13);put(0,up,Math.min(1,s/up.len),s<up.len);
       var b=(t+20)%62,ro=280,ap=dn.len-ro,tb=ap/V,td=2*ro/V,q=b<tb?V*b:b<tb+td?ap+V*(b-tb)-V*(b-tb)*(b-tb)/(2*td):dn.len;put(1,dn,Math.min(1,q/dn.len),b<tb+td+5);
       bi.instanceMatrix.needsUpdate=fi.instanceMatrix.needsUpdate=true}}
+  // The landmarks: one mesh per role and building, so each is a handful of draws and only when it is in view. Trees are drawn with the city's own.
+  var hM={wall:mat('hwall',{side:T.DoubleSide}),brick:mat('hbrick',{side:T.DoubleSide}),roof:mat('hroof',{side:T.DoubleSide}),grass:mat('hgrass',{side:T.DoubleSide}),plaza:mat('hplaza',{side:T.DoubleSide}),road:mat('road',{side:T.DoubleSide}),water:new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),win:new T.MeshBasicMaterial({fog:true,side:T.DoubleSide})};
+  function landmarks(low){fetch(BASE+'city/landmarks.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var K=SC/40,tp=[],o=new T.Object3D();
+    function put(k,x,z,ry,y0){var m=d[k];if(!m)return;
+      if(!m.g){var q=b64(m.p,Int16Array),f=new Float32Array(q.length);for(var i=0;i<q.length;i++)f[i]=q[i]*K;var at=new T.BufferAttribute(f,3);
+        m.g=Object.keys(m.i).map(function(r){var geo=new T.BufferGeometry();geo.setAttribute('position',at);geo.setIndex(new T.BufferAttribute(b64(m.i[r],Uint16Array),1));geo.computeVertexNormals();return [r,geo]})}
+      var G=new T.Group();m.g.forEach(function(e){G.add(new T.Mesh(e[1],hM[e[0]]))});G.position.set(x,y0,z);G.rotation.y=ry;g.add(G);
+      var c=Math.cos(ry),s=Math.sin(ry);m.t.forEach(function(t){var a=t[0]*SC,b=t[1]*SC;tp.push([x+a*c+b*s,z-a*s+b*c,Math.max(.8,t[2]*SC*.42),y0])})}
+    Object.keys(MARKS).forEach(function(k){var m=MARKS[k];put(k,m[0],m[1],m[2],m[3])});
+    [[-729,-474,.3],[-757,-432,-.4],[-733,-431,.9]].forEach(function(h){put('rumah',h[0],h[1],SEAW+h[2],.1)}); // the rest of the kampung
+    // coconut and mangrove along the shore, a green belt round the plant
+    for(var i=0;i<(low?90:190);i++){var q=-330+i*(low?9.4:4.45),w=14+((i*37)%23),x=-.866*(905-w)+.5*q,z=-.5*(905-w)-.866*q;if(!onPlot(x,z,-6))tp.push([x,z,1.5+((i*13)%7)*.16,0])}
+    var tr=new T.InstancedMesh(treeInst.inst.geometry,treeM,tp.length);tr.frustumCulled=false;tp.forEach(function(p,i){o.position.set(p[0],p[3]-.3,p[1]);o.rotation.set(0,i*2.4,0);o.scale.setScalar(p[2]);o.updateMatrix();tr.setMatrixAt(i,o.matrix)});g.add(tr);
+    // the line that carries the power home: pylons and wires from the plant round the airport to the city, and the light running along it
+    var ln=new T.CatmullRomCurve3([[-655,-560],[-560,-610],[-430,-570],[-300,-470],[-205,-385]].map(function(p){return new T.Vector3(p[0],0,p[1])}),false,'centripetal'),nP=17,pg=soup(),pv=new T.Vector3(),pt=new T.Vector3(),tops=[];
+    pg.add(new T.CylinderGeometry(.18,1.5,15,4,1,true),0,7.5,0);[9.6,12,14.2].forEach(function(y,j){pg.add(new T.BoxGeometry([7.4,6,4.4][j],.28,.4),0,y,0)});
+    var pi=new T.InstancedMesh(pg.geo(),pierTM,nP);pi.frustumCulled=false;for(i=0;i<nP;i++){ln.getPointAt(i/(nP-1),pv);ln.getTangentAt(i/(nP-1),pt);o.position.set(pv.x,-.2,pv.z);o.rotation.set(0,Math.atan2(pt.x,pt.z),0);o.scale.set(1,1,1);o.updateMatrix();pi.setMatrixAt(i,o.matrix);tops.push([pv.x,pv.z,pt.z,-pt.x])}g.add(pi);
+    var wr=[];for(i=0;i<nP-1;i++)[[3.5,9.4],[-3.5,9.4],[2.8,11.8],[-2.8,11.8]].forEach(function(e){var a=tops[i],b=tops[i+1];for(var j=0;j<6;j++)[j/6,(j+1)/6].forEach(function(f){wr.push(a[0]+a[2]*e[0]+(b[0]+b[2]*e[0]-a[0]-a[2]*e[0])*f,e[1]-1.6*Math.sin(Math.PI*f),a[1]+a[3]*e[0]+(b[1]+b[3]*e[0]-a[1]-a[3]*e[0])*f)})});
+    var wg=new T.BufferGeometry();wg.setAttribute('position',new T.Float32BufferAttribute(wr,3));g.add(new T.LineSegments(wg,new T.LineBasicMaterial({color:0x6b8fc4,transparent:true,opacity:.55,fog:true})));
+    var gl=[0,1,2,3,4].map(function(){var q=new T.Sprite(headGlowM);q.scale.set(9,9,1);g.add(q);return q}),pl0=planes;
+    planes=function(t){pl0(t);for(var i=0;i<gl.length;i++){var u=(t*.05+i/gl.length)%1;ln.getPointAt(u,pv);gl[i].position.set(pv.x,11.2,pv.z)}};
+    recolor();need=true;if(HOMEDS&&shown&&!raf)warmFrame()}).catch(function(){})}
   var carAM=new T.MeshBasicMaterial({fog:true}),carBM=new T.MeshBasicMaterial({fog:true});
   // ===== THE SCI-FI LAYER =====
   // Stars, a moon with a ring and a small moon of its own, and gyroscope rings round the Petronas and Merdeka crowns. (A dragon of light was here;
@@ -776,6 +816,7 @@
     sunC:['#ffffff','#ffd9a4','#b0b4ff'],litC:['#f8fcff','#fff1d2','#f8fcff'],sunGlow:['#ffe6b0','#ffae55','#ffae55'],sunDisc:['#fffdf2','#fffbe8','#fffbe8'],
     star:['#5c92dc','#ffffff','#ffffff'],moon:['#5c92dc','#eac9aa','#c4cfee'],moon2:['#8ab2e6','#e2c6ac','#cfd8f2'],halo:['#ffffff','#ffd6a0','#9dbbff'],moonRing:['#5c92dc','#e9c9a4','#bcd2ff'],
     tree:['#3f78c8','#51665f','#0b2136'],roof:['#a9c8f2','#b7a29a','#16305f'],road:['#f1f7ff','#cca37a','#1b2140'],plane:['#3a78dc','#fff0da','#c9d8f4'],edge:['#8fb6ec','#ffd9a0','#d09a5c'],mark:['#5f94e6','#fff0cf','#a9c0ec'],carA:['#ffffff','#fff0c8','#ffeec2'],carB:['#1f56bd','#ff9a4a','#ff5a3c'],
+    hwall:['#f1f6ff','#f7dfbd','#6d6b86'],hbrick:['#a4c3ef','#cf9a72','#4a4666'],hroof:['#3b76cc','#875448','#1b2f61'],hgrass:['#7dabe8','#7f8a6c','#0d3148'],hplaza:['#dbe8fb','#d8b78f','#232f5c'],hwater:['#2161d6','#4b5c9b','#071a48'],hwin:['#2c63c9','#ffd08a','#ffd27f'],
     rail:['#2f7fe0','#ffcf8a','#7fd3ff'],deck:['#86aee6','#8d84a6','#16264e'],portal:['#4c82d1','#c29f90','#3d79e0'],trail:['#3a84ea','#ffbe6b','#ffd480'],
     pillar:['#7ba6e2','#857ea2','#121d42'],stPlat:['#5c92dc','#9a8cbd','#10183a'],stPost:['#5c92dc','#9a8cbd','#7fd3ff'],stCan:['#ffffff','#ffe9c8','#7fd3ff'],
     carBody:['#f6fbff','#fff0da','#1b3d73'],carWin:['#0b2a6b','#5a4a88','#fff1b8'],carStripe:['#1559c9','#e0842a','#7fd3ff'],headGlow:['#ffffff','#ffe2a8','#fff0c0'],
@@ -793,7 +834,7 @@
   function cmix(k,o){mixc(o||cc(k),TA[k],TBb[k],TF);return o||CC[k]}
   function nn(k){return TA[k]+(TBb[k]-TA[k])*TF}
   function vmix(k,o){var a=TA[k],b=TBb[k];o.set(a[0]+(b[0]-a[0])*TF,a[1]+(b[1]-a[1])*TF,a[2]+(b[2]-a[2])*TF);return o}
-  var ROLES=['far','mid','near','ground','glass2','ring','orb','tree','deck','pillar','roof','road','plane'],addNow=null,starSwap=null,beaconK=.45,beaconAdd=false,cssOn=false,cssAt=0,cssTimer=0,cssLast='',tDirty=true,tLast=-1;
+  var ROLES=['far','mid','near','ground','glass2','ring','orb','tree','deck','pillar','roof','road','plane','hwall','hbrick','hroof','hgrass','hplaza'],addNow=null,starSwap=null,beaconK=.45,beaconAdd=false,cssOn=false,cssAt=0,cssTimer=0,cssLast='',tDirty=true,tLast=-1;
   scene.fog=new T.Fog(0xe4f0fa,620,1700);
   var fogN0=620,fogF0=1700; // base fog (applyTime sets them); the finale pushes it back
   function setAdd(add){ // the additive glow materials: normal blending by day and golden hour, additive from t 1.5
@@ -816,7 +857,7 @@
     TU.uLitMix.value=nn('litMix');TU.uHazeK.value=nn('hazeK');TU.uSunAmt.value=nn('sunAmt');TU.uGold.value=nn('gold');TU.uWrap.value=nn('wrap');TU.uGlint.value=nn('glint');
     cmix('litC',TU.uLitC.value);cmix('sunC',sun.color);cityU.uNight.value=nn('nightU');cityU.uGoldF.value=nn('gold');
     ftnM.blending=add?T.AdditiveBlending:T.NormalBlending;ftnPoolM.color.setHex(night?0x081a38:(t>.5?0x5c4844:0x2d7ab8));ftnRimM.color.setHex(night?0x111e38:(t>.5?0x5c4c58:0x6a84a4));
-    carAM.color.copy(cmix('carA'));carBM.color.copy(cmix('carB'));edgeM.color.copy(cmix('edge'));markM.color.copy(cmix('mark'));
+    carAM.color.copy(cmix('carA'));carBM.color.copy(cmix('carB'));edgeM.color.copy(cmix('edge'));markM.color.copy(cmix('mark'));hM.win.color.copy(cmix('hwin'));hM.water.color.copy(cmix('hwater'));
     tower.emissive.copy(cmix('glass'));tower.emissiveIntensity=nn('towEm');glassM.emissive.copy(CC.ring);glassM.emissiveIntensity=nn('glassEm');
     glassModelM.emissive.copy(CC.ring);glassModelM.emissiveIntensity=nn('gmEm');ringM.color.copy(CC.ring);specks.material.color.copy(CC.ring);baseAmb=amb.intensity=nn('amb');
     // sci-fi layer: stars (white and additive from golden hour on; faint blue dots by day), moon, sun, night creases, beacons
@@ -1055,7 +1096,7 @@
         {id:'mer',n:'Merdeka 118',cx:function(){return LAY.mer[0]},cz:function(){return LAY.mer[1]},cy:125,a:185,r:165,y:148},
         {id:'kl',n:'Bukit Nanas',cx:function(){return LAY.kl[0]},cz:function(){return LAY.kl[1]},cy:82+KL_Y,a:210,r:132,y:96+KL_Y},
         {id:'ex',n:'Exchange 106',cx:function(){return LAY.ex[0]},cz:function(){return LAY.ex[1]},cy:76,a:300,r:132,y:96}
-      ];
+      ].concat(!DIST?[]:[['old','Old KL',-62,205,4,75,95,38],['putra','Putrajaya',332,508,14,70,105,34],['klia','KLIA',-610,-330,6,-60,190,62],['reactor','Reactor',-698,-553,8,185,125,34],['pen','Penang',-550,-814,4,215,70,20]].map(function(w){return {id:w[0],n:w[1],cx:function(){return w[2]},cz:function(){return w[3]},cy:w[4],a:w[5],r:w[6],y:w[7]}}));
       WPS.forEach(function(wp){
         var b=document.createElement('button');b.type='button';b.textContent=wp.n;
         b.addEventListener('click',function(){
@@ -1233,7 +1274,7 @@
   var MCD=UW(LAY.mer[0],LAY.mer[1]),EXD=UW(LAY.ex[0],LAY.ex[1]),KLD=UW(LAY.kl[0],LAY.kl[1]),ENDC=UW(-15,-11),FB=65,ENDN=UW(Math.cos(FB*Math.PI/180),Math.sin(FB*Math.PI/180)); // the finale looks from the opening's bearing, so the film starts and ends on the same view
   function arcAt(deg,r,y,ty){var C=DIST?MCD:MC,a=deg*Math.PI/180;return [A(C.u+Math.cos(a)*r,C.w+Math.sin(a)*r,y),A(C.u,C.w,ty)]}
   // [name, camera position, look-at point, slow factor of the stretch that FOLLOWS it (bigger = more scroll spent there)]
-  var KF=null,CAPS=DIST?[['start','bridge'],['bridge','bn1'],['bn1','riv1'],['riv1','fl1'],['fl1','sk0'],['sk0','end']]:[['start','front'],['front','over'],['over','out'],['out','m4'],['m4','pass'],['pass','end']];
+  var KF=null,CAPS=DIST?[['start','bridge'],['bridge','bn1'],['bn1','ok1'],['ok1','c1'],['c1','fl1'],['fl1','pj1'],['pj1','cr1'],['cr1','ko1'],['ko1','pe1'],['pe1','ho1'],['ho1','end']]:[['start','front'],['front','over'],['over','out'],['out','m4'],['m4','pass'],['pass','end']];
   function railNear(x,z){var b=1e9,s=0,q=new T.Vector3();for(var i=0;i<600;i++){skyCurve.getPointAt(i/600,q);var d=Math.hypot(q.x-x,q.z-z);if(d<b){b=d;s=i/600}}return s} // the sky rail's parameter nearest to a world point (build time only)
   var PREL=false; // set by buildRide: the ride has the overhead opening in front of the flight
   function buildKF(){
@@ -1282,17 +1323,25 @@
       row('exit',{u:-36,w:8},92,lerpUW(XIT,K,.72),96+KL_Y*.7,1.25);
       // Act 3: Bukit Nanas 3D forested hill sweep & Menara KL Sky-Pod Halo (lifted by KL_Y atop Bukit Nanas)
       var hr=62*(mobile?1.18:1),hz=dist(K,XIT),hTh0=dg(K,XIT)+Math.acos(Math.min(.98,hr/hz))/RAD,
-          hTh1=dg(K,UW(-74,-28))-35,hSw=wrap(hTh1-hTh0),hAim=function(){return 94+KL_Y};
+          hTh1=dg(K,UW(-60,30)),hSw=wrap(hTh1-hTh0),hAim=function(){return 94+KL_Y};
       var hS=pt(K,hTh0,hr);
       row('bn1',{u:-54,w:36},98+KL_Y*.5,K,92+KL_Y*.8,1.3);
       row('bn2',lerpUW({u:-54,w:36},hS,.52),102+KL_Y*.85,K,94+KL_Y,1.35);
-      spiral('h',K,hr,hr,102+KL_Y,94+KL_Y,hTh0,hTh0+hSw,12,hAim,1.55);
-      // Blend last halo knots smoothly toward the Klang River bend below
-      var rivLook=new T.Vector3(-76,22,-42);
-      for(i=KF.length-4;i<KF.length;i++)mixAim(i,rivLook,(i-(KF.length-5))/4);
-      // Act 4: Klang River canyon glide (clearing riverside rooftops cleanly while framing the shimmering river & Merdeka 118 ahead)
-      var hEnd=pt(K,hTh0+hSw,hr),rivTarget=UW(-76,-42);
-      row('riv0',lerpUW(hEnd,rivTarget,.45),78,rivTarget,36,1.15);
+      spiral('h',K,hr,hr,102+KL_Y,86+KL_Y,hTh0,hTh0+hSw,13,hAim,1.45);
+      var sasAt=new T.Vector3(MARKS.sas[0],9,MARKS.sas[1]);
+      for(i=KF.length-4;i<KF.length;i++)mixAim(i,sasAt,(i-(KF.length-5))/4);
+      // Act 4: old KL. Down past Bank Negara, round behind Sultan Abdul Samad, then low up the Klang River between it and Medan Pasar, with Merdeka 118 straight ahead
+      var rivTarget=UW(-76,-42);
+      rowW('ok1',-74,92,88,-100,18,170,.95);
+      rowW('ok2',-112,66,120,-98,12,178,1.1);
+      rowW('ok3',-146,46,170,-100,12,186,1.3);
+      rowW('ok4',-146,34,226,-91,12,210,1.4);
+      rowW('ok5',-112,30,266,-80,10,216,1.4);
+      rowW('ok6',-72,24,270,-60,16,190,1.4);
+      rowW('ok7',-57,19,238,-66,24,130,1.6);
+      rowW('ok8',-61,18,196,-70,40,60,1.5);
+      rowW('riv0',-65,22,120,-80,58,0,1.1);
+      rowW('riv2',-64,36,40,-110,76,-60,1.1);
       row('riv1',rivTarget,64,C,92,1.45);
       // Act 5: Merdeka 118 soaring facet corkscrew & smooth continuous-angle spire vertigo (zero kink over the needle tip)
       var cr0=Math.max(76,dist(C,rivTarget))*mr,cr1=76*mr,cT0=dg(C,rivTarget),cT1=dg(E,C),cSw=wrap(cT0-cT1)+90;
@@ -1322,18 +1371,50 @@
       var nF=11;
       for(i=0;i<nF;i++){
         f=i/nF;var fs2=sm(f),th=(fTh0-fSw*fs2)*RAD,r=fR0+(fR1-fR0)*fs2,y=188+(SK[0][0].y+10-188)*Math.pow(f,1.38);
-        var cx=E.u+Math.cos(th)*r,cz=E.w+Math.sin(th)*r,aimY=128-56*fs2;
+        if(i===nF-1)r+=8;var cx=E.u+Math.cos(th)*r,cz=E.w+Math.sin(th)*r,aimY=128-56*fs2;
         KF.push([i?'e'+i:'e0',A(cx,cz,y),A(E.u,E.w,aimY),1.4,0]);
         if(f>.7)mixAim(KF.length-1,SK[0][1],(f-.7)/.3);
       }
       // Act 7: KL Sky-Rail Viaduct Express Chase
-      var skEndAim=A(ENDC.u,ENDC.w,90);for(i=nS-4;i<=nS;i++)SK[i][1]=SK[i][1].clone().lerp(skEndAim,sm((i-(nS-5))/5));
-      SK.forEach(function(s,j){KF.push([j?(j===nS?'skEnd':'sk'+j):'sk0',s[0],s[1],j===nS?3.2:1.15,0])});
-      // Act 8: Grand Klang Valley Panorama Pull-Out (sweeping wide & high to showcase landmarks + river + parks + Titiwangsa foothills)
-      var sEu=UW(SK[nS][0].x,SK[nS][0].z),bS=dg(ENDC,sEu),dB=((dg(P0,ENDN)-bS+540)%360)-180,rS=dist(ENDC,sEu);
-      function arc(f0,r,y,ty){var p=pt(ENDC,bS+dB*f0,r);return [A(p.u,p.w,y),A(ENDC.u,ENDC.w,ty)]}
-      var pu=arc(.28,rS+(228-rS)*.42,126,90),s1=arc(.58,196,144,88),s2=arc(.84,214,112,92);
-      KF.push(['pull',pu[0],pu[1],2.2,0],['sweep1',s1[0],s1[1],2.2,0],['sweep2',s2[0],s2[1],1.8,0],
+      var skEndAim=new T.Vector3(150,40,250);for(i=nS-4;i<=nS;i++)SK[i][1]=SK[i][1].clone().lerp(skEndAim,sm((i-(nS-5))/5));
+      SK.forEach(function(s,j){KF.push([j?(j===nS?'skEnd':'sk'+j):'sk0',s[0],s[1],j===nS?.7:1.15,0])});
+      // Act 8: south to Putrajaya. Past the towers of the housing idea, round Masjid Putra over its lake, with Kuala Lumpur behind it
+      rowW('pj1',150,86,215,332,14,508,.5);
+      rowW('pj2',318,66,385,332,14,508,.8);
+      rowW('pj3',392,38,462,332,15,508,1.5);
+      rowW('pj4',390,24,535,332,17,506,1.7);
+      rowW('pj5',340,17,572,331,17,504,1.8);
+      rowW('pj6',284,22,552,316,15,500,1.5);
+      rowW('ru1',246,30,512,236,8,454,1.5);
+      rowW('ru2',192,34,478,228,8,450,1.3);
+      // Act 9: west across the valley to KLIA, along the apron between the terminal and the runways
+      rowW('cr1',90,86,440,-60,90,0,.36);
+      rowW('cr2',-140,140,400,-90,84,-20,.34);
+      rowW('cr3',-360,128,240,-420,40,-80,.36);
+      rowW('cr4',-500,84,40,-590,10,-260,.6);
+      var AP=function(n,x,z,y,ax,az,ay,sl){rowW(n,-610+.5*x+.866*z,y,-330-.866*x+.5*z,-610+.5*ax+.866*az,ay,-330-.866*ax+.5*az,sl)};
+      AP('kl1',-210,24,46,-20,50,8,.9);
+      AP('kl2',-120,-6,26,40,46,7,1.2);
+      AP('kl3',-10,-14,21,95,24,6,1.2);
+      AP('kl4',95,-52,34,120,-170,12,.9);
+      // Act 10: the coast. Over the kampung, out across the beach, and round the reactor from the sea with the city on the horizon behind it
+      rowW('ko1',-660,26,-412,-746,4,-452,1.2);
+      rowW('ko2',-748,17,-404,-760,5,-462,1.4);
+      rowW('ko3',-836,20,-436,-712,8,-540,1.4);
+      rowW('re1',-866,20,-520,-698,10,-552,1.7);
+      rowW('re2',-846,24,-612,-696,11,-552,1.7);
+      rowW('re3',-782,30,-692,-690,9,-560,1.3);
+      // Act 11: up the coast. Penang City Hall on its seafront, Ipoh Town Hall inland, then home over the hills
+      rowW('pe1',-690,26,-790,-556,5,-812,1.1);
+      rowW('pe2',-612,15,-858,-550,6,-814,1.6);
+      rowW('pe3',-536,22,-882,-544,6,-808,1.4);
+      rowW('pe4',-468,30,-812,-526,6,-692,1.4);
+      rowW('pe5',-452,34,-710,-524,6,-684,1.4);
+      rowW('ho1',-390,92,-600,-100,96,-60,.55);
+      rowW('ho2',-170,186,-470,-50,92,-30,.5);
+      rowW('sweep1',130,226,-345,-30,88,-20,.7);
+      rowW('ho4',300,186,-120,-20,86,-14,1);
+      KF.push(['sweep2',new T.Vector3(270,130,80),new T.Vector3(-15,90,-11),1.4,0],
               ['end',mobile?A(ENDC.u+ENDN.u*380,ENDC.w+ENDN.w*380,250):A(ENDC.u+ENDN.u*225,ENDC.w+ENDN.w*225,92),A(ENDC.u,ENDC.w,mobile?60:92),1.5,0]);
       return}
     KF=[
@@ -1372,13 +1453,13 @@
     // Scroll share of each stretch = its length x its slow factor, so the speed is even and slow where we want to look.
     // With the overhead opening (nP > 0) the stretches before 'start' get their own fixed share of the scroll (they are laid on the page: a hold while the sky stage scrolls away, then the fall), and the flight keeps the length it always had.
     var share=[],tot=0,a,b,k,len,sp=[],preSpan=0,Sf;
-    HOLD0=.86;
-    if(PREL){var R=GEO.m-GEO.st,Lf=GEO.m-GEO.s0;preSpan=(GEO.s0-GEO.st)/R;HOLD0=1-.14*Lf/R}
+    HOLD0=ONLY?.9:.86;
+    if(PREL){var R=GEO.m-GEO.st,Lf=GEO.m-GEO.s0;preSpan=(GEO.s0-GEO.st)/R;HOLD0=1-.1*Lf/R}
     Sf=HOLD0-preSpan;
     for(i=0;i<n-1;i++){len=0;var prev=rideP.getPoint(i/(n-1));for(k=1;k<=20;k++){var q=rideP.getPoint((i+k/20)/(n-1));len+=q.distanceTo(prev);prev=q}
       share[i]=len*KF[i][3];if(i>=nP)tot+=share[i]}
     if(DIST){ // a turn budget: a stretch where the view swings round gets at least enough scroll that the view turns no faster than ROT degrees per unit of scroll (6.5 degrees per 1/400 of it), whatever the slow factors say
-      var ROT=2600,an=[],va=new T.Vector3(),vb=new T.Vector3(),it;
+      var ROT=3600,an=[],va=new T.Vector3(),vb=new T.Vector3(),it;
       for(i=nP;i<n-1;i++){va.copy(KF[i][2]).sub(KF[i][1]).normalize();vb.copy(KF[i+1][2]).sub(KF[i+1][1]).normalize();an[i]=Math.acos(clamp(va.dot(vb),-1,1))*180/Math.PI}
       for(it=0;it<8;it++){tot=0;for(i=nP;i<n-1;i++)tot+=share[i];for(i=nP;i<n-1;i++){var need=an[i]/ROT/Sf*tot;if(share[i]<need)share[i]=need}}
       tot=0;for(i=nP;i<n-1;i++)tot+=share[i]}
@@ -1398,7 +1479,7 @@
   var rideU=function(c){return c},rollK=[];
   // BANK AND SPEED TABLES, made once per build (no per-frame work beyond a lookup): over the flight's scroll range, the path's signed horizontal curvature gives the bank angle,
   // and the path speed (distance per unit of scroll) gives the extra lens width. Both are smoothed so neither can jitter.
-  var NT=480,bankTab=new Float32Array(NT+1),fovTab=new Float32Array(NT+1),chA=0,chB=0;
+  var NT=720,bankTab=new Float32Array(NT+1),fovTab=new Float32Array(NT+1),chA=0,chB=0;
   function tabAt(t,c){var x=clamp(c/HOLD0,0,1)*NT,i=Math.min(NT-1,Math.floor(x)),f=x-i;return t[i]+(t[i+1]-t[i])*f}
   function flightTabs(){
     var i,j,P=[],V=new T.Vector3(),a=new T.Vector3(),b=new T.Vector3();
@@ -1417,7 +1498,7 @@
   function rollAt(){return 0} /* no barrel roll: owner's rule; banking into turns comes from bankTab */
   // ---- HUD (DOM) ----
   var hud=document.getElementById('hud'),hTags=[],hAlt=document.getElementById('h-alt'),hSec=document.getElementById('h-sec'),hFill=document.getElementById('h-fill'),hTicks=[],hLast=-1,hSecLast=-1;
-  if(hud){var tg=hud.querySelector('.hud-tags');LM.forEach(function(l){var e=document.createElement('a');e.className='lm-tag';e.href=l.href||'/portfolio/';
+  if(hud){var tg=hud.querySelector('.hud-tags');HT.forEach(function(l){var e=document.createElement('a');e.className='lm-tag';e.href=l.href||'/portfolio/';
     e.setAttribute('aria-label',l.name+' — '+(l.cta||'Explore'));
     e.innerHTML='<i class="lm-dot"></i><b></b><em class="lm-cta"></em><span></span>';
     e.querySelector('b').textContent=l.name;
@@ -1480,18 +1561,18 @@
     var sec=0;for(var i=0;i<caps.length;i++)if(c>=+caps[i].dataset.from)sec=i;
     if(sec!==hSecLast){hSecLast=sec;var b=caps[sec]&&caps[sec].querySelector('b');hSec.textContent=b?b.textContent:'';for(i=0;i<hTicks.length;i++)hTicks[i].classList.toggle('on',i<=sec)}
     var ph=W<=700,best=-1,bd=9,vs=[],px_=[],py_=[],ds_=[]; // phones: only the landmark nearest the screen centre keeps its tag, and it stays clear of the compass strip, the Hide HUD button and the caption card
-    for(var k=0;k<LM.length;k++){
-      tv.copy(LM[k].top);var dist=tv.distanceTo(cam.position);tv.project(cam);
+    for(var k=0;k<HT.length;k++){
+      tv.copy(HT[k].top);var dist=tv.distanceTo(cam.position);tv.project(cam);
       var yy=(.5-tv.y*.5)*Hh;
-      var vis=tv.z<1&&Math.abs(tv.x)<.94&&Math.abs(tv.y)<.9&&yy>(ph?156:mobile?100:116)&&(!ph||yy<Hh-170)&&dist>24&&dist<760; /* a label never rides up into the compass strip at the top */
+      var vis=tv.z<1&&Math.abs(tv.x)<.94&&Math.abs(tv.y)<.9&&yy>(ph?156:mobile?100:116)&&(!ph||yy<Hh-170)&&dist>24&&dist<(HT[k].near||760); /* a label never rides up into the compass strip at the top */
       vs[k]=vis;ds_[k]=dist;px_[k]=tv.x;py_[k]=tv.y;
       if(ph&&vis){var dd=tv.x*tv.x+tv.y*tv.y;if(dd<bd){bd=dd;best=k}}}
-    for(k=0;k<LM.length;k++){
+    for(k=0;k<HT.length;k++){
       var e=hTags[k],sv=ph?k===best:vs[k];
       if(sv!==e.classList.contains('show'))e.classList.toggle('show',sv);
       if(sv){e.style.transform='translate3d('+((px_[k]*.5+.5)*W).toFixed(1)+'px,'+((-py_[k]*.5+.5)*Hh).toFixed(1)+'px,0)';
         var fl=ph&&px_[k]>0;if(fl!==e.classList.contains('flip'))e.classList.toggle('flip',fl); // near the right edge the label hangs to the left of its pin
-        if(tick%8===0){var sp=e.querySelector('span');if(sp)sp.textContent=Math.round(LM[k].real)+' m · '+Math.round(ds_[k]*KU/10)*10+' m away'}}}}
+        if(tick%8===0){var sp=e.querySelector('span');if(sp)sp.textContent=Math.round(HT[k].real)+' m · '+Math.round(ds_[k]*KU/10)*10+' m away'}}}}
   var tick=0,droneReady=false;
   // the lead-in sections show their label while they are on screen
   if('IntersectionObserver' in window){var stObs=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting&&e.intersectionRatio>.55)})},{threshold:[0,.55,1]});document.querySelectorAll('.stage').forEach(function(el){stObs.observe(el)})}
@@ -1554,7 +1635,7 @@
         // Minecraft creative-style controls: WASD moves relative to view, Space (or E) ascends, Shift (or Q) descends, Ctrl sprints, drag right looks right
         var fast=!!fKeys.Control,fsp=(fast?260:120)*Math.min(dtF,.05),fwx=freeState.cx-cam.position.x,fwz=freeState.cz-cam.position.z,fl=Math.hypot(fwx,fwz)||1;fwx/=fl;fwz/=fl;
         var mf=(fKeys.w?1:0)-(fKeys.s?1:0),ms=(fKeys.d?1:0)-(fKeys.a?1:0);
-        if(mf||ms){var nx=freeState.tcx+(fwx*mf-fwz*ms)*fsp,nz=freeState.tcz+(fwz*mf+fwx*ms)*fsp,rr=Math.hypot(nx-GC[0],nz-GC[1]);if(rr>620){nx=GC[0]+(nx-GC[0])*620/rr;nz=GC[1]+(nz-GC[1])*620/rr}freeState.tcx=freeState.cx=nx;freeState.tcz=freeState.cz=nz}
+        if(mf||ms){var nx=freeState.tcx+(fwx*mf-fwz*ms)*fsp,nz=freeState.tcz+(fwz*mf+fwx*ms)*fsp,rr=Math.hypot(nx-GC[0],nz-GC[1]);if(rr>1080){nx=GC[0]+(nx-GC[0])*1080/rr;nz=GC[1]+(nz-GC[1])*1080/rr}freeState.tcx=freeState.cx=nx;freeState.tcz=freeState.cz=nz}
         var up=(fKeys.Space||fKeys.e?1:0)-(fKeys.Shift||fKeys.q?1:0);
         if(up){var dv=up*(fast?180:95)*Math.min(dtF,.05);freeState.ty=clamp(freeState.ty+dv,12,420);freeState.tcy=freeState.cy=clamp(freeState.tcy+dv*.6,0,300)}
         if(fKeys.ArrowLeft||fKeys.ArrowRight)freeState.ta+=((fKeys.ArrowRight?1:0)-(fKeys.ArrowLeft?1:0))*1.4*Math.min(dtF,.05);
@@ -1626,7 +1707,7 @@
     // On the front page, #gl is invisible outside the flight chapter (!html.city-on): sleep the WebGL loop until city-on turns back on
     if(HOMEDS&&shown&&!freeOn&&!root.classList.contains('city-on')){return}
     var dt=clamp((time-last)/1000,.001,.05);last=time;dtF=dt;tick++;
-    if(reduce)snap();else{for(var j=0;j<8;j++)curPose[j]=damp(curPose[j],tgtPose[j],vPose[j],.55,dt);var cr0=cr;cr=clamp(damp(cr,tr,vr,.86,dt),0,1);if(flying){var cap=.085*dt;if(cr-cr0>cap){cr=cr0+cap;vr.v=Math.min(vr.v,cap/dt)}else if(cr0-cr>cap){cr=cr0-cap;vr.v=Math.max(vr.v,-cap/dt)}} /* speed limit: a fast flick can't whip the camera */px=damp(px,tx,vx,.6,dt)}
+    if(reduce)snap();else{for(var j=0;j<8;j++)curPose[j]=damp(curPose[j],tgtPose[j],vPose[j],.55,dt);var cr0=cr;cr=clamp(damp(cr,tr,vr,.86,dt),0,1);if(flying){var cap=.06*dt;if(cr-cr0>cap){cr=cr0+cap;vr.v=Math.min(vr.v,cap/dt)}else if(cr0-cr>cap){cr=cr0-cap;vr.v=Math.max(vr.v,-cap/dt)}} /* speed limit: a fast flick can't whip the camera */px=damp(px,tx,vx,.6,dt)}
     // Idle drift: in the drone flight, when the reader has stopped scrolling, the page creeps forward by itself so slow scrolling never shows as a stutter.
     var palOpen=!!document.querySelector('#cmd-backdrop.open');
     if(flying&&!freeOn&&!palOpen&&enter&&!reduce&&!document.hidden&&time-lastUser>900&&scrollY>=(GEO?GEO.rv:0)&&scrollY<eTop+eH-innerHeight-6){

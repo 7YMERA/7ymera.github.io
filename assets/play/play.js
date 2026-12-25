@@ -236,11 +236,11 @@
   /* =====================================================================
      insert coin
      ===================================================================== */
-  var hall = null, heroCur = function () { return 'stack'; }; // the hero block below swaps in the slideshow's current cabinet
+  var hall3 = null, heroCur = function () { return 'stack'; }; // the hero block below swaps in the slideshow's current cabinet
   function coin() {
     var b = $('#coin'); if (!b) return; if (b) { b.classList.remove('drop'); void b.offsetWidth; b.classList.add('drop'); }
     beep(988, .07, 'square', .05); setTimeout(function () { beep(1319, .3, 'square', .05); }, 80);
-    var id = heroCur(); setTimeout(function () { open(id, { opener: $('.cab[data-open="' + id + '"]') }); }, calm() ? 0 : hall && $('.hall-on') ? 640 : 320);
+    var id = heroCur(); setTimeout(function () { open(id, { opener: $('.cab[data-open="' + id + '"]') }); }, calm() ? 0 : hall3 && $('.hall-on') ? 640 : 320);
     d.dispatchEvent(new CustomEvent('hall-play', { detail: { id: id } }));
   }
   if ($('#coin')) $('#coin').addEventListener('click', coin);
@@ -700,7 +700,7 @@
      the hero's showcase: every cabinet in turn, a live screen on the right; the second line of the title, the lede and Insert coin follow it
      ===================================================================== */
   var HS = [
-    ['train', 'Game', 'Last Train', 'the skyline.', 'An arcade in one room. Ride the KL line, jump the scope creep and grab every requirement before the last train home.'],
+    ['train', 'Game', 'Last Train', 'the skyline.', 'An arcade on a train. Ride the KL line, jump the scope creep and grab every requirement before the last train home.'],
     ['stack', 'Game', 'Skyline Stack', 'the tower.', 'One button, one tower. Stack Kuala Lumpur floor by floor, past Menara TM, KL Tower and Petronas, all the way up Merdeka 118.'],
     ['dispatch', 'Game', 'KL Sky-Rail Dispatch', 'the switches.', 'Sixty seconds of rush hour at KL Sentral. Flip 3 junctions to route every express train to its matching landmark station.'],
     ['creep', 'Game', 'Scope Creep', 'the backlog.', 'Forty-five seconds of triage. Real requirement or creep? Build it or park it.'],
@@ -752,7 +752,7 @@
 
   heroCur = hsCur;
   // the 3D carriage (hall-3d.js) takes the hero over: the flat loops stop, this file keeps the list, the buttons and the words
-  hall = { list: HS, i: function () { return hsI; }, set: function (i) { hsSet(i, true); }, coin: coin, busy: function () { return !!cur; }, calm: calm,
+  hall3 = { list: HS, i: function () { return hsI; }, set: function (i) { hsSet(i, true); }, coin: coin, busy: function () { return !!cur; }, calm: calm,
     draw: function (id, g, t, w, h) { g.setTransform(w / PW, 0, 0, h / PH, 0, 0); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.globalAlpha = 1; try { PV[id](g, t); } catch (e) { /* a preview must never break the page */ } g.globalAlpha = 1; },
     take: function () { taken = true; aOn = false; clearTimeout(hsTimer); hero.classList.add('hall-on'); } };
   d.addEventListener('keydown', function (e) { if (cur || !e.isTrusted || e.ctrlKey || e.metaKey || e.altKey || (e.target !== body && e.target !== d) || scrollY > innerHeight * .5) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); hsSet(hsI + (e.key === 'ArrowRight' ? 1 : -1), true); } });
@@ -764,5 +764,5 @@
   paintScores(); wakePreviews();
   var h0 = location.hash.replace('#', ''); if (CAB[h0]) { setTimeout(function () { open(h0, { noPush: true }); }, 60); }
   addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (!cur && CAB[h]) open(h, { noPush: true }); });
-  window.__play = { open: open, close: close, cur: function () { return curId; }, scores: scores, hall: hall };
+  window.__play = { open: open, close: close, cur: function () { return curId; }, scores: scores, hall: hall3 };
 })();
