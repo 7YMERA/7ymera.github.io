@@ -236,11 +236,12 @@
   /* =====================================================================
      insert coin
      ===================================================================== */
-  var heroCur = function () { return 'stack'; }; // the hero block below swaps in the slideshow's current cabinet
+  var hall = null, heroCur = function () { return 'stack'; }; // the hero block below swaps in the slideshow's current cabinet
   function coin() {
     var b = $('#coin'); if (!b) return; if (b) { b.classList.remove('drop'); void b.offsetWidth; b.classList.add('drop'); }
     beep(988, .07, 'square', .05); setTimeout(function () { beep(1319, .3, 'square', .05); }, 80);
-    var id = heroCur(); setTimeout(function () { open(id, { opener: $('.cab[data-open="' + id + '"]') }); }, calm() ? 0 : 320);
+    var id = heroCur(); setTimeout(function () { open(id, { opener: $('.cab[data-open="' + id + '"]') }); }, calm() ? 0 : hall && $('.hall-on') ? 640 : 320);
+    d.dispatchEvent(new CustomEvent('hall-play', { detail: { id: id } }));
   }
   if ($('#coin')) $('#coin').addEventListener('click', coin);
 
@@ -703,9 +704,10 @@
     ['stack', 'Game', 'Skyline Stack', 'the tower.', 'One button, one tower. Stack Kuala Lumpur floor by floor, past Menara TM, KL Tower and Petronas, all the way up Merdeka 118.'],
     ['dispatch', 'Game', 'KL Sky-Rail Dispatch', 'the switches.', 'Sixty seconds of rush hour at KL Sentral. Flip 3 junctions to route every express train to its matching landmark station.'],
     ['creep', 'Game', 'Scope Creep', 'the backlog.', 'Forty-five seconds of triage. Real requirement or creep? Build it or park it.'],
-    ['match', 'Game', 'Spec Match', 'the stack.', 'Pair each tool with the project it shipped in. Fewest moves wins.']
+    ['match', 'Game', 'Spec Match', 'the stack.', 'Pair each tool with the project it shipped in. Fewest moves wins.'],
+    ['egg', 'Broken', 'Out of order', 'at your own risk.', 'This one is broken. Probably. It does not like being looked at.']
   ];
-  var hsI = 0, hsCv = $('#hero-show'), hsRaf = 0, hsLast = 0, hsHold = false, hsTimer = 0, hsVis = true, hsFade = 1;
+  var taken = false, hsI = 0, hsCv = $('#hero-show'), hsRaf = 0, hsLast = 0, hsHold = false, hsTimer = 0, hsVis = true, hsFade = 1;
   function hsCur() { return hsCv ? HS[hsI][0] : 'stack'; }
   function hsPvKey(id) { return id.indexOf('sql') === 0 ? 'sql' : id; }
   // every slide fills the whole hero: Last Train on the hero's own renderer, the others are their cabinet previews drawn full bleed (vector, so sharp at any size), cover-fitted with their middle at 64 % across so the title keeps the left
@@ -718,7 +720,7 @@
     try { fn(g, t); } catch (e) {}
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
   }
-  function hsLoop(ms) { hsRaf = 0; if (!hsVis || d.hidden || cur) return; if (hsCur() !== 'train' && ms - hsLast >= 32) { hsLast = ms; hsDraw(ms / 1000); } if (!calm() && hsCur() !== 'train') hsRaf = requestAnimationFrame(hsLoop); }
+  function hsLoop(ms) { hsRaf = 0; if (taken || !hsVis || d.hidden || cur) return; if (hsCur() !== 'train' && ms - hsLast >= 32) { hsLast = ms; hsDraw(ms / 1000); } if (!calm() && hsCur() !== 'train') hsRaf = requestAnimationFrame(hsLoop); }
   function hsWake() { if (!hsRaf && hsCv) hsRaf = requestAnimationFrame(hsLoop); }
   function hsSet(i, user) {
     if (!hsCv) return; hsI = (i + HS.length) % HS.length; var s = HS[hsI];
@@ -729,12 +731,14 @@
     if (le) le.textContent = s[4];
     $$('#hs-dots button').forEach(function (b, k) { b.setAttribute('aria-selected', k === hsI ? 'true' : 'false'); b.tabIndex = k === hsI ? 0 : -1; });
     var tg = $('.attract-tag'); if (tg) tg.lastChild.textContent = 'Now showing · ' + s[2];
-    hsDraw(performance.now() / 1000); hsWake(); aWake(); hsArm(user);
+    if ($('#coin-t')) $('#coin-t').textContent = (s[0] === 'egg' ? 'Peek at ' : 'Play ') + s[2];
+    d.dispatchEvent(new CustomEvent('hall-set', { detail: { i: hsI, id: s[0] } }));
+    if (!taken) { hsDraw(performance.now() / 1000); hsWake(); aWake(); hsArm(user); }
   }
-  function hsArm(user) { clearTimeout(hsTimer); if (calm()) return; hsTimer = setTimeout(function () { if (hsHold || cur || d.hidden || !hsVis) { hsArm(); return; } hsSet(hsI + 1); }, user ? 9000 : 5200); }
+  function hsArm(user) { clearTimeout(hsTimer); if (calm() || taken) return; hsTimer = setTimeout(function () { if (hsHold || cur || d.hidden || !hsVis) { hsArm(); return; } hsSet(hsI + 1); }, user ? 9000 : 5200); }
   if (hsCv) {
     var dots = $('#hs-dots');
-    HS.forEach(function (s, k) { var b = d.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', s[2]); b.title = s[2]; b.addEventListener('click', function () { hsSet(k, true); }); dots.appendChild(b); });
+    HS.forEach(function (s, k) { var b = d.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', s[2]); b.innerHTML = '<i></i><span>' + s[2] + '</span>'; b.addEventListener('click', function () { hsSet(k, true); }); dots.appendChild(b); });
     $('#hs-prev').addEventListener('click', function () { hsSet(hsI - 1, true); });
     $('#hs-next').addEventListener('click', function () { hsSet(hsI + 1, true); });
     $('#hs-open').addEventListener('click', function () { var id = hsCur(); open(id, { opener: $('.cab[data-open="' + id + '"]') }); });
@@ -747,6 +751,11 @@
   }
 
   heroCur = hsCur;
+  // the 3D carriage (hall-3d.js) takes the hero over: the flat loops stop, this file keeps the list, the buttons and the words
+  hall = { list: HS, i: function () { return hsI; }, set: function (i) { hsSet(i, true); }, coin: coin, busy: function () { return !!cur; }, calm: calm,
+    draw: function (id, g, t, w, h) { g.setTransform(w / PW, 0, 0, h / PH, 0, 0); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.globalAlpha = 1; try { PV[id](g, t); } catch (e) { /* a preview must never break the page */ } g.globalAlpha = 1; },
+    take: function () { taken = true; aOn = false; clearTimeout(hsTimer); hero.classList.add('hall-on'); } };
+  d.addEventListener('keydown', function (e) { if (cur || !e.isTrusted || e.ctrlKey || e.metaKey || e.altKey || (e.target !== body && e.target !== d) || scrollY > innerHeight * .5) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); hsSet(hsI + (e.key === 'ArrowRight' ? 1 : -1), true); } });
   })();
 
   /* =====================================================================
@@ -755,5 +764,5 @@
   paintScores(); wakePreviews();
   var h0 = location.hash.replace('#', ''); if (CAB[h0]) { setTimeout(function () { open(h0, { noPush: true }); }, 60); }
   addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (!cur && CAB[h]) open(h, { noPush: true }); });
-  window.__play = { open: open, close: close, cur: function () { return curId; }, scores: scores };
+  window.__play = { open: open, close: close, cur: function () { return curId; }, scores: scores, hall: hall };
 })();

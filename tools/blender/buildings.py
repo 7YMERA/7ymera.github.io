@@ -1,9 +1,10 @@
 """Buildings Alif loves, modelled by hand as code. usage: python buildings.py <name|all> <outdir> [--render]
 Simplified models: proportions are read from photos and published sizes, not surveyed."""
-import sys, os, math, json, random
+import sys, os, math, json, random, base64, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import Kit, export, render, TAU
 import kit as K
+from mathutils import Vector
 
 def plate(k, w, d, m='pave', t=1.2, y=0): k.box('conc2', 0, y, -t - .3, w + 1.2, d + 1.2, t); k.box(m, 0, y, -.3, w, d, .3)
 
@@ -227,24 +228,32 @@ def putra(k):   # Masjid Putra on its lake
 
 def m118(k, base=True, detail=True):   # Merdeka 118: facets of glass, 678.9 m
     if base:
-        plate(k, 300, 300, 'pave', 6); k.box('grass', 0, -96, 0, 280, 90, .4)
-        k.prism('glass3', k.ngon(74, 10, .3), 0, 26, .84); k.prism('steel', k.ngon(64, 10, .3), 26, 28, 1)
-        k.lathe('stone', [(36, 0), (40, 9), (42, 9), (42, 0)], -88, -78, 0, 40); k.lathe('grass', [(0, .8), (30, .8)][::-1], -88, -78, 0, 40)   # Stadium Merdeka at its foot
+        plate(k, 420, 400, 'pave', 6); k.box('grass', -150, 0, 0, 100, 380, .4)
+        k.lathe('stone', [(36, 0), (40, 9), (42, 9), (42, 0)], -156, -90, 0, 40); k.lathe('grass', [(0, .8), (30, .8)][::-1], -156, -90, 0, 40)   # Stadium Merdeka at its foot
         random.seed(5)
-        for i in range(26): a = random.random() * TAU; r = random.uniform(98, 140); k.tree(r * math.cos(a), max(-140, min(140, r * math.sin(a))), random.uniform(12, 20)) if not (r * math.cos(a) < -30 and r * math.sin(a) < -20) else None
-        for i in range(18): x, y = random.uniform(-138, 138), random.uniform(60, 136); h = random.uniform(16, 60); k.box('city', x, y, 0, 20, 18, h); [k.box('win', x, y, 4 + f * 5, 20.3, 18.3, 2) for f in range(int(h / 5) - 1)]
-    H = 502; N = 12; n = 8; ring = []
-    for j in range(N + 1):
-        t = j / N; r = 44 - 21 * t + 3.5 * math.sin(t * math.pi); ring.append([(r * (1.12 if (i + j) % 2 else .96) * math.cos(TAU*(i + .5*(j % 2))/n), r * (1.12 if (i + j) % 2 else .96) * math.sin(TAU*(i + .5*(j % 2))/n), 12 + (H - 12) * t) for i in range(n)])
-    M = ['glass', 'glass2', 'glass3']
-    for j in range(N):
-        A, B = ring[j], ring[j + 1]
-        for i in range(n):
-            up = i if j % 2 == 0 else (i + 1) % n; dn = (i + 1) % n if j % 2 == 0 else i
-            T1 = (A[i], A[(i+1) % n], B[up]); T2 = (B[up], A[(i+1) % n] if j % 2 == 0 else A[(i+1) % n], B[(up+1) % n]) if j % 2 == 0 else (A[i], B[up], B[i])
-            for q, T in enumerate((T1, T2)): k.add(M[(i + j * 2 + q) % 3], T, [(0, 1, 2)] if q == 0 else ([(0, 1, 2)] if j % 2 == 0 else [(0, 1, 2)]))
-            if detail: k.beam('lamp', A[i], B[up], .55); k.beam('lamp', A[(i+1) % n], B[up], .55); k.beam('steel', A[i], A[(i+1) % n], .6)
-    T = ring[-1]; k.add('glass2', T + [(4, 3, 566)], [(i, (i+1) % n, n) for i in range(n)]); [k.beam('lamp', T[i], (4, 3, 566), .5) for i in range(n)]; k.beam('steel', (4, 3, 540), (4, 3, 678.9), 2.2, 8); k.beam('lamp', (4, 3, 600), (4, 3, 678.9), 1.2, 6)
+        for i in range(34): k.tree(random.uniform(-198, -108), random.uniform(-20, 190), random.uniform(12, 20))
+        for i in range(12): x, y = random.uniform(130, 200), -185 + i * 33; h = random.uniform(16, 60); k.box('city', x, y, 0, 20, 18, h); [k.box('win', x, y, 4 + f * 5, 20.3, 18.3, 2) for f in range(int(h / 5) - 1)]
+    # the tower is the one the city flight uses (assets/city/merdeka118.json, y up, 644 units tall), brought to its real 678.9 m
+    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/city/merdeka118.json'))); P = struct.unpack('<%df' % (len(base64.b64decode(d['positions'])) // 4), base64.b64decode(d['positions'])); f = 678.9 / d['height']
+    V = [(-P[i] * f, P[i+2] * f, P[i+1] * f) for i in range(0, len(P), 3)]   # turned half round, so its two neighbours stand behind
+    for part in ('body', 'glass'):
+        b = base64.b64decode(d[part]); I = struct.unpack('<%dH' % (len(b) // 2), b); by = {}
+        for q in range(0, len(I), 3):
+            T = tuple(I[q:q+3]); a, b2, c = (Vector(V[i]) for i in T); n = (b2 - a).cross(c - a); z = (a.z + b2.z + c.z) / 3
+            if n.length < 1e-6: continue
+            n.normalize(); h = max(a.z, b2.z, c.z) - min(a.z, b2.z, c.z)
+            m = 'steel' if z > 560 or (abs(n.z) > .8 and part == 'body') else ('glass', 'glass2', 'glass3')[int((math.atan2(n.y, n.x) + math.pi) / TAU * 12) % 3]
+            by.setdefault(m, []).append(T)
+            if detail and abs(n.z) < .5 and h > 6 and z < 575:   # a lit line on every third floor, cut from the facet itself
+                lv = 12.0 * math.ceil(min(a.z, b2.z, c.z) / 12)
+                while lv < max(a.z, b2.z, c.z):
+                    X = []
+                    for p, q2 in ((a, b2), (b2, c), (c, a)):
+                        if (p.z - lv) * (q2.z - lv) < 0: X.append(p.lerp(q2, (lv - p.z) / (q2.z - p.z)))
+                    if len(X) == 2 and (X[0] - X[1]).length > .5: o1, o2 = X[0] + n * .35, X[1] + n * .35; k.add('win', [o1[:], o2[:], (o2.x, o2.y, lv + 3.2), (o1.x, o1.y, lv + 3.2)], [(0, 1, 2, 3)])
+                    lv += 12
+        for m, F in by.items():
+            u = sorted({i for t in F for i in t}); w = {o: r for r, o in enumerate(u)}; k.add(m, [V[i] for i in u], [tuple(w[i] for i in t) for t in F])
     return dict(t=(0, 0, 315), d=1420, az=-28, el=6)
 
 def petronas(k):   # used for the skyline behind the reactor

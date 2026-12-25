@@ -495,6 +495,34 @@
         });
       });
     }
+    function hyperdrive(t) {
+        var tw = osc('sawtooth', 180), tw2 = osc('sawtooth', 181.5), tlp2 = flt('lowpass', 400, 1), te2 = g(0);
+        tw.frequency.setValueAtTime(180, t + .2); tw.frequency.exponentialRampToValueAtTime(1100, t + 2.3); tw2.frequency.setValueAtTime(181.5, t + .2); tw2.frequency.exponentialRampToValueAtTime(1106, t + 2.3);
+        tlp2.frequency.setValueAtTime(400, t + .2); tlp2.frequency.exponentialRampToValueAtTime(6000, t + 2.3);
+        te2.gain.setValueAtTime(0, t + .2); te2.gain.linearRampToValueAtTime(.1, t + 2.2); te2.gain.linearRampToValueAtTime(0, t + 2.38);
+        tw.connect(tlp2); tw2.connect(tlp2); tlp2.connect(te2); te2.connect(Cue); tw.start(t + .2); tw2.start(t + .2); tw.stop(t + 2.45); tw2.stop(t + 2.45);
+        sweepNoise(t + .15, 2.2, 500, 9500, .8, .14, .9, 0);
+        [.55, .95, 1.3, 1.6, 1.85, 2.08].forEach(function (d0, j) { chirp(t + d0, 1800 + j * 300, 3200 + j * 350, .05, .02 + j * .004); });   // gate rings going past
+        var L0 = t + 2.36;
+        thunk(L0, .36, 82); thunk(L0, .14, 46);
+        sweepNoise(L0, 1.8, 9000, 260, .9, .12, .04, 0);
+        var lc = osc('sine', 1318.5), lm = osc('sine', 1318.5 * 3.5), lg = g(0), lp3 = cueEnv(L0, .004, .09, 0, 2);
+        lg.gain.setValueAtTime(1318.5 * 1.4, L0); lg.gain.exponentialRampToValueAtTime(30, L0 + 1.9); lm.connect(lg); lg.connect(lc.frequency); lc.connect(lp3); lp3.connect(Cue);
+        lc.start(L0); lm.start(L0); lc.stop(L0 + 3); lm.stop(L0 + 3);
+    }
+    function jingle(t) {
+        [[1318.5, 0, -.5], [1975.5, .07, .35], [1661.2, .15, -.2], [2489, .24, .55], [2960, .36, -.6], [3951, .5, .3], [659.3, .02, 0]].forEach(function (n) {
+          var f = n[0], tt = t + n[1], cr = osc('sine', f), md = osc('sine', f * 3.5), mg = g(0), h = osc('sine', f * 2.76), hg = g(.1), en = cueEnv(tt, .004, .085, 0, 2.2), pn = pan(n[2]);
+          mg.gain.setValueAtTime(f * 1.8, tt); mg.gain.exponentialRampToValueAtTime(f * .02, tt + .9); md.connect(mg); mg.connect(cr.frequency); cr.connect(en); h.connect(hg); hg.connect(en); en.connect(pn); pn.connect(Cue);
+          cr.start(tt); md.start(tt); h.start(tt); cr.stop(tt + 2.4); md.stop(tt + 2.4); h.stop(tt + 2.4);
+        });
+        sweepNoise(t, 2.2, 300, 4800, 1.2, .1, .5, 0);
+        [64, 68, 71, 75, 78].forEach(function (m, j) {
+          var a = osc('triangle', hz(m)), b = osc('sine', hz(m + 12)), en = g(0), pn = pan(j / 2 - 1), l = flt('lowpass', 500, .5), bg = g(.4);
+          l.frequency.setValueAtTime(500, t + .1); l.frequency.linearRampToValueAtTime(5200, t + 1.3); en.gain.setValueAtTime(0, t + .1); en.gain.linearRampToValueAtTime(.035, t + 1.1); en.gain.linearRampToValueAtTime(0, t + 2.9);
+          a.connect(l); b.connect(bg); bg.connect(l); l.connect(en); en.connect(pn); pn.connect(Cue); a.start(t + .1); b.start(t + .1); a.stop(t + 3); b.stop(t + 3);
+        });
+    }
     function gateLaunch(t) {
       var i;
       // 0.00 press: a low dry thock and a soft tick
@@ -550,21 +578,9 @@
         if (p.pan) { p.pan.setValueAtTime(side * .15, t + .8); p.pan.linearRampToValueAtTime(side, t + 1.5); }
         hi.connect(lo); lo.connect(e); e.connect(p); p.connect(gAir); noiseTo(white, t + .8, t + 1.58, hi);
       });
-      // 1.6 to 3.05: the glass closes in and melts the mark. Every voice starts flat of its note and bends up into E add9 exactly as the picture bends,
-      // like hot glass being pulled: slow, dark, no attacks
-      var m0 = t + 1.6, m1 = t + 1.95, m2 = t + 3.05, mE = t + 6.2, ml = flt('lowpass', 300, .9), me = g(0);
-      ml.frequency.setValueAtTime(300, m0); ml.frequency.exponentialRampToValueAtTime(3400, t + 2.65); ml.frequency.exponentialRampToValueAtTime(1100, m2 + .3); ml.frequency.exponentialRampToValueAtTime(240, mE);
-      me.gain.setValueAtTime(0, m0); me.gain.linearRampToValueAtTime(.3, t + 2.6); me.gain.linearRampToValueAtTime(.25, m2); me.gain.exponentialRampToValueAtTime(.001, mE - .1); me.gain.linearRampToValueAtTime(0, mE);
-      ml.connect(me); me.connect(gWet);
-      [[40, -2, .55, 0], [47, -1, .5, -.35], [52, -3, .7, .4], [56, -1, .75, -.7], [59, -2, .75, .7], [66, -3, .55, -.2]].forEach(function (n, j) {
-        [-1, 1].forEach(function (side) {
-          var o = osc('triangle', hz(n[0] + n[1])), a = g(n[2] * .4), p = pan(clamp(n[3] + side * .25, -1, 1)); if (n[0] > 45) o.setPeriodicWave(softSaw());
-          o.frequency.setValueAtTime(hz(n[0] + n[1]), m0); o.frequency.setValueAtTime(hz(n[0] + n[1]), m1); o.frequency.exponentialRampToValueAtTime(hz(n[0] + n[1] * .25), t + 2.6); o.frequency.exponentialRampToValueAtTime(hz(n[0]), m2);
-          o.detune.value = side * (4 + j); o.connect(a); a.connect(p); p.connect(ml); o.start(m0); o.stop(mE + .02);
-        });
-      });
-      // the signature, one ding on each beat of the picture: 1.95 the glass takes hold, 2.5 the tips pull, 3.05 it sets
-      sig(m1, 0, .95, gDing);
+      // 0.69 to 3.05: the old hyperdrive, back at the owner's request (25 Dec): the rising whine, the rings going past, then the landing and its high
+      // glass jingle exactly as the mark sets. The notes are the originals from cba4d4f, only the start times moved
+      hyperdrive(t + .69); jingle(t + 3.05); var m2 = t + 3.05;
       // 3.05 the glass comes to rest: one soft low swell on E1 and E2, felt more than heard
       [[28, .1], [40, .13]].forEach(function (n) {
         var o = osc('sine', hz(n[0])), e = g(0); e.gain.setValueAtTime(0, m2 - .12); e.gain.linearRampToValueAtTime(n[1], m2 + .06); e.gain.setTargetAtTime(0, m2 + .06, .42); e.gain.linearRampToValueAtTime(0, m2 + 2.6);

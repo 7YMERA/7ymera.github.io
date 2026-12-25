@@ -1,0 +1,25 @@
+/* hall.css: /play/ as an arcade on a train. Loaded after play.css, only on /play/. */
+.hero-play { min-height: clamp(620px, calc(100svh - 62px), 900px); }
+.hero-play #hall-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity .6s; touch-action: pan-y; cursor: grab; } .hero-play #hall-cv.on { opacity: 1; } .hero-play.hall-on #attract { opacity: 0; }
+.hero-play .hero-in { position: relative; z-index: 2; max-width: 1320px; margin: 0 auto; padding: clamp(26px, 6vh, 70px) 40px 0; pointer-events: none; box-sizing: border-box; width: 100%; } .hero-play .hero-in button { pointer-events: auto; }
+.hero-play.hall-on::before { opacity: 1; z-index: 1; background: linear-gradient(90deg, rgba(4, 12, 26, .93) 0%, rgba(4, 12, 26, .84) 30%, rgba(4, 12, 26, 0) 56%); }
+.hero-play.hall-on h1 .l1, .hero-play.hall-on .lede { color: #fff; } .hero-play.hall-on h1 .l2 { color: #ffc44d; }
+.hero-play h1 .l1 { font-size: clamp(5rem, 13vw, 11rem); } .hero-play .lede { max-width: 24em; min-height: 4.8em; }
+.hero-cta { gap: 12px; } .hero-play .pix-btn { min-height: 72px; } #coin-t { font-size: 1.35rem; } .hero-play .hs-btn { width: 72px; height: 72px; border-radius: 14px; }
+.line-map { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(6, 1fr); background: #071630; border-top: 6px solid #ffb52e; padding: 0 max(20px, calc(50% - 640px)); }
+.line-map button { position: relative; min-height: 84px; padding: 26px 6px 12px; border: 0; background: none; color: #cfe0fa; font: 700 1.02rem/1.15 var(--f-display); cursor: pointer; text-align: center; } .line-map button i { position: absolute; left: 50%; top: -15px; width: 24px; height: 24px; margin-left: -12px; box-sizing: border-box; border-radius: 50%; border: 5px solid #071630; background: #fff; transition: transform .25s; } .line-map button:hover { color: #fff; } .line-map button[aria-selected="true"] { color: #ffd27a; } .line-map button[aria-selected="true"] i { transform: scale(1.5); background: #ffb52e; } .line-map button:focus-visible { outline: 3px solid #ffd27a; outline-offset: -5px; }
+/* the machines, below */
+.cabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bay-head h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -.03em; }
+.cab { grid-column: auto !important; } .cab .cab-go { min-height: 56px; padding: 0 24px; font-size: 1.2rem; }
+/* the score board is the train's departure board */
+.sb { margin-top: 26px; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 4px 34px; background: #071022; border: 0; border-radius: 20px; padding: 30px 32px; } .sb h3, .sb > p { grid-column: 1; } .sb dl { grid-column: 1; margin-bottom: 0; } .sb dd { color: #ffc44d; } .sb-dare { grid-column: 2; grid-row: 1 / span 3; align-content: center; grid-template-columns: 1fr; padding: 28px; gap: 10px; } .sb-dare b { font-size: clamp(1.7rem, 3vw, 2.5rem) !important; line-height: 1.08; } .sb-dare span { justify-self: start; grid-column: 1 !important; grid-row: auto !important; min-height: 56px; display: inline-flex; align-items: center; padding: 0 26px; font-size: 1.2rem; }
+@media (max-width: 1000px) { .cabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  .hero-play { min-height: calc(100svh - 58px); justify-content: flex-end; } .hero-play .hero-in { padding: 50svh 18px 16px; max-width: none; gap: 10px; }
+  .hero-play.hall-on::before { background: linear-gradient(180deg, rgba(4, 12, 26, 0) 44%, rgba(4, 12, 26, .92) 57%, #040c1a 74%); }
+  .hero-play h1 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; } .hero-play h1 .l1 { font-size: 3.6rem; } .hero-play h1 .l2 { font-size: 1.7rem; margin: 0; } .hero-play .lede { min-height: 5em; font-size: 1.02rem; margin: 0; }
+  .hero-play .pix-btn { flex: 1 1 auto; min-height: 64px; padding-inline: 14px; } #coin-t { font-size: 1.1rem; } .hero-play .hs-btn { width: 60px; height: 64px; } .hero-cta { flex-wrap: nowrap; margin-top: 4px; }
+  .line-map { padding: 0 6px; } .line-map button { min-height: 72px; font-size: .78rem; padding: 20px 2px 8px; }
+}
+@media (max-width: 640px) { .cabs { grid-template-columns: 1fr; } .sb { grid-template-columns: 1fr; padding: 22px 18px; } .sb-dare { grid-column: 1; grid-row: auto; margin-top: 18px; } }
+@media (prefers-reduced-motion: reduce) { .hero-play #hall-cv, .line-map button i { transition: none; } }
