@@ -47,6 +47,7 @@
       <a href="/play/">Play</a>
       <a href="/lab/">Lab</a>
       <a href="/notes/" aria-current="page">Notes</a>
+      <a href="/story/">Story</a>
     </nav>
     <button class="icon-btn sfx-btn" id="sfx-btn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on"><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">
@@ -59,13 +60,16 @@
   <section class="ni-hero" aria-labelledby="ni-h1">
     <div class="ni-head">
       <a class="back" href="/portfolio/#notes">← Back to the portfolio</a>
-      <span class="eyebrow">Notes · 10 projects · 13 notes</span>
+      <span class="eyebrow">Notes · 10 projects · 14 notes</span>
       <h1 id="ni-h1">Notes</h1>
       <p class="meta">How my projects work, the diagrams behind them, and what I learned. Open a folder for the stories, demos and code.</p>
-      <a class="ni-jump" href="#pinned">See the folders <span aria-hidden="true">↓</span></a>
+      <div class="ni-jumps"><a class="ni-jump" href="#pinned">See the folders <span aria-hidden="true">↓</span></a><button class="ni-jump ni-pick" id="ni-pick" type="button">Pick one for me</button></div>
+      <p class="ni-read" id="ni-read" hidden></p>
     </div>
     <div class="stream ni-stream" data-speed="34" data-stream='["../assets/notes/site/v3-flight-golden.webp", "../assets/notes/slb/charts/erd-normalised.webp", "../assets/smk.webp", "../assets/mle-home-v2.webp", "../assets/kaki.webp", "../assets/jumaat.webp", "../assets/tm-dashboard-v2.webp", "../assets/notes/db/jom-cover.webp", "../assets/notes/db/cover.webp", "../assets/notes/aws/cover-2.webp", "../assets/slb-track-v2.webp", "../assets/notes/slb/charts/final-flow.webp", "../assets/notes/mle/design-system.webp", "../assets/notes/kaki/ta-dark.webp"]'></div>
   </section>
+
+  <a class="ni-story" href="/story/"><span><b>The story so far</b>How this website went from one page to a city: every version, the ideas, and what I threw away.</span><i aria-hidden="true">&rarr;</i></a>
 
   <section class="ni-sec" id="pinned" aria-labelledby="ni-pin">
     <div class="ni-sec-head"><span class="ni-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg></span><h2 id="ni-pin">Pinned</h2><p>The three I would show first: my final year project, rebuilt properly, this site, and the day I graduated.</p></div>
@@ -171,6 +175,18 @@
 <script src="/assets/sfx.js?v=20261225a" defer></script>
 <script src="/assets/fx.js?v=20261225a" defer></script>
 <script src="/assets/cursor.js?v=20261225a" defer></script>
+<script>
+/* notes you have finished get a tick (reader.js writes 'notes-read'); "Pick one for me" opens one you have not read */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.ni-list .note-card')), read = [];
+  try { read = JSON.parse(localStorage.getItem('notes-read') || '[]'); } catch (e) {}
+  function id(c) { return c.getAttribute('href').replace('.html', ''); }
+  var done = cards.filter(function (c) { return read.indexOf(id(c)) >= 0; });
+  done.forEach(function (c) { c.classList.add('is-read'); });
+  if (done.length) { var p = document.getElementById('ni-read'); p.hidden = false; p.textContent = done.length === cards.length ? 'You have read all ' + cards.length + '. Thank you.' : 'You have read ' + done.length + ' of ' + cards.length + '.'; }
+  document.getElementById('ni-pick').addEventListener('click', function () { var l = cards.filter(function (c) { return done.indexOf(c) < 0; }); if (!l.length) l = cards; location.href = l[Math.floor(Math.random() * l.length)].href; });
+})();
+</script>
 <script src="../assets/reader.js?v=20261225a" defer></script>
 <script src="/assets/passport.js?v=20261225a" defer></script>
 <script src="/assets/palette.js?v=20261225a" defer></script>

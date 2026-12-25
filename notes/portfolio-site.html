@@ -57,6 +57,7 @@
       <a href="/play/">Play</a>
       <a href="/lab/">Lab</a>
       <a href="/notes/" aria-current="page">Notes</a>
+      <a href="/story/">Story</a>
     </nav>
     <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -76,24 +77,7 @@
     <div class="post-body">
       <p>This site is the project I have touched most. It started on 25 October 2026 as one static page, and two months and a few hundred commits later it is a 3D Kuala Lumpur you fall into from orbit, a portfolio for recruiters, a room of games, and these notes. It is still plain HTML, CSS and JavaScript on GitHub Pages: no framework, no build step, nothing to install. You edit a file, push, and it is live in a minute.</p>
 
-      <h2>Then and now</h2>
-      <p>October on the left, December on the right. Pick a section, then drag the line.</p>
-      <div class="cmp tn" data-cmp data-now="December">
-          <div class="cmp-tabs" role="tablist" aria-label="Parts of the site to compare">
-            <button type="button" role="tab" id="tn-tab-1" aria-controls="tn-panel" tabindex="0" aria-selected="true" data-v1="../assets/notes/site/2026-10-first-version.webp" data-v2="../assets/notes/site/then-now-home-now.webp" data-what="front page" data-note="From one tidy page to a short film: the mark over the Earth, then a fall through the clouds into Kuala Lumpur. It gained a mood, and lost the quick answer the first page gave, so the portfolio now does that job.">Front page</button>
-            <button type="button" role="tab" id="tn-tab-2" aria-controls="tn-panel" tabindex="-1" aria-selected="false" data-v1="../assets/notes/site/then-now-work-then.webp" data-v2="../assets/notes/site/then-now-work-now.webp" data-what="project section" data-note="From two coursework rebuilds to seven projects, led by the one 150 teachers use every day. Each card now opens with the problem and the outcome.">Projects</button>
-            <button type="button" role="tab" id="tn-tab-3" aria-controls="tn-panel" tabindex="-1" aria-selected="false" data-v1="../assets/notes/site/then-now-journey-then.webp" data-v2="../assets/notes/site/then-now-journey-now.webp" data-what="timeline" data-note="From a plain list to a colour-coded timeline over the city. Scrolling turns the day to golden hour, so you can feel how far down you are.">Journey</button>
-            <button type="button" role="tab" id="tn-tab-4" aria-controls="tn-panel" tabindex="-1" aria-selected="false" data-v1="../assets/notes/site/then-now-toolkit-then.webp" data-v2="../assets/notes/site/then-now-toolkit-now.webp" data-what="skills section" data-note="From rows of tags to a skill tree. Every skill shows where it came from, and you can filter it by the role you are hiring for.">Skills</button>
-          </div>
-          <div class="ba" role="tabpanel" id="tn-panel" aria-labelledby="tn-tab-1">
-            <img class="after" src="../assets/notes/site/then-now-home-now.webp" alt="December front page" width="1200" height="750" loading="lazy">
-            <img class="before" src="../assets/notes/site/2026-10-first-version.webp" alt="October front page" width="1200" height="750" loading="lazy">
-            <span class="tag l">Then · October</span><span class="tag r">Now · December</span>
-            <span class="handle" aria-hidden="true"></span>
-            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the October front page with December">
-          </div>
-          <p class="cmp-note">From one tidy page to a short film: the mark over the Earth, then a fall through the clouds into Kuala Lumpur. It gained a mood, and lost the quick answer the first page gave, so the portfolio now does that job.</p>
-      </div>
+      <p><a href="/story/"><b>The full history has its own page now</b></a>: every version, the ideas behind them, sliders to compare October with December, and everything I threw away.</p>
 
       <h2>Version 1: one page</h2>
       <p>The first version was a manifesto, a "REQ-001 · Hire Alif" user-story card, three case studies and a timeline, in teal and gold. Over the next two weeks it grew a curtain opening, an aurora behind everything, glass folders for each project, a coverflow of my UTP subjects and live SQL playgrounds you can run in the browser.</p>
@@ -153,7 +137,6 @@
   });
 })();
 </script>
-<script src="/assets/compare.js?v=20261225a" defer></script>
 <script src="../assets/reader.js?v=20261225a" defer></script>
 </body>
 </html>

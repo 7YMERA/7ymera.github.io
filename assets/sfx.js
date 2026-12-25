@@ -56,6 +56,8 @@
     if (p.indexOf('/play') === 0) return 'play';
     if (p.indexOf('/lab') === 0) return 'lab';
     if (p.indexOf('/notes') === 0) return 'notes';
+    if (p.indexOf('/sites') === 0) return 'sites';
+    if (p.indexOf('/story') === 0) return 'story';
     return 'home';
   })();
   var TRACK_META = {
@@ -63,13 +65,17 @@
     portfolio: { title: 'Executive Lounge · KLCC', sub: 'Warm Neo-Soul Rhodes · 78 bpm' },
     play:      { title: 'Arcade Pulse · 124 BPM',  sub: 'Retro Chiptune × Synthwave' },
     lab:       { title: 'The Grid · Lab Pulse',    sub: 'Dark analog sci-fi synth · 118 bpm' },
-    notes:     { title: 'Quiet Study · 64 BPM',    sub: 'Felt piano & warm ambient air' }
+    notes:     { title: 'Quiet Study · 64 BPM',    sub: 'Felt piano & warm ambient air' },
+    sites:     { title: 'Next Stop · 104 BPM',     sub: 'Rolling train groove & station chimes' },
+    story:     { title: 'Version History · 92 BPM', sub: 'Starts as one chip voice, ends as a band' }
   };
   var TAB_PROG = {
     portfolio: 'D:m9 G:69 C:maj9 A:m11 F:maj9 E:m7 D:m9 G:sus4'.split(' ').map(chord),
     play:      'A:m9 F:maj9 C:maj9 G:69 D:m9 F:maj9 G:sus4 E:7sus'.split(' ').map(chord),
     lab:       'D:m9 Bb:maj9 F:maj9 C:add9 D:m9 G:m9 Bb:maj9 A:7sus'.split(' ').map(chord),
-    notes:     'C:maj9 A:m9 F:maj9 G:69 E:m7 A:m9 D:m9 G:sus4'.split(' ').map(chord)
+    notes:     'C:maj9 A:m9 F:maj9 G:69 E:m7 A:m9 D:m9 G:sus4'.split(' ').map(chord),
+    sites:     'E:maj9 C#:m9 A:maj9 B:sus4 E:maj9 G#:m7 A:maj9 B:69'.split(' ').map(chord),
+    story:     'G:maj9 D:69 E:m9 C:maj9 G:add9 B:m7 C:maj9 D:sus4'.split(' ').map(chord)
   };
   var HOMEKEY = 6;   // the city score is written in C (A minor) and sounds in F# (D# minor): a lift of a whole step over the orbit, set up by the dive's last chord
   var progCache = {};
@@ -687,6 +693,8 @@
       if (trk === 'play') return 124;
       if (trk === 'lab') return 118;
       if (trk === 'notes') return 64;
+      if (trk === 'sites') return 104;
+      if (trk === 'story') return 92;
       return T <= 1 ? lerp(88, 80, T) : lerp(80, 70, T - 1);
     }
     function bassMidi(pc) { var m = 36 + (((pc - 36) % 12) + 12) % 12; if (env.T > 1.6 && m >= 41) m -= 12; return m; }
@@ -772,6 +780,32 @@
         }
         if (bar % 2 === 0) bell(S(0), vl[3] + 12, .45, .45, 3.8, bAir);
         st.lastSeg = 'The Grid';
+      } else if (trk === 'sites') {
+        // Next Stop · 104 BPM (My sites): wheels over rail joints (da-dum, da-dum), a walking bass, bright felt chords, and every
+        // eight bars a stop: the groove drops out, the site's three station chimes (E B F#) ring, then the train pulls away again
+        var leg = bar % 8, stop = leg === 7;
+        vl.forEach(function (m, j) { felt(S(0) + j * .018, m, sd * (stop ? 14 : 6), .56 - j * .04, (j - 1.5) * .3, bKeys); if (!stop) felt(S(leg % 2 ? 6 : 10) + j * .014, m, sd * 4, .36, (j - 1.5) * .3, bKeys); });
+        if (stop) {
+          [[0, 76], [3, 83], [6, 78]].forEach(function (n, j) { bell(S(n[0]), n[1], .62, (j - 1) * .3, 3.6, bAir); });
+          bassNote(S(0), rt, sd * 10, .5); hat(S(12), .2, true);
+        } else {
+          [0, 1, 8, 9].forEach(function (x, j) { rim(S(x), j % 2 ? .3 : .48); });
+          for (s = 0; s < 16; s += 2) hat(S(s), s % 4 === 2 ? .3 : .13, false);
+          kick(S(0), .62); kick(S(8), .5); if (leg > 1) { clap(S(4), .26); clap(S(12), .3); }
+          [[0, 0], [4, 7], [8, 12], [12, 7]].forEach(function (n) { bassNote(S(n[0]), rt + n[1], sd * 3, .56); });
+          if (leg > 1) { var hop = [3, 2, 1, 2, 3, 1]; for (k = 0; k < 6; k++) if (rnd() < .78) felt(S(k * 2 + 2), vl[hop[(k + leg) % 6]] + 12, sd * 2.2, .3, k % 2 ? .45 : -.45, bLead); }
+        }
+        st.lastSeg = stop ? 'Station' : 'Rolling';
+      } else if (trk === 'story') {
+        // Version History · 92 BPM (the story page): the site growing up. 32 bars in four parts, one layer more each time:
+        // 1.x a single chip voice, 2.x adds bass and a beat, 3.x adds warm chords, 4.x the lot with a lead on top
+        var era = Math.floor(bar / 8) % 4, mel = [[0, 0], [3, 2], [6, 3], [8, 2], [11, 1], [14, 2]];
+        mel.forEach(function (n, j) { if (era < 3 || j % 2 === 0) chip(S(n[0]), vl[(n[1] + bar) % 4] + (era ? 12 : 0), sd * 2.4, era ? .34 : .6, era ? (j % 2 ? .5 : -.5) : 0, bKeys, era ? 'triangle' : 'square'); });
+        padSw.gain.setTargetAtTime([.004, .02, .055, .075][era], t0, .4);
+        if (era > 0) { bassNote(S(0), rt, sd * 6, .62); bassNote(S(8), rt + (bar % 2 ? 7 : 12), sd * 4, .5); kick(S(0), .6); kick(S(era > 1 ? 10 : 8), .46); for (s = 2; s < 16; s += 4) hat(S(s), .26, false); }
+        if (era > 1) { vl.forEach(function (m, j) { felt(S(0) + j * .03, m, sd * 12, .5, (j - 1.5) * .3, bKeys); }); clap(S(4), .3); clap(S(12), .36); }
+        if (era > 2) { lead(S(0), vl[3] + 12, sd * 7, .5, .1); lead(S(8), vl[2] + 12, sd * 6, .42, -.1); if (bar % 2 === 0) bell(S(0), vl[1] + 24, .3, -.4, 3.4, bAir); }
+        st.lastSeg = 'Version ' + (era + 1) + '.x';
       } else {
         // Quiet Study · 64 BPM (Notes): calm felt piano, zero drums, generous breathing space
         vl.forEach(function (m, j) { felt(S(0) + j * .04, m, sd * 14, .52 - j * .04, (j - 1.5) * .28, bKeys); });

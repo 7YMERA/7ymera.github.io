@@ -40,6 +40,7 @@
 <link rel="stylesheet" href="/assets/home/project-deck.css?v=20261225a">
 <link rel="stylesheet" href="/assets/home/home.css?v=20261225a">
 <link rel="stylesheet" href="/assets/home/gate.css?v=20261225a">
+<link rel="stylesheet" href="/assets/street.css?v=20261225a">
 <link rel="stylesheet" href="/assets/palette.css?v=20261225a">
 <script src="/assets/home/gate.js?v=20261225a"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Muhammad Alif Najmi", "alternateName": "Alif Najmi", "url": "https://7ymera.github.io/", "jobTitle": "Business Analyst", "worksFor": {"@type": "Organization", "name": "axrail.ai"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universiti Teknologi PETRONAS"}, "address": {"@type": "PostalAddress", "addressLocality": "Kuala Lumpur", "addressCountry": "MY"}, "sameAs": ["https://github.com/7YMERA", "https://www.linkedin.com/in/muhammad-alif-najmi-md-hisamudin", "https://krackeddevs.com/profile/alifnajmx", "https://www.credly.com/users/muhammad-alif-najmi-md-hisamudin"], "image": "https://7ymera.github.io/assets/og-daynight.jpg"}</script>
@@ -59,6 +60,7 @@
       <a href="/play/">Play</a>
       <a href="/lab/">Lab</a>
       <a href="/notes/">Notes</a>
+      <a href="/story/">Story</a>
     </nav>
     <button class="icon-btn sfx-btn" id="sfx-btn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on"><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">
@@ -253,6 +255,16 @@
     </div>
   </section>
 
+  <!-- ============ the street ============ -->
+  <section class="st" id="street" data-sfx-zone="city" aria-labelledby="st-h"><div class="st-in">
+    <h2 id="st-h">Fix this street</h2>
+    <p class="st-lede">Trains, and streets that are safe to walk, are on my mind most days. So here is a street like the ones I know. It is yours. Make it better.</p>
+    <div class="st-stage"><canvas role="img" aria-label="A Malaysian street with shophouses, traffic and people walking. It changes as you switch on each fix."></canvas><div class="st-n"><b id="st-count">2</b>people out walking</div></div>
+    <p class="st-say" id="st-say" role="status">Right now it is built for cars. Start anywhere.</p>
+    <div class="st-fix"><button type="button" data-fix="path" aria-pressed="false">Wider pavement</button><button type="button" data-fix="cross" aria-pressed="false">Raised crossing</button><button type="button" data-fix="trees" aria-pressed="false">Shade trees</button><button type="button" data-fix="slow" aria-pressed="false">Slow to 30</button><button type="button" data-fix="bus" aria-pressed="false">Bus lane</button><button type="button" data-fix="bike" aria-pressed="false">Bike lane</button><button type="button" data-fix="train" aria-pressed="false">Bring the train</button><button type="button" id="st-all">Fix it all</button></div>
+    <div class="st-real"><h3>I am working on the real ones too</h3><ul class="st-links"><li><a href="https://kakilima-my.vercel.app" target="_blank" rel="noopener"><img src="/assets/sites/kakilima.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"><span><b>KakiLima</b>Report broken pavements and unsafe crossings.</span></a></li><li><a href="https://jalankita-my.vercel.app" target="_blank" rel="noopener"><img src="/assets/sites/jalankita.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"><span><b>Jalan Kita</b>A dream I want to achieve: streets for everyone.</span></a></li><li><a href="https://ktmselat-my.vercel.app" target="_blank" rel="noopener"><img src="/assets/sites/ktmselat.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"><span><b>KTM Selat</b>A railway along the Strait. Independent concept, not an official project.</span></a></li><li><a href="https://lrtlaluanipoh-my.vercel.app" target="_blank" rel="noopener"><img src="/assets/sites/lrtipoh.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"><span><b>LRT Laluan Ipoh</b>A light rail for Ipoh. Independent concept, not an official project.</span></a></li></ul></div>
+  </div></section>
+
   <!-- 04 · three doors -->
   <section class="doors" data-sfx-zone="city" id="doors" aria-labelledby="dr-h">
     <p class="cap dr-chap"><span>[ 04 ]</span> Choose a door <em>+</em></p>
@@ -299,6 +311,7 @@
     </div>
     <div class="dr-foot">
       <a class="dr-notes" href="/sites/"><span class="cap">[ + ]</span> My sites <small>My live projects, one click away</small></a>
+      <a class="dr-notes" href="/story/"><span class="cap">[ + ]</span> The story so far <small>Every version of this site</small></a>
       <a class="dr-notes" href="/notes/"><span class="cap">[ + ]</span> Notes <small>Write-ups of how things were built</small></a>
       <ul class="dr-contact" aria-label="Contact">
         <li><a href="mailto:alifnajmx@gmail.com" aria-label="Email Alif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
@@ -317,6 +330,7 @@
 <script src="/assets/home/clouds.js?v=20261225a" defer></script>
 <script src="/assets/home/descent.js?v=20261225a" defer></script>
 <script src="/assets/home/project-deck.js?v=20261225a" defer></script>
+<script src="/assets/home/street.js?v=20261225a" defer></script>
 <script src="/assets/home/home.js?v=20261225a" defer></script>
 <script src="/assets/sfx.js?v=20261225a" defer></script>
 <script src="/assets/fx.js?v=20261225a" defer></script>

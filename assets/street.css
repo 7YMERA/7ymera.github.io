@@ -1,0 +1,26 @@
+/* street.css: "Fix this street" (assets/home/street.js), on the home page */
+.st { position: relative; z-index: 5; background: var(--bg); color: var(--ink); padding: clamp(56px, 9vw, 120px) 0; }
+.st-in { width: min(calc(100% - 32px), 1240px); margin: 0 auto; }
+.st h2 { font: 800 clamp(2.6rem, 8vw, 6rem)/.92 var(--f-display); letter-spacing: -.04em; max-width: 12ch; }
+.st-lede { margin: 18px 0 30px; max-width: 54ch; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.55; color: var(--muted); }
+.st-stage { position: relative; border-radius: 20px; overflow: hidden; border: 2px solid var(--ink); background: #a9cdf7; }
+.st-stage canvas { display: block; width: 100%; height: clamp(400px, 48vw, 600px); }
+.st-n { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 12px; background: #071225; color: #fff; font-weight: 600; }
+.st-n b { font: 800 1.9rem/1 var(--f-display); color: #ffd27a; min-width: 1.3em; }
+.st-say { margin: 18px 2px; min-height: 1.5em; font: 700 clamp(1.125rem, 2.2vw, 1.5rem)/1.35 var(--f-display); }
+.st-fix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.st-fix button { min-height: 66px; padding: 10px 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 700 1.0625rem/1.2 var(--f-body); text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+.st-fix button[data-fix]::before { content: ""; flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--muted); }
+.st-fix button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.st-fix button[aria-pressed="true"]::before { content: "\2713"; display: grid; place-items: center; border-color: currentColor; }
+.st-fix button:hover { border-color: var(--accent); }
+#st-all { background: var(--ink); color: var(--bg); border-color: var(--ink); justify-content: center; font: 800 1.25rem var(--f-display); }
+.st-real { margin-top: 56px; } .st-real h3 { font: 800 clamp(1.6rem, 3.6vw, 2.5rem)/1.05 var(--f-display); letter-spacing: -.02em; }
+.st-links { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.st-links a { display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: 16px; overflow: hidden; border: 2px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .18s; }
+.st-links a:hover { transform: translateY(-4px); border-color: var(--accent); }
+.st-links img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.st-links span { padding: 14px 16px 18px; color: var(--muted); font-size: .9688rem; line-height: 1.45; } .st-links b { display: block; margin-bottom: 4px; color: var(--ink); font: 800 1.25rem var(--f-display); }
+.st :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 900px) { .st-fix, .st-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .st-fix button { padding: 10px 12px; font-size: 1rem; } .st-links { grid-template-columns: 1fr; } #st-all { grid-column: auto; } .st-stage canvas { height: 420px; } }

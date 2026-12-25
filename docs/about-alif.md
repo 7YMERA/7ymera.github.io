@@ -1,0 +1,29 @@
+# About Alif, for any agent
+
+Read this before you design, write or build something for Alif. It is what he has said he likes, so new work feels like him.
+This repo is public: keep private details out, and add only things he has said himself.
+
+## What he is into
+
+- **Trains.** KTM, LRT, MRT, stations, rail maps, station chimes. He designed two railways of his own: KTM Selat and LRT Laluan Ipoh (independent concepts, never call them official).
+- **Safe streets.** Wide pavements, real crossings, shade, bus and bike lanes, slower cars. KakiLima and Jalan Kita come from this. Jalan Kita is a dream he wants to achieve, not a political manifesto.
+- **Nuclear energy.** "I love the concept of a limitless energy coming from a single rock that gives out zero pollution." Be enthusiastic and accurate: no carbon while running, a little long-lived waste.
+- **Kuala Lumpur.** The towers, the streets, golden hour, the city from above.
+- **Space, games and sound.** Orbit views, small arcade games, music that fits the page it plays on.
+- **Learning Mandarin**, one weekly class at a time.
+
+## Where it shows on the site
+
+| Passion | Where |
+|---|---|
+| Trains | `/sites/` (a rail line), the city's lines and stations, Last Train and Sky-Rail Dispatch on `/play/` |
+| Safe streets | *Fix this street* on Home (`/#street`) |
+| Nuclear energy | *Power the city* in the lab (`/lab/#reactor`) |
+
+## How he likes things made
+
+- Big, obvious controls. No small hidden buttons.
+- Every page has its own idea and its own music. Keep what makes a page unique when you improve it.
+- Make it fun to touch: something to pull, drag or switch on, not only read.
+- Plain English. No slogans.
+- Show him new work before it goes live.

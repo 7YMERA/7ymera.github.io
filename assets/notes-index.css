@@ -41,3 +41,8 @@
   .ni-hero .ni-stream .stream-panel { width: 200px; }
   .ni-grid { gap: 72px 40px; }
 }
+
+/* 4.0: pick one for me, ticks on finished notes, the door to the story */
+.ni-jumps { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; } .ni-pick { border: 0; cursor: pointer; background: var(--accent); color: var(--accent-ink, #fff); } .ni-pick:hover { background: var(--ink); color: var(--bg); } .ni-read { margin: 0; font-weight: 600; color: var(--accent); }
+.ni-list .note-card.is-read b::after { content: "Read"; display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 99px; background: var(--accent); color: var(--accent-ink, #fff); font: 600 .75rem/1.5 var(--f-body); vertical-align: 2px; }
+.ni-story { width: var(--ni-w); box-sizing: border-box; margin: 48px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 30px; border-radius: 18px; background: #071225; color: #b6cbea; text-decoration: none; font-size: 1.0625rem; line-height: 1.5; border: 2px solid #1d3a6b; } .ni-story b { display: block; margin-bottom: 6px; color: #fff; font: 800 clamp(1.8rem, 4vw, 2.8rem)/1 var(--f-display); } .ni-story i { flex: none; font: 800 2.6rem/1 var(--f-display); color: #ffd27a; } .ni-story:hover { border-color: #ffd27a; } .ni-story:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

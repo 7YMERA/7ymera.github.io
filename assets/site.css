@@ -1787,3 +1787,6 @@ header.top .k-btn .k-label { display: none !important; }
 .tn .ba .handle::after { width: 52px; height: 52px; font-size: 1.3rem; }
 .tn .ba img { margin: 0; border: 0; border-radius: 0; max-width: none; box-shadow: none; }
 .tn .cmp-note { font-size: 1.0313rem; }
+
+/* Seven items: on small screens Story leaves the bar; it has big links on Home, My sites and Notes, and it is in Ctrl K */
+@media (max-width: 860px) { header.top .nav a[href="/story/"] { display: none; } }

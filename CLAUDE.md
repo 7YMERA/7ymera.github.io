@@ -9,6 +9,7 @@ any agent working on this repo, kept short on purpose so it costs little context
   1. The top entry of [`docs/claude-log.md`](docs/claude-log.md): what was done last and what's still open.
   2. Only the section of [`README.md`](README.md) you need. It documents every section, every
      component and the rules. Don't read it all.
+- **Who it is for:** [`docs/about-alif.md`](docs/about-alif.md) says what the owner is into (trains, safe streets, nuclear energy, Kuala Lumpur) and how he likes things made. Read it before you design or write anything new.
 - **When you finish**, add a dated entry at the top of `docs/claude-log.md`. Use the same format,
   and keep it to a few lines: what changed, why, and anything left open.
 
@@ -19,11 +20,14 @@ any agent working on this repo, kept short on purpose so it costs little context
 | Front page (reveal, descent, flight, deck, doors) | `index.html`, `assets/home/` |
 | Recruiter portfolio (the old home page's content) | `portfolio/index.html`, `assets/portfolio/`, day cycle `assets/daycycle.js` |
 | My sites (live sites and both CVs) | `sites/index.html`, `assets/sites.css`, `assets/sites/` |
+| Fix this street (home) and the history page | `assets/home/street.js`, `assets/street.css`; `story/index.html`, `assets/story.css`, `assets/story.js` |
+| Before/after sliders | `assets/compare.js` (portfolio cards and `/story/`) |
+| Lab look, nuclear reactor, mixer; My sites rail line | `assets/lab.css`, `assets/lab-reactor.js`, `assets/lab-mixer.js`; `assets/sites.css`, `assets/sites-line.js` |
 | Games and labs | `play/index.html`, `assets/play/`, `arcade.js`, `halcyon.js` |
 | Time of day, view picker | `assets/scene.js` (`SceneTime`), `assets/timeofday.js` |
 | Music, cursor | `assets/sfx.js`, `assets/cursor.js` |
 | All styles (later rules override earlier ones, so append, don't hunt) | `assets/site.css` |
-| Opening, carousel, skill tree, timeline, dock, before/after sliders | `assets/extras.js` (sliders are inline in `index.html`) |
+| Opening, carousel, skill tree, timeline, dock, dock | `assets/extras.js` |
 | Spin reel / Glass folders / Coverflow / Image stream | `assets/curved-reel.js`, `folders.js`, `coverflow.js`, `image-stream.js` |
 | SQL playgrounds (sql.js from cdnjs) | `assets/db-playground.js`, `assets/db/*.sqlite` |
 | Join Atlas (Jom Al-Quran note) | `assets/join-atlas.js`, `.css` |
@@ -39,7 +43,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 ## Rules that bite
 
 - **Cache key:** every CSS/JS link carries `?v=YYYYMMDDx`. After any CSS/JS change, bump it everywhere:
-  `grep -rl 'v=OLD' index.html portfolio sites play lab resume.html notes flight 404.html | xargs sed -i 's/v=OLD/v=NEW/g'`.
+  `grep -rl 'v=OLD' index.html portfolio sites story play lab resume.html notes flight 404.html | xargs sed -i 's/v=OLD/v=NEW/g'`.
   When you replace an image, give it a new file name (e.g. `cover-2.webp`).
 - **Performance:** animate only `transform` and `opacity`. No `backdrop-filter` over the moving aurora.
   No `mask-image` or rounded `clip-path` around 3D content. Pause off-screen work with

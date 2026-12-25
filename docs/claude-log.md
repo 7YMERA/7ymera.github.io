@@ -7,6 +7,15 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 25 Dec 2026 · 4.0: a street to fix, the story page, and a nuclear reactor in the lab
+
+- **Why:** the owner wanted his passions (trains, safe streets, nuclear energy) visible, a page for the site's whole history, music that fits My sites, and a cooler lab, with every page keeping its core idea.
+- **New:** *Fix this street* on Home, `/story/`, the lab's toy nuclear reactor, mixer and table of elements, `docs/about-alif.md` for agents, My sites as a rail line, a score board and daily dare on Play, *Pick one for me* and read ticks on Notes. `compare.js` now holds the slider code (was in `portfolio.js`).
+- **Music:** two tracks in `sfx.js` `buildTabBar`: `sites` (Next Stop, 104 BPM, a station stop every 8 bars) and `story` (Version History, 92 BPM, one layer more every 8 bars). Both are in the Score lab.
+- **Versions:** the 3.x table had 3.2, 3.3 and 3.4 twice. Renumbered by date: the 23 Dec rows are now 3.7 to 3.9 and My sites is 3.10.
+- **README screenshots:** six outdated ones removed or retaken.
+- **Open:** Home and Portfolio got no redesign beyond the new section. Not heard on real speakers, not tried on a real phone.
+
 ## 24 Dec 2026 (later) · My sites page, December numbers
 
 - **Merged** `draft/dec-2026-portfolio-update` into `main` (fast-forward, reviewed: no phone, client names or work figures).

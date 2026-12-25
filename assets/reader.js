@@ -38,7 +38,7 @@
     bar.appendChild(fill);
     doc.body.appendChild(bar);
 
-    var queued = false, last = -1;
+    var queued = false, last = -1, marked = false;
     function update() {
       queued = false;
       var r = article.getBoundingClientRect();
@@ -47,6 +47,10 @@
       if (p !== last) {
         last = p;
         fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        if (p > .92 && !marked) {   // finished: the notes index shows a tick
+          marked = true;
+          try { var id = location.pathname.split('/').pop().replace('.html', ''), l = JSON.parse(localStorage.getItem('notes-read') || '[]'); if (id && l.indexOf(id) < 0) { l.push(id); localStorage.setItem('notes-read', JSON.stringify(l)); } } catch (e) { /* private mode */ }
+        }
       }
     }
     function queue() {

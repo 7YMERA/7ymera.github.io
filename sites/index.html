@@ -47,6 +47,7 @@
       <a href="/play/">Play</a>
       <a href="/lab/">Lab</a>
       <a href="/notes/">Notes</a>
+      <a href="/story/">Story</a>
     </nav>
     <button class="icon-btn sfx-btn" id="sfx-btn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on"><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">
@@ -57,44 +58,48 @@
 
 <main id="main" class="ms">
   <section class="ms-head" aria-labelledby="ms-h1">
-    <div><h1 id="ms-h1">My sites</h1><p>The projects I have live right now, newest first. Tap a card and the site opens in a new tab.</p></div>
+    <div><h1 id="ms-h1">My sites<small>Seven stops, one line</small></h1><p>The projects I have live right now, newest first. Tap a card and the site opens in a new tab.</p></div>
     <div class="ms-cvs">
       <a class="ms-cv main" href="/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261224b" download="Muhammad-Alif-Najmi-CV.pdf"><span><b>My CV</b><small>With photo, for people</small></span><span>Download PDF</span></a>
       <a class="ms-cv" href="/assets/Muhammad-Alif-Najmi-CV-ATS.pdf?v=cv20261224b" download="Muhammad-Alif-Najmi-CV-ATS.pdf"><span><b>ATS version</b><small>No photo, for job portals</small></span><span>Download PDF</span></a>
       <a class="ms-read" href="/resume.html">Or read it online</a>
     </div>
   </section>
-  <ul class="ms-grid">
-    <li><a class="ms-card" href="https://lrtlaluanipoh-my.vercel.app" target="_blank" rel="noopener">
+  <div class="ms-board"><span>Now arriving at</span><b id="ms-next">LRT Laluan Ipoh</b><time id="ms-clock" aria-label="Time in Kuala Lumpur"></time></div>
+  <div class="ms-line">
+    <svg class="ms-train" viewBox="0 0 46 118" aria-hidden="true"><rect x="3" y="2" width="40" height="114" rx="17" fill="#fff" stroke="#071225" stroke-width="4"/><path d="M9 92h28v4a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12z" fill="#071225"/><path d="M9 14h28v12H9zM9 34h28v18H9zM9 60h28v18H9z" fill="#2f6fe0"/><path d="M3 84h40" stroke="#ffb52e" stroke-width="5"/><circle cx="14" cy="111" r="2.6" fill="#ffd27a"/><circle cx="32" cy="111" r="2.6" fill="#ffd27a"/></svg>
+    <ul class="ms-grid">
+    <li data-stop="LRT Laluan Ipoh"><span class="ms-stop" aria-hidden="true">7</span><a class="ms-card" href="https://lrtlaluanipoh-my.vercel.app" target="_blank" rel="noopener">
       <img src="/assets/sites/lrtipoh.webp" alt="The LRT Laluan Ipoh site" width="1280" height="800" decoding="async">
       <div class="ms-body"><div class="ms-top"><h2>LRT Laluan Ipoh</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div><p>A light rail from Ipoh to Seri Iskandar, through the old tin towns of the Kinta Valley.</p><span class="ms-status">Live. Independent concept, not an official project</span></div>
     </a></li>
-    <li><a class="ms-card" href="https://ktmselat-my.vercel.app" target="_blank" rel="noopener">
+    <li data-stop="KTM Selat"><span class="ms-stop" aria-hidden="true">6</span><a class="ms-card" href="https://ktmselat-my.vercel.app" target="_blank" rel="noopener">
       <img src="/assets/sites/ktmselat.webp" alt="The KTM Selat site" width="1280" height="800" decoding="async">
       <div class="ms-body"><div class="ms-top"><h2>KTM Selat</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div><p>A railway for the towns along the Strait of Melaka, planned station by station and shown in 3D.</p><span class="ms-status">Live. Independent concept, not an official project</span></div>
     </a></li>
-    <li><a class="ms-card" href="https://jalankita-my.vercel.app" target="_blank" rel="noopener">
+    <li data-stop="Jalan Kita"><span class="ms-stop" aria-hidden="true">5</span><a class="ms-card" href="https://jalankita-my.vercel.app" target="_blank" rel="noopener">
       <img src="/assets/sites/jalankita.webp" alt="The Jalan Kita site" width="1280" height="800" loading="lazy" decoding="async">
       <div class="ms-body"><div class="ms-top"><h2>Jalan Kita</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div><p>A dream I want to achieve: streets where buses and motorbikes have their own lanes, and car parks become places for people.</p><span class="ms-status">Live, still growing</span></div>
     </a></li>
-    <li><a class="ms-card" href="https://halcyon-xmr.vercel.app" target="_blank" rel="noopener">
+    <li data-stop="Halcyon"><span class="ms-stop" aria-hidden="true">4</span><a class="ms-card" href="https://halcyon-xmr.vercel.app" target="_blank" rel="noopener">
       <img src="/assets/sites/halcyon.webp" alt="The Halcyon site" width="1280" height="800" loading="lazy" decoding="async">
       <div class="ms-body"><div class="ms-top"><h2>Halcyon</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div><p>Scroll down from orbit to Kuala Lumpur, a cinematic 3D descent with its own soundtrack.</p><span class="ms-status">Live</span></div>
     </a></li>
-    <li><a class="ms-card" href="https://kakilima-my.vercel.app" target="_blank" rel="noopener">
+    <li data-stop="KakiLima"><span class="ms-stop" aria-hidden="true">3</span><a class="ms-card" href="https://kakilima-my.vercel.app" target="_blank" rel="noopener">
       <img src="/assets/sites/kakilima.webp" alt="The KakiLima site" width="1280" height="800" loading="lazy" decoding="async">
       <div class="ms-body"><div class="ms-top"><h2>KakiLima</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div><p>Helps people report broken pavements and unsafe crossings to the right place, in four languages.</p><span class="ms-status">Live</span></div>
     </a></li>
-    <li><a class="ms-card" href="https://mylokalevent.vercel.app" target="_blank" rel="noopener">
+    <li data-stop="MyLokalEvent"><span class="ms-stop" aria-hidden="true">2</span><a class="ms-card" href="https://mylokalevent.vercel.app" target="_blank" rel="noopener">
       <img src="/assets/sites/mylokalevent.webp" alt="The MyLokalEvent site" width="1280" height="800" loading="lazy" decoding="async">
       <div class="ms-body"><div class="ms-top"><h2>MyLokalEvent</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div><p>Local events across Malaysia, from fishing competitions to wet markets, in Malay and English.</p><span class="ms-status">Live, first listings coming soon</span></div>
     </a></li>
-    <li><a class="ms-card" href="https://taskmatch-umber.vercel.app" target="_blank" rel="noopener">
+    <li data-stop="TaskMatch"><span class="ms-stop" aria-hidden="true">1</span><a class="ms-card" href="https://taskmatch-umber.vercel.app" target="_blank" rel="noopener">
       <img src="/assets/sites/taskmatch.webp" alt="The TaskMatch site" width="1280" height="800" loading="lazy" decoding="async">
       <div class="ms-body"><div class="ms-top"><h2>TaskMatch</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div><p>Matches people to tasks by skill and workload, and shows the reasons behind every score.</p><span class="ms-status">Live, with a demo that needs no account</span></div>
     </a></li>
-  </ul>
-  <p class="ms-foot">Want the story behind them? <a href="/portfolio/#work">See my work</a> or <a href="/notes/">read the notes</a>.</p>
+    <li data-stop="End of the line"><span class="ms-stop" aria-hidden="true">0</span><div class="ms-end"><h2>End of the line</h2><p>You have reached the last stop. Change here for the stories behind the line.</p><a href="/story/">How this website was made <span aria-hidden="true">&rarr;</span></a><a href="/portfolio/#work">See my work <span aria-hidden="true">&rarr;</span></a><a href="/notes/">Read the notes <span aria-hidden="true">&rarr;</span></a></div></li>
+    </ul>
+  </div>
 </main>
 
 <script>
@@ -109,6 +114,7 @@
   });
 })();
 </script>
+<script src="/assets/sites-line.js?v=20261225a" defer></script>
 <script src="/assets/sfx.js?v=20261225a" defer></script>
 <script src="/assets/fx.js?v=20261225a" defer></script>
 <script src="/assets/cursor.js?v=20261225a" defer></script>

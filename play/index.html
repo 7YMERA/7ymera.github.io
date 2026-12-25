@@ -54,6 +54,7 @@
       <a href="/play/" aria-current="page">Play</a>
       <a href="/lab/">Lab</a>
       <a href="/notes/">Notes</a>
+      <a href="/story/">Story</a>
     </nav>
     <button class="icon-btn sfx-btn" id="sfx-btn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on"><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">
@@ -115,13 +116,16 @@
           <span class="cab-screen"><canvas class="pv" data-pv="match" width="640" height="400" aria-hidden="true"></canvas><span class="cab-hi" data-hi-tag="match"></span></span>
           <span class="cab-deck"><span class="cab-desc">Pair each tool with the project it shipped in. Fewest moves wins.</span><span class="cab-keys"><kbd>Tap</kbd><kbd>Arrows</kbd><kbd>A</kbd></span><span class="cab-go">Play<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span>
         </a>
+        <div class="sb" aria-labelledby="sb-h"><h3 id="sb-h">High scores</h3><p>Yours, on this device.</p>
+          <dl><div><dt>Skyline Stack</dt><dd data-hi-show="stack">---</dd></div><div><dt>Sky-Rail Dispatch</dt><dd data-hi-show="dispatch">---</dd></div><div><dt>Last Train</dt><dd data-hi-show="train">---</dd></div><div><dt>Scope Creep</dt><dd data-hi-show="creep">---</dd></div><div><dt>Spec Match</dt><dd data-hi-show="match">---</dd></div></dl>
+          <a class="sb-dare" id="sb-dare" href="#stack" data-open="stack"><small>Today's dare</small><b>Stack 20 floors</b><span>Take it</span></a></div>
       </div>
     </section>
 
     <a class="lab-door" href="/lab/">
-      <span class="lab-door-eye">New page</span>
+      <span class="lab-door-eye">Next door</span>
       <b class="lab-door-t">The lab</b>
-      <span class="lab-door-d">A NASA satellite you can x-ray and pull apart, a dotted globe, particles that become a skyline, and glass shaders. Nothing to win, a lot to poke.</span>
+      <span class="lab-door-d">A NASA satellite you can x-ray and pull apart, a dotted globe, particles that become a skyline, and a nuclear reactor you can switch on.</span>
       <span class="lab-door-go">Open the lab<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
     </a>
 
@@ -292,6 +296,7 @@
 <script src="/assets/arcade.js?v=20261225a" defer></script>
 <script src="/assets/play/stack.js?v=20261225a" defer></script>
 <script src="/assets/play/dispatch.js?v=20261225a" defer></script>
+<script>(function(){var a=document.getElementById('sb-dare'),l=[['stack','Stack 20 floors'],['train','Score 1,500 in Last Train'],['match','Finish Spec Match in 10 moves']],p=l[Math.floor((Date.now()+288e5)/864e5)%3];a.dataset.open=p[0];a.href='#'+p[0];a.querySelector('b').textContent=p[1]})()</script>
 <script src="/assets/play/pad.js?v=20261225a" defer></script>
 <script src="/assets/play/play.js?v=20261225a" defer></script>
 <script src="/assets/liquid-water.js?v=20261225a" defer></script>
