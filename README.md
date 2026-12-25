@@ -155,11 +155,11 @@ The old home page's content, reordered for someone with 30 seconds: Download CV,
 
 | This is me | Notes as folders |
 |---|---|
-| ![This is me](docs/screens/this-is-me.webp) | ![Notes as glass folders](docs/screens/notes-folders.webp) |
+| ![This is me](docs/screens/this-is-me-2.webp) | ![Notes as glass folders](docs/screens/notes-folders.webp) |
 | **UTP coverflow** | **Skill tree** |
 | ![What UTP put me through](docs/screens/utp.webp) | ![Skill tree](docs/screens/skill-tree.webp) |
 | **Selected work** | **Journey** |
-| ![Selected work](docs/screens/work.webp) | ![Journey](docs/screens/journey.webp) |
+| ![Selected work](docs/screens/work.webp) | ![Journey](docs/screens/journey-2.webp) |
 
 ### `/sites/` · My sites (`sites/index.html`, `assets/sites.css`)
 
@@ -354,12 +354,12 @@ The home page (`index.html`) sits over a WebGL scene of Kuala Lumpur (three.js f
 | Palette, section panels, opening plates, flight and HUD styles; loads after `site.css` | `assets/scene.css` |
 | Landmark models, the city, facade textures | `assets/city/` |
 
-![The opening in dark mode](docs/screens/city-opening-dark.webp)
+![The opening: the mark over the Earth](docs/screens/opening-2.webp)
 
 | | |
 |---|---|
 | ![Hero line over the city, dark](docs/screens/city-hero-dark.webp) | ![The flight at night: out of the skybridge gap toward Menara KL](docs/screens/city-flight-bridge.webp) |
-| ![Journey over the city, light](docs/screens/city-journey-light.webp) | ![The flight's finale, with the Fly it again button](docs/screens/city-flight-wide.webp) |
+| ![Journey over the city at golden hour](docs/screens/journey-2.webp) | ![The flight's finale, with the Fly it again button](docs/screens/city-flight-wide.webp) |
 
 - **`assets/scene.css`** re-skins `site.css` by overriding its tokens (`--bg`, `--ink`, `--accent`, ...) with the blues, so every component follows with no per-component work. It also holds the panel style (opaque, a hard offset shadow, 2 px blue border), the opening's plates and the flight/HUD styles.
 - **Readability rules:** sections are opaque panels (93 % paper), no `backdrop-filter`; the opening's words get a plate or a halo because they sit straight on the city.
