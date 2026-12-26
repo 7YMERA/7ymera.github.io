@@ -7,6 +7,11 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (meme, old text) · KakiLima is up to date everywhere
+
+- **Meme:** the owner wanted it smaller, sharper and next to its punchline, so both fit one screen (`self-driving-meme-2.webp`, `.jt` in `sites.css`).
+- **KakiLima:** the Home deck card, notes list, Story caption and palette describe today's site. The note stays as the story of the first version, with an update line on top. The CV says six concept rail lines.
+
 ## 26 Dec 2026 (links) · Two more websites, and My sites as the links page
 
 - **Why:** the owner wants visitors to the portfolio to notice his two other sites, linktree style. A redirect would lose the portfolio for recruiters, so `#websites` sits right under the intro with two big cards and a button to `/sites/`, which now also has LinkedIn, GitHub, email, Kracked Devs and Credly.

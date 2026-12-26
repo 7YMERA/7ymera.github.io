@@ -86,3 +86,9 @@
 .sp img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; }
 .sp a span { color: var(--muted); font-size: .9375rem; line-height: 1.4; } .sp b { display: block; color: var(--ink); font: 700 1.0625rem/1.3 var(--f-display); } .sp svg { width: 22px; height: 22px; color: var(--accent); }
 @media (max-width: 760px) { .sp { padding: 20px 14px 16px; } .sp ul { grid-template-columns: 1fr; } .sp a { grid-template-columns: 84px minmax(0, 1fr) 20px; gap: 12px; padding-right: 12px; } }
+
+/* the meme and its punchline share one screen: picture left, words right */
+@media (min-width: 861px) { .jt { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; } .jt img { height: 100%; object-fit: contain; } .jt-side { display: grid; align-content: center; } }
+.jt-say p:last-child { color: #ffd27a; font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+.jt { scroll-margin-top: 150px; }
+@media (max-width: 860px) { .jt { margin-top: 40px; } .jt-say { padding: 18px 18px 0; } .jt-say p { margin-bottom: 10px; } .jt-go { padding: 8px 18px 20px; } .jt-go a { min-height: 52px; padding: 0 18px; font-size: 1rem; } }
