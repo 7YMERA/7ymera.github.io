@@ -22,8 +22,8 @@ This repo is public: keep private details out, and add only things he has said h
 
 | Passion | Where |
 |---|---|
-| Trains | `/sites/` (a rail line), the city's lines and stations, Last Train and Sky-Rail Dispatch on `/play/` |
-| Safe streets | *Fix this street* on Home (`/#street`) |
+| Trains | `/sites/` (a 3D night ride), the city's lines and stations, Last Train and Sky-Rail Dispatch on `/play/` |
+| Safe streets | *Fix this street* at the end of Buildings (`/buildings/#street`) |
 | Buildings | `/buildings/`: nine Blender models, one of them his own housing idea |
 | Nuclear energy | *Power the city* in the lab (`/lab/#reactor`), *Why I like a hot rock* below it, and the plant by the sea in the flight |
 
@@ -33,7 +33,9 @@ This repo is public: keep private details out, and add only things he has said h
 - Every page has its own idea and its own music. Keep what makes a page unique when you improve it.
 - Make it fun to touch: something to pull, drag or switch on, not only read.
 - Reuse what he already built (Jalan Kita has a big set of Blender models) before making it again.
-- 3D in Blender beats flat drawings.
+- 3D in Blender beats flat drawings. A 2D train on My sites was "cringy" next to the rest.
+- The front page ends on the important things only. No old-school stacks of sections after the film.
+- Objects in space stay where they are and the camera moves past them. The satellite goes by on the left.
 - Reuse the model the site already has (one Merdeka 118, not two).
 - The high jingle from the old hyperdrive intro is his favourite sound on the site. Keep it, and keep the music and the opening button up at its pitch.
 - Fact-check him. He asked for it.

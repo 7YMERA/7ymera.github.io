@@ -17,15 +17,16 @@ any agent working on this repo, kept short on purpose so it costs little context
 
 | Thing | File |
 |---|---|
-| Front page (reveal, descent, flight, deck, doors) | `index.html`, `assets/home/` |
+| Front page (reveal, descent, flight, then one last screen, *Where to next?*) | `index.html`, `assets/home/`; the last screen is `finale.js` |
+| Satellite scan in the descent | `assets/home/sat-scan.js`, called by `descent.js` |
 | Recruiter portfolio (the old home page's content) | `portfolio/index.html`, `assets/portfolio/`, day cycle `assets/daycycle.js` |
 | Trailer page and its video | `trailer/index.html`, `assets/trailer.css`, `assets/trailer/` |
 | Shared look of the inner pages (load last), video player and trailer pop-up | `assets/hud.css`, `assets/player.js` |
 | My sites (live sites and both CVs) | `sites/index.html`, `assets/sites.css`, `assets/sites/` |
-| Fix this street (home) and the history page | `assets/home/street.js`, `assets/street.css`; `story/index.html`, `assets/story.css`, `assets/story.js` |
+| Fix this street (on `/buildings/`) and the history page | `assets/home/street.js`, `assets/street.css`; `story/index.html`, `assets/story.css`, `assets/story.js` |
 | Buildings page, Blender models, shared 3D stage | `buildings/index.html`, `assets/buildings.js`, `.css`; `assets/models/`, made by `tools/blender/`; `assets/model-kit.js`, with `assets/lab-reactor-3d.js` and `assets/home/street-3d.js` |
 | Before/after sliders | `assets/compare.js` (portfolio cards and `/story/`) |
-| Lab opening (Light up Malaysia), look, nuclear reactor, mixer; My sites rail line | `assets/lab-orbit.js`, `assets/lab.css`, `assets/lab-reactor.js`, `assets/lab-mixer.js`; `assets/sites.css`, `assets/sites-line.js` |
+| Lab opening (Light up Malaysia), look, nuclear reactor, mixer; My sites night ride (3D) | `assets/lab-orbit.js`, `assets/lab.css`, `assets/lab-reactor.js`, `assets/lab-mixer.js`; `assets/sites.css`, `assets/sites-line.js` |
 | Games and labs | `play/index.html`, `assets/play/` (the 3D arcade hero is `hall-3d.js`, `hall.css`; the secret ride behind the broken machine is `night-train.js`, its logo trick `assets/night-bell.js`), `arcade.js`, `halcyon.js` |
 | Time of day, view picker | `assets/scene.js` (`SceneTime`), `assets/timeofday.js` |
 | Music, cursor | `assets/sfx.js`, `assets/cursor.js` |

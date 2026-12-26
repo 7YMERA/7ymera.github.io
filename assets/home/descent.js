@@ -81,7 +81,7 @@
     this.phases = [].slice.call(section.querySelectorAll('[data-a]'));
     this.rd = {
       alt: section.querySelector('[data-r="alt"]'), unit: section.querySelector('[data-r="unit"]'), lat: section.querySelector('[data-r="lat"]'),
-      lon: section.querySelector('[data-r="lon"]'), vel: section.querySelector('[data-r="vel"]'), mark: section.querySelector('[data-r="mark"]'), pct: section.querySelector('[data-r="pct"]')
+      lon: section.querySelector('[data-r="lon"]'), vel: section.querySelector('[data-r="vel"]'), mark: section.querySelector('[data-r="mark"]'), pct: section.querySelector('[data-r="pct"]'), scan: section.querySelector('[data-r="scan"]')
     };
     this.sky = ['#cfe6f7', '#eaf4fb'];
     var me = this; this._loop = function (t) { me.frame(t); };
@@ -174,7 +174,8 @@
     var dm = 1 - Math.exp(-dt * 4); this.mx += (this.tmx - this.mx) * dm; this.my += (this.tmy - this.my) * dm;
     this.draw(t);
     if (this.onProgress) this.onProgress(this.ps);
-    if (!this.reduce || Math.abs(this.ps - this.p) > 1e-4) this.raf = requestAnimationFrame(this._loop);
+    if (this.p !== this.stillP) { this.stillP = this.p; this.stillT = t; }   // reduced motion: keep drawing a moment, orbit.js changes its still frame 240 ms later
+    if (!this.reduce || t - this.stillT < 900) this.raf = requestAnimationFrame(this._loop);
   };
 
   /* ---- projection ---- */
@@ -216,10 +217,15 @@
       var a = S.project(KL[0], KL[1]), b = S.project(KL[0], KL[1] + .02), pxDeg = Math.max(.01, Math.hypot(b.x - a.x, b.y - a.y) / .02);
       var v = { S: S, cx: 0, cy: 0, R: pxDeg / D2R, tx: a.x, ty: a.y };
       this.view = v;
-      this.drawGraticule(ctx, v, z); this.drawCoast(ctx, v, z, p); this.drawRail(ctx, v, z, p); this.drawCities(ctx, v, z, p); this.drawReticle(ctx, v, z, p);
+      this.drawGraticule(ctx, v, z);
+      var N = window.SatScan, scan = this.scan = !!(N && N.on), cut = scan && N.under(ctx, p, W, H);   // the satellite's scan (sat-scan.js): the lines appear only where the beam has passed
+      if (!scan || p >= .1) { this.drawCoast(ctx, v, z, p); this.drawRail(ctx, v, z, p); this.drawCities(ctx, v, z, p); } else if (this.probe) this.probe.classList.remove('on');
+      if (cut) ctx.restore();
+      this.drawReticle(ctx, v, z, p);
     } else if (this.probe) this.probe.classList.remove('on');
     if (cloudK > 0 && !sky) this.drawClouds(ctx, cloudK, p);
     if (wash > 0 && !sky) { ctx.globalAlpha = wash; var s = ctx.createLinearGradient(0, 0, 0, H); s.addColorStop(0, this.sky[1]); s.addColorStop(1, this.sky[0]); ctx.fillStyle = s; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    if (window.SatScan) window.SatScan.over(p, now, W, H, this.mx, this.my);
     this.readouts(p, z);
   };
 
@@ -328,7 +334,7 @@
   };
 
   Descent.prototype.drawCoast = function (ctx, v, z, p) {
-    var k = sstep(.1, .34, p), fade = 1 - sstep(.74, .86, p); if (k <= 0 || fade <= 0) return;
+    var k = this.scan ? 1 : sstep(.1, .34, p), fade = 1 - sstep(.74, .86, p); if (k <= 0 || fade <= 0) return;
     var me = this;
     function trace(pts, frac, close) {
       var P = [], i, tot = 0, L = [0];
@@ -366,7 +372,7 @@
     ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace';
     function sp(lat, lon) { var q = me.proj(lat, lon, v); return q[2] ? [v.cx + q[0], v.cy - q[1]] : null; }
     RAIL.forEach(function (L, li) {
-      var frac = sstep(.1 + .012 * li, .25 + .012 * li, p); if (frac <= 0) return;
+      var frac = me.scan ? 1 : sstep(.1 + .012 * li, .25 + .012 * li, p); if (frac <= 0) return;
       L.segs.forEach(function (sg, si) {
         var P = [], i, tot = 0, cum = [0], d = sg.d;
         for (i = 0; i < d.length; i++) { var s = sp(d[i][0], d[i][1]); P.push(s); if (i && s && P[i - 1]) { tot += Math.hypot(s[0] - P[i - 1][0], s[1] - P[i - 1][1]); } cum.push(tot); }
@@ -477,7 +483,7 @@
   };
 
   Descent.prototype.drawReticle = function (ctx, v, z, p) {
-    var k = sstep(.42, .56, p) * (1 - sstep(.84, .9, p)); if (k <= 0) return;
+    var k = (this.scan ? sstep(.33, .42, p) : sstep(.42, .56, p)) * (1 - sstep(.84, .9, p)); if (k <= 0) return;
     var x = v.tx, y = v.ty, r = 34 + 6 * Math.sin(this.t * 2), s = 1 + (1 - k) * .8;
     ctx.save(); ctx.globalAlpha = k; ctx.strokeStyle = '#ffd27a'; ctx.fillStyle = '#ffd27a'; ctx.lineWidth = 1.5;
     ctx.translate(x, y); ctx.scale(s, s);
@@ -508,6 +514,7 @@
     set(rd.alt, 'alt', a[0]); set(rd.unit, 'unit', a[1]);
     set(rd.lat, 'lat', Math.abs(lat).toFixed(3) + '° ' + (lat >= 0 ? 'N' : 'S')); set(rd.lon, 'lon', lon.toFixed(3) + '° E');
     set(rd.vel, 'vel', vel.toFixed(2) + ' KM/S'); set(rd.pct, 'pct', ('00' + pct).slice(-3));
+    set(rd.scan, 'scan', !window.SatScan || !window.SatScan.on || p < .1 ? 'STANDBY' : p < .29 ? Math.round(window.SatScan.pct * 100) + ' %' : p < .37 ? 'DONE' : 'KL LOCKED');
     if (rd.mark) rd.mark.style.transform = 'translate3d(0,' + (z * 100).toFixed(2) + '%,0)';
     for (var i = 0; i < this.phases.length; i++) {
       var e = this.phases[i], a0 = +e.dataset.a, b0 = +e.dataset.b, f = sstep(a0, a0 + .05, p) * (1 - sstep(b0 - .05, b0, p));

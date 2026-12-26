@@ -43,3 +43,11 @@
 @media (max-width: 600px) { .sy-dial { top: 50px; } .sy-dial .sy-in { grid-template-columns: auto minmax(0, 1fr); } .sy-dial input { grid-column: 1 / -1; grid-row: 2; height: 40px; } .sy-cut ul, .sy-doors, .sy-how ol, .sy-end, .sy-pics.two, .sy-src dl div { grid-template-columns: minmax(0, 1fr); } }
 
 :root[data-theme="dark"] .sy-ch { --ca2: color-mix(in srgb, var(--ca) 45%, #fff); } :root[data-theme="dark"] .sy-ch .sy-when, :root[data-theme="dark"] .sy-ch .kept b, :root[data-theme="dark"] .sy-doors small { color: var(--ca2); } :root[data-theme="dark"] .sy-ch .sy-when::before { background: var(--ca2); } :root[data-theme="dark"] .sy-txt p.kept { border-color: var(--ca2); }
+
+/* every version (26 Dec 2026): era headings, small chapters, pictures of the doors */
+.sy-era { padding: clamp(72px, 11vw, 140px) 0 0; } .sy-era .sy-in { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sy-era b { font: 200 clamp(3.4rem, 9vw, 7rem)/.9 var(--f-body); color: var(--ink); } .sy-era span { font: 400 clamp(1.2rem, 2.4vw, 1.75rem)/1.2 var(--f-body); color: var(--muted); }
+.sy-era + .sy-ch { padding-top: clamp(36px, 5vw, 64px); }
+.sy-pics.two { align-items: start; } .sy-pics.two figure:first-child { grid-column: 1 / -1; } .sy-pics.two figure:nth-child(2):last-child { grid-column: 1 / -1; width: 62%; justify-self: end; }
+.sy-doors li { overflow: hidden; } .sy-doors img { display: block; width: calc(100% + 36px); max-width: none; height: auto; margin: -18px -18px 14px; }
+@media (max-width: 600px) { .sy-pics.two figure:nth-child(2):last-child { width: 100%; } .sy-pics.two { gap: 14px; } }

@@ -304,7 +304,7 @@
   var KU=3.42; // metres per world unit (Petronas Towers 132 units = about 452 m)
   var LM=[
     {name:'Petronas Twin Towers',real:452,top:new T.Vector3(crown('klcc')[0],134,crown('klcc')[1]),cta:'Check out my Portfolio ↗',href:'/portfolio/'},
-    {name:'Merdeka 118',real:679,top:new T.Vector3(crown('mer')[0],194,crown('mer')[1]),cta:'Projects & Specs ↗',href:'/#projects'},
+    {name:'Merdeka 118',real:679,top:new T.Vector3(crown('mer')[0],194,crown('mer')[1]),cta:'Projects & Specs ↗',href:'/portfolio/#work'},
     {name:'Menara Kuala Lumpur',real:421,top:new T.Vector3(crown('kl')[0],(DIST?127:130)+KL_Y,crown('kl')[1]),cta:'Notes & Write-ups ↗',href:'/notes/'},
     {name:'The Exchange 106',real:445,top:new T.Vector3(crown('ex')[0],DIST?132:136,crown('ex')[1]),cta:'Open the Lab ↗',href:'/lab/'}]; // tops derived from LAY (crown axis, height as before)
   // Labels only (no beam or halo): the places the longer flight passes. near = how close the drone must be before the label shows.
@@ -1518,7 +1518,6 @@ void main(){float d=length(vQ),b=n(vQ*2.2+vK*31.+uTime*.05)*.6+n(vQ*5.+vK*17.)*.
     e.addEventListener('pointerenter',function(){if(window.SFX&&SFX.tick)SFX.tick()});
     e.addEventListener('click',function(ev){
       if(window.SFX&&SFX.tick)SFX.tick();
-      if(l.href==='\/#projects'){var pj=document.getElementById('projects');if(pj){ev.preventDefault();setFree(false);pj.scrollIntoView({behavior:reduce?'auto':'smooth'})}}
     });
     tg.appendChild(e);hTags.push(e)})}
   function hudBuild(){
