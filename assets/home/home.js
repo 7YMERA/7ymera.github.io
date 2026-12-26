@@ -1,5 +1,5 @@
 /* Home page director: the glass reveal, the descent, when the 3D city is allowed on, the chapter rail and the header's tone.
- * The other pieces are their own files: glass-reveal.js, descent.js, project-deck.js (and the flight itself is scene.js). */
+ * The other pieces are their own files: glass-reveal.js, descent.js, finale.js (and the flight itself is scene.js). */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -107,7 +107,7 @@
   if (window.Descent) bootDescent(); else addEventListener('load', bootDescent);
 
   /* ---- scroll director: city on/off, header tone, chapter rail ---- */
-  var enter = $('#enter'), bar = $('#top-bar'), fill = $('#rail-fill'), links = [].slice.call(d.querySelectorAll('.rail a')), secs = {}, ticking = false;
+  var enter = $('#enter'), fin = $('#next'), bar = $('#top-bar'), fill = $('#rail-fill'), links = [].slice.call(d.querySelectorAll('.rail a')), secs = {}, ticking = false;
   links.forEach(function (a) { secs[a.dataset.ch] = d.getElementById(a.dataset.ch); });
   // The scroll director reads every rect first (ScrollBus read phase), then writes: aperture, city-on, header tone, rail.
   function readTick() {
@@ -119,6 +119,7 @@
     // header tone: light type over the dark descent stage
     var dr = dsEl ? dsEl.getBoundingClientRect() : null, onDark = !!dr && dr.top < 60 && dr.bottom > 60 && !(dsStage && +dsStage.style.opacity < .35) && !(window.SkyDive && window.SkyDive.bright());
     if (!onDark && rv && onStage()) { var rr = rv.getBoundingClientRect(); onDark = rr.top < 60 && rr.bottom > 60; }
+    if (!onDark && fin) { var fr = fin.getBoundingClientRect(); onDark = fr.top < 60 && fr.bottom > 60; }
     var span = Math.max(1, d.documentElement.scrollHeight - vh), cur = '', mid = vh * .5;
     for (var k in secs) { var s = secs[k]; if (!s) continue; var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = k; }
     return function () {

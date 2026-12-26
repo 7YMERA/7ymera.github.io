@@ -11,7 +11,7 @@
     { g: 'Pages', t: 'Portfolio — Work, Skills, Experience & CV', k: '/portfolio/', href: '/portfolio/' },
     { g: 'Pages', t: 'Lab — Satellites, Shaders, Score Lab & SQL', k: '/lab/', href: '/lab/' },
     { g: 'Pages', t: 'The story so far — Every version of this site', k: '/story/', href: '/story/' },
-    { g: 'Pages', t: 'Fix this street — Safe streets &amp; trains', k: '/#street', href: '/#street' },
+    { g: 'Pages', t: 'Fix this street — Safe streets &amp; trains', k: '/buildings/#street', href: '/buildings/#street' },
     { g: 'Pages', t: 'Nuclear reactor — Power the city', k: '/lab/#reactor', href: '/lab/#reactor' },
     { g: 'Pages', t: 'Buildings I love — Nine 3D models', k: '/buildings/', href: '/buildings/' },
     { g: 'Pages', t: 'My sites — Live projects &amp; both CVs', k: '/sites/', href: '/sites/' },

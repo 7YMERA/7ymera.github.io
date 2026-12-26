@@ -20,7 +20,7 @@
 
   /* where the beam's front is: latitude from north to south */
   function front(p) { return calm ? (p > .12 ? LA0 : LA1) : mix(LA1, LA0, clamp((p - .12) / .17, 0, 1)); }
-  var PATH = [[0, 3.1, 1.9, -13], [.05, 2.35, 1.15, -8.2], [.1, 1.65, .5, -4.3], [.14, 1.4, .22, -2.5], [.175, 1.45, .3, -1.25], [.21, 1.6, .8, .3], [.25, 1.9, 1.8, 2]];
+  var PATH = [[0, -3.3, 1.7, -13], [.05, -2.5, .95, -8.4], [.1, -1.72, .3, -4.6], [.14, -1.42, .06, -2.8], [.175, -1.42, .16, -1.4], [.21, -1.6, .7, .3], [.25, -1.9, 1.7, 2]];   // it passes the left shoulder (the owner's choice, 26 Dec)
   function where(p) {   // Catmull-Rom through PATH, so the pass has no corners
     var n = PATH.length, i = 0; p = clamp(p, 0, PATH[n - 1][0]); while (i < n - 2 && p > PATH[i + 1][0]) i++;
     var a = PATH[Math.max(0, i - 1)], b = PATH[i], c = PATH[i + 1], e = PATH[Math.min(n - 1, i + 2)], d1 = c[0] - b[0], t = (p - b[0]) / d1;
@@ -62,7 +62,7 @@
     };
     m.extensions = { derivatives: true };
   }
-  X.cell = 22;
+  X.cell = 22; X.att = [.28, 2.88, .42];   // the lab's own angle: panels out to the left, dish towards Malaysia
 
   /* ---- the canvas ---- */
   var ADD = { transparent: true, depthTest: false, depthWrite: false };
@@ -144,7 +144,7 @@
     // the satellite hangs still in space and the camera flies past it: PATH is where it is seen from the camera (x right, y up, -z ahead)
     var seen = root ? (calm ? 1 : ss(0, 1300, now - born)) : 0, c = where(calm ? .07 : p), k = Math.tan(cam.fov * Math.PI / 360), near = Math.max(.9, -c.z);
     c.x = c.x * (phone ? .37 : 1) - (calm ? 0 : mx * .22); c.y += calm ? 0 : my * .14;
-    scr.x = clamp(W * (.5 + c.x / (near * k * cam.aspect) * .5), 0, W * 1.2); scr.y = clamp(H * (.5 - c.y / (near * k) * .5), -H * .9, H); scr.r = H / 2 / (near * k) * (phone ? .6 : 1);
+    scr.x = clamp(W * (.5 + c.x / (near * k * cam.aspect) * .5), -W * .2, W); scr.y = clamp(H * (.5 - c.y / (near * k) * .5), -H * .9, H); scr.r = H / 2 / (near * k) * (phone ? .6 : 1);
     var fall = ss(.4, .58, p); scr.x = mix(scr.x, W * .5, fall);   // we are inside the beam by then: it comes from straight above
 
     // the ground, only as wide as the screen needs
@@ -174,7 +174,7 @@
       if (sat.visible) {
         sat.position.set(c.x, c.y, c.z); sat.scale.setScalar((phone ? .6 : 1) * (.6 + .4 * seen));
         // its own attitude never changes; only our view of it does, as the camera tips down towards the ground
-        sat.rotation.set(.3, .85, .3, 'YXZ'); tip.setFromAxisAngle(AX, 1.05 * ss(0, .5, clamp((p - .05) / .8, 0, 1) * 1.35)); sat.quaternion.premultiply(tip);
+        sat.rotation.set(X.att[0], X.att[1], X.att[2], 'YXZ'); tip.setFromAxisAngle(AX, 1.05 * ss(0, .5, clamp((p - .05) / .8, 0, 1) * 1.35)); sat.quaternion.premultiply(tip);
       }
     }
     gl.clear(); gl.render(flat, fcam); gl.clearDepth(); if (root && sat.visible) gl.render(scene, cam);

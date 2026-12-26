@@ -7,6 +7,14 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 · 4.7, taking things away (with 4.6)
+
+- **Home ends on one screen.** Project deck, *Fix this street*, buildings door and the doors are gone; `#next` (`assets/home/finale.js`) has five names over a film. The street lives at `/buildings/#street`; old hashes redirect. `project-deck.*` deleted (git history has it).
+- **Satellite on the left**, at the lab's angle (`X.att` and `PATH` in `sat-scan.js`); its caption moved right (`.ds-r`).
+- **My sites** is a 3D night ride (`sites-line.js`, state class `.fly`; `.live` is taken by site.css). No WebGL, reduced motion or data saver: plain cards. The stage starts under the header on purpose: Chromium cut a strip off a canvas covered by an opaque bar.
+- **`/story/`** covers 1.0 to 4.7 in 31 chapters. Pictures come from the old commits; any with work he keeps private were left out.
+- Open: he should try the ride and the intro on a real phone.
+
 ## 26 Dec 2026 (4.6: the satellite scan in the front page's descent)
 
 - The owner loved the lab's satellite and wanted it in the intro. `assets/home/sat-scan.js` adds it to `#descent`: a fly-by, a north to south scan that reveals the night lights, coast and rails, lock on KL, dive down the beam. The satellite is fixed in space and the camera flies past it (`PATH`): the owner found the first version, parked on the screen, awkward. It replaces the blurry stretch after "Malaysia". The lab is unchanged.

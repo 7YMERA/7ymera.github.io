@@ -37,10 +37,8 @@
 <link rel="stylesheet" href="/assets/fx.css?v=20261226l">
 <link rel="stylesheet" href="/assets/cursor.css?v=20261226l">
 <link rel="stylesheet" href="/assets/timeofday.css?v=20261226l">
-<link rel="stylesheet" href="/assets/home/project-deck.css?v=20261226l">
 <link rel="stylesheet" href="/assets/home/home.css?v=20261226l">
 <link rel="stylesheet" href="/assets/home/gate.css?v=20261226l">
-<link rel="stylesheet" href="/assets/street.css?v=20261226l">
 <link rel="stylesheet" href="/assets/palette.css?v=20261226l">
 <script src="/assets/home/gate.js?v=20261226l"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Muhammad Alif Najmi", "alternateName": "Alif Najmi", "url": "https://7ymera.github.io/", "jobTitle": "Business Analyst", "worksFor": {"@type": "Organization", "name": "axrail.ai"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universiti Teknologi PETRONAS"}, "address": {"@type": "PostalAddress", "addressLocality": "Kuala Lumpur", "addressCountry": "MY"}, "sameAs": ["https://github.com/7YMERA", "https://www.linkedin.com/in/muhammad-alif-najmi-md-hisamudin", "https://krackeddevs.com/profile/alifnajmx", "https://www.credly.com/users/muhammad-alif-najmi-md-hisamudin"], "image": "https://7ymera.github.io/assets/og-daynight.jpg"}</script>
@@ -49,7 +47,7 @@
 <link rel="stylesheet" href="/assets/hud.css?v=20261226l">
 </head>
 <body>
-<a class="skip-link" href="#doors">Skip to the two doors</a>
+<a class="skip-link" href="#next">Skip the film</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="top" id="top-bar">
@@ -76,8 +74,7 @@
   <a href="#reveal" data-ch="reveal"><b>00</b><span>Mark</span></a>
   <a href="#descent" data-ch="descent"><b>01</b><span>Descent</span></a>
   <a href="#enter" data-ch="enter"><b>02</b><span>Flight</span></a>
-  <a href="#projects" data-ch="projects"><b>03</b><span>Work</span></a>
-  <a href="#doors" data-ch="doors"><b>04</b><span>Doors</span></a>
+  <a href="#next" data-ch="next"><b>03</b><span>Next</span></a>
 </nav>
 
 <main id="main">
@@ -101,7 +98,7 @@
       <canvas aria-hidden="true"></canvas>
       <i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i>
       <p class="cap ds-chap"><span>[ 01 ]</span> Descent <em>+</em></p>
-      <div class="ds-ph ds-a" data-a="-.05" data-b=".23"><p class="cap">[ Orbit ]</p><h2>408 km up</h2><p data-plain="Low Earth orbit, about where the space station flies. Everything below is the homework.">That is GPM, a NASA and JAXA satellite that measures rain from up here. Today it has one job: find my home.</p></div>
+      <div class="ds-ph ds-a ds-r" data-a="-.05" data-b=".23"><p class="cap">[ Orbit ]</p><h2>408 km up</h2><p data-plain="Low Earth orbit, about where the space station flies. Everything below is the homework.">That is GPM, a NASA and JAXA satellite that measures rain from up here. Today it has one job: find my home.</p></div>
       <div class="ds-ph ds-a" data-a=".22" data-b=".42"><p class="cap">[ Scanning ]</p><h2>Malaysia</h2><p data-plain="Two halves of a country, split by the South China Sea. One of them is home.">Lights, coast and railways, drawn in as the beam passes. One of those lights is home.</p></div>
       <div class="ds-ph ds-a" data-a=".41" data-b=".84" data-hit><p class="cap">[ Locked on ]</p><h2>Kuala Lumpur</h2><p data-plain="3.139&deg; N, 101.687&deg; E. The reticle locks on and the ground opens out.">3.139&deg; N, 101.687&deg; E. Got it. Now we fall down the beam.</p><p class="ds-go"><a href="/lab/">Fly the satellite yourself</a></p></div>
       <div class="ds-ph ds-b" data-a=".82" data-b="1.02"><p class="cap">[ 02 ] The flight</p><h2>Through the clouds</h2><p>City in sight. Keep scrolling to take the drone.</p></div>
@@ -144,196 +141,37 @@
     </div>
     <p class="ride-hint">Keep scrolling</p>
     <button class="fly-again" id="fly-again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><b>Fly it again in dark mode</b></button>
-    <a class="fly-skip" href="#projects">Skip<span class="fs-l"> the flight</span> ↓</a>
+    <a class="fly-skip" href="#next">Skip<span class="fs-l"> the flight</span> ↓</a>
   </div>
 </section>
 
-  <!-- 03 · selected work: the project deck -->
-  <section class="pd-intro" data-sfx-zone="city" id="projects" aria-labelledby="pd-h">
-    <div class="pd-intro-in">
-      <p class="cap"><span>[ 03 ]</span> Selected work <em>+</em></p>
-      <h2 id="pd-h">Things I've specified, built and shipped</h2>
-      <p>Six projects, dealt like cards. Each one starts from a real problem someone told me about.</p>
-    </div>
-  </section>
-  <section class="pd" data-sfx-zone="city" data-deck aria-label="Projects">
-    <div class="pd-stage">
-      <article class="pd-card" aria-label="TaskMatch v2: skill-based task matching for teams" style="--pd-accent:#0f8f84">
-        <div class="pd-face">
-          <img src="/assets/tm-dashboard-v2.webp" alt="The TaskMatch v2 dashboard" width="1200" height="750" loading="eager" decoding="async">
-          <p class="pd-meta"><b>01</b><span>Live demo · UTP final year project, rebuilt</span></p>
-          <button class="pd-spec-btn" type="button" aria-expanded="false">Spec</button>
-          <div class="pd-spec" aria-hidden="true">
-            <div class="pd-spec-grid">
-              <div class="pd-spec-col"><small>Problem</small><p>Project leads assign tasks by gut feel, overloading senior members while junior skills go unused.</p></div>
-              <div class="pd-spec-col"><small>BA Spec &amp; Architecture</small><p>Weighted skill-fit scoring matrix, capacity caps, role-based access rules, and clean API contracts.</p></div>
-              <div class="pd-spec-col"><small>Shipped Outcome</small><p>Rebuilt from FYP to production Next.js + Supabase app with zero-login live demo and automated tests.</p></div>
-            </div>
-            <div class="pd-spec-foot"><a class="pd-spec-note" href="/notes/taskmatch-v2.html">Read the write-up &rarr;</a></div>
-          </div>
-          <div class="pd-visit"><a class="pd-link" href="https://taskmatch-umber.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit TaskMatch v2 at taskmatch-umber.vercel.app (opens in a new tab)"><span><span class="pd-name">TaskMatch v2</span><span class="pd-addr">taskmatch-umber.vercel.app</span></span><span class="pd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-          <i class="pd-dim"></i>
-        </div>
-      </article>
-      <article class="pd-card" aria-label="MyLokalEvent v2: local events in Malaysia, Bahasa Melayu first" style="--pd-accent:#e0452f">
-        <div class="pd-face">
-          <img src="/assets/mle-home-v2.webp" alt="The MyLokalEvent v2 home page in Bahasa Melayu" width="1200" height="750" loading="lazy" decoding="async">
-          <p class="pd-meta"><b>02</b><span>Live · coursework, rebuilt</span></p>
-          <button class="pd-spec-btn" type="button" aria-expanded="false">Spec</button>
-          <div class="pd-spec" aria-hidden="true">
-            <div class="pd-spec-grid">
-              <div class="pd-spec-col"><small>Problem</small><p>Local Malaysian community events scatter across WhatsApp and Instagram with zero trust or ticket flow.</p></div>
-              <div class="pd-spec-col"><small>BA Spec &amp; Architecture</small><p>Bilingual BM-first UX, organizer verification rules, payment state machine, and unified design tokens.</p></div>
-              <div class="pd-spec-col"><small>Shipped Outcome</small><p>Full security-hardened v2 rebuild live in Bahasa Melayu &amp; English with end-to-end booking flow.</p></div>
-            </div>
-            <div class="pd-spec-foot"><a class="pd-spec-note" href="/notes/mylokalevent-v2.html">Read the write-up &rarr;</a></div>
-          </div>
-          <div class="pd-visit"><a class="pd-link" href="https://mylokalevent.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit MyLokalEvent v2 at mylokalevent.vercel.app (opens in a new tab)"><span><span class="pd-name">MyLokalEvent v2</span><span class="pd-addr">mylokalevent.vercel.app</span></span><span class="pd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-          <i class="pd-dim"></i>
-        </div>
-      </article>
-      <article class="pd-card" aria-label="Halcyon: a descent from orbit to a city, on the web" style="--pd-accent:#d99a1e">
-        <div class="pd-face">
-          <img src="/assets/home/halcyon-card.webp" alt="Halcyon: the Earth from orbit with a space station and a readout" width="1280" height="720" loading="lazy" decoding="async">
-          <p class="pd-meta"><b>03</b><span>Live · my own WebGL project</span></p>
-          <button class="pd-spec-btn" type="button" aria-expanded="false">Spec</button>
-          <div class="pd-spec" aria-hidden="true">
-            <div class="pd-spec-grid">
-              <div class="pd-spec-col"><small>Problem</small><p>Wanted to push browser-native 3D storytelling from low Earth orbit down to street level without heavy engines.</p></div>
-              <div class="pd-spec-col"><small>BA Spec &amp; Architecture</small><p>NASA satellite GLB pipeline, dotted Natural Earth globe, particle morphing, and scroll-scrubbed camera choreography.</p></div>
-              <div class="pd-spec-col"><small>Shipped Outcome</small><p>Standalone WebGL experience whose satellites, globe, and particle lab now also power this site's /lab/.</p></div>
-            </div>
-            <div class="pd-spec-foot"><a class="pd-spec-note" href="/lab/">Open in the Lab &rarr;</a></div>
-          </div>
-          <div class="pd-visit"><a class="pd-link" href="https://halcyon-xmr.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Halcyon at halcyon-xmr.vercel.app (opens in a new tab)"><span><span class="pd-name">Halcyon</span><span class="pd-addr">halcyon-xmr.vercel.app</span></span><span class="pd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-          <i class="pd-dim"></i>
-        </div>
-      </article>
-      <article class="pd-card" aria-label="KakiLima: ideas for safer streets in Malaysia" style="--pd-accent:#1f5c46">
-        <div class="pd-face">
-          <img src="/assets/home/kakilima-card-2.webp" alt="The KakiLima home page: cross safely, and don't count on luck" width="1280" height="720" loading="lazy" decoding="async">
-          <p class="pd-meta"><b>04</b><span>Live · side project</span></p>
-          <button class="pd-spec-btn" type="button" aria-expanded="false">Spec</button>
-          <div class="pd-spec" aria-hidden="true">
-            <div class="pd-spec-grid">
-              <div class="pd-spec-col"><small>Problem</small><p>Malaysian streets are built around cars, so walking, cycling and taking the bus come down to luck.</p></div>
-              <div class="pd-spec-col"><small>BA Spec &amp; Architecture</small><p>Own lanes for buses and motorbikes, a city around every station, and car parks turned into places for people.</p></div>
-              <div class="pd-spec-col"><small>Shipped Outcome</small><p>A 3D site with Jalan Kita, the plan to get there by 2036, plus a bus to drive and a street to build.</p></div>
-            </div>
-            <div class="pd-spec-foot"><a class="pd-spec-note" href="/notes/kakilima.html">How the first version was made &rarr;</a></div>
-          </div>
-          <div class="pd-visit"><a class="pd-link" href="https://kakilima-my.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit KakiLima at kakilima-my.vercel.app (opens in a new tab)"><span><span class="pd-name">KakiLima</span><span class="pd-addr">kakilima-my.vercel.app</span></span><span class="pd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-          <i class="pd-dim"></i>
-        </div>
-      </article>
-      <article class="pd-card" aria-label="SMK Subang data dashboard: one data hub for a secondary school" style="--pd-accent:#1559c9">
-        <div class="pd-face">
-          <img src="/assets/smk.webp" alt="The SMK Subang data dashboard: open tasks, overdue count and links for teachers" width="1200" height="750" loading="lazy" decoding="async">
-          <p class="pd-meta"><b>05</b><span>In real use · about 150 teachers</span></p>
-          <button class="pd-spec-btn" type="button" aria-expanded="false">Spec</button>
-          <div class="pd-spec" aria-hidden="true">
-            <div class="pd-spec-grid">
-              <div class="pd-spec-col"><small>Problem</small><p>150 teachers juggled dead Linktree pages and buried spreadsheets to track ministry reporting deadlines.</p></div>
-              <div class="pd-spec-col"><small>BA Spec &amp; Architecture</small><p>Zero-PII data model, overdue task triage views, role-scoped links, and instant mobile readability.</p></div>
-              <div class="pd-spec-col"><small>Shipped Outcome</small><p>Adopted daily by ~150 teachers at SMK Subang as their single operational hub.</p></div>
-            </div>
-            <div class="pd-spec-foot"><a class="pd-spec-note" href="/notes/smk-dashboard.html">Read the write-up &rarr;</a></div>
-          </div>
-          <div class="pd-visit"><a class="pd-link" href="/portfolio/#work" aria-label="SMK Subang data dashboard, the story, in the portfolio"><span><span class="pd-name">SMK Subang dashboard</span><span class="pd-addr">the story, in the portfolio</span></span><span class="pd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-          <i class="pd-dim"></i>
-        </div>
-      </article>
-      <article class="pd-card" aria-label="JumaatFinder: the nearest place for Solat Jumaat, and when to leave" style="--pd-accent:#0f8f84">
-        <div class="pd-face">
-          <img src="/assets/notes/jumaat-cover.webp" alt="JumaatFinder on a phone, with a map" width="1200" height="750" loading="lazy" decoding="async">
-          <p class="pd-meta"><b>06</b><span>Web app · 565 masjid and surau, geocoded</span></p>
-          <button class="pd-spec-btn" type="button" aria-expanded="false">Spec</button>
-          <div class="pd-spec" aria-hidden="true">
-            <div class="pd-spec-grid">
-              <div class="pd-spec-col"><small>Problem</small><p>Finding an official Friday-prayer surau or masjid when travelling in a new district means piecing together maps &amp; JAKIM times.</p></div>
-              <div class="pd-spec-col"><small>BA Spec &amp; Architecture</small><p>565 official locations cleaned and geocoded, paired with live prayer schedules and leave-by countdowns.</p></div>
-              <div class="pd-spec-col"><small>Shipped Outcome</small><p>Fast mobile-first finder showing the nearest verified venue and exact time to head out.</p></div>
-            </div>
-            <div class="pd-spec-foot"><a class="pd-spec-note" href="/notes/jumaatfinder.html">Read the write-up &rarr;</a></div>
-          </div>
-          <div class="pd-visit"><a class="pd-link" href="/portfolio/#work" aria-label="JumaatFinder, the story, in the portfolio"><span><span class="pd-name">JumaatFinder</span><span class="pd-addr">the story, in the portfolio</span></span><span class="pd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-          <i class="pd-dim"></i>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ the street ============ -->
-  <section class="st" id="street" data-sfx-zone="city" aria-labelledby="st-h"><div class="st-in">
-    <h2 id="st-h">Fix this street</h2>
-    <p class="st-lede">Trains, and streets that are safe to walk, are on my mind most days. So here is a street like the ones I know. It is yours. Make it better.</p>
-    <div class="st-stage"><canvas role="img" aria-label="A Malaysian street with shophouses, traffic and people walking. It changes as you switch on each fix."></canvas><div class="st-n"><b id="st-count">2</b>people out walking</div></div>
-    <p class="st-say" id="st-say" role="status">Right now it is built for cars. Start anywhere.</p>
-    <div class="st-fix"><button type="button" data-fix="path" aria-pressed="false">Wider pavement</button><button type="button" data-fix="cross" aria-pressed="false">Raised crossing</button><button type="button" data-fix="trees" aria-pressed="false">Shade trees</button><button type="button" data-fix="slow" aria-pressed="false">Slow to 30</button><button type="button" data-fix="bus" aria-pressed="false">Bus lane</button><button type="button" data-fix="bike" aria-pressed="false">Bike lane</button><button type="button" data-fix="train" aria-pressed="false">Bring the train</button><button type="button" id="st-all">Fix it all</button></div>
-    <a class="st-full" href="https://kakilima-my.vercel.app/3d/play" target="_blank" rel="noopener"><b>Open the full street builder</b><span>These models come from Jalan Kita. Over there you control every metre.</span></a>
-    <div class="st-real"><h3>I am working on the real ones too</h3><ul class="st-links two"><li><a href="https://kakilima-my.vercel.app" target="_blank" rel="noopener"><video data-clip="/assets/clips/kakilima-ride-3" data-name="KakiLima" poster="/assets/clips/kakilima-ride-3.webp" aria-label="Shophouses spelling KakiLima turn from grey to bright as a bus pulls a yellow line past them, then the view moves to a home street and a hypermarket car park that turns into a garden with cafés" width="720" height="405" muted loop playsinline preload="none"></video><span><b>KakiLima</b>My ideas for safer streets in Malaysia, with Jalan Kita, the plan to get there by 2036.</span></a></li><li><a href="https://mindthetrain-my.vercel.app" target="_blank" rel="noopener"><video data-clip="/assets/clips/train-sky-ride-2" data-name="Mind the Train" poster="/assets/clips/train-sky-ride-2.webp" aria-label="The words Mind the Train in the sky. A yellow train flies through the clouds, past Port Dickson and Ipoh stations" width="720" height="405" muted loop playsinline preload="none"></video><span><b>Mind the Train</b>Six railways Malaysia could have, in 3D. Independent concepts, not official projects.</span></a></li></ul></div>
-  </div></section>
-
-  <a class="bd-door" href="/buildings/"><img src="/assets/buildings/sas.webp" alt="" width="900" height="600" loading="lazy" decoding="async"><img src="/assets/buildings/rumah.webp" alt="" width="900" height="600" loading="lazy" decoding="async"><img src="/assets/buildings/putra.webp" alt="" width="900" height="600" loading="lazy" decoding="async"><span><b>Buildings I love</b>Nine of them in 3D, from a house on stilts to Merdeka 118.</span></a>
-
-  <!-- 04 · three doors -->
-  <section class="doors" data-sfx-zone="city" id="doors" aria-labelledby="dr-h">
-    <p class="cap dr-chap"><span>[ 04 ]</span> Choose a door <em>+</em></p>
-    <h2 class="sr-only" id="dr-h">Choose where to go next</h2>
-    <div class="dr-grid">
-      <a class="door door-p" href="/portfolio/" aria-label="Portfolio, for recruiters: work, skills, experience, CV">
-        <div class="dr-media" aria-hidden="true">
-          <img class="s1" src="/assets/tm-dashboard-v2.webp" alt="" loading="lazy" decoding="async">
-          <img class="s2" src="/assets/smk.webp" alt="" loading="lazy" decoding="async">
-          <img class="s3" src="/assets/mle-home-v2.webp" alt="" loading="lazy" decoding="async">
-          <img class="s4" src="/assets/notes/jumaat-cover.webp" alt="" loading="lazy" decoding="async">
-        </div>
-        <div class="dr-body">
-          <p class="cap">[ A ] For recruiters</p>
-          <h3>Portfolio</h3>
-          <p class="dr-sub">Work, skills, experience, CV.</p>
-          <span class="dr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </div>
-      </a>
-      <a class="door door-l" href="/lab/" aria-label="Lab, for builders: NASA satellites, shaders, score mixer and live SQL">
-        <div class="dr-media" aria-hidden="true">
-          <img class="s1" src="/assets/home/halcyon-card.webp" alt="" loading="lazy" decoding="async">
-          <span class="dr-orbit"><i></i><i></i><i></i></span>
-        </div>
-        <div class="dr-body">
-          <p class="cap">[ B ] For builders</p>
-          <h3>Lab</h3>
-          <p class="dr-sub">Satellites, shaders, score mixer and SQL.</p>
-          <span class="dr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </div>
-      </a>
-      <a class="door door-g" href="/play/" aria-label="Play, for everyone else: arcade games, high scores and one broken machine">
-        <div class="dr-media" aria-hidden="true">
-          <img class="s1" src="/assets/notes/site/v3-flight-golden.webp" alt="" loading="lazy" decoding="async">
-          <span class="dr-pix"></span>
-        </div>
-        <div class="dr-body">
-          <p class="cap">[ C ] For everyone else</p>
-          <h3>Play</h3>
-          <p class="dr-sub">Arcade games, high scores and one broken machine.</p>
-          <span class="dr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </div>
-      </a>
-    </div>
-    <div class="dr-foot">
-      <a class="dr-notes" href="/sites/"><span class="cap">[ + ]</span> My sites <small>KakiLima, Mind the Train and my side projects</small></a>
-      <a class="dr-notes" href="/story/"><span class="cap">[ + ]</span> The story so far <small>Every version of this site</small></a>
-      <a class="dr-notes" href="/notes/"><span class="cap">[ + ]</span> Notes <small>Write-ups of how things were built</small></a>
-      <ul class="dr-contact" aria-label="Contact">
+  <!-- 03 · where to next: five places, one screen (assets/home/finale.js) -->
+  <section class="fn" id="next" data-sfx-zone="city" aria-labelledby="fn-h">
+    <div class="fn-film" aria-hidden="true"></div>
+    <div class="fn-in">
+      <h2 id="fn-h">Where to next?</h2>
+      <ul class="fn-go">
+      <li><a href="/portfolio/" data-fin="end-city"><b>Portfolio</b><span>Who I am, what I have shipped, and my CV.</span></a></li>
+      <li><a href="https://kakilima-my.vercel.app" target="_blank" rel="noopener" data-fin="kakilima-ride-3"><b>KakiLima</b><span>My plan for streets that are safe to walk.<em> Opens in a new tab.</em></span></a></li>
+      <li><a href="https://mindthetrain-my.vercel.app" target="_blank" rel="noopener" data-fin="train-sky-ride-2"><b>Mind the Train</b><span>Six railways Malaysia could have.<em> Opens in a new tab.</em></span></a></li>
+      <li><a href="/lab/" data-fin="end-lab"><b>Lab</b><span>Start a reactor and light up Malaysia.</span></a></li>
+      <li><a href="/play/" data-fin="end-arcade"><b>Arcade</b><span>Games on a moving train.</span></a></li>
+      </ul>
+      <div class="fn-foot">
+        <nav class="fn-more" aria-label="More pages"><a href="/sites/">My sites</a><a href="/story/">Every version of this site</a><a href="/buildings/">Buildings I love</a><a href="/notes/">Notes</a><a href="/trailer/">Trailer</a></nav>
+        <button class="fn-pause" type="button" aria-pressed="false">Pause the film</button>
+        <ul class="fn-contact" aria-label="Contact">
         <li><a href="mailto:alifnajmx@gmail.com" aria-label="Email Alif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
         <li><a href="https://www.linkedin.com/in/muhammad-alif-najmi-md-hisamudin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.84-2 3.8-2 4.06 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></svg></a></li>
         <li><a href="https://github.com/7YMERA" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/xymeraxy/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><path d="M17.4 6.6h.01"/></svg></a></li>
       </ul>
-      <p class="dr-copy">&copy; 2026 Muhammad Alif Najmi · Built by hand · hosted on GitHub Pages</p>
+      </div>
     </div>
   </section>
 </main>
 
+<script>/* sections that moved */(function(){var m={"#street":"/buildings/#street","#projects":"/portfolio/#work","#doors":"#next"}[location.hash];if(m)location.replace(m);})();</script>
 <script src="/assets/scrollbus.js?v=20261226l" defer></script>
 <script src="/assets/home/earth.js?v=20261226l" defer></script>
 <script src="/assets/home/orbit.js?v=20261226l" defer></script>
@@ -341,10 +179,8 @@
 <script src="/assets/home/clouds.js?v=20261226l" defer></script>
 <script src="/assets/home/descent.js?v=20261226l" defer></script>
 <script src="/assets/home/sat-scan.js?v=20261226l" defer></script>
-<script src="/assets/home/project-deck.js?v=20261226l" defer></script>
 <script src="/assets/model-kit.js?v=20261226l" defer></script>
-<script src="/assets/home/street.js?v=20261226l" defer></script>
-<script src="/assets/home/street-3d.js?v=20261226l" defer></script>
+<script src="/assets/home/finale.js?v=20261226l" defer></script>
 <script src="/assets/home/home.js?v=20261226l" defer></script>
 <script src="/assets/sfx.js?v=20261226l" defer></script>
 <script src="/assets/fx.js?v=20261226l" defer></script>
@@ -354,9 +190,8 @@
 <script src="/assets/scene.js?v=20261226l" defer></script>
 <script src="/assets/timeofday.js?v=20261226l" defer></script>
 <script src="/assets/passport.js?v=20261226l" defer></script>
-<script src="/assets/clips.js?v=20261226l" defer></script>
 <script src="/assets/palette.js?v=20261226l" defer></script>
-<noscript><style>.reveal,.ds{display:none}.pd{height:auto}.pd-stage{position:static;height:auto;display:block}.pd-card{transform:none;margin:0 0 24px}</style></noscript>
+<noscript><style>.reveal,.ds{display:none}</style></noscript>
 <script src="/assets/night-bell.js?v=20261226l" defer></script>
 </body>
 </html>
