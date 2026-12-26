@@ -18,6 +18,7 @@
     { g: 'Pages', t: 'Play — Arcade Hall & Flight Log', k: '/play/', href: '/play/' },
     { g: 'Pages', t: 'Notes — 13 Technical Write-ups', k: '/notes/', href: '/notes/' },
     { g: 'Pages', t: 'Flight Viewer — Standalone 3D KL City', k: '/flight/', href: '/flight/' },
+    { g: 'Pages', t: 'Watch the trailer', k: '/trailer/', href: '/trailer/' },
     { g: 'Pages', t: 'Resume / Printable CV', k: '/resume.html', href: '/resume.html' },
     // CVs (public copies) and live sites
     { g: 'CV', t: 'Download CV (with photo)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261226i', dl: 'Muhammad-Alif-Najmi-CV.pdf' },

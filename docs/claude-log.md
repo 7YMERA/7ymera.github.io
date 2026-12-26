@@ -11,7 +11,9 @@ where the last chat stopped without re-reading everything.
 
 - The five KakiLima clips are re-made from the new 30 fps recordings in `7YMERA/kakilima-my` (`docs/clips`), now 960 px wide, as `assets/clips/kakilima-*-2`. Captions match the new Drive my bus.
 - New slow 16:9 recordings of the flight and the lab, for My sites, this README and the profile `7YMERA/7YMERA`. Animated WebP, every frame whole (ffmpeg's own animated WebP leaves broken blocks).
-- **Open:** slower 16:9 clips from the Mind the Train chat (KakiLima's are in, as `-3`).
+- The slower 16:9 clips from KakiLima (`-3`) and Mind the Train (`-2`).
+- `/trailer/`: a 42-second trailer (1080p, with the site's own score from `SFX.render`), cut from frame-by-frame recordings of the flight, street, arcade, night train and lab. Share and Save buttons; linked from My sites and Ctrl K.
+- **Open:** nothing.
 
 ## 26 Dec 2026 (4.4) · Light up Malaysia, Putrajaya, two CV lines
 

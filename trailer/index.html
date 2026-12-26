@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trailer · Alif Najmi</title>
+<meta name="description" content="A 42-second look at Alif Najmi's website: fly through Kuala Lumpur, fix a street, drive the night train and light up Malaysia.">
+<meta property="og:title" content="Trailer · Alif Najmi">
+<meta property="og:description" content="A 42-second look at Alif Najmi's website: fly through Kuala Lumpur, fix a street, drive the night train and light up Malaysia.">
+<meta property="og:image" content="https://7ymera.github.io/assets/trailer/poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Kuala Lumpur at night in 3D, with the name Alif Najmi">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://7ymera.github.io/trailer/">
+<meta property="og:video" content="https://7ymera.github.io/assets/trailer/7ymera-trailer.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://7ymera.github.io/trailer/">
+<meta name="theme-color" content="#0b2a6b">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261226j">
+<link rel="stylesheet" href="/assets/scene.css?v=20261226j">
+<link rel="stylesheet" href="/assets/fx.css?v=20261226j">
+<link rel="stylesheet" href="/assets/cursor.css?v=20261226j">
+<link rel="stylesheet" href="/assets/palette.css?v=20261226j">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"7ymera.github.io, the trailer","description":"A 42-second look at Alif Najmi's website: fly through Kuala Lumpur, fix a street, drive the night train and light up Malaysia.","thumbnailUrl":"https://7ymera.github.io/assets/trailer/poster.jpg","contentUrl":"https://7ymera.github.io/assets/trailer/7ymera-trailer.mp4","uploadDate":"2026-12-26","duration":"PT42S"}</script>
+<link rel="stylesheet" href="/assets/trailer.css?v=20261226j">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the trailer</a>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="7YMERA, home"><span class="badge av"><img src="/assets/icons/7ymera-glass-128.png" alt="" width="32" height="32" decoding="async"></span><span class="mark-t">7YMERA</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/sites/">My sites</a>
+      <a href="/play/">Play</a>
+      <a href="/lab/">Lab</a>
+      <a href="/notes/">Notes</a>
+      <a href="/story/">Story</a>
+    </nav>
+    <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="tl">
+  <h1>The trailer</h1>
+  <p class="tl-lede">42 seconds of my website. Turn the sound on.</p>
+  <video id="tl-v" controls playsinline preload="metadata" poster="/assets/trailer/poster.jpg" width="1920" height="1080" aria-label="Trailer for 7ymera.github.io: cooling towers by the sea, Kuala Lumpur, Putrajaya, a street being fixed, the arcade, the night train and Malaysia lighting up. Music only, no speech."><source src="/assets/trailer/7ymera-trailer.mp4" type="video/mp4"></video>
+  <div class="tl-go">
+    <button type="button" id="tl-share">Share the trailer</button>
+    <a href="/assets/trailer/7ymera-trailer.mp4" download="7ymera-trailer.mp4">Save the video</a>
+    <a class="on" href="/">Enter the site</a>
+  </div>
+  <p id="tl-say" role="status"></p>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('theme-btn').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+<script src="/assets/fx.js?v=20261226j" defer></script>
+<script src="/assets/cursor.js?v=20261226j" defer></script>
+<script src="/assets/passport.js?v=20261226j" defer></script>
+<script src="/assets/palette.js?v=20261226j" defer></script>
+<script>
+(function () {
+  var b = document.getElementById('tl-share'), say = document.getElementById('tl-say'), u = 'https://7ymera.github.io/trailer/';
+  b.addEventListener('click', function () {
+    if (navigator.share) { navigator.share({ title: 'Trailer · Alif Najmi', url: u }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { say.textContent = 'Link copied.'; }, function () { say.textContent = u; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -19,6 +19,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 |---|---|
 | Front page (reveal, descent, flight, deck, doors) | `index.html`, `assets/home/` |
 | Recruiter portfolio (the old home page's content) | `portfolio/index.html`, `assets/portfolio/`, day cycle `assets/daycycle.js` |
+| Trailer page and its video | `trailer/index.html`, `assets/trailer.css`, `assets/trailer/` |
 | My sites (live sites and both CVs) | `sites/index.html`, `assets/sites.css`, `assets/sites/` |
 | Fix this street (home) and the history page | `assets/home/street.js`, `assets/street.css`; `story/index.html`, `assets/story.css`, `assets/story.js` |
 | Buildings page, Blender models, shared 3D stage | `buildings/index.html`, `assets/buildings.js`, `.css`; `assets/models/`, made by `tools/blender/`; `assets/model-kit.js`, with `assets/lab-reactor-3d.js` and `assets/home/street-3d.js` |
@@ -44,7 +45,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 ## Rules that bite
 
 - **Cache key:** every CSS/JS link carries `?v=YYYYMMDDx`. After any CSS/JS change, bump it everywhere:
-  `grep -rl 'v=OLD' index.html portfolio sites story buildings play lab resume.html notes flight 404.html | xargs sed -i 's/v=OLD/v=NEW/g'`.
+  `grep -rl 'v=OLD' index.html portfolio sites trailer story buildings play lab resume.html notes flight 404.html | xargs sed -i 's/v=OLD/v=NEW/g'`.
   When you replace an image, give it a new file name (e.g. `cover-2.webp`).
 - **Performance:** animate only `transform` and `opacity`. No `backdrop-filter` over the moving aurora.
   No `mask-image` or rounded `clip-path` around 3D content. Pause off-screen work with

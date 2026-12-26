@@ -1,0 +1,11 @@
+/* /trailer/: one big video and three big buttons */
+.tl { max-width: 1160px; margin: 0 auto; padding: 32px 20px 72px; }
+.tl h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; }
+.tl-lede { margin: 8px 0 22px; font-size: 1.15rem; color: var(--ink); }
+.tl video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: #071225; }
+.tl-go { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.tl-go > * { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 18px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; }
+.tl-go > *:hover { border-color: var(--accent); } .tl-go > *:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.tl-go .on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+#tl-say { min-height: 1.5em; margin: 12px 0 0; text-align: center; }
+@media (max-width: 700px) { .tl { padding-top: 20px; } .tl-go { grid-template-columns: 1fr; } }
