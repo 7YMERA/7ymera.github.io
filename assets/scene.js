@@ -165,7 +165,7 @@
   function hillFrom(x,z){var a=(Math.atan2(z,x)-Math.atan2(-330,-610)+3*Math.PI)%(2*Math.PI)-Math.PI;return 640+330*Math.exp(-a*a/.5184)} // where the range begins: further out round the airport (tools/plan-city.py: hillStart)
   // THE COAST: past KLIA the land runs out into the Selat Melaka. coastD = distance out to sea (negative on land); the ground shader has the same line (scene-glsl.js: cd). coastK flattens the hills on the way there.
   function coastD(x,z){var q=x*.5-z*.866;return -.866*x-.5*z-905+14*Math.sin(q*.011+1)+6*Math.sin(q*.031)}
-  function coastK(x,z){var t=clamp((coastD(x,z)+170)/150,0,1);return 1-t*t*(3-2*t)}
+  function coastK(x,z){if(Math.hypot(x+538,z+807)<64)return 0;var t=clamp((coastD(x,z)+170)/150,0,1);return 1-t*t*(3-2*t)}
   var grN=96,grR=1350,grGeo=null,gr=(function(){
     var pos=[],idx=[],ix,iz;
     function mapC(u){var s=u<0?-1:1;return s*grR*Math.pow(Math.abs(u),1.22)}
@@ -191,7 +191,7 @@
   g.add(gr);
   if(DIST){var seaFar=new T.Mesh(new T.PlaneGeometry(2600,5200),ground);seaFar.rotation.set(-Math.PI/2,0,Math.PI/6);seaFar.position.set(-.866*2210,-.6,-.5*2210);g.add(seaFar)} // open water beyond the edge of the terrain grid
   // Stylized tropical forest canopy trees across Bukit Nanas hill slopes & open KLCC Park perimeter
-  // They come from the master plan (assets/city/plan-3.json, made by tools/plan-city.py, with Putrajaya by tools/putrajaya.py) with the infill blocks and the traffic: see cityPlan() below.
+  // They come from the master plan (assets/city/plan-3.json, made by tools/plan-city.py, with Putrajaya by tools/plan-landmarks.py) with the infill blocks and the traffic: see cityPlan() below.
   var treeM=mat('tree'),treeInst=null;
   var hillRidge=function(){return 0}; // the hill's crags once terrain_h.json is in: the trees stand on the same surface
   // Upgrade outer Titiwangsa Range & Bukit Nanas micro-ridges from baked Sahne.obj heightfield (6.7 KB)
@@ -230,7 +230,7 @@
   function planTex(t){t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.flipY=false;t.anisotropy=8;return t} // the streets, water and green as distance fields, so their edges stay sharp at any height
   // Where a building has a spire or a bare shaft, no rooms light up above (or below) these heights: [x, z, radius, light up to y] and the lowest lit y. Landmarks: Petronas, Merdeka 118, The Exchange 106, Menara KL.
   var LCUT=(function(){var P=crown('klcc'),Mr=crown('mer'),Ex=crown('ex'),Kl=crown('kl');return [[P[0],P[1],34,106],[Mr[0],Mr[1],24,154],[Ex[0],Ex[1],28,122],[Kl[0],Kl[1],9,99+KL_Y]]})(); // derived from LAY: [crown x, z, radius, light up to y]
-  var cityU={uCut:{value:LCUT.map(function(c){return new T.Vector4(c[0],c[1],c[2],c[3])})},uLo:{value:[-1,-1,-1,78+KL_Y]},uNight:{value:0},uTime:{value:0},uRain:{value:0},uGoldF:{value:0},uDay:{value:wrapTex(loader.load(BASE+'city/facade_glass.jpg'))},uNightTex:{value:wrapTex(loader.load(BASE+'city/facade_night.jpg'))},uPlan:{value:planTex(loader.load(BASE+'city/plan-2.png'))},uRegion:{value:planTex(loader.load(BASE+'city/plan-3-region.png'))}};
+  var cityU={uCut:{value:LCUT.map(function(c){return new T.Vector4(c[0],c[1],c[2],c[3])})},uLo:{value:[-1,-1,-1,78+KL_Y]},uNight:{value:0},uTime:{value:0},uRain:{value:0},uGoldF:{value:0},uDay:{value:wrapTex(loader.load(BASE+'city/facade_glass.jpg'))},uNightTex:{value:wrapTex(loader.load(BASE+'city/facade_night.jpg'))},uPlan:{value:planTex(loader.load(BASE+'city/plan-3.png'))},uRegion:{value:planTex(loader.load(BASE+'city/plan-3-region.png'))}};
   // Facade shader: windows on the walls, in world space, so every building (the OSM city and the landmark models alike) shows its floors.
   function facade(m,glass,land){
     m.onBeforeCompile=function(sh){
@@ -245,8 +245,8 @@
   facade(ground,0,1);
   // THE LANDMARKS FROM /buildings/ (assets/city/landmarks-2.json, made by tools/blender/landmarks.py), true to the same scale: [x, z, turn, height, plot radius to clear].
   var SEAW=-2.0944; // facing the sea
-  var MARKS={sas:[-91,210,Math.PI/2,.25,26],medan:[-32,216,-Math.PI/2,.25,17],bnm:[-100,163,Math.PI/2,.25,19],putra:[332,508,Math.PI/2,.75,20],pjaya:[384,505,0,.1,0],rumpun:[232,452,.35,.25,24],rumah:[-742,-451,SEAW,.1,20],reactor:[-698,-553,SEAW,.3,62],ipoh:[-528,-686,SEAW,.2,20],penang:[-550,-814,SEAW,.2,18]};
-  var PLOTS=Object.keys(MARKS).map(function(k){return [MARKS[k][0],MARKS[k][1],MARKS[k][4]]}).concat([[-126,190,20]]);
+  var MARKS={sas:[-91,210,Math.PI/2,.12,26],medan:[-32,216,-Math.PI/2,.12,17],bnm:[-100,163,Math.PI/2,.12,19],putra:[332,508,Math.PI/2,.75,20],pjaya:[384,505,0,.1,0],rumpun:[232,452,.35,.12,24],rumah:[-742,-451,SEAW,.1,20],reactor:[-698,-553,SEAW,.3,62],ipoh:[-528,-686,-2.97,.12,42],penang:[-538,-807,SEAW,.12,36]},STACKS=[[-663.3,-605.9],[-644.5,-633.7]]; // STACKS: the two cooling towers (landmarks.py: reactor), for their steam
+  var PLOTS=Object.keys(MARKS).map(function(k){return [MARKS[k][0],MARKS[k][1],MARKS[k][4]]}).concat([[-126,190,20]],STACKS.map(function(s){return [s[0],s[1],20]}));
   function onPlot(x,z,m){for(var i=0;i<PLOTS.length;i++)if(Math.hypot(x-PLOTS[i][0],z-PLOTS[i][1])<PLOTS[i][2]+(m||0))return true;return false}
   // ---- CLEARING THE PLOTS (district only) ----
   var CLEAR=[['klcc',12.5,12.7,45],['kl',0,0,44],['mer',-2.3,1.9,59],['ex',-.1,-1.7,33]],BAKED=[[-217.4,303.3,59],[157.4,304.7,37],[-221.3,181.6,12],[-20,-115,9]].concat(DIST?PLOTS:[]);
@@ -352,7 +352,7 @@
     for(var j=0;j<linkPairs.length;j++){var f=still?.5:((t*.12+j*.27)%1),a=LM[linkPairs[j][0]].top,b=LM[linkPairs[j][1]].top;
       fxTmp.copy(a).lerp(b,f);pulsePos[j*3]=fxTmp.x;pulsePos[j*3+1]=fxTmp.y-4;pulsePos[j*3+2]=fxTmp.z}
     pulseGeo.attributes.position.needsUpdate=true}
-  // ===== THE MASTER PLAN: infill blocks, trees and traffic (assets/city/plan-3.json, made by tools/plan-city.py, with Putrajaya by tools/putrajaya.py; the streets, parks and water of the same plan are drawn by the ground shader) =====
+  // ===== THE MASTER PLAN: infill blocks, trees and traffic (assets/city/plan-3.json, made by tools/plan-city.py, with Putrajaya by tools/plan-landmarks.py; the streets, parks and water of the same plan are drawn by the ground shader) =====
   var traffic=null;
   if(DIST)later(function(){fetch(BASE+'city/plan-3.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var pos=[],low=PERF.tier==='low';
@@ -373,8 +373,8 @@
     treeInst={inst:inst,pts:pts,place:function(){for(var i=0;i<pts.length;i++){var p=pts[i],k=(i*53%17)/17;dm.position.set(p[0],bukitH(p[0],p[1],hillRidge(p[0],p[1]))-.3,p[1]);dm.rotation.set(0,k*6.28,0);dm.scale.set(p[2],p[2]*(.95+.45*k),p[2]);dm.updateMatrix();inst.setMatrixAt(i,dm.matrix)}inst.instanceMatrix.needsUpdate=true}};
     treeInst.place();g.add(inst);
     // traffic: two streams on every boulevard
-    var per=low?12:26,cars=[],lines=d.roads.concat(d.motor).map(function(q,qi){var L=[0],i;for(i=1;i<q.length;i++)L.push(L[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));return {q:q,L:L,len:L[L.length-1],m:qi>=d.roads.length}});
-    lines.forEach(function(l,li){for(var i=0,n=l.m?Math.round(l.len/(low?90:44))*2:per*2;i<n;i++)cars.push({l:l,dir:i%2?1:-1,off:((i*.618+li*.37)%1)*l.len,sp:(9+((i*7)%5)*1.3)*(l.m?1.9:1),w:l.m?(i%4<2?2.1:4.4):2.1})});
+    var per=low?12:26,cars=[],nR=d.roads.length,nM=nR+d.motor.length,lines=d.roads.concat(d.motor,d.streets||[]).map(function(q,qi){var L=[0],i;for(i=1;i<q.length;i++)L.push(L[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));return {q:q,L:L,len:L[L.length-1],m:qi>=nR&&qi<nM,st:qi>=nM}});
+    lines.forEach(function(l,li){for(var i=0,n=l.m?Math.round(l.len/(low?90:44))*2:l.st?Math.max(1,Math.round(l.len/(low?70:36)))*2:per*2;i<n;i++)cars.push({l:l,dir:i%2?1:-1,off:((i*.618+li*.37)%1)*l.len,sp:(9+((i*7)%5)*1.3)*(l.m?1.9:1),w:l.m?(i%4<2?2.1:4.4):l.st?1.15:2.1})});
     var cm=[1,-1].map(function(dir){var n=cars.filter(function(c){return c.dir===dir}).length,m=new T.InstancedMesh(new T.BoxGeometry(1.15,.8,2.5),dir>0?carAM:carBM,n);m.frustumCulled=false;g.add(m);return m});
     traffic=function(t){var n=[0,0];for(var i=0;i<cars.length;i++){var c=cars[i],l=c.l,s=((c.off+c.dir*c.sp*t)%l.len+l.len)%l.len,a=0,b=l.L.length-1;while(b-a>1){var m=(a+b)>>1;if(l.L[m]<=s)a=m;else b=m}
         var f=(s-l.L[a])/Math.max(.01,l.L[b]-l.L[a]),A=l.q[a],B=l.q[b],dx=B[0]-A[0],dz=B[1]-A[1],e=Math.hypot(dx,dz)||1;dx/=e;dz/=e;
@@ -425,7 +425,19 @@
       bi.instanceMatrix.needsUpdate=fi.instanceMatrix.needsUpdate=true}}
   // The landmarks: one mesh per role and building, so each is a handful of draws and only when it is in view. Trees are drawn with the city's own.
   var hM={wall:mat('hwall',{side:T.DoubleSide}),brick:mat('hbrick',{side:T.DoubleSide}),rose:mat('hrose',{side:T.DoubleSide}),dome:mat('hdome',{side:T.DoubleSide}),roof:mat('hroof',{side:T.DoubleSide}),grass:mat('hgrass',{side:T.DoubleSide}),plaza:mat('hplaza',{side:T.DoubleSide}),road:mat('road',{side:T.DoubleSide}),water:new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),win:new T.MeshBasicMaterial({fog:true,side:T.DoubleSide})};
-  function landmarks(low){fetch(BASE+'city/landmarks-2.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  // Steam from the cooling towers: soft puffs on flat cards that always face the camera, all in one draw, moved by the shader.
+  var steamU={uC:{value:new T.Color(1,1,1)},uS:{value:new T.Color(.7,.8,1)},uTime:cityU.uTime};
+  function steam(low){var n=low?14:26,q=new T.InstancedBufferGeometry(),at=[],i,j;q.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));q.setIndex([0,1,2,0,2,3]);
+    for(i=0;i<n;i++)for(j=0;j<STACKS.length;j++)at.push(STACKS[j][0],STACKS[j][1],(i+j*.5)/n,((i*7+j*3)%11)/11); // oldest puffs first would need sorting; soft and nearly one colour, so it does not show
+    q.setAttribute('aS',new T.InstancedBufferAttribute(new Float32Array(at),4));q.instanceCount=n*STACKS.length;
+    var m=new T.ShaderMaterial({uniforms:steamU,transparent:true,depthWrite:false,vertexShader:`attribute vec4 aS;uniform float uTime;varying vec2 vQ;varying float vA,vK;
+void main(){float k=fract(aS.z+uTime*.021);vQ=position.xy;vK=aS.w;float r=7.5+34.*pow(k,.8);vA=smoothstep(0.,.05,k)*pow(1.-k,1.5);
+vec3 c=vec3(aS.x,43.+k*70.,aS.y);float a=aS.w*6.283;c.x+=cos(a)*(1.5+9.*k)+34.*k*k+10.*k;c.z+=sin(a)*(1.5+9.*k)-46.*k*k-8.*k;c.y+=sin(a*2.)*4.*k;
+vec4 v=viewMatrix*vec4(c,1.);v.xy+=position.xy*r;gl_Position=projectionMatrix*v;}`,fragmentShader:`precision highp float;uniform vec3 uC,uS;uniform float uTime;varying vec2 vQ;varying float vA,vK;
+float h(vec2 p){p=fract(p*vec2(123.3,456.2));p+=dot(p,p+45.3);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float d=length(vQ),b=n(vQ*2.2+vK*31.+uTime*.05)*.6+n(vQ*5.+vK*17.)*.4;float a=smoothstep(1.,.25,d+(b-.5)*.7)*vA*.5;if(a<.004)discard;gl_FragColor=vec4(mix(uS,uC,clamp(.5+vQ.y*.45+vQ.x*-.2+(b-.5)*.9,0.,1.)),a);}`});
+    var o=new T.Mesh(q,m);o.frustumCulled=false;o.renderOrder=4;g.add(o)}
+  function landmarks(low){steam(low);fetch(BASE+'city/landmarks-2.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var K=SC/40,tp=[],o=new T.Object3D();
     function put(k,x,z,ry,y0){var m=d[k];if(!m)return;
       if(!m.g){var q=b64(m.p,Int16Array),f=new Float32Array(q.length);for(var i=0;i<q.length;i++)f[i]=q[i]*K;var at=new T.BufferAttribute(f,3);
@@ -816,7 +828,7 @@
     sunC:['#ffffff','#ffd9a4','#b0b4ff'],litC:['#f8fcff','#fff1d2','#f8fcff'],sunGlow:['#ffe6b0','#ffae55','#ffae55'],sunDisc:['#fffdf2','#fffbe8','#fffbe8'],
     star:['#5c92dc','#ffffff','#ffffff'],moon:['#5c92dc','#eac9aa','#c4cfee'],moon2:['#8ab2e6','#e2c6ac','#cfd8f2'],halo:['#ffffff','#ffd6a0','#9dbbff'],moonRing:['#5c92dc','#e9c9a4','#bcd2ff'],
     tree:['#3f78c8','#51665f','#0b2136'],roof:['#a9c8f2','#b7a29a','#16305f'],road:['#f1f7ff','#cca37a','#1b2140'],plane:['#3a78dc','#fff0da','#c9d8f4'],edge:['#8fb6ec','#ffd9a0','#d09a5c'],mark:['#5f94e6','#fff0cf','#a9c0ec'],carA:['#ffffff','#fff0c8','#ffeec2'],carB:['#1f56bd','#ff9a4a','#ff5a3c'],
-    hwall:['#f1f6ff','#f7dfbd','#6d6b86'],hbrick:['#a4c3ef','#cf9a72','#4a4666'],hrose:['#a9c3ee','#dd9a84','#5d4c68'],hdome:['#3f86cf','#5f9488','#1c5168'],hroof:['#3b76cc','#875448','#1b2f61'],hgrass:['#7dabe8','#7f8a6c','#0d3148'],hplaza:['#dbe8fb','#d8b78f','#232f5c'],hwater:['#2161d6','#4b5c9b','#071a48'],hwin:['#2c63c9','#ffd08a','#ffd27f'],
+    hwall:['#f1f6ff','#f7dfbd','#6d6b86'],hbrick:['#a4c3ef','#cf9a72','#4a4666'],hrose:['#a9c3ee','#dd9a84','#5d4c68'],hdome:['#3f86cf','#5f9488','#1c5168'],hroof:['#3b76cc','#875448','#1b2f61'],hgrass:['#7dabe8','#7f8a6c','#0d3148'],hplaza:['#dbe8fb','#d8b78f','#232f5c'],hwater:['#2161d6','#4b5c9b','#071a48'],hwin:['#2c63c9','#ffd08a','#ffd27f'],hsteam:['#ffffff','#fff0d8','#8fa3d6'],hsteam2:['#b9d3f7','#c99a86','#27345f'],
     rail:['#2f7fe0','#ffcf8a','#7fd3ff'],deck:['#86aee6','#8d84a6','#16264e'],portal:['#4c82d1','#c29f90','#3d79e0'],trail:['#3a84ea','#ffbe6b','#ffd480'],
     pillar:['#7ba6e2','#857ea2','#121d42'],stPlat:['#5c92dc','#9a8cbd','#10183a'],stPost:['#5c92dc','#9a8cbd','#7fd3ff'],stCan:['#ffffff','#ffe9c8','#7fd3ff'],
     carBody:['#f6fbff','#fff0da','#1b3d73'],carWin:['#0b2a6b','#5a4a88','#fff1b8'],carStripe:['#1559c9','#e0842a','#7fd3ff'],headGlow:['#ffffff','#ffe2a8','#fff0c0'],
@@ -857,7 +869,7 @@
     TU.uLitMix.value=nn('litMix');TU.uHazeK.value=nn('hazeK');TU.uSunAmt.value=nn('sunAmt');TU.uGold.value=nn('gold');TU.uWrap.value=nn('wrap');TU.uGlint.value=nn('glint');
     cmix('litC',TU.uLitC.value);cmix('sunC',sun.color);cityU.uNight.value=nn('nightU');cityU.uGoldF.value=nn('gold');
     ftnM.blending=add?T.AdditiveBlending:T.NormalBlending;ftnPoolM.color.setHex(night?0x081a38:(t>.5?0x5c4844:0x2d7ab8));ftnRimM.color.setHex(night?0x111e38:(t>.5?0x5c4c58:0x6a84a4));
-    carAM.color.copy(cmix('carA'));carBM.color.copy(cmix('carB'));edgeM.color.copy(cmix('edge'));markM.color.copy(cmix('mark'));hM.win.color.copy(cmix('hwin'));hM.water.color.copy(cmix('hwater'));
+    carAM.color.copy(cmix('carA'));carBM.color.copy(cmix('carB'));edgeM.color.copy(cmix('edge'));markM.color.copy(cmix('mark'));hM.win.color.copy(cmix('hwin'));hM.water.color.copy(cmix('hwater'));steamU.uC.value.copy(cmix('hsteam'));steamU.uS.value.copy(cmix('hsteam2'));
     tower.emissive.copy(cmix('glass'));tower.emissiveIntensity=nn('towEm');glassM.emissive.copy(CC.ring);glassM.emissiveIntensity=nn('glassEm');
     glassModelM.emissive.copy(CC.ring);glassModelM.emissiveIntensity=nn('gmEm');ringM.color.copy(CC.ring);specks.material.color.copy(CC.ring);baseAmb=amb.intensity=nn('amb');
     // sci-fi layer: stars (white and additive from golden hour on; faint blue dots by day), moon, sun, night creases, beacons
@@ -1401,15 +1413,15 @@
       rowW('ko1',-660,26,-412,-746,4,-452,1.2);
       rowW('ko2',-748,17,-404,-760,5,-462,1.4);
       rowW('ko3',-836,20,-436,-712,8,-540,1.4);
-      rowW('re1',-866,20,-520,-698,10,-552,1.7);
-      rowW('re2',-846,24,-612,-696,11,-552,1.7);
-      rowW('re3',-782,30,-692,-690,9,-560,1.3);
+      rowW('re1',-866,20,-520,-690,16,-566,1.7);
+      rowW('re2',-850,24,-618,mobile?-672:-684,18,mobile?-598:-576,1.7);
+      rowW('re3',-792,32,-704,mobile?-664:-676,18,mobile?-606:-586,1.3);
       // Act 11: up the coast. Penang City Hall on its seafront, Ipoh Town Hall inland, then home over the hills
       rowW('pe1',-690,26,-790,-556,5,-812,1.1);
-      rowW('pe2',-612,15,-858,-550,6,-814,1.6);
-      rowW('pe3',-536,22,-882,-544,6,-808,1.4);
-      rowW('pe4',-468,30,-812,-526,6,-692,1.4);
-      rowW('pe5',-452,34,-710,-524,6,-684,1.4);
+      rowW('pe2',-606,24,-856,-538,4,-806,1.6);
+      rowW('pe3',-532,34,-878,-538,3,-804,1.4);
+      rowW('pe4',-474,34,-778,-530,3,-700,1.4);
+      rowW('pe5',-466,30,-706,-530,3,-698,1.4);
       rowW('ho1',-390,92,-600,-100,96,-60,.55);
       rowW('ho2',-170,186,-470,-50,92,-30,.5);
       rowW('sweep1',130,226,-345,-30,88,-20,.7);

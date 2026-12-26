@@ -66,6 +66,7 @@ facadeBody:`#include <emissivemap_fragment>
           if(max(abs(vWP.x),abs(vWP.z))<428.0)pd=min(pd,(texture2D(uPlan,(vWP.xz+430.0)/860.0).rgb*255.0-128.0)/12.0);
           float rr0=length(vWP.xz),inP=1.0-smoothstep(900.0,975.0,rr0),hk=smoothstep(1.0,7.0,vWP.y)*smoothstep(560.0,640.0,rr0),aa=clamp(gd*0.0011,0.10,1.6);
           float cq=dot(vWP.xz,vec2(0.5,-0.866)),cd=dot(vWP.xz,vec2(-0.866,-0.5))-905.0+14.0*sin(cq*0.011+1.0)+6.0*sin(cq*0.031),sea=smoothstep(-aa,aa,cd); /* the Selat Melaka past the airport: cd is the distance out to sea (scene.js: coastD) */
+          inP=max(inP,smoothstep(-150.0,-120.0,cd)*(1.0-smoothstep(1010.0,1050.0,rr0))); /* the coast keeps its streets as far as Penang */
           inP*=1.0-smoothstep(-14.0,-8.0,cd);
           float hill=clamp(max(bktHill+bktTop,0.0),0.0,1.0);
           float street=(1.0-smoothstep(-aa,aa,pd.r))*inP*(1.0-hill),lawn=(1.0-smoothstep(-aa,aa,pd.b))*inP*(1.0-hk),wat=(1.0-smoothstep(-aa,aa,pd.g))*inP*(1.0-hk);

@@ -10,7 +10,9 @@ where the last chat stopped without re-reading everything.
 ## 26 Dec 2026 (4.4) · Light up Malaysia, Putrajaya, two CV lines
 
 - **Lab:** he found the opening cluttered and Orbital Dispatch cringe, and wanted the satellite or powering the city to lead. Now both do: see README, "Since 4.4". Mind the map: longitude runs along +z in `lab-orbit.js`, so the usual cross products mirror it.
-- **Flight:** Masjid Putra sat on a flat blue square. It now has its lake, Dataran Putra, Perdana Putra, the bridges and the boulevard (`tools/putrajaya.py`, `pjaya()` in `tools/blender/landmarks.py`).
+- **Flight:** Masjid Putra sat on a flat blue square. It now has its lake, Dataran Putra, Perdana Putra, the bridges and the boulevard (`tools/plan-landmarks.py`, `pjaya()` in `tools/blender/landmarks.py`).
+- **Town halls, reactor:** he said they were awkward too. Ipoh was filmed from behind and both sat alone on slabs. They now have their squares, streets and shophouses, every landmark sits in a street block, backs have windows (also on /buildings/), and the reactor has its cooling towers with steam.
+- **Play:** the previous and next arrows moved with the game's name. They now sit under the Play button (right edge on phones) and stay put.
 - **CV:** the prototype and the accounts receivable review are finished, so both are on. CV key `cv20261226i`.
 - **Open:** not tried on a real phone.
 

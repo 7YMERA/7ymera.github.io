@@ -9,6 +9,7 @@ from mathutils import Vector
 import buildings as B
 
 class Lite(Kit):
+    lite = 1
     def __init__(s): super().__init__(); s.trees = []
     def _pt(s, x, y, h): from mathutils import Vector; p = s.m[-1] @ Vector((x, y, 0)); s.trees.append([round(p.x, 1), round(-p.y, 1), round(h, 1)])
     def tree(s, x, y, h=8, z=0, m='leaf'): s._pt(x, y, h)
@@ -17,13 +18,19 @@ class Lite(Kit):
     def lamp(s, *a, **k): pass
     def flag(s, *a, **k): pass
 
+def plate(k, w, d, m='pave', t=1.2, y=0):   # in the city a block lies flat inside its own street (tools/plan-landmarks.py), with round corners, not on a slab
+    r = 5.4; P = [(sx * (w/2 - r) + r * math.cos(a + i * math.pi / 8), y + sy * (d/2 - r) + r * math.sin(a + i * math.pi / 8)) for sx, sy, a in ((1, 1, 0), (-1, 1, math.pi / 2), (-1, -1, math.pi), (1, -1, math.pi * 1.5)) for i in range(5)]
+    k.prism(m, P, -1.2, 0)
+B.plate = plate
+
 ROLE = {}
 for r, names in dict(wall='plaster cream band white rose2 stone conc', brick='brick conc2 city timber2 rod yellow', rose='rose', dome='teal', roof='tile thatch copper timber dark navy steel blue green red gold fuel',
                      win='win win1 win2 win3 lamp glow glass glass2 glass3', grass='grass leaf leaf2', plaza='pave path', road='road', water='water pool').items():
     for n in names.split(): ROLE[n] = r
 
 def reactor(k):   # two units by the sea: domes, turbine halls, the stack, the cooling water's intake and outfall, the switchyard
-    k.box('conc', 0, 0, -3, 300, 190, 3.2); k.box('grass', 0, 62, .2, 292, 50, .15); k.box('road', 0, 34, .2, 292, 9, .12)
+    with k.at(0, 0, .2): plate(k, 300, 190)
+    k.box('conc', 0, -44, -4, 288, 100, 4.1); k.box('grass', 0, 62, .2, 292, 50, .15); k.box('road', 0, 34, .2, 292, 9, .12)
     for s in (-1, 1):
         x = s * 62; R = 23; k.lathe('white', [(R, 0), (R, 40)] + [(R * math.cos(t), 40 + R * .92 * math.sin(t)) for t in [math.pi / 2 * i / 10 for i in range(1, 11)]], x, -14, .2, 40)
         k.lathe('blue', [(R + .25, 0), (R + .25, 3)], x, -14, 36, 40); k.lathe('conc2', [(R + 1.4, 0), (R + 1.4, 9), (R, 9)], x, -14, .2, 40)
@@ -39,11 +46,104 @@ def reactor(k):   # two units by the sea: domes, turbine halls, the stack, the c
     for i in range(6): k.box('steel', -70 + i * 28, 62, .3, 14, 10, 6)
     k.box('wall' if False else 'stone', 96, 62, .2, 40, 16, 10)
     for i in range(18): k.tree(-138 + i * 16, 84, 9)
+    for x, y in ((-216, 18), (-330, 30)): cooling(k, x, y)
+    k.beam('road', (-140, 34, -1.3), (-272, 40, -1.3), 1.6); k.box('road', -206, 78, -.5, 150, 8, .7)
+    for i in range(16): k.tree(-140 - i * 16, 92 + (i * 7 % 9), 9 + i % 4)
+    for i in range(7): k.tree(-392 + (i * 5 % 7), -24 + i * 17, 10)
+
+def cooling(k, x, y, R=46, H=150):   # a natural-draught tower: a thin shell on slanted legs, open at the top. scene.js adds the steam
+    r = lambda z: 27 * math.sqrt(1 + ((z - 112) / 74) ** 2) * (R / 27 / math.sqrt(1 + (112 / 74) ** 2)) ** max(0, 1 - z / 60)
+    k.cyl('pave', x, y, -.6, R + 12, .9, 40); k.cyl('water', x, y, .2, R - 4, .4, 36); k.cyl('stone', x, y, .2, R - 7, 9, 36, R - 9)
+    P = [(r(z), z) for z in [9 + (H - 9) * i / 16 for i in range(17)]]
+    k.lathe('white', P, x, y, 0, 48); k.lathe('stone', [(P[-1][0] - 1.4, H - 34), (P[-1][0] - 1.2, H)], x, y, 0, 48); k.lathe('white', [(P[-1][0], H), (P[-1][0] + .9, H + .2), (P[-1][0] + .9, H + 2), (P[-1][0] - 1.2, H + 2)], x, y, 0, 48)
+    k.lathe('conc2', [(P[0][0] + .5, 8.4), (P[0][0] + .5, 10.6)], x, y, 0, 48)
+    n = 28
+    for i in range(n):
+        for q in (-.5, .5): a, b = TAU * i / n, TAU * (i + q) / n; k.beam('stone', (x + (R + 1.5) * math.cos(a), y + (R + 1.5) * math.sin(a), 0), (x + P[0][0] * math.cos(b), y + P[0][0] * math.sin(b), 9.2), .75)
 
 def putra(k): B.putra(k, lake=False)
 
+HUES = ['cream', 'rose', 'white', 'teal', 'brick', 'plaster', 'rose', 'cream', 'yellow']
+def shop(k, w, i, fl=2, d=15):   # a shophouse, light enough to stand in rows
+    c = HUES[i * 5 % 9]; h = 4.2; H = h + 3.7 * fl; k.box(c, 0, d/2 + 2.4, 0, w, d - 2.4, H); k.box(c, 0, 1.3, h - .5, w, 2.6, H - h + .5); k.box('dark', 0, 2.36, 0, w - .8, .1, 3.3)
+    for x in (-w/2 + .35, w/2 - .35): k.box('white', x, .35, 0, .7, .7, h - .5)
+    k.box('white', 0, -.04, h - .5, w, .24, .5); k.box('white', 0, 0, H, w, .6, .5); k.box(c, 0, .1, H + .5, w * (.5 if i % 2 else .8), .5, 1.1); k.gable('white', 0, .1, H + (1.6 if i % 2 else .5), w * .56, .5, 1.2, 0, 'y')
+    for f in range(fl):
+        z = h + .5 + f * 3.7
+        for x in (-w * .29, 0, w * .29): k.box('win', x, -.03, z, w * .17, .14, 2.3); k.box('white', x, -.06, z + 2.3, w * .23, .22, .24)
+        for x in (-w * .25, w * .25): k.box('win', x, d + 1.24, z + .3, w * .2, .12, 1.7)
+    k.gable('tile', 0, d/2 + 1.4, H, w, d - .8, 2.8)
+def row(k, x, y, r, n, s=0, w=6.6):
+    with k.at(x, y, 0, r):
+        for i in range(n):
+            with k.at((i - (n - 1) / 2) * w, 0, 0): shop(k, w, i + s, 2 + ((i + s) % 4 == 1))
+
+def station(k):   # Ipoh railway station: the long white arcade and its domes, facing the Town Hall across the square
+    k.box('stone', 0, 6, 0, 122, 26, .8); k.box('white', 0, 8.6, .8, 118, 16, 11.4)
+    for i in range(27):
+        x = -52 + i * 4
+        if abs(x) < 15: continue
+        for z, h in ((.8, 6.2), (7, 4.8)):
+            with k.at(x, -3, z): k.arch('white', 4, h - .5, .7, 2.9, h * .46, 'round', 8)
+            k.box('win', x, .5, z + .3, 2.2, .1, h * .6)
+        for z, h in ((1.8, 3), (7.6, 2.5)): k.box('win', x, 16.64, z, 1.7, .12, h)
+    for s in (-1, 1):
+        k.box('white', s * 34.5, -1.2, 6.5, 40, 4.4, .6); k.box('white', s * 34.5, -1.2, 11.6, 40, 4.6, .8); x = s * 56; k.box('white', x, 5, .8, 11, 19, 13.6); k.box('white', x, 5, 14.4, 12.4, 20.4, .8)
+        for z in (.9, 7.6):
+            with k.at(x, -4.8, z): k.arch('cream', 6.4, 5.4, .4, 4, 2.6, 'round', 10)
+            k.box('win', x, -4.56, z + .2, 3.6, .1, 4.2)
+        k.cyl('white', x, 3, 15.2, 4, 3, 20); [k.box('win', x + 4 * math.cos(a), 3 + 4 * math.sin(a), 15.8, .9, .9, 1.7) for a in [TAU * i / 8 for i in range(8)]]; k.onion('white', x, 3, 18.2, 4.2, 5, 24, None, None, 1.05, 10); k.cyl('gold', x, 3, 23.2, .15, 2.4, 6)
+    k.box('white', 0, 5, .8, 30, 21, 16.5); k.box('white', 0, 5, 17.3, 32, 23, 1); k.box('white', 0, -9.6, 5.8, 32, 9, 1)      # the middle, with the porch cars drive under
+    for x in (-10, 0, 10):
+        with k.at(x, -14, .3): k.arch('white', 10, 5.8, .9, 7, 2, 'round', 12)
+        with k.at(x, -5.9, 7.4): k.arch('cream', 8, 8.6, .5, 5.4, 4, 'round', 12)
+        k.box('win', x, -5.56, 7.6, 5, .1, 6.6)
+    for x in (-13, 13):
+        for y in (-3.4, 13): k.box('white', x, y, 18.3, 3.4, 3.4, 3); k.onion('white', x, y, 21.3, 1.9, 2.8, 16, None, None, 1.05, 8)
+    k.cyl('white', 0, 5, 18.3, 8.6, 5, 28); [k.box('win', 8.6 * math.cos(a), 5 + 8.6 * math.sin(a), 19.4, 1.3, 1.3, 2.8) for a in [TAU * i / 12 for i in range(12)]]; k.cyl('white', 0, 5, 23.3, 9.4, .7, 28); k.onion('white', 0, 5, 24, 8.8, 9.6, 32, None, None, 1.05, 12); k.cyl('gold', 0, 5, 33.4, .22, 4, 6)
+    for y in (22, 30): k.box('steel', 0, y, 5.4, 112, 6, .4); [k.box('dark', -50 + i * 12.5, y, 0, .5, .5, 5.4) for i in range(9)]       # platforms and the train
+    k.box('dark', 0, 26, 0, 150, 2.4, .25); k.box('white', -8, 26, .5, 88, 2.7, 3.4); k.box('win', -8, 26, 1.9, 87, 2.8, 1.1); k.box('blue', -8, 26, .9, 88.1, 2.82, .5)
+
+def ipoh(k):
+    plate(k, 156, 176, 'pave', y=-39); B.classical(k, 62, 20, 15, 6.4, 6.4, 17, 6, 'ipoh')
+    for sx in (-1, 1): x = sx * 29; k.cyl('plaster', x, 3, 14, 3, 2.4, 20); [k.box('win', x + 3 * math.cos(a), 3 + 3 * math.sin(a), 14.5, .7, .7, 1.4) for a in [TAU * i / 8 for i in range(8)]]; k.cyl('white', x, 3, 16.4, 3.5, .4, 20); k.onion('plaster', x, 3, 16.8, 3, 3.2, 24, fat=1); k.cyl('gold', x, 3, 19.9, .1, 1.6, 6)
+    k.box('road', 0, -14, 0, 132, 7, .1); k.box('road', 0, -70, 0, 132, 7, .1); [k.box('road', s * 62, -42, 0, 7, 49.4, .1) for s in (-1, 1)]
+    for s in (-1, 1):                                                 # the square: lawns, a round pool on the axis, rain trees
+        k.box('grass', s * 32, -42, 0, 46, 44, .14); k.box('pave', s * 32, -42, .1, 46, 4, .08)
+        for x in (12, 26, 40, 52): k.tree(s * x, -23, 10 + x % 3); k.tree(s * x, -61, 10 + x % 4)
+    k.cyl('stone', 0, -42, 0, 8, .8, 28); k.cyl('water', 0, -42, .3, 7.2, .62, 28); k.cyl('white', 0, -42, .5, 1.2, 3, 12, .6)
+    with k.at(0, -92, 0, 180): station(k)
+    row(k, -52, 8, 0, 4, 2); row(k, 52, 8, 0, 4, 7)
+    row(k, 0, 46, 180, 20, 1)
+    with k.at(48, -42, 0):                                           # the Birch clock tower
+        k.box('stone', 0, 0, 0, 7, 7, .8); k.box('white', 0, 0, .8, 4, 4, 14); k.box('cream', 0, 0, 14.8, 5, 5, .7); k.box('white', 0, 0, 15.5, 3.4, 3.4, 4.6); k.onion('white', 0, 0, 20.1, 1.9, 3, 16, None, None, 1.05, 8)
+        for r in range(4):
+            with k.at(0, 0, 0, r * 90): k.box('win', 0, -1.72, 16.4, 1.7, .1, 2.4); k.box('win', 0, -2.02, 4, 1, .1, 6)
+
+def penang(k):
+    plate(k, 180, 116, 'pave', y=2)
+    with k.at(30, 4, 0): B.classical(k, 48, 22, 11, 6, 7.4, 14, 4, 'penang'); k.box('white', 0, 2, 17, 6, 3, 1.4); k.cyl('white', 0, 2, 18.4, .14, 8, 6); [k.onion('white', q * 23, 0, 16.4, .9, 1.8, 10) for q in (-1, 1)]
+    with k.at(-28, 6, 0): B.classical(k, 36, 18, 8, 5.4, 5.4, 12, 4, 'penang')
+    k.box('road', 0, -11, 0, 176, 7, .1); k.box('grass', 14, -29, 0, 118, 25, .14); k.box('road', 0, -47, 0, 176, 6, .1)      # the Padang, then the Esplanade and its sea wall
+    k.box('stone', 0, -54.6, -1.5, 170, 1.4, 2.6); [k.box('white', -80 + i * 10, -54.6, 1.1, 1.2, 1.6, .7) for i in range(17)]
+    for i in range(9): k.tree(-36 + i * 13, -14.8, 9 + i % 3)
+    for i in range(11): k.tree(-74 + i * 15, -51.6, 8 + i % 3)
+    with k.at(-68, -29, 0):                                          # Fort Cornwallis: low brick walls, its corners pushed out
+        a = 13
+        for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)): k.prism('brick', [(sx * a + 4.4 * math.cos(t), sy * a * .82 + 4.4 * math.sin(t)) for t in [TAU * i / 5 + math.atan2(sy, sx) for i in range(5)]], 0, 4)
+        for r, l, o in ((0, 22, a * .82), (180, 22, a * .82), (90, 18, a), (270, 18, a)):
+            with k.at(0, 0, 0, r): k.box('brick', 0, -o, 0, l, 2.4, 3.6)
+        k.box('grass', 0, 0, 0, 23, 19, .4); k.box('white', 3, 2, 0, 7, 4, 3); k.gable('tile', 3, 2, 3, 7.6, 4.8, 1.8)
+        for x, y in ((1.6, 1.6), (-1.6, 1.6), (1.6, -1.6), (-1.6, -1.6)): k.beam('white', (-9 + x, y - 4, 0), (-9 + x * .3, y * .3 - 4, 19), .22)
+        k.cyl('white', -9, -4, 0, .7, 19, 8); k.cyl('win', -9, -4, 19, 1.3, 2.2, 10); k.cyl('white', -9, -4, 21.2, 1.7, 1.4, 10, .1); [k.box('white', -9, -4, z, 3.6 - z * .13, 3.6 - z * .13, .25) for z in (5, 10, 15)]
+    with k.at(-70, 6, 0):                                            # the Victoria Memorial clock tower, 60 ft
+        k.prism('cream', k.ngon(3.4, 8, math.pi / 8), 0, 5); k.prism('white', k.ngon(3.7, 8, math.pi / 8), 5, 5.5); k.box('cream', 0, 0, 5.5, 4.2, 4.2, 9); k.box('white', 0, 0, 14.5, 5, 5, .5); k.prism('cream', k.ngon(1.9, 8, math.pi / 8), 15, 17.4); k.onion('gold', 0, 0, 17.4, 1.9, 2.8, 16, None, None, 1.06, 8)
+        for r in range(4):
+            with k.at(0, 0, 0, r * 90): k.box('win', 0, -2.12, 6.4, 1.8, .1, 3); k.box('win', 0, -2.12, 11, 1.7, .1, 1.7)
+    row(k, -14, 58, 180, 21, 3); row(k, 74, 14, 0, 4, 5)
+
 SC = 132 / 444.138   # scene.js: SC
-def pjaya(k):   # the rest of Putrajaya, on the ground tools/putrajaya.py draws; world units in, Dataran Putra (384, 505) is the origin
+def pjaya(k):   # the rest of Putrajaya, on the ground tools/plan-landmarks.py draws; world units in, Dataran Putra (384, 505) is the origin
     W = lambda x, z: ((x - 384) / SC, (505 - z) / SC)
     def facade(w, d, h, n, m='cream', fh=4.2):   # a block with a lit band on every floor, piers down the front and a cornice
         k.box(m, 0, 0, 0, w, d, h); fl = int((h - 3) / fh)
@@ -154,7 +254,7 @@ def light(k, keep=1.0):
 
 if __name__ == '__main__':
     out = json.load(open(sys.argv[1])) if len(sys.argv) > 2 else {}   # python landmarks.py <out.json> [names to rebuild]
-    for n, f, q in (('sas', B.sas, .6), ('medan', B.medan, .8), ('bnm', B.bnm, 1), ('putra', putra, 1), ('pjaya', pjaya, 1), ('rumpun', B.rumpun, .45), ('rumah', B.rumah, .6), ('ipoh', B.ipoh, .6), ('penang', B.penang, .7), ('reactor', reactor, 1)):
+    for n, f, q in (('sas', B.sas, .6), ('medan', B.medan, .8), ('bnm', B.bnm, 1), ('putra', putra, 1), ('pjaya', pjaya, 1), ('rumpun', B.rumpun, .45), ('rumah', B.rumah, .6), ('ipoh', ipoh, 1), ('penang', penang, 1), ('reactor', reactor, 1)):
         if len(sys.argv) > 2 and n not in sys.argv[2:]: continue
         k = Lite(); f(k); out[n], t = light(k, q); print(n, t, 'tris', len(out[n]['p']) // 1000, 'KB', flush=True)
     json.dump(out, open(sys.argv[1], 'w'), separators=(',', ':'))

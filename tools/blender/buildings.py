@@ -25,6 +25,10 @@ def sas(k):   # Bangunan Sultan Abdul Samad
                 with k.at(x + q * w, -1.92, H1): k.arch('band', w * .42, 3.5, .14, w * .33, 2, 'point', 8)
             k.box('win', x, 1.45, .6, w * .5, .12, 3.6); k.box('win', x, 1.45, H1 + .5, w * .5, .12, 2.8); k.box('band', x, -1.9, H1 + .05, w, .16, .9)
             k.box('band', x, -1.7, top + .7, w * .42, .5, .7)
+        for i in range(n):   # the river side has its windows too
+            x = x0 + w * (i + .5)
+            for z, h in ((1.2, 3.4), (H1 + .9, 2.8)): k.box('win', x, 10.52, z, w * .44, .12, h); k.box('band', x, 10.56, z + h, w * .62, .24, .4)
+        k.box('band', cx, 10.4, H1 - .3, L, .5, .4)
         k.box('band', cx, -1.6, top - .5, L, .9, 1.2); k.gable('tile', cx, 4.6, top + .1, L, 12.4, 3.8, .2)
     wing(-66, -34); wing(-28, -10); wing(10, 28); wing(34, 66)
     for sx in (-1, 1):   # stair towers with copper domes, and the end pavilions
@@ -90,6 +94,8 @@ def shophouse(k, w, i, fl=2):
     elif i % 3 == 1: k.box('plaster', 0, .05, z + .8, w * .5, .45, 1); k.box(c, 0, .02, z + 1.8, w * .3, .45, .6)
     else: [k.box('plaster', x, 0, z + .8, .5, .5, 1) for x in (-w/2 + .25, 0, w/2 - .25)]
     k.gable('tile', 0, 6.4, z + .1, w, 11.6, 2.6)
+    for f in range(fl): [k.box('win', x, 12.05, hh + .6 + f * 3.8, w * .2, .12, 1.8) for x in (-w * .25, w * .25)]
+    k.box('dark', 0, 12.12, .2, 1.3, .1, 2.4)
 
 def medan(k):   # Medan Pasar, with Pasar Seni across the end
     plate(k, 92, 74); k.box('road', 0, 0, 0, 92, 6, .06); k.box('road', 0, -26, 0, 92, 8, .06); k.box('road', 20, -11, 0, 7, 22, .061)
@@ -130,7 +136,14 @@ def classical(k, L, D, bays, h1, h2, porch, cols, style):
         for q in range(5): k.box('white', x + (q - 2) * w * .18, -.1, .8 + h1, .18, .18, .9)
         k.box('white', x, -.1, 1.7 + h1, w, .3, .14)
     k.box('white', 0, D/2, .8 + h1 - .5, L + .8, D + .8, .5); k.box('white', 0, D/2, .3 + top, L + 1.4, D + 1.4, .7); k.box('plaster', 0, D/2, 1 + top, L + .2, D + .2, .5)
-    for i in range(int(L / 1.1)): k.box('white', -L/2 + .55 + i * 1.1, 0, 1.5 + top, .3, .3, .9)
+    for i in range(bays):   # the back and the ends are fronts too
+        x = -L/2 + w * (i + .5)
+        for z, h in ((.8, h1), (.8 + h1, h2)): k.box('win', x, D + .04, z + 1.3, w * .4, .12, h * .52); k.box('white', x, D + .1, z + 1.3 + h * .52, w * .54, .3, .3); k.box('white', x, D + .1, z + 1, w * .54, .3, .28)
+    for s in (-1, 1):
+        for j in range(3, int(D / 3.6)):
+            for z, h in ((.8, h1), (.8 + h1, h2)): k.box('win', s * (L/2 + .04), 1 + j * 3.6, z + 1.3, .12, 1.7, h * .52); k.box('white', s * (L/2 + .1), 1 + j * 3.6, z + 1.3 + h * .52, .3, 2.3, .3)
+    k.box('plaster', 0, D + 1.2, .4, porch * .7, 2.6, h1); k.box('white', 0, D + 1.2, .4 + h1, porch * .8, 3.2, .5); [k.box('win', x, D + 2.52, .9, porch * .14, .1, h1 * .6) for x in (-porch * .2, 0, porch * .2)]
+    for i in range(0 if getattr(k, 'lite', 0) else int(L / 1.1)): k.box('white', -L/2 + .55 + i * 1.1, 0, 1.5 + top, .3, .3, .9)
     k.box('white', 0, 0, 2.4 + top, L + .3, .5, .22); k.hip('tile', 0, D/2 + .6, 1.4 + top, L - 2, D - 3, 3.2)
     for sx in (-1, 1):   # end pavilions
         x = sx * (L/2 - w * .75); k.box('plaster', x, .4, .8, w * 1.5, 2.8, top)
