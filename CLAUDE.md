@@ -34,7 +34,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 | Join Atlas (Jom Al-Quran note) | `assets/join-atlas.js`, `.css` |
 | Notes (blog posts) | `notes/*.html`, listed in `notes/index.html`. Edit the HTML directly. |
 | README screenshots | `docs/screens/` |
-| 3D city, scroll flight, HUD | scene `assets/scene.js`, its shader text `assets/scene-glsl.js` (load it first), styles `assets/scene.css` (also skins the notes pages), models and textures `assets/city/` (outer landmarks: `landmarks.json`, made by `tools/blender/landmarks.py`) (the page itself is `index.html`) |
+| 3D city, scroll flight, HUD | scene `assets/scene.js`, its shader text `assets/scene-glsl.js` (load it first), styles `assets/scene.css` (also skins the notes pages), models and textures `assets/city/` (outer landmarks: `landmarks-2.json`, made by `tools/blender/landmarks.py`) (the page itself is `index.html`) |
 | Flight on its own (view and debug) | `/flight/`: `flight/index.html`, panel on **H**. Keep its `#enter` block in step with `index.html`. |
 | Notes reading aids (progress, contents, zoom) | `assets/reader.js`, styles under the READER banner at the end of `site.css` |
 | Search and feeds (hand-written: update when you add a note) | `sitemap.xml`, `feed.xml`, `robots.txt` |

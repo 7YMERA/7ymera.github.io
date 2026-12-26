@@ -190,8 +190,9 @@ def bnm(k):   # Bank Negara Malaysia: raw concrete, ribbon windows, bold curved 
     for i in range(9): k.person(-14 + i * 3.4, -30 + (i * 5 % 4), ('red', 'navy', 'yellow', 'teal')[i % 4])
     return dict(t=(0, -2, 28), d=168, az=-26, el=10)
 
-def putra(k):   # Masjid Putra on its lake
-    k.box('conc2', 0, -4, -4.5, 172, 170, 1); k.box('water', 0, -4, -3.5, 170, 168, 1.2); k.box('rose2', 0, 2, -3, 104, 118, 3); k.box('pave', 0, 2, -.2, 102, 116, .3)
+def putra(k, lake=True):   # Masjid Putra on its lake (lake=False: the city has a real one)
+    if lake: k.box('conc2', 0, -4, -4.5, 172, 170, 1); k.box('water', 0, -4, -3.5, 170, 168, 1.2)
+    k.box('rose2', 0, 2, -3 if lake else -6, 104, 118, 3 if lake else 6); k.box('pave', 0, 2, -.2, 102, 116, .3)
     def arc(x, y, r, n, w, h, m='rose', o=.66, th=.9, win=False, deep=0):
         with k.at(x, y, 0, r):
             for i in range(n):
@@ -206,7 +207,7 @@ def putra(k):   # Masjid Putra on its lake
     for i in range(24):
         a = 360 * i / 24
         with k.at(0, 26, 20.9, a, 1): k.box('win', 0, -19.95, .4, 2.4, .3, 4.2); k.box('rose2', 2.62, -20.1, 0, .7, .7, 5.7)
-    k.cyl('rose2', 0, 26, 26.6, 20.8, 1, 48); k.onion('rose', 0, 26, 27.6, 18, 23, 64, 'rose2', pat, 1.05, 22); k.lathe('gold', [(1.1, 0), (.5, 1), (.9, 1.8), (.25, 2.8), (.12, 6.5), (0, 7)], 0, 26, 50, 0 + 12)
+    k.cyl('rose2', 0, 26, 26.6, 20.8, 1, 48); k.onion('rose', 0, 26, 27.6, 18, 23, 96, 'rose2', lambda i, j: (i + j) % 8 == 0 or (i - j) % 8 == 0, 1.05, 32); k.lathe('gold', [(1.1, 0), (.5, 1), (.9, 1.8), (.25, 2.8), (.12, 6.5), (0, 7)], 0, 26, 50, 0 + 12)
     for x, y in ((-26, 0), (26, 0), (-26, 52), (26, 52), (0, 0), (-26, 26), (26, 26), (0, 52)): k.cyl('rose2', x, y, 15.8, 5.2, 5.4, 20); k.onion('rose', x, y, 21.2, 4.8, 6.2, 32, 'rose2', pat, 1.05, 12); k.cyl('gold', x, y, 27.2, .16, 2.4, 6)
     for sx in (-1, 1):   # the courtyard
         with k.at(0, -28, 0): arc(sx * 33, 0, 90, 6, 7.4, 9); arc(sx * 40, 0, -90, 6, 7.4, 9); k.box('rose2', sx * 36.5, 0, 9, 9, 46, .8)
@@ -214,6 +215,7 @@ def putra(k):   # Masjid Putra on its lake
     k.box('rose', 0, -52, 0, 20, 9, 21); k.box('rose2', 0, -52, 21, 21.6, 10.6, 1); [k.box('rose', -9.6 + i * 2.13, -52, 22, 1.1, 8.6, 1.3) for i in range(10)]
     with k.at(0, -57.4, 0): k.arch('rose2', 16, 19.4, 1, 10, 8, 'point', 18)
     with k.at(0, -57, 0): k.arch('rose', 13, 17.6, .6, 8.6, 7.4, 'point', 18)
+    with k.at(0, -46.6, 0, 180): k.arch('rose2', 16, 19.4, 1, 10, 8, 'point', 18); k.box('dark', 0, .9, 0, 8.4, .2, 12); k.box('lamp', 0, .7, 9.4, 5, .1, .6)
     k.box('dark', 0, -56.4, 0, 8.4, .2, 12); k.box('lamp', 0, -56.5, 9.4, 5, .1, .6); k.cyl('water', 0, -28, .1, 7, .4, 32); k.cyl('rose2', 0, -28, .1, 1.6, 2, 12)
     x, y = 45, -44; r, z = 5.4, 0   # the minaret, 116 m, five tiers
     for i, h in enumerate((24, 21, 19, 16, 13)):

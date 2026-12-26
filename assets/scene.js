@@ -191,7 +191,7 @@
   g.add(gr);
   if(DIST){var seaFar=new T.Mesh(new T.PlaneGeometry(2600,5200),ground);seaFar.rotation.set(-Math.PI/2,0,Math.PI/6);seaFar.position.set(-.866*2210,-.6,-.5*2210);g.add(seaFar)} // open water beyond the edge of the terrain grid
   // Stylized tropical forest canopy trees across Bukit Nanas hill slopes & open KLCC Park perimeter
-  // They come from the master plan (assets/city/plan-2.json, made by tools/plan-city.py) with the infill blocks and the traffic: see cityPlan() below.
+  // They come from the master plan (assets/city/plan-3.json, made by tools/plan-city.py, with Putrajaya by tools/putrajaya.py) with the infill blocks and the traffic: see cityPlan() below.
   var treeM=mat('tree'),treeInst=null;
   var hillRidge=function(){return 0}; // the hill's crags once terrain_h.json is in: the trees stand on the same surface
   // Upgrade outer Titiwangsa Range & Bukit Nanas micro-ridges from baked Sahne.obj heightfield (6.7 KB)
@@ -230,7 +230,7 @@
   function planTex(t){t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.flipY=false;t.anisotropy=8;return t} // the streets, water and green as distance fields, so their edges stay sharp at any height
   // Where a building has a spire or a bare shaft, no rooms light up above (or below) these heights: [x, z, radius, light up to y] and the lowest lit y. Landmarks: Petronas, Merdeka 118, The Exchange 106, Menara KL.
   var LCUT=(function(){var P=crown('klcc'),Mr=crown('mer'),Ex=crown('ex'),Kl=crown('kl');return [[P[0],P[1],34,106],[Mr[0],Mr[1],24,154],[Ex[0],Ex[1],28,122],[Kl[0],Kl[1],9,99+KL_Y]]})(); // derived from LAY: [crown x, z, radius, light up to y]
-  var cityU={uCut:{value:LCUT.map(function(c){return new T.Vector4(c[0],c[1],c[2],c[3])})},uLo:{value:[-1,-1,-1,78+KL_Y]},uNight:{value:0},uTime:{value:0},uRain:{value:0},uGoldF:{value:0},uDay:{value:wrapTex(loader.load(BASE+'city/facade_glass.jpg'))},uNightTex:{value:wrapTex(loader.load(BASE+'city/facade_night.jpg'))},uPlan:{value:planTex(loader.load(BASE+'city/plan-2.png'))},uRegion:{value:planTex(loader.load(BASE+'city/plan-2-region.png'))}};
+  var cityU={uCut:{value:LCUT.map(function(c){return new T.Vector4(c[0],c[1],c[2],c[3])})},uLo:{value:[-1,-1,-1,78+KL_Y]},uNight:{value:0},uTime:{value:0},uRain:{value:0},uGoldF:{value:0},uDay:{value:wrapTex(loader.load(BASE+'city/facade_glass.jpg'))},uNightTex:{value:wrapTex(loader.load(BASE+'city/facade_night.jpg'))},uPlan:{value:planTex(loader.load(BASE+'city/plan-2.png'))},uRegion:{value:planTex(loader.load(BASE+'city/plan-3-region.png'))}};
   // Facade shader: windows on the walls, in world space, so every building (the OSM city and the landmark models alike) shows its floors.
   function facade(m,glass,land){
     m.onBeforeCompile=function(sh){
@@ -243,9 +243,9 @@
   facade(bodyM); // all four landmarks share one material and the facade shader, so none is bluer than the rest
   facade(glassModelM,1); // their glass parts too (they were a flat cyan at night); the ground takes the shader for its real PBR terrain & street glow
   facade(ground,0,1);
-  // THE LANDMARKS FROM /buildings/ (assets/city/landmarks.json, made by tools/blender/landmarks.py), true to the same scale: [x, z, turn, height, plot radius to clear].
+  // THE LANDMARKS FROM /buildings/ (assets/city/landmarks-2.json, made by tools/blender/landmarks.py), true to the same scale: [x, z, turn, height, plot radius to clear].
   var SEAW=-2.0944; // facing the sea
-  var MARKS={sas:[-91,210,Math.PI/2,.25,26],medan:[-32,216,-Math.PI/2,.25,17],bnm:[-100,163,Math.PI/2,.25,19],putra:[332,508,0,.85,31],rumpun:[232,452,.35,.25,24],rumah:[-742,-451,SEAW,.1,20],reactor:[-698,-553,SEAW,.3,62],ipoh:[-528,-686,SEAW,.2,20],penang:[-550,-814,SEAW,.2,18]};
+  var MARKS={sas:[-91,210,Math.PI/2,.25,26],medan:[-32,216,-Math.PI/2,.25,17],bnm:[-100,163,Math.PI/2,.25,19],putra:[332,508,Math.PI/2,.75,20],pjaya:[384,505,0,.1,0],rumpun:[232,452,.35,.25,24],rumah:[-742,-451,SEAW,.1,20],reactor:[-698,-553,SEAW,.3,62],ipoh:[-528,-686,SEAW,.2,20],penang:[-550,-814,SEAW,.2,18]};
   var PLOTS=Object.keys(MARKS).map(function(k){return [MARKS[k][0],MARKS[k][1],MARKS[k][4]]}).concat([[-126,190,20]]);
   function onPlot(x,z,m){for(var i=0;i<PLOTS.length;i++)if(Math.hypot(x-PLOTS[i][0],z-PLOTS[i][1])<PLOTS[i][2]+(m||0))return true;return false}
   // ---- CLEARING THE PLOTS (district only) ----
@@ -352,9 +352,9 @@
     for(var j=0;j<linkPairs.length;j++){var f=still?.5:((t*.12+j*.27)%1),a=LM[linkPairs[j][0]].top,b=LM[linkPairs[j][1]].top;
       fxTmp.copy(a).lerp(b,f);pulsePos[j*3]=fxTmp.x;pulsePos[j*3+1]=fxTmp.y-4;pulsePos[j*3+2]=fxTmp.z}
     pulseGeo.attributes.position.needsUpdate=true}
-  // ===== THE MASTER PLAN: infill blocks, trees and traffic (assets/city/plan-2.json, made by tools/plan-city.py; the streets, parks and water of the same plan are drawn by the ground shader) =====
+  // ===== THE MASTER PLAN: infill blocks, trees and traffic (assets/city/plan-3.json, made by tools/plan-city.py, with Putrajaya by tools/putrajaya.py; the streets, parks and water of the same plan are drawn by the ground shader) =====
   var traffic=null;
-  if(DIST)later(function(){fetch(BASE+'city/plan-2.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  if(DIST)later(function(){fetch(BASE+'city/plan-3.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var pos=[],low=PERF.tier==='low';
     function box(x,z,w,dp,y0,y1,c,s){var q=[[-w/2,-dp/2],[w/2,-dp/2],[w/2,dp/2],[-w/2,dp/2]].map(function(k){return [x+k[0]*c-k[1]*s,z+k[0]*s+k[1]*c]});
       for(var i=0;i<4;i++){var a=q[i],b=q[(i+1)%4];pos.push(a[0],y0,a[1],a[0],y1,a[1],b[0],y1,b[1],a[0],y0,a[1],b[0],y1,b[1],b[0],y0,b[1])}
@@ -381,7 +381,7 @@
         var y0=A[2]||0;dm.position.set(A[0]+(B[0]-A[0])*f+dz*c.w*c.dir,.75+y0+((B[2]||0)-y0)*f,A[1]+(B[1]-A[1])*f-dx*c.w*c.dir);dm.rotation.set(0,Math.atan2(dx,dz),0);dm.scale.set(1,1,1);dm.updateMatrix();var w=c.dir>0?0:1;cm[w].setMatrixAt(n[w]++,dm.matrix)}
       cm[0].instanceMatrix.needsUpdate=cm[1].instanceMatrix.needsUpdate=true;planes(t)};
     region(d,low);landmarks(low);traffic(0);need=true;if(HOMEDS&&shown&&!raf)warmFrame()}).catch(function(){})});
-  // ===== THE REGION: motorway bridges and cloverleafs, then KLIA (the same plan; what lies flat on the ground is drawn by the ground shader from plan-2-region.png) =====
+  // ===== THE REGION: motorway bridges and cloverleafs, then KLIA (the same plan; what lies flat on the ground is drawn by the ground shader from plan-3-region.png) =====
   var roadTM=mat('road',{side:T.DoubleSide}),edgeM=new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),markM=new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),planeTM=mat('plane',{side:T.DoubleSide}),planes=function(){};
   function soup(){var P=[];return {tri:function(a,b,c){P.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2])},quad:function(a,b,c,d){this.tri(a,b,c);this.tri(a,c,d)},
     add:function(geo,x,y,z,ry){if(ry)geo.rotateY(ry);var q=geo.index?geo.toNonIndexed():geo,a=q.attributes.position;for(var i=0;i<a.count;i++)P.push(a.getX(i)+(x||0),a.getY(i)+(y||0),a.getZ(i)+(z||0))},
@@ -424,8 +424,8 @@
       var b=(t+20)%62,ro=280,ap=dn.len-ro,tb=ap/V,td=2*ro/V,q=b<tb?V*b:b<tb+td?ap+V*(b-tb)-V*(b-tb)*(b-tb)/(2*td):dn.len;put(1,dn,Math.min(1,q/dn.len),b<tb+td+5);
       bi.instanceMatrix.needsUpdate=fi.instanceMatrix.needsUpdate=true}}
   // The landmarks: one mesh per role and building, so each is a handful of draws and only when it is in view. Trees are drawn with the city's own.
-  var hM={wall:mat('hwall',{side:T.DoubleSide}),brick:mat('hbrick',{side:T.DoubleSide}),roof:mat('hroof',{side:T.DoubleSide}),grass:mat('hgrass',{side:T.DoubleSide}),plaza:mat('hplaza',{side:T.DoubleSide}),road:mat('road',{side:T.DoubleSide}),water:new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),win:new T.MeshBasicMaterial({fog:true,side:T.DoubleSide})};
-  function landmarks(low){fetch(BASE+'city/landmarks.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var hM={wall:mat('hwall',{side:T.DoubleSide}),brick:mat('hbrick',{side:T.DoubleSide}),rose:mat('hrose',{side:T.DoubleSide}),dome:mat('hdome',{side:T.DoubleSide}),roof:mat('hroof',{side:T.DoubleSide}),grass:mat('hgrass',{side:T.DoubleSide}),plaza:mat('hplaza',{side:T.DoubleSide}),road:mat('road',{side:T.DoubleSide}),water:new T.MeshBasicMaterial({fog:true,side:T.DoubleSide}),win:new T.MeshBasicMaterial({fog:true,side:T.DoubleSide})};
+  function landmarks(low){fetch(BASE+'city/landmarks-2.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var K=SC/40,tp=[],o=new T.Object3D();
     function put(k,x,z,ry,y0){var m=d[k];if(!m)return;
       if(!m.g){var q=b64(m.p,Int16Array),f=new Float32Array(q.length);for(var i=0;i<q.length;i++)f[i]=q[i]*K;var at=new T.BufferAttribute(f,3);
@@ -816,7 +816,7 @@
     sunC:['#ffffff','#ffd9a4','#b0b4ff'],litC:['#f8fcff','#fff1d2','#f8fcff'],sunGlow:['#ffe6b0','#ffae55','#ffae55'],sunDisc:['#fffdf2','#fffbe8','#fffbe8'],
     star:['#5c92dc','#ffffff','#ffffff'],moon:['#5c92dc','#eac9aa','#c4cfee'],moon2:['#8ab2e6','#e2c6ac','#cfd8f2'],halo:['#ffffff','#ffd6a0','#9dbbff'],moonRing:['#5c92dc','#e9c9a4','#bcd2ff'],
     tree:['#3f78c8','#51665f','#0b2136'],roof:['#a9c8f2','#b7a29a','#16305f'],road:['#f1f7ff','#cca37a','#1b2140'],plane:['#3a78dc','#fff0da','#c9d8f4'],edge:['#8fb6ec','#ffd9a0','#d09a5c'],mark:['#5f94e6','#fff0cf','#a9c0ec'],carA:['#ffffff','#fff0c8','#ffeec2'],carB:['#1f56bd','#ff9a4a','#ff5a3c'],
-    hwall:['#f1f6ff','#f7dfbd','#6d6b86'],hbrick:['#a4c3ef','#cf9a72','#4a4666'],hroof:['#3b76cc','#875448','#1b2f61'],hgrass:['#7dabe8','#7f8a6c','#0d3148'],hplaza:['#dbe8fb','#d8b78f','#232f5c'],hwater:['#2161d6','#4b5c9b','#071a48'],hwin:['#2c63c9','#ffd08a','#ffd27f'],
+    hwall:['#f1f6ff','#f7dfbd','#6d6b86'],hbrick:['#a4c3ef','#cf9a72','#4a4666'],hrose:['#a9c3ee','#dd9a84','#5d4c68'],hdome:['#3f86cf','#5f9488','#1c5168'],hroof:['#3b76cc','#875448','#1b2f61'],hgrass:['#7dabe8','#7f8a6c','#0d3148'],hplaza:['#dbe8fb','#d8b78f','#232f5c'],hwater:['#2161d6','#4b5c9b','#071a48'],hwin:['#2c63c9','#ffd08a','#ffd27f'],
     rail:['#2f7fe0','#ffcf8a','#7fd3ff'],deck:['#86aee6','#8d84a6','#16264e'],portal:['#4c82d1','#c29f90','#3d79e0'],trail:['#3a84ea','#ffbe6b','#ffd480'],
     pillar:['#7ba6e2','#857ea2','#121d42'],stPlat:['#5c92dc','#9a8cbd','#10183a'],stPost:['#5c92dc','#9a8cbd','#7fd3ff'],stCan:['#ffffff','#ffe9c8','#7fd3ff'],
     carBody:['#f6fbff','#fff0da','#1b3d73'],carWin:['#0b2a6b','#5a4a88','#fff1b8'],carStripe:['#1559c9','#e0842a','#7fd3ff'],headGlow:['#ffffff','#ffe2a8','#fff0c0'],
@@ -834,7 +834,7 @@
   function cmix(k,o){mixc(o||cc(k),TA[k],TBb[k],TF);return o||CC[k]}
   function nn(k){return TA[k]+(TBb[k]-TA[k])*TF}
   function vmix(k,o){var a=TA[k],b=TBb[k];o.set(a[0]+(b[0]-a[0])*TF,a[1]+(b[1]-a[1])*TF,a[2]+(b[2]-a[2])*TF);return o}
-  var ROLES=['far','mid','near','ground','glass2','ring','orb','tree','deck','pillar','roof','road','plane','hwall','hbrick','hroof','hgrass','hplaza'],addNow=null,starSwap=null,beaconK=.45,beaconAdd=false,cssOn=false,cssAt=0,cssTimer=0,cssLast='',tDirty=true,tLast=-1;
+  var ROLES=['far','mid','near','ground','glass2','ring','orb','tree','deck','pillar','roof','road','plane','hwall','hbrick','hrose','hdome','hroof','hgrass','hplaza'],addNow=null,starSwap=null,beaconK=.45,beaconAdd=false,cssOn=false,cssAt=0,cssTimer=0,cssLast='',tDirty=true,tLast=-1;
   scene.fog=new T.Fog(0xe4f0fa,620,1700);
   var fogN0=620,fogF0=1700; // base fog (applyTime sets them); the finale pushes it back
   function setAdd(add){ // the additive glow materials: normal blending by day and golden hour, additive from t 1.5
@@ -1096,7 +1096,7 @@
         {id:'mer',n:'Merdeka 118',cx:function(){return LAY.mer[0]},cz:function(){return LAY.mer[1]},cy:125,a:185,r:165,y:148},
         {id:'kl',n:'Bukit Nanas',cx:function(){return LAY.kl[0]},cz:function(){return LAY.kl[1]},cy:82+KL_Y,a:210,r:132,y:96+KL_Y},
         {id:'ex',n:'Exchange 106',cx:function(){return LAY.ex[0]},cz:function(){return LAY.ex[1]},cy:76,a:300,r:132,y:96}
-      ].concat(!DIST?[]:[['old','Old KL',-62,205,4,75,95,38],['putra','Putrajaya',332,508,14,70,105,34],['klia','KLIA',-610,-330,6,-60,190,62],['reactor','Reactor',-698,-553,8,185,125,34],['pen','Penang',-550,-814,4,215,70,20]].map(function(w){return {id:w[0],n:w[1],cx:function(){return w[2]},cz:function(){return w[3]},cy:w[4],a:w[5],r:w[6],y:w[7]}}));
+      ].concat(!DIST?[]:[['old','Old KL',-62,205,4,75,95,38],['putra','Putrajaya',366,524,8,200,150,58],['klia','KLIA',-610,-330,6,-60,190,62],['reactor','Reactor',-698,-553,8,185,125,34],['pen','Penang',-550,-814,4,215,70,20]].map(function(w){return {id:w[0],n:w[1],cx:function(){return w[2]},cz:function(){return w[3]},cy:w[4],a:w[5],r:w[6],y:w[7]}}));
       WPS.forEach(function(wp){
         var b=document.createElement('button');b.type='button';b.textContent=wp.n;
         b.addEventListener('click',function(){
@@ -1380,10 +1380,10 @@
       SK.forEach(function(s,j){KF.push([j?(j===nS?'skEnd':'sk'+j):'sk0',s[0],s[1],j===nS?.7:1.15,0])});
       // Act 8: south to Putrajaya. Past the towers of the housing idea, round Masjid Putra over its lake, with Kuala Lumpur behind it
       rowW('pj1',150,86,215,332,14,508,.5);
-      rowW('pj2',318,66,385,332,14,508,.8);
-      rowW('pj3',392,38,462,332,15,508,1.5);
-      rowW('pj4',390,24,535,332,17,506,1.7);
-      rowW('pj5',340,17,572,331,17,504,1.8);
+      rowW('pj2',345,72,372,372,10,508,.8);
+      rowW('pj3',462,50,448,384,8,508,1.4);
+      rowW('pj4',446,33,560,386,8,504,1.7);
+      rowW('pj5',368,17,590,338,14,505,1.8);
       rowW('pj6',284,22,552,316,15,500,1.5);
       rowW('ru1',246,30,512,236,8,454,1.5);
       rowW('ru2',192,34,478,228,8,450,1.3);
