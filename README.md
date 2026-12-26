@@ -6,7 +6,7 @@ Portfolio and notes of **Muhammad Alif Najmi**, business analyst at [axrail.ai](
 
 ### [7ymera.github.io](https://7ymera.github.io)
 
-[![Flying round the Petronas Twin Towers, past a nuclear plant by the sea, then over Kuala Lumpur at night](docs/videos/kuala-lumpur.gif)](https://7ymera.github.io)
+[![A slow flight past two cooling towers by the sea at golden hour, then over Kuala Lumpur as night falls](docs/videos/city.webp)](https://7ymera.github.io)
 
 This one: a 3D Kuala Lumpur, my work, games and a lab.
 
@@ -34,7 +34,7 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages. There is no framework, n
 
 **Power the city**, in the [lab](https://7ymera.github.io/lab/#reactor)
 
-![The toy reactor starts and Kuala Lumpur lights up](docs/videos/reactor.gif)
+![A satellite over Malaysia at night, as its towns light up one by one](docs/videos/malaysia.webp)
 
 **Fix this street**, on the [front page](https://7ymera.github.io/#street)
 

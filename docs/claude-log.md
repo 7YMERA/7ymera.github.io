@@ -10,7 +10,8 @@ where the last chat stopped without re-reading everything.
 ## 26 Dec 2026 (new KakiLima clips)
 
 - The five KakiLima clips are re-made from the new 30 fps recordings in `7YMERA/kakilima-my` (`docs/clips`), now 960 px wide, as `assets/clips/kakilima-*-2`. Captions match the new Drive my bus.
-- **Open:** nothing.
+- New slow 16:9 recordings of the flight and the lab, for My sites, this README and the profile `7YMERA/7YMERA`. Animated WebP, every frame whole (ffmpeg's own animated WebP leaves broken blocks).
+- **Open:** slower 16:9 clips from the KakiLima and Mind the Train chats, for the profile and the portfolio.
 
 ## 26 Dec 2026 (4.4) · Light up Malaysia, Putrajaya, two CV lines
 
