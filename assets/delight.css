@@ -24,9 +24,6 @@ html.brief .to-top { display: none; }
 .kl-dot.day { background: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 25%, transparent); }
 .kl-dot.night { background: #8aa4e8; box-shadow: 0 0 0 4px color-mix(in srgb, #8aa4e8 25%, transparent); }
 
-.hidden-train { position: fixed; left: 0; bottom: 22px; z-index: 28; pointer-events: none; color: var(--accent); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); transform: translate3d(-380px, 0, 0); animation: train-run 5.6s cubic-bezier(.45, 0, .55, 1) forwards; }
-@keyframes train-run { to { transform: translate3d(calc(100vw + 20px), 0, 0); } }
-@media (prefers-reduced-motion: reduce) { .hidden-train { animation: none; transform: translate3d(16px, 0, 0); } }
 
 @media print {
   canvas, .top, .dock, .dock-show, .to-top, .kbd-sheet, .qj, .hud, .brief-chip, .hidden-train, .cv-actions { display: none !important; }
@@ -35,3 +32,4 @@ html.brief .to-top { display: none; }
   .cv-job, .cv-body li { break-inside: avoid; }
 }
 .contact .foot { padding-inline-end: 92px; }
+

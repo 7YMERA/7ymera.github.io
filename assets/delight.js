@@ -121,20 +121,7 @@
     }, 30);
   }, true);
 
-  /* ---- the train: click the name five times ---- */
-  function train() {
-    if (d.querySelector('.hidden-train')) return;
-    var el = d.createElement('div'); el.className = 'hidden-train'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<svg viewBox="0 0 360 44" width="360" height="44"><g fill="currentColor"><rect x="2" y="6" width="112" height="28" rx="9"/><rect x="120" y="6" width="112" height="28" rx="9"/><rect x="238" y="6" width="112" height="28" rx="9"/></g><g fill="var(--bg)"><rect x="14" y="12" width="20" height="10" rx="3"/><rect x="42" y="12" width="20" height="10" rx="3"/><rect x="70" y="12" width="20" height="10" rx="3"/><rect x="132" y="12" width="20" height="10" rx="3"/><rect x="160" y="12" width="20" height="10" rx="3"/><rect x="188" y="12" width="20" height="10" rx="3"/><rect x="250" y="12" width="20" height="10" rx="3"/><rect x="278" y="12" width="20" height="10" rx="3"/><rect x="306" y="12" width="20" height="10" rx="3"/></g><rect x="0" y="38" width="360" height="3" fill="currentColor" opacity=".35"/></svg>';
-    d.body.appendChild(el);
-    toast('Next stop: hiring.');
-    setTimeout(function () { el.remove(); }, calm ? 2500 : 6200);
-  }
-  var mark = d.querySelector('.top .mark'), taps = 0, tapT = 0;
-  if (mark) mark.addEventListener('click', function () {
-    var n = Date.now(); taps = n - tapT < 1200 ? taps + 1 : 1; tapT = n;
-    if (taps >= 5) { taps = 0; train(); }
-  });
+  function train() { if (window.NightTrain) window.NightTrain(); }   // night-bell.js
 
   window.__delight = { step: step, sheet: openSheet, train: train };
 })();

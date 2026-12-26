@@ -13,6 +13,7 @@ where the last chat stopped without re-reading everything.
 - **Flight:** Masjid Putra sat on a flat blue square. It now has its lake, Dataran Putra, Perdana Putra, the bridges and the boulevard (`tools/plan-landmarks.py`, `pjaya()` in `tools/blender/landmarks.py`).
 - **Town halls, reactor:** he said they were awkward too. Ipoh was filmed from behind and both sat alone on slabs. They now have their squares, streets and shophouses, every landmark sits in a street block, backs have windows (also on /buildings/), and the reactor has its cooling towers with steam.
 - **Play:** the previous and next arrows moved with the game's name. They now sit under the Play button (right edge on phones) and stay put.
+- **Back room:** he had never cared to try it and asked for an easter egg worth finding. It is now a night train you drive (`night-train.js`), behind three knocks on the broken machine. The five-tap logo trick was broken since the logo began linking home; `night-bell.js` fixes it on every main page.
 - **CV:** the prototype and the accounts receivable review are finished, so both are on. CV key `cv20261226i`.
 - **Open:** not tried on a real phone.
 

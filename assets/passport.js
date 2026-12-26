@@ -11,7 +11,7 @@
     { id: 'scorelab', title: 'Sound Designer', desc: 'Mixed stems in the Web Audio Score Lab', href: '/lab/#scorelab' },
     { id: 'satellite', title: 'Orbital Scanner', desc: 'Scanned a NASA satellite in the Lab', href: '/lab/#satellite' },
     { id: 'sql', title: 'Data Explorer', desc: 'Explored a live SQLite database in-browser', href: '/lab/#sql-company' },
-    { id: 'egg', title: 'Back Room', desc: 'Rang the bell in the hidden back room', href: '/play/#egg' }
+    { id: 'egg', title: 'Night Train', desc: 'Drove the last train of the night to sunrise', href: '/play/' }
   ];
 
   function load() {

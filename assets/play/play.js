@@ -7,7 +7,7 @@
    3. The stage: a full-screen dialog that hosts one toy at a time. Esc or the Back button closes it, focus is trapped,
       the page behind is inert and scroll-locked, and the browser's Back button closes it too (history state, #id links work).
    4. The SQL playgrounds, lifted out of the notes that describe them (so there is one copy of each) and mounted here.
-   5. The hidden-train easter egg.
+   5. The knock on the broken machine (the ride is night-train.js).
    The games themselves live in arcade.js, halcyon.js and stack.js. pad.js maps a gamepad onto the keyboard.
    Reduced motion: previews and the hero draw one still frame. Nothing here animates anything but transform and opacity in CSS. */
 (function () {
@@ -65,7 +65,7 @@
     'sql-company': { view: 'sql', title: 'Company SQL', sub: 'Data toys · SQLite in your browser', sql: 'company' },
     'sql-jom': { view: 'sql', title: 'Jom Al-Quran SQL', sub: 'Data toys · SQLite in your browser', sql: 'jom' },
     atlas: { view: 'sql', title: 'Join Atlas', sub: 'Data toys · a map of the schema', sql: 'atlas' },
-    egg: { view: 'egg', title: 'Back room', sub: 'Out of order' }
+    egg: { view: 'egg', title: 'The night train', sub: 'Behind the broken machine' }
   };
   // which page each cabinet lives on: the rest are dropped, so a stray #id from the other page opens nothing
   var LAB_IDS = { orbit: 1, lab: 1, glass: 1, anatomy: 1, lglass: 1, tidepool: 1, goride: 1, scorelab: 1, 'sql-company': 1, 'sql-jom': 1, atlas: 1 };
@@ -93,7 +93,6 @@
     if (c.pick && c.view === 'halcyon' && window.__halcyon) window.__halcyon.pick(c.pick);
     if (c.view === 'glass') { var f = $('#glass-frame'); var th = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; f.title = c.title; f.src = (c.src || '/lab/glass.html') + '?embed=1&theme=' + th; }
     if (c.view === 'sql') { mountSql(c.sql); if (window.FlightLog) window.FlightLog.unlock('sql'); }
-    if (c.view === 'egg') { eggPaint(); if (window.FlightLog) window.FlightLog.unlock('egg'); }
     d.dispatchEvent(new CustomEvent('play-view', { detail: { id: c.view === 'stack' ? 'stack' : c.view, cab: id } }));
     // let layout settle, then nudge the games to measure their canvases
     setTimeout(function () { try { dispatchEvent(new Event('resize')); } catch (e) { /* fine */ } }, 40);
@@ -132,7 +131,7 @@
 
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-open]');
-    if (a && hall.contains(a)) { e.preventDefault(); open(a.dataset.open, { opener: a }); }
+    if (a && hall.contains(a)) { e.preventDefault(); if (a.dataset.open === 'egg' && !knock(a)) return; open(a.dataset.open, { opener: a }); }
   });
   $('#stage-close').addEventListener('click', close);
   d.addEventListener('keydown', function (e) {
@@ -219,18 +218,17 @@
   /* =====================================================================
      the hidden train
      ===================================================================== */
-  var eggN = 0; try { eggN = +localStorage.getItem('play-egg') || 0; } catch (e) { /* fine */ }
-  function eggPaint() {
-    var ec = $('#egg-count'); if (ec) ec.textContent = eggN ? 'Trains run from this room: ' + eggN : 'Trains run from this room: 0';
-    var t = $('[data-egg-tag]'); if (t) t.textContent = eggN ? 'Found' : '???';
+  // the "Out of order" machine: three knocks and it opens on the night train (night-train.js). Once ridden, or by a link to #egg, it opens at once.
+  var knocks = 0, SAY = ['Clunk. Something moved.', 'That was a train horn. One more.'];
+  function ridden() { try { return +localStorage.getItem('night-train') || 0; } catch (e) { return 0; } }
+  function eggPaint() { var t = $('[data-egg-tag]'), g = $('[data-egg-go]'); if (t) t.textContent = ridden() ? 'Found' : '???'; if (g) g.textContent = ridden() ? 'Drive' : 'Knock'; }
+  function knock(from) { // true when the door opens
+    if (ridden() || ++knocks > 2) { knocks = 0; return true; }
+    beep(70, .16, 'square', .09); beep(48, .24, 'sawtooth', .06); if (knocks === 2) setTimeout(function () { beep(311, .5, 'sawtooth', .04); beep(370, .5, 'sawtooth', .035); }, 260);
+    var le = $('#hs-lede'), ds = $('.cab-egg .cab-desc'); if (le && heroCur() === 'egg') le.textContent = SAY[knocks - 1]; if (ds) ds.textContent = SAY[knocks - 1]; if ($('#coin-t') && heroCur() === 'egg') $('#coin-t').textContent = 'Knock again';
+    if (from) { from.classList.remove('knock'); void from.offsetWidth; from.classList.add('knock'); } d.dispatchEvent(new CustomEvent('hall-knock', { detail: { n: knocks } })); return false;
   }
-  if ($('#egg-ring')) $('#egg-ring').addEventListener('click', function () {
-    var tr = $('#egg-train'); tr.classList.remove('run'); void tr.getBoundingClientRect(); tr.classList.add('run');
-    eggN++; try { localStorage.setItem('play-egg', String(eggN)); } catch (e) { /* fine */ }
-    $('#egg-count').textContent = 'Next stop: hiring. Trains run from this room: ' + eggN;
-    var s = S(); if (s && s._train) { try { s._train(); } catch (e) { /* fine */ } }
-    beep(784, .18, 'triangle', .06); setTimeout(function () { beep(587, .3, 'triangle', .06); }, 180);
-  });
+  d.addEventListener('night-train-done', eggPaint);
   eggPaint();
 
   /* =====================================================================
@@ -238,6 +236,7 @@
      ===================================================================== */
   var hall3 = null, heroCur = function () { return 'stack'; }; // the hero block below swaps in the slideshow's current cabinet
   function coin() {
+    if (heroCur() === 'egg' && !knock($('#coin'))) return;
     var b = $('#coin'); if (!b) return; if (b) { b.classList.remove('drop'); void b.offsetWidth; b.classList.add('drop'); }
     beep(988, .07, 'square', .05); setTimeout(function () { beep(1319, .3, 'square', .05); }, 80);
     var id = heroCur(); setTimeout(function () { open(id, { opener: $('.cab[data-open="' + id + '"]') }); }, calm() ? 0 : hall3 && $('.hall-on') ? 640 : 320);
@@ -705,7 +704,7 @@
     ['dispatch', 'Game', 'KL Sky-Rail Dispatch', 'the switches.', 'Sixty seconds of rush hour at KL Sentral. Flip 3 junctions to route every express train to its matching landmark station.'],
     ['creep', 'Game', 'Scope Creep', 'the backlog.', 'Forty-five seconds of triage. Real requirement or creep? Build it or park it.'],
     ['match', 'Game', 'Spec Match', 'the stack.', 'Pair each tool with the project it shipped in. Fewest moves wins.'],
-    ['egg', 'Broken', 'Out of order', 'at your own risk.', 'This one is broken. Probably. It does not like being looked at.']
+    ['egg', 'Broken', 'Out of order', 'at your own risk.', 'This one is broken. Probably. There is a humming noise behind it.']
   ];
   var taken = false, hsI = 0, hsCv = $('#hero-show'), hsRaf = 0, hsLast = 0, hsHold = false, hsTimer = 0, hsVis = true, hsFade = 1;
   function hsCur() { return hsCv ? HS[hsI][0] : 'stack'; }
@@ -731,7 +730,7 @@
     if (le) le.textContent = s[4];
     $$('#hs-dots button').forEach(function (b, k) { b.setAttribute('aria-selected', k === hsI ? 'true' : 'false'); b.tabIndex = k === hsI ? 0 : -1; });
     var tg = $('.attract-tag'); if (tg) tg.lastChild.textContent = 'Now showing · ' + s[2];
-    if ($('#coin-t')) $('#coin-t').textContent = (s[0] === 'egg' ? 'Peek at ' : 'Play ') + s[2];
+    if ($('#coin-t')) $('#coin-t').textContent = (s[0] === 'egg' ? (ridden() ? 'Drive the night train' : 'Knock on it') : 'Play ' + s[2]);
     d.dispatchEvent(new CustomEvent('hall-set', { detail: { i: hsI, id: s[0] } }));
     if (!taken) { hsDraw(performance.now() / 1000); hsWake(); aWake(); hsArm(user); }
   }
@@ -741,7 +740,7 @@
     HS.forEach(function (s, k) { var b = d.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', s[2]); b.innerHTML = '<i></i><span>' + s[2] + '</span>'; b.addEventListener('click', function () { hsSet(k, true); }); dots.appendChild(b); });
     $('#hs-prev').addEventListener('click', function () { hsSet(hsI - 1, true); });
     $('#hs-next').addEventListener('click', function () { hsSet(hsI + 1, true); });
-    $('#hs-open').addEventListener('click', function () { var id = hsCur(); open(id, { opener: $('.cab[data-open="' + id + '"]') }); });
+    $('#hs-open').addEventListener('click', function () { var id = hsCur(); if (id === 'egg' && !knock()) return; open(id, { opener: $('.cab[data-open="' + id + '"]') }); });
     var shw = $('#hero-show');
     shw.addEventListener('pointerenter', function () { hsHold = true; }); shw.addEventListener('pointerleave', function () { hsHold = false; });
     shw.addEventListener('focusin', function () { hsHold = true; }); shw.addEventListener('focusout', function () { hsHold = false; });

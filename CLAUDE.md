@@ -24,7 +24,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 | Buildings page, Blender models, shared 3D stage | `buildings/index.html`, `assets/buildings.js`, `.css`; `assets/models/`, made by `tools/blender/`; `assets/model-kit.js`, with `assets/lab-reactor-3d.js` and `assets/home/street-3d.js` |
 | Before/after sliders | `assets/compare.js` (portfolio cards and `/story/`) |
 | Lab opening (Light up Malaysia), look, nuclear reactor, mixer; My sites rail line | `assets/lab-orbit.js`, `assets/lab.css`, `assets/lab-reactor.js`, `assets/lab-mixer.js`; `assets/sites.css`, `assets/sites-line.js` |
-| Games and labs | `play/index.html`, `assets/play/` (the 3D arcade hero is `hall-3d.js`, `hall.css`), `arcade.js`, `halcyon.js` |
+| Games and labs | `play/index.html`, `assets/play/` (the 3D arcade hero is `hall-3d.js`, `hall.css`; the secret ride behind the broken machine is `night-train.js`, its logo trick `assets/night-bell.js`), `arcade.js`, `halcyon.js` |
 | Time of day, view picker | `assets/scene.js` (`SceneTime`), `assets/timeofday.js` |
 | Music, cursor | `assets/sfx.js`, `assets/cursor.js` |
 | All styles (later rules override earlier ones, so append, don't hunt) | `assets/site.css` |
