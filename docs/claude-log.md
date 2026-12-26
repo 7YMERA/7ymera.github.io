@@ -7,6 +7,12 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (4.6: the satellite scan in the front page's descent)
+
+- The owner loved the lab's satellite and wanted it in the intro. `assets/home/sat-scan.js` adds it to `#descent`: arrival, a north to south scan that reveals the night lights, coast and rails, lock on KL, dive down the beam. It replaces the blurry stretch after "Malaysia". The lab is unchanged.
+- `gpm-lite.glb` (515 KB) is the lab's `gpm.glb` merged by material and simplified with gltfpack. It loads after the gate opens; the WebGL context is freed past p .72 and rebuilt on the way back.
+- Reduced motion shows still frames, and `descent.js` now redraws for 0.9 s there so the lines match the Earth after its cut. Not tested on a real phone or with sound.
+
 ## 26 Dec 2026 (4.5: one look, three trailers)
 
 - UI audit after the owner called it "kind of slop": thick offset shadows, 2px boxes, the browser's own video player and the lab dock did not match the opening. `assets/hud.css` (loaded last on every page but `/play/`) now holds the shared look. Put new panel, button and slider styles there.

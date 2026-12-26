@@ -18,6 +18,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 | Thing | File |
 |---|---|
 | Front page (reveal, descent, flight, deck, doors) | `index.html`, `assets/home/` |
+| Satellite scan in the descent | `assets/home/sat-scan.js`, called by `descent.js` |
 | Recruiter portfolio (the old home page's content) | `portfolio/index.html`, `assets/portfolio/`, day cycle `assets/daycycle.js` |
 | Trailer page and its video | `trailer/index.html`, `assets/trailer.css`, `assets/trailer/` |
 | Shared look of the inner pages (load last), video player and trailer pop-up | `assets/hud.css`, `assets/player.js` |
