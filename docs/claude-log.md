@@ -7,6 +7,10 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (links) · Two more websites, and My sites as the links page
+
+- **Why:** the owner wants visitors to the portfolio to notice his two other sites, linktree style. A redirect would lose the portfolio for recruiters, so `#websites` sits right under the intro with two big cards and a button to `/sites/`, which now also has LinkedIn, GitHub, email, Kracked Devs and Credly.
+
 ## 26 Dec 2026 (clips) · KakiLima and Mind the Train move on the site
 
 - **What:** the owner recorded GIFs for both sites. The portfolio has a big card for each with buttons to switch clips; My sites and the street section on Home play the main one. They are videos in `assets/clips/` made from his GIFs (`kakilima-my/docs/gifs`, `mindthetrain-my/docs/gif`), loaded only on screen, paused off screen, still with reduced motion. The READMEs link his GIFs directly.
