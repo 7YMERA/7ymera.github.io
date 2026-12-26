@@ -7,6 +7,12 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (clips) · KakiLima and Mind the Train move on the site
+
+- **What:** the owner recorded GIFs for both sites. The portfolio has a big card for each with buttons to switch clips; My sites and the street section on Home play the main one. They are videos in `assets/clips/` made from his GIFs (`kakilima-my/docs/gifs`, `mindthetrain-my/docs/gif`), loaded only on screen, paused off screen, still with reduced motion. The READMEs link his GIFs directly.
+- **Also:** Mind the Train now says six lines. The portfolio's KakiLima card describes the current site.
+- **Open:** the KakiLima card in the Home deck, its note, the notes list and the Story caption still describe the old reporting site. The CV says three concept lines.
+
 ## 26 Dec 2026 (KakiLima) · KakiLima and Jalan Kita are one site
 
 - **Why:** the owner merged them. Jalan Kita is now the plan inside KakiLima (`/jalan-kita`), the street builder is at `/3d/play`, and the old Jalan Kita address is going away. Links, both palettes, My sites, the Journey, the CV and both PDFs list one site.

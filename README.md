@@ -12,15 +12,15 @@ This one: a 3D Kuala Lumpur, my work, games and a lab.
 
 ### [KakiLima](https://kakilima-my.vercel.app)
 
-[![People cross a road on a raised crossing and carry on along a level pavement](docs/videos/kakilima.gif)](https://kakilima-my.vercel.app)
+[![Shophouses spell KakiLima above a traffic jam, then a bus with its own lane rides on to Kuala Lumpur](https://raw.githubusercontent.com/7YMERA/kakilima-my/main/docs/gifs/ride.gif)](https://kakilima-my.vercel.app)
 
-My ideas for safer streets in Malaysia, with Jalan Kita, the plan to get there by 2036. Scroll to cross the road.
+My ideas for safer streets in Malaysia, with Jalan Kita, the plan to get there by 2036.
 
 ### [Mind the Train](https://mindthetrain-my.vercel.app)
 
-[![A long train pulls into a platform, one carriage for each imagined line](docs/videos/mind-the-train.gif)](https://mindthetrain-my.vercel.app)
+[![A yellow train flies past floating stations, from dawn to night](https://raw.githubusercontent.com/7YMERA/mindthetrain-my/main/docs/gif/sky-ride.gif)](https://mindthetrain-my.vercel.app)
 
-Four railways Malaysia could have. Independent concepts, not official projects.
+Six railways Malaysia could have. Independent concepts, not official projects.
 
 Side projects: [Halcyon](https://halcyon-xmr.vercel.app), [MyLokalEvent](https://mylokalevent.vercel.app), [TaskMatch](https://taskmatch-umber.vercel.app).
 
@@ -625,6 +625,7 @@ assets/
   Muhammad-Alif-Najmi-CV.pdf   owner-supplied (Word), 19 Nov 2026
 tools/cv/                cv.html (the one source for the CV), build.py (PDF, needs weasyprint), web.py (resume.html), photo.jpg
 docs/screens/            screenshots used in this README
+assets/clips/            the main sites as short silent videos (mp4, webm, first frame as webp), played by assets/clips.js on the portfolio, My sites and Home
 docs/videos/             GIFs used in this README (12 fps, up to 720 px wide, keep each under about 7 MB)
 ```
 

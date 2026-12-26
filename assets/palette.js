@@ -23,7 +23,7 @@
     { g: 'CV', t: 'Download CV (with photo)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261226a', dl: 'Muhammad-Alif-Najmi-CV.pdf' },
     { g: 'CV', t: 'Download CV, ATS version (no photo, for job portals)', k: 'PDF', href: '/assets/Muhammad-Alif-Najmi-CV-ATS.pdf?v=cv20261226a', dl: 'Muhammad-Alif-Najmi-CV-ATS.pdf' },
     { g: 'My sites', t: 'KakiLima', k: 'Opens in a new tab', href: 'https://kakilima-my.vercel.app', ext: 1 },
-    { g: 'My sites', t: 'Mind the Train (three concept rail lines)', k: 'Opens in a new tab', href: 'https://mindthetrain-my.vercel.app', ext: 1 },
+    { g: 'My sites', t: 'Mind the Train (six concept rail lines)', k: 'Opens in a new tab', href: 'https://mindthetrain-my.vercel.app', ext: 1 },
     { g: 'Side projects', t: 'Halcyon', k: 'Opens in a new tab', href: 'https://halcyon-xmr.vercel.app', ext: 1 },
     { g: 'Side projects', t: 'MyLokalEvent', k: 'Opens in a new tab', href: 'https://mylokalevent.vercel.app', ext: 1 },
     { g: 'Side projects', t: 'TaskMatch', k: 'Opens in a new tab', href: 'https://taskmatch-umber.vercel.app', ext: 1 },
