@@ -7,6 +7,11 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (new KakiLima clips)
+
+- The five KakiLima clips are re-made from the new 30 fps recordings in `7YMERA/kakilima-my` (`docs/clips`), now 960 px wide, as `assets/clips/kakilima-*-2`. Captions match the new Drive my bus.
+- **Open:** nothing.
+
 ## 26 Dec 2026 (4.4) · Light up Malaysia, Putrajaya, two CV lines
 
 - **Lab:** he found the opening cluttered and Orbital Dispatch cringe, and wanted the satellite or powering the city to lead. Now both do: see README, "Since 4.4". Mind the map: longitude runs along +z in `lab-orbit.js`, so the usual cross products mirror it.
