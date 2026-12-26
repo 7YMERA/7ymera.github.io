@@ -85,7 +85,7 @@ html body.pf main > section.pf-s.block:not(.side-l):not(.side-r):not(.tree-split
 .pf-s .sec-head h2, .nb-head h2 { font: 400 clamp(2.4rem, 4.8vw, 4.1rem)/1.02 var(--f-serif); letter-spacing: -.022em; color: var(--ink); }
 .pf-s .sec-head p, .nb-head p { font-size: 1.0625rem; color: var(--muted); max-width: 36em; text-wrap: pretty; }
 .pf-s .eyebrow, .contact .eyebrow { display: inline-flex; gap: .7em; font: 500 .75rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.pf-s .sec-head .eyebrow::before, .nb-head .eyebrow::before, .contact .eyebrow::before { counter-increment: pfs; content: counter(pfs, decimal-leading-zero); color: var(--accent); font-weight: 700; padding-right: .7em; border-right: 1px solid var(--line); }
+.pf-s .sec-head .eyebrow::before, .nb-head .eyebrow::before, .contact .eyebrow::before { content: counter(pfs, decimal-leading-zero); color: var(--accent); font-weight: 700; padding-right: .7em; border-right: 1px solid var(--line); }
 .pf-sm { font: 500 .75rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- At a glance ---------- */
@@ -432,3 +432,62 @@ html body.pf .contact .pf-btn.primary.pf-roll:hover {
   .pf-id-role { font-size: .75rem; }
 }
 @media (max-width: 760px) { .pf-portrait.pf-id { width: min(100% - 32px, 22rem); } }
+
+/* ---------- Dec 2026 rework: more photos, bigger type, fewer boxes ---------- */
+/* numbers: counted on the section itself, because content-visibility keeps counters inside each section */
+body.pf main > section.pf-s:not(.mw):not(.pics), body.pf main > section.contact { counter-increment: pfs; }
+
+/* the day label sits under its dial, so it no longer covers the photo card */
+@media (min-width: 761px) { body.pf .dc-lab { right: auto; left: 50%; top: 100%; width: max-content; max-width: 88px; padding: 6px 8px; white-space: normal; text-align: center; line-height: 1.35; letter-spacing: .06em; transform: translate(-50%, 8px); } }
+
+/* sections that already have a sheet do not need a second box round the heading */
+html body.pf main > section.pf-s.block:not(.side-l):not(.side-r):not(.tree-split):not(#notes) .sec-head { background: none; border: 0; box-shadow: none; padding: 0; }
+html body.pf main > section.pf-s.block:not(.side-l):not(.side-r):not(.tree-split):not(#notes) .sec-head h2 { font-size: clamp(2.7rem, 6.6vw, 5.8rem); line-height: .96; letter-spacing: -.03em; text-wrap: balance; }
+
+/* hero */
+.pf-hero-in { grid-template-columns: minmax(0, 1.32fr) minmax(0, .9fr); align-items: center; gap: clamp(28px, 4.6vw, 68px); }
+.pf-portrait.pf-id { width: 100%; max-width: 440px; padding: 0; gap: 22px; background: none; border: 0; box-shadow: none; border-radius: 0; }
+.pf-deck { position: relative; aspect-ratio: 4 / 5; cursor: pointer; }
+.pf-portrait.pf-id .pf-deck img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 24px; border: 6px solid var(--surface); box-shadow: var(--pf-shadow); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.pf-deck img { z-index: 1; }
+.pf-deck img[data-k="0"] { z-index: 3; }
+.pf-deck img[data-k="1"] { z-index: 2; transform: translate3d(5%, -2%, 0) rotate(5deg); }
+.pf-deck img[data-k="2"] { transform: translate3d(-5%, -1%, 0) rotate(-5deg); }
+.pf-portrait.pf-id figcaption { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 14px 14px 20px; border-radius: 20px; background: var(--pf-panel); border: 1px solid var(--line); }
+.pf-portrait.pf-id figcaption > span { display: grid; gap: 2px; }
+.pf-deck-go { flex: none; min-height: 48px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font: 700 .9375rem var(--f-body); cursor: pointer; }
+.pf-deck-go[hidden] { display: none; }
+.pf-deck-go span { margin-left: 6px; font-variant-numeric: tabular-nums; }
+.pf-deck-go:focus-visible, .pics-ig:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* photos */
+.pics-cf .cf-item { height: calc(var(--cf-size) * 1.32); border-radius: 22px; background: var(--sunk); }
+.pics-cf .cf-stage { height: calc(var(--cf-size) * 1.32 + 40px); }
+.pics-cf .cf-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pics-bar { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; }
+.pics-bar .cf-btn { flex: none; width: 60px; height: 60px; border: 2px solid var(--line); }
+.pics-bar .cf-btn svg { width: 24px; height: 24px; }
+.pics-bar .cf-details { flex: 0 1 22rem; min-width: 0; margin: 0; text-align: center; }
+.pics-bar .cf-detail { margin: 0; font: 400 clamp(1.35rem, 2.4vw, 1.9rem)/1.2 var(--f-serif); color: var(--ink); }
+.pics-ig { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; max-width: 34rem; margin: 34px auto 0; padding: 18px 24px; border-radius: 20px; background: var(--ink); color: var(--bg); text-decoration: none; transition: transform .22s; }
+.pics-ig:hover { transform: translate3d(0, -3px, 0); }
+.pics-ig svg { width: 38px; height: 38px; } .pics-ig b { display: block; font: 800 1.5rem/1.2 var(--f-display); } .pics-ig i { font-style: normal; font-size: 1.6rem; }
+
+/* what I'm working towards: the lake on one side, the goals on the other */
+.why-in { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.why-ph { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 82%; border-radius: 24px; }
+html body.pf .why-in .goal-list { grid-template-columns: 1fr; gap: 0; }
+html body.pf .why-in .goal-list > li { padding: 26px 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+html body.pf .why-in .goal-list > li:first-child { border-top: 0; } .why-in .goal-list li::after { display: none; } .why-in .goal-list .g-n { display: none; }
+.why-in .goal-list b { font: 400 clamp(1.8rem, 3.4vw, 2.7rem)/1.05 var(--f-serif); letter-spacing: -.02em; }
+html.pf-brief #photos { display: none !important; }
+
+@media (max-width: 1023px) { .pf-hero-in { grid-template-columns: 1fr; }
+  .pf-portrait.pf-id { order: -1; display: grid; grid-template-columns: 1fr; justify-self: center; width: min(100% - 40px, 400px); margin: 8px auto 0; padding: 0; gap: 14px; }
+  .pf-deck { aspect-ratio: 1; } .pf-portrait.pf-id .pf-deck img { width: 100%; grid-row: auto; border-radius: 22px; }
+  .pf-portrait.pf-id figcaption { grid-row: auto; display: flex; } }
+@media (max-width: 760px) { .why-in { grid-template-columns: 1fr; } .why-ph { aspect-ratio: 1; } .pics-bar { gap: 10px; } .pics-bar .cf-btn { width: 52px; height: 52px; } }
+/* the hero fits one screen on ordinary laptops */
+@media (min-width: 1024px) { .pf-portrait.pf-id { max-width: min(440px, 54svh); justify-self: center; } .pf-intro { gap: clamp(14px, 2.2svh, 26px); padding-block: clamp(24px, 4.6svh, 56px); } .pf-hero { padding-block: clamp(14px, 3svh, 40px); } .pf-lede { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); } }
+@media (max-width: 760px) { .pf-deck img[data-k="1"] { transform: translate3d(3%, -2%, 0) rotate(3deg); } .pf-deck img[data-k="2"] { transform: translate3d(-3%, -1%, 0) rotate(-3deg); } }
+@media (min-width: 1024px) and (max-width: 1599px) { .pf-portrait.pf-id { justify-self: start; } .pf-hero-in { gap: clamp(28px, 3.4vw, 52px); } }

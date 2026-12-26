@@ -53,7 +53,7 @@
 
   // Quick jump (Ctrl+K)
   var items = [
-    ['Me', '#me', 'section'], ['At a glance', '#glance', 'section'], ['Selected work', '#work', 'section'], ['Experience and education timeline', '#journey', 'section'], ['Skills', '#toolkit', 'section'], ['Credentials and profiles', '#credentials', 'section'], ['What I studied at UTP', '#studied', 'section'], ['Status report and activity', '#pulse', 'section'], ['Why I do this', '#why', 'section'], ['Notes', '#notes', 'section'], ['Contact', '#contact', 'section'],
+    ['Me', '#me', 'section'], ['At a glance', '#glance', 'section'], ['Selected work', '#work', 'section'], ['Photos of me', '#photos', 'section'], ['Instagram, @xymeraxy', 'https://www.instagram.com/xymeraxy/', 'link'], ['Experience and education timeline', '#journey', 'section'], ['Skills', '#toolkit', 'section'], ['Credentials and profiles', '#credentials', 'section'], ['What I studied at UTP', '#studied', 'section'], ['Status report and activity', '#pulse', 'section'], ['Why I do this', '#why', 'section'], ['Notes', '#notes', 'section'], ['Contact', '#contact', 'section'],
     ['SMK Subang data dashboard', '#p-smk', 'project'], ['TaskMatch v2', '#p-taskmatch', 'project'], ['MyLokalEvent v2', '#p-mle', 'project'], ['IT Asset Disposal (SLB)', '#p-slb', 'project'], ['KakiLima', '#p-kakilima', 'project'], ['Mind the Train', '#p-mindthetrain', 'project'], ['JumaatFinder', '#p-jumaat', 'project'], ['EagleSan Sandbox (Roblox)', '#p-roblox', 'project'],
     ['Download CV (with photo)', '/assets/Muhammad-Alif-Najmi-CV.pdf?v=cv20261226g', 'cv'], ['Download CV, ATS version (no photo)', '/assets/Muhammad-Alif-Najmi-CV-ATS.pdf?v=cv20261226g', 'cv'], ['Email Alif', 'mailto:alifnajmx@gmail.com', 'contact'], ['LinkedIn', 'https://www.linkedin.com/in/muhammad-alif-najmi-md-hisamudin', 'link'], ['GitHub', 'https://github.com/7YMERA', 'link'], ['Credly badges', 'https://www.credly.com/users/muhammad-alif-najmi-md-hisamudin', 'link'], ['AWS badges', 'https://skillsprofile.skillbuilder.aws/user/najmi/certification-badges', 'link'], ['Kracked Devs', 'https://krackeddevs.com/profile/alifnajmx', 'link'], ['Résumé (read online)', '/resume.html', 'link'],
     ['Visit KakiLima', 'https://kakilima-my.vercel.app', 'live'], ['Visit Mind the Train (independent concepts)', 'https://mindthetrain-my.vercel.app', 'live'], ['Visit Halcyon', 'https://halcyon-xmr.vercel.app', 'live'], ['Visit MyLokalEvent', 'https://mylokalevent.vercel.app', 'live'], ['Try TaskMatch demo', 'https://taskmatch-umber.vercel.app', 'live'], ['Click through the IT Asset Disposal app', '/notes/slb-screens.html', 'live'],
@@ -438,4 +438,16 @@
       el.classList.add('pf-rv'); io.observe(el);
     });
   }
+})();
+
+/* Hero photos: a small deck. Tap the photo or the button and the top one goes to the back. */
+(function () {
+  var box = document.getElementById('pf-deck'), go = document.getElementById('pf-deck-go'); if (!box || !go) return;
+  var im = [].slice.call(box.children), n = im.length, cur = 0, out = document.getElementById('pf-deck-n');
+  function lay() {
+    im.forEach(function (el, i) { var k = (i - cur + n) % n; el.setAttribute('data-k', k); if (k) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); });
+    out.textContent = (cur + 1) + '/' + n;
+  }
+  function next() { cur = (cur + 1) % n; lay(); }
+  go.hidden = false; go.addEventListener('click', next); box.addEventListener('click', next); lay();
 })();

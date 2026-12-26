@@ -149,6 +149,7 @@ The site splits into a front page, a recruiter portfolio and a play page. The ci
 | **4.0** | 25 Dec | **The things I care about.** *Fix this street* on the front page (safe streets and trains, `assets/home/street.js`), `/story/` with the whole history, a version dial and October against December, My sites as a rail line, a toy nuclear reactor in the lab, with a mixer (55 mixes) and a table of elements, a score board on Play, *Pick one for me* and read ticks on Notes, and two new soundtracks (*Next Stop*, *Version History*). | `e09e5f2` |
 | **4.1** | 25 Dec | **Buildings, in Blender.** `/buildings/` with nine models (build from the ground, night, line-up at real size, a ride to the roof), the lab reactor as a 3D model, *Fix this street* rebuilt from Jalan Kita's models, a self-driving car joke on My sites, one new soundtrack (*Kota Lama*). | this commit |
 | **4.2** | 25 Dec | **The flight goes to the sea.** The drone now visits every landmark in one route: old KL, the towers, Masjid Putra, KLIA, a nuclear plant on the Selat Melaka coast, Penang and Ipoh, then home. *Why I like a hot rock* in the lab, with sources. Play is an arcade on a train, the old intro jingle is back, and one Merdeka 118 model is used everywhere. |
+| **4.3** | 26 Dec | **More of me.** The portfolio gets a photo deck in the hero, a photo section, Instagram, clips of KakiLima and Mind the Train, and bigger headings with fewer boxes. My sites becomes the links page. | (latest) |
 
 Tried and dropped along the way (still in git history): a clothes-rail project gallery (`5c68a02`), a ring and then a conveyor of floating screens, a Masjid Negara you could fly into, and a 5 second phone loading screen. The longer story of the 3D city is in *The 3D city and the flight* below.
 
@@ -175,6 +176,8 @@ A short film you scroll through. Light by default, dark supported.
 ### `/portfolio/` · for recruiters (`portfolio/index.html`, `assets/portfolio/`)
 
 The old home page's content, reordered for someone with 30 seconds: Download CV, Email, LinkedIn and GitHub in the first screen, then *At a glance* (facts and four numbers taken from the page itself), then the work. A big **Highlights | Full story** switch hides the extras (`?view=brief` forces it). The 3D city stays behind the page, and **scrolling turns it from day to golden hour to night** (`assets/daycycle.js`); a sun and moon dial in the corner shows where you are, and the page's own colours cross over with it.
+
+Photos of the owner: a deck in the hero (`#pf-deck`, tap to flip), the `#photos` coverflow (`.pics`, hidden in Highlights) and the lake beside `#why`. To add one, put a metadata-free WebP in `assets/me/` and copy a `.cf-item` with its `.cf-detail`.
 
 | Top of the page, day | Halfway, golden hour | The end, night |
 |---|---|---|

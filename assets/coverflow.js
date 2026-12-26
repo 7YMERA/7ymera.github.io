@@ -28,7 +28,8 @@
 
     function layout() {
       var w = root.clientWidth, small = w < 640;
-      var size = small ? Math.min(220, w * 0.56) : Math.min(300, w * 0.28);
+      var max = +root.dataset.max || 0;   // data-max: bigger covers (the photo section)
+      var size = small ? Math.min(max ? 280 : 220, w * (max ? 0.68 : 0.56)) : Math.min(max || 300, w * (max ? 0.36 : 0.28));
       var gap = small ? size * 0.42 : size * 0.62;
       root.style.setProperty('--cf-size', size + 'px');
       // Space by the covers' real width (the notes covers are wider than tall).

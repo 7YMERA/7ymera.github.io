@@ -7,6 +7,13 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (portfolio rework) · More photos of the owner, Instagram, fewer boxes
+
+- **Why:** the owner wants many more pictures of himself, his Instagram (@xymeraxy) and a bolder portfolio that keeps the day cycle and the 21st.dev ports.
+- **What:** the hero photo is a deck you flip (`#pf-deck`); new `#photos` section on the coverflow port (`data-max` makes covers bigger); the lake photo sits beside the goals in `#why`; headings on a sheet lost their second box and got bigger; the day label moved under its dial. Instagram is in the hero, contact, My sites and Ctrl K.
+- **Fixed:** every section was numbered 01 (`content-visibility` scopes counters, so they are counted on the section now), and the tab no longer renames itself "Mind the gap" when hidden.
+- **Class names:** `.ph` in `site.css` is an old photo card, so the new section is `.pics`.
+
 ## 26 Dec 2026 (meme, old text) · KakiLima is up to date everywhere
 
 - **Meme:** the owner wanted it smaller, sharper and next to its punchline, so both fit one screen (`self-driving-meme-2.webp`, `.jt` in `sites.css`).

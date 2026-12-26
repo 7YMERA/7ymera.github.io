@@ -11,7 +11,7 @@
   }
 
   /* ---- sections: which one am I in, and where do j / k go ---- */
-  var SECS = [['me', 'Me'], ['notes', 'Notes'], ['studied', 'What UTP put me through'], ['toolkit', 'Skills'], ['work', 'Work'], ['pulse', 'Pulse'], ['journey', 'Journey'], ['halcyon', 'Halcyon'], ['arcade', 'Arcade'], ['enter', 'Fly over KL'], ['contact', 'Contact']];
+  var SECS = [['me', 'Me'], ['notes', 'Notes'], ['studied', 'What UTP put me through'], ['toolkit', 'Skills'], ['work', 'Work'], ['pulse', 'Pulse'], ['photos', 'Photos'], ['journey', 'Journey'], ['halcyon', 'Halcyon'], ['arcade', 'Arcade'], ['enter', 'Fly over KL'], ['contact', 'Contact']];
   function live() { return SECS.map(function (s) { return [d.getElementById(s[0]), s[1]]; }).filter(function (s) { return s[0] && s[0].offsetHeight > 0; }); }
   function current() {
     var list = live(), y = innerHeight * .4, at = -1;
@@ -26,13 +26,11 @@
     try { history.replaceState(null, '', '#' + el.id); } catch (e) { /* file:// and sandboxes */ }
   }
 
-  /* ---- tab title follows the section; a hidden tab gets a nudge ---- */
+  /* ---- tab title follows the section ---- */
   var base = d.title, lastName = '';
   function title() {
-    if (d.hidden) { d.title = 'Mind the gap · come back soon'; return; }
     d.title = lastName ? lastName + ' · ' + base : base;
   }
-  d.addEventListener('visibilitychange', title);
 
   /* ---- back to top, big and labelled ---- */
   var up = d.createElement('button');
