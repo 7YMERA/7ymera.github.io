@@ -7,11 +7,17 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (4.4) · Light up Malaysia, Putrajaya, two CV lines
+
+- **Lab:** he found the opening cluttered and Orbital Dispatch cringe, and wanted the satellite or powering the city to lead. Now both do: see README, "Since 4.4". Mind the map: longitude runs along +z in `lab-orbit.js`, so the usual cross products mirror it.
+- **Flight:** Masjid Putra sat on a flat blue square. It now has its lake, Dataran Putra, Perdana Putra, the bridges and the boulevard (`tools/putrajaya.py`, `pjaya()` in `tools/blender/landmarks.py`).
+- **CV:** the prototype and the accounts receivable review are finished, so both are on. CV key `cv20261226i`.
+- **Open:** not tried on a real phone.
+
 ## 26 Dec 2026 (Axrail role) · Newer work on the CV
 
 - **Why:** the owner said the Résumé page missed his recent work, and picked the lines to add.
 - **What:** three new lines in the Axrail role (`tools/cv/cv.html`, both PDFs, `resume.html`), two older ones merged to stay at two pages, and one sentence in the portfolio's Journey. CV key `cv20261226h`.
-- **Open:** a prototype and a document review stay off until he confirms they are finished.
 
 ## 26 Dec 2026 (portfolio rework) · More photos of the owner, Instagram, fewer boxes
 

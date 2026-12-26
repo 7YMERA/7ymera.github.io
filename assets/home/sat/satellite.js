@@ -397,6 +397,8 @@
     if (this.pip && this.eT > .5) this.setExplode(0);
     this.size(); this.kick(); this.emitState();
   };
+  // where the model sits on a wide stage, set by the page: x, y in -1..1 of the view, s its size (lab-orbit.js)
+  Sat.prototype.place = function (o) { this.put = o; this.kick(); };
   Sat.prototype.slewTarget = function (nx, ny) {
     // nx, ny in [-1, 1]: gently aim the satellite toward the scanned Kuala Lumpur district
     this.slewYT = clamp(nx, -1, 1) * .52;
@@ -679,6 +681,7 @@
     // explode
     var e = this.e, items = this.cur.items, i; for (i = 0; i < items.length; i++) { var o = items[i].off; items[i].group.position.set(o.x * e, o.y * e, o.z * e); }
     // plexus follows the satellite's place (not its turning)
+    this.plex.group.visible = !this.put;
     this.plex.group.position.copy(this.pivot.position); this.plex.group.scale.setScalar(this.pivot.scale.x * (1 + .9 * this.x * this.x));
     this.plex.points.material.opacity = .95 * a * (1 - this.x * .6); this.plex.lines.material.opacity = a;
     this.plex.update(this.t, dt, this.cam, (this.inside ? this.pmx : 9), (this.inside ? -this.pmy : 9), !reduce);
@@ -693,7 +696,8 @@
     var rr0 = pip ? Math.min(W * .42, H * .56) : (mob ? Math.min(W * .9, H * .46) : Math.min(W * .47, H * .86));
     var ar = sstep(.12, 1, this.arr), x = this.x;
     var nx = pip ? 0 : ((mob ? 0 : .17) + (-1.5 * x * x) - (1 - ar) * .35);
-    var ny = pip ? .08 : ((mob ? .36 : .12) + .75 * x * x - (1 - ar) * .55);
+    if (this.put) { rr0 *= this.put.s; nx = this.put.x; }
+    var ny = this.put ? this.put.y : pip ? .08 : ((mob ? .36 : .12) + .75 * x * x - (1 - ar) * .55);
     var bob = reduce ? 0 : Math.sin(this.t * .55) * .012, ez = 1 / (1 + .42 * this.e), z = this.zoom;
     var rr = rr0 * (.72 + .28 * ar) * (1 + 2.1 * x * x) * z * ez * (.55 + .45 * this.swap);
     var sc = rr / (H / 2) * hh;

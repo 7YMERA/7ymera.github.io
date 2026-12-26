@@ -83,3 +83,30 @@
 .nw a.nw-fly, [data-theme="dark"] .nw a.nw-fly { display: inline-flex; align-items: center; min-height: 64px; padding: 0 30px; border-radius: 14px; background: #ffd27a; color: #1b1305; font: 800 1.25rem var(--f-display); text-decoration: none; } .nw a.nw-fly:hover { background: #ffe3ad; }
 @media (max-width: 900px) { .nw-my { grid-template-columns: 1fr 1fr; } .nw-top { grid-template-columns: 1fr; } .nw-top img { max-width: 365px; margin: 0 auto; } }
 @media (max-width: 620px) { .nw-fc, .nw-my { grid-template-columns: 1fr; } }
+/* ===== the first screen: a satellite over Malaysia (lab-orbit.js) ===== */
+.lo { position: relative; height: max(620px, calc(100svh - 62px)); overflow: hidden; background: #02050f; color: #fff; isolation: isolate; }
+.lo-earth { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s; } .lo-on .lo-earth { opacity: 1; }
+.lo-flat { background: radial-gradient(120% 90% at 60% 120%, #17448f 0, #071634 55%, #02050f 100%); }
+.lo .sat-stage { background: none; z-index: 2; } .lo .sat-glow, .lo .sat-halo, .lo .sat-streak, .lo .sat-gh { display: none; } .lo .sat-cv { touch-action: pan-y; }
+.lo .sat-title, .lo .sat-tag, .lo .sat-hint, .lo .sat-zm, .lo .sat-lines { display: none; }
+.lo-head { position: absolute; z-index: 5; left: clamp(18px, 4vw, 64px); top: clamp(18px, 3.4svh, 40px); max-width: min(760px, 92vw); pointer-events: none; text-shadow: 0 2px 26px rgba(2, 5, 15, .85); }
+.lo-head h1 { margin: 0; font: 800 clamp(2.7rem, 6.6vw, 6rem)/.92 var(--f-display); letter-spacing: -.045em; color: #fff; text-wrap: balance; }
+.lo-head p { margin: 14px 0 0; font: 500 clamp(1.0625rem, 1.5vw, 1.375rem)/1.35 var(--f-body); color: #ffdf9f; min-height: 1.35em; }
+.lo-tag { position: absolute; left: 0; top: 0; z-index: 3; margin: 0; padding: 7px 13px; border-radius: 8px; background: rgba(3, 8, 24, .86); color: #ffe2a8; font: 600 .9375rem/1.1 var(--f-body); white-space: nowrap; opacity: 0; pointer-events: none; }
+.lo-dock { position: absolute; z-index: 6; left: clamp(18px, 4vw, 64px); right: clamp(18px, 4vw, 64px); bottom: clamp(16px, 3svh, 32px); display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: stretch; }
+.lo-lever { display: grid; gap: 6px; padding: 12px 22px 14px; border-radius: 16px; background: rgba(4, 11, 32, .9); border: 1.5px solid rgba(140, 190, 255, .4); } .lo-lever span { font: 600 1.0625rem/1.2 var(--f-body); color: #dbe8ff; }
+.lo-lever input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; } .lo-lever input:active { cursor: grabbing; }
+.lo-lever input::-webkit-slider-runnable-track { height: 14px; border-radius: 9px; background: linear-gradient(90deg, #ffd27a, #ffb347) 0 / var(--v, 0%) 100% no-repeat, #1c335f; } .lo-lever input::-moz-range-track { height: 14px; border-radius: 9px; background: linear-gradient(90deg, #ffd27a, #ffb347) 0 / var(--v, 0%) 100% no-repeat, #1c335f; }
+.lo-lever input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 44px; margin-top: -15px; border-radius: 10px; border: 3px solid #fff; background: #ffb93f; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); } .lo-lever input::-moz-range-thumb { width: 28px; height: 38px; border-radius: 10px; border: 3px solid #fff; background: #ffb93f; }
+.lo-light, .lo-down { display: grid; place-items: center; min-width: 190px; padding: 0 28px; border-radius: 16px; border: 0; font: 700 1.1875rem/1.15 var(--f-body); text-align: center; text-decoration: none; cursor: pointer; }
+.lo-light { background: #ffc65c; color: #0a1330; } .lo-light:hover { background: #ffd98f; } .lo-light:disabled { opacity: .5; cursor: default; }
+.lo-down { background: rgba(4, 11, 32, .9); color: #fff; border: 1.5px solid rgba(140, 190, 255, .55); } .lo-down:hover { background: #17448f; color: #fff; }
+.lo :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.lo-credit { grid-column: 1 / -1; margin: -4px 0 -6px; font: 400 .8125rem/1.3 var(--f-body); color: #a9c0e4; }
+.lo .sat-act { left: auto; right: clamp(18px, 4vw, 64px); top: calc(clamp(18px, 3.4svh, 40px) + 58px); bottom: auto; gap: 8px; } .lo .sat-ex, .lo .sat-xr { min-height: 56px; border-radius: 14px; font: 700 1.0625rem/1 var(--f-body); letter-spacing: 0; text-transform: none; padding: 0 22px; background: rgba(4, 11, 32, .88); } .lo .sat-ex[aria-pressed="true"] { background: #ffd27a; } .lo .sat-xr[aria-pressed="true"] { background: #7fe0ff; }
+.lo .sat-sw { left: auto; right: clamp(18px, 4vw, 64px); top: clamp(18px, 3.4svh, 40px); bottom: auto; gap: 8px; } .lo .sat-sw button { min-width: 84px; min-height: 48px; padding: 8px 14px; border-radius: 12px; place-items: center; place-content: center; background: rgba(4, 11, 32, .8); } .lo .sat-sw b { font: 700 1rem/1 var(--f-body); letter-spacing: .02em; } .lo .sat-sw small { display: none; } .lo .sat-sw button[aria-pressed="true"] { box-shadow: none; background: rgba(255, 210, 122, .22); }
+.lo .sat-credit { display: none; }
+@media (max-width: 1100px) { .lo-dock { grid-template-columns: 1fr 1fr; } .lo-lever { grid-column: 1 / -1; } .lo-light, .lo-down { min-width: 0; min-height: 58px; padding: 0 12px; font-size: 1.0625rem; } }
+@media (max-width: 760px) { .lo { height: max(700px, calc(100svh - 62px)); } .lo-head h1 { font-size: clamp(2.5rem, 12.5vw, 3.6rem); } .lo-head p { margin-top: 8px; } .lo-lever { padding: 10px 16px; } .lo .sat-sw { display: none; } .lo .sat-act { left: 18px; right: 18px; top: auto; bottom: 244px; gap: 10px; } .lo .sat-ex, .lo .sat-xr { min-height: 50px; } }
+.nw-more { border-top: 2px solid var(--line, #c9d8ee); } .nw-more[open] { padding-bottom: 20px; } .nw-more summary { cursor: pointer; padding: 20px 0; font: 700 1.375rem/1.2 var(--f-display); letter-spacing: -.02em; color: var(--ink); } .nw-more summary:hover { color: var(--accent, #1c60da); }
+#reactor { scroll-margin-top: 78px; }
