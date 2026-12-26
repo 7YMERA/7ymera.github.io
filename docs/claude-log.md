@@ -7,6 +7,12 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (Axrail role) · Newer work on the CV
+
+- **Why:** the owner said the Résumé page missed his recent work, and picked the lines to add.
+- **What:** three new lines in the Axrail role (`tools/cv/cv.html`, both PDFs, `resume.html`), two older ones merged to stay at two pages, and one sentence in the portfolio's Journey. CV key `cv20261226h`.
+- **Open:** a prototype and a document review stay off until he confirms they are finished.
+
 ## 26 Dec 2026 (portfolio rework) · More photos of the owner, Instagram, fewer boxes
 
 - **Why:** the owner wants many more pictures of himself, his Instagram (@xymeraxy) and a bolder portfolio that keeps the day cycle and the 21st.dev ports.
