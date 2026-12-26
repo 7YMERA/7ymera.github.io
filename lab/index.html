@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html class="lo-top" lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -30,18 +30,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261226j">
-<link rel="stylesheet" href="/assets/fx.css?v=20261226j">
-<link rel="stylesheet" href="/assets/cursor.css?v=20261226j">
-<link rel="stylesheet" href="/assets/arcade.css?v=20261226j">
-<link rel="stylesheet" href="/assets/halcyon.css?v=20261226j">
-<link rel="stylesheet" href="/assets/join-atlas.css?v=20261226j">
-<link rel="stylesheet" href="/assets/play/play.css?v=20261226j">
-<link rel="stylesheet" href="/assets/play/anatomy.css?v=20261226j">
-<link rel="stylesheet" href="/assets/play/sat.css?v=20261226j">
-<link rel="stylesheet" href="/assets/goride.css?v=20261226j">
-<link rel="stylesheet" href="/assets/lab.css?v=20261226j">
-<link rel="stylesheet" href="/assets/palette.css?v=20261226j">
+<link rel="stylesheet" href="/assets/site.css?v=20261226k">
+<link rel="stylesheet" href="/assets/fx.css?v=20261226k">
+<link rel="stylesheet" href="/assets/cursor.css?v=20261226k">
+<link rel="stylesheet" href="/assets/arcade.css?v=20261226k">
+<link rel="stylesheet" href="/assets/halcyon.css?v=20261226k">
+<link rel="stylesheet" href="/assets/join-atlas.css?v=20261226k">
+<link rel="stylesheet" href="/assets/play/play.css?v=20261226k">
+<link rel="stylesheet" href="/assets/play/anatomy.css?v=20261226k">
+<link rel="stylesheet" href="/assets/play/sat.css?v=20261226k">
+<link rel="stylesheet" href="/assets/goride.css?v=20261226k">
+<link rel="stylesheet" href="/assets/lab.css?v=20261226k">
+<link rel="stylesheet" href="/assets/palette.css?v=20261226k">
+<link rel="stylesheet" href="/assets/hud.css?v=20261226k">
 <script>/* #sat is the hero itself */if(location.hash==="#sat")location.replace("#satellite");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Lab","url":"https://7ymera.github.io/lab/","description":"Experiments by Alif Najmi: light up Malaysia from orbit, a toy nuclear reactor, a globe, particles, exploded landmarks and glass shaders.","isPartOf":{"@type":"WebSite","name":"Alif Najmi","url":"https://7ymera.github.io/"}}</script>
 </head>
@@ -75,7 +76,7 @@
     <p class="lo-tag" id="lo-tag" aria-hidden="true"></p>
     <header class="lo-head"><h1 id="lab-h1">Light up Malaysia</h1><p id="lo-say" role="status">Malaysia is dark. The neighbours have their own power.</p></header>
     <div class="lo-dock">
-      <label class="lo-lever"><span>Pull the control rods out</span><input id="lo-rods" type="range" min="0" max="100" value="0" step="1" aria-valuetext="0 percent out"></label>
+      <label class="lo-lever"><span>Pull the control rods out</span><output id="lo-pct" aria-hidden="true">0%</output><input id="lo-rods" type="range" min="0" max="100" value="0" step="1" aria-valuetext="0 percent out"></label>
       <button class="lo-light" id="lo-light" type="button">Light up Malaysia</button>
       <a class="lo-down" id="lo-down" href="#reactor">Go down to the reactor</a>
       <p class="lo-credit">Night lights: NASA Black Marble, 2016. Land and sea: NASA Blue Marble. Satellites: NASA 3D Resources.</p>
@@ -392,24 +393,24 @@
   paint();
 })();
 </script>
-<script src="/assets/sfx.js?v=20261226j" defer></script>
-<script src="/assets/fx.js?v=20261226j" defer></script>
-<script src="/assets/cursor.js?v=20261226j" defer></script>
-<script src="/assets/halcyon.js?v=20261226j" defer></script>
-<script src="/assets/play/anatomy.js?v=20261226j" defer></script>
-<script src="/assets/play/scorelab.js?v=20261226j" defer></script>
+<script src="/assets/sfx.js?v=20261226k" defer></script>
+<script src="/assets/fx.js?v=20261226k" defer></script>
+<script src="/assets/cursor.js?v=20261226k" defer></script>
+<script src="/assets/halcyon.js?v=20261226k" defer></script>
+<script src="/assets/play/anatomy.js?v=20261226k" defer></script>
+<script src="/assets/play/scorelab.js?v=20261226k" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
-<script src="/assets/home/sat/satellite.js?v=20261226j" defer></script>
-<script src="/assets/goride.js?v=20261226j" defer></script>
-<script src="/assets/play/pad.js?v=20261226j" defer></script>
-<script src="/assets/model-kit.js?v=20261226j" defer></script>
-<script src="/assets/lab-reactor.js?v=20261226j" defer></script>
-<script src="/assets/lab-orbit.js?v=20261226j" defer></script>
-<script src="/assets/lab-reactor-3d.js?v=20261226j" defer></script>
-<script src="/assets/lab-mixer.js?v=20261226j" defer></script>
-<script src="/assets/play/play.js?v=20261226j" defer></script>
-<script src="/assets/passport.js?v=20261226j" defer></script>
-<script src="/assets/palette.js?v=20261226j" defer></script>
-<script src="/assets/night-bell.js?v=20261226j" defer></script>
+<script src="/assets/home/sat/satellite.js?v=20261226k" defer></script>
+<script src="/assets/goride.js?v=20261226k" defer></script>
+<script src="/assets/play/pad.js?v=20261226k" defer></script>
+<script src="/assets/model-kit.js?v=20261226k" defer></script>
+<script src="/assets/lab-reactor.js?v=20261226k" defer></script>
+<script src="/assets/lab-orbit.js?v=20261226k" defer></script>
+<script src="/assets/lab-reactor-3d.js?v=20261226k" defer></script>
+<script src="/assets/lab-mixer.js?v=20261226k" defer></script>
+<script src="/assets/play/play.js?v=20261226k" defer></script>
+<script src="/assets/passport.js?v=20261226k" defer></script>
+<script src="/assets/palette.js?v=20261226k" defer></script>
+<script src="/assets/night-bell.js?v=20261226k" defer></script>
 </body>
 </html>

@@ -1,11 +1,15 @@
-/* /trailer/: one big video and three big buttons */
-.tl { max-width: 1160px; margin: 0 auto; padding: 32px 20px 72px; }
-.tl h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; }
-.tl-lede { margin: 8px 0 22px; font-size: 1.15rem; color: var(--ink); }
-.tl video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: #071225; }
-.tl-go { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
-.tl-go > * { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 18px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; }
-.tl-go > *:hover { border-color: var(--accent); } .tl-go > *:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.tl-go .on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-#tl-say { min-height: 1.5em; margin: 12px 0 0; text-align: center; }
-@media (max-width: 700px) { .tl { padding-top: 20px; } .tl-go { grid-template-columns: 1fr; } }
+/* /trailer/: a dark room with one screen in it, sized so the video and its buttons fit one view */
+html.cine, html.cine body { background: #040a18; } html.cine .top { --ink: #e6efff; --muted: #b4c7e4; --line: rgba(160, 200, 255, .2); --surface: rgba(255, 255, 255, .06); --accent-soft: rgba(150, 195, 255, .16); --bg: #050c1e; background: #050c1e; }
+html.cine #skybg, html.cine #gl, html.cine #fx-grain { display: none; }
+.tl { width: min(1240px, calc(100% - 32px), max(300px, calc((100svh - 254px) * 1.7778))); margin: 0 auto; padding: 22px 0 64px; color: #eaf2ff; }
+.tl-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+.tl h1 { margin: 0; font: 700 clamp(1.9rem, 4vw, 2.9rem)/1 var(--f-display); letter-spacing: -.03em; color: #fff; } .tl-lede { margin: 0; font-size: 1.0625rem; color: #b9cdec; }
+.tl-go { display: grid; grid-template-columns: 1.3fr 1fr 1fr; margin-top: 16px; border: 1px solid rgba(150, 200, 255, .34); border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, rgba(20, 42, 86, .82), rgba(4, 10, 28, .9)); box-shadow: inset 0 1px 0 rgba(215, 232, 255, .36); }
+.tl-go > * { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 8px 14px; border: 0; border-left: 1px solid rgba(150, 200, 255, .24); background: none; color: #fff; font: 600 1.0625rem/1.2 var(--f-body); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .2s; }
+.tl-go > :first-child { border-left: 0; background: linear-gradient(180deg, #ffe3a6, #ffc04d 70%); color: #0a1330; } .tl-go > *:hover { background-color: rgba(150, 200, 255, .18); } .tl-go > :first-child:hover { background: #ffdf9b; } .tl-go > *:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+#tl-say { min-height: 1.5em; margin: 10px 0 0; text-align: center; color: #ffd98f; }
+.tl-more { margin-top: 34px; } .tl-more h2 { margin: 0 0 16px; font: 700 1.6rem/1.1 var(--f-display); letter-spacing: -.02em; color: #fff; } .tl-more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.tl-more button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid rgba(130, 185, 255, .4); border-radius: 12px; background: #071225; color: #fff; cursor: pointer; text-align: left; } .tl-more button:hover { border-color: #ffd27a; } .tl-more button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
+.tl-more img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; } .tl-more span { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 8px 18px; font: 600 1.125rem/1.2 var(--f-body); } .tl-more small { font: 500 .9375rem var(--f-mono); color: #b9cdec; }
+.tl-credit { margin: 26px 0 0; color: #9fb6da; font-size: .9375rem; } .tl-credit a { color: #cfe2ff; }
+@media (max-width: 700px) { .tl { padding-top: 18px; } .tl-go, .tl-more ul { grid-template-columns: 1fr; } .tl-go > * { border-left: 0; border-top: 1px solid rgba(150, 200, 255, .24); } .tl-go > :first-child { border-top: 0; } }

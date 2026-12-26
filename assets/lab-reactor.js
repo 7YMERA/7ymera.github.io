@@ -19,7 +19,8 @@
     spin += dt * n * 13; trainX += dt * (n > .55 ? Math.min(1, (n - .55) * 5) : 0) * 150;
     N.forEach(function (p, k) { p.x += Math.cos(p.a) * p.s * dt * (.35 + n); p.y += Math.sin(p.a) * p.s * dt * (.35 + n); if (p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) { p.x = .2 + h(k + t) * .6; p.y = .35 + h(k + t * 2) * .55; p.a = h(k + t * 3) * TAU; } });
   }
-  function drop(msg) { lock = 2.6; want = 0; lever.value = 0; lever.disabled = true; stage = -1; say.textContent = msg; try { if (window.SFX && SFX.on) SFX.lock(); } catch (e) { /* fine */ } }
+  function fill() { lever.style.setProperty('--v', lever.value + '%'); }
+  function drop(msg) { lock = 2.6; want = 0; lever.value = 0; fill(); lever.disabled = true; stage = -1; say.textContent = msg; try { if (window.SFX && SFX.on) SFX.lock(); } catch (e) { /* fine */ } }
   function tell() { var s = n < .05 ? 0 : n < .2 ? 1 : n < .36 ? 2 : n < .58 ? 3 : n < .84 ? 4 : 5; if (lock <= 0 && s !== stage) { stage = s; say.textContent = LINES[s]; } var v = n < .05 ? 0 : Math.round(n * 1200 / 10) * 10, m = v.toLocaleString('en-GB'); if (mw.textContent !== m) mw.textContent = m; }
   function rr(x, y, w, hh, r, f) { g.fillStyle = f; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, hh, r); else g.rect(x, y, w, hh); g.fill(); }
   function core(x, y, w, hh) {
@@ -58,9 +59,9 @@
   function wake() { if (calm) return; if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } }
   function still() { rods = want; n = Math.max(.015, Math.pow(want, 1.35)); t = 3; trainX = n > .55 ? 320 : 0; if (W) draw(); tell(); }
   function size() { var r = cv.getBoundingClientRect(), q = Math.min(devicePixelRatio || 1, 1.5); if (!r.width) return; W = r.width; H = r.height; cv.width = W * q; cv.height = H * q; tall = W < 760; VH = tall ? 660 : 540; S = H * q / VH; VW = cv.width / S; if (calm) still(); else draw(); }
-  lever.addEventListener('input', function () { want = lever.value / 100; lever.setAttribute('aria-valuetext', lever.value + ' percent out'); if (calm) still(); });
+  lever.addEventListener('input', function () { want = lever.value / 100; fill(); lever.setAttribute('aria-valuetext', lever.value + ' percent out'); if (calm) still(); });
   scram.addEventListener('click', function () { drop('All rods in. The reaction stopped in about a second.'); if (calm) { lock = 0; lever.disabled = false; n = .015; still(); } });
-  auto.addEventListener('click', function () { if (lock > 0) return; lever.value = 86; want = .86; if (calm) still(); });
+  auto.addEventListener('click', function () { if (lock > 0) return; lever.value = 86; fill(); want = .86; if (calm) still(); });
   box._state = function () { return { n: n, heat: heat, lock: lock, rods: rods }; };
   new IntersectionObserver(function (e) { vis = e[0].isIntersecting; wake(); }, { rootMargin: '60px' }).observe(cv); d.addEventListener('visibilitychange', wake); if (window.ResizeObserver) new ResizeObserver(size).observe(cv); size(); tell();
 })();

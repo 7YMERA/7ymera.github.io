@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html class="cine" lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="Kuala Lumpur at night in 3D, with the name Alif Najmi">
 <meta property="og:type" content="video.other">
 <meta property="og:url" content="https://7ymera.github.io/trailer/">
-<meta property="og:video" content="https://7ymera.github.io/assets/trailer/7ymera-trailer.mp4">
+<meta property="og:video" content="https://7ymera.github.io/assets/trailer/7ymera-trailer-2.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
@@ -28,13 +28,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261226j">
-<link rel="stylesheet" href="/assets/scene.css?v=20261226j">
-<link rel="stylesheet" href="/assets/fx.css?v=20261226j">
-<link rel="stylesheet" href="/assets/cursor.css?v=20261226j">
-<link rel="stylesheet" href="/assets/palette.css?v=20261226j">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"7ymera.github.io, the trailer","description":"A 42-second look at Alif Najmi's website: fly through Kuala Lumpur, fix a street, drive the night train and light up Malaysia.","thumbnailUrl":"https://7ymera.github.io/assets/trailer/poster.jpg","contentUrl":"https://7ymera.github.io/assets/trailer/7ymera-trailer.mp4","uploadDate":"2026-12-26","duration":"PT42S"}</script>
-<link rel="stylesheet" href="/assets/trailer.css?v=20261226j">
+<link rel="stylesheet" href="/assets/site.css?v=20261226k">
+<link rel="stylesheet" href="/assets/scene.css?v=20261226k">
+<link rel="stylesheet" href="/assets/fx.css?v=20261226k">
+<link rel="stylesheet" href="/assets/cursor.css?v=20261226k">
+<link rel="stylesheet" href="/assets/palette.css?v=20261226k">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"7ymera.github.io, the trailer","description":"A 42-second look at Alif Najmi's website: fly through Kuala Lumpur, fix a street, drive the night train and light up Malaysia.","thumbnailUrl":"https://7ymera.github.io/assets/trailer/poster.jpg","contentUrl":"https://7ymera.github.io/assets/trailer/7ymera-trailer-2.mp4","uploadDate":"2026-12-26","duration":"PT42S"}</script>
+<link rel="stylesheet" href="/assets/trailer.css?v=20261226k">
+<link rel="stylesheet" href="/assets/hud.css?v=20261226k">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to the trailer</a>
@@ -59,15 +60,21 @@
 </header>
 
 <main id="main" class="tl">
-  <h1>The trailer</h1>
-  <p class="tl-lede">42 seconds of my website. Turn the sound on.</p>
-  <video id="tl-v" controls playsinline preload="metadata" poster="/assets/trailer/poster.jpg" width="1920" height="1080" aria-label="Trailer for 7ymera.github.io: cooling towers by the sea, Kuala Lumpur, Putrajaya, a street being fixed, the arcade, the night train and Malaysia lighting up. Music only, no speech."><source src="/assets/trailer/7ymera-trailer.mp4" type="video/mp4"></video>
+  <header class="tl-hd"><h1>The trailer</h1><p class="tl-lede">42 seconds of my website. It starts quietly, so turn the sound on.</p></header>
+  <div class="vp" data-len="42"><video id="tl-v" controls playsinline preload="metadata" poster="/assets/trailer/poster-2.jpg" width="1920" height="1080" aria-label="Trailer for 7ymera.github.io: cooling towers by the sea, Kuala Lumpur, Putrajaya, a street being fixed, the arcade, the night train and Malaysia lighting up. Music only, no speech."><source src="/assets/trailer/7ymera-trailer-2.mp4" type="video/mp4"></video></div>
   <div class="tl-go">
     <button type="button" id="tl-share">Share the trailer</button>
-    <a href="/assets/trailer/7ymera-trailer.mp4" download="7ymera-trailer.mp4">Save the video</a>
-    <a class="on" href="/">Enter the site</a>
+    <a href="/assets/trailer/7ymera-trailer-2.mp4" download="7ymera-trailer.mp4">Save the video</a>
+    <a href="/">Enter the site</a>
   </div>
   <p id="tl-say" role="status"></p>
+  <section class="tl-more" aria-labelledby="tl-more-h"><h2 id="tl-more-h">My other two websites have one too</h2>
+    <ul>
+      <li><button type="button" data-trailer="kakilima"><img src="/assets/trailer/kakilima.webp" alt="" width="1280" height="720" loading="lazy"><span>KakiLima <small>0:42</small></span></button></li>
+      <li><button type="button" data-trailer="mind-the-train"><img src="/assets/trailer/mind-the-train.webp" alt="" width="1280" height="720" loading="lazy"><span>Mind the Train <small>0:40</small></span></button></li>
+    </ul>
+  </section>
+  <p class="tl-credit">Music for my trailer made with <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a>.</p>
 </main>
 
 <script>
@@ -82,10 +89,10 @@
   });
 })();
 </script>
-<script src="/assets/fx.js?v=20261226j" defer></script>
-<script src="/assets/cursor.js?v=20261226j" defer></script>
-<script src="/assets/passport.js?v=20261226j" defer></script>
-<script src="/assets/palette.js?v=20261226j" defer></script>
+<script src="/assets/fx.js?v=20261226k" defer></script>
+<script src="/assets/cursor.js?v=20261226k" defer></script>
+<script src="/assets/passport.js?v=20261226k" defer></script>
+<script src="/assets/palette.js?v=20261226k" defer></script>
 <script>
 (function () {
   var b = document.getElementById('tl-share'), say = document.getElementById('tl-say'), u = 'https://7ymera.github.io/trailer/';
@@ -95,5 +102,6 @@
   });
 })();
 </script>
+<script src="/assets/player.js?v=20261226k" defer></script>
 </body>
 </html>

@@ -7,6 +7,13 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 26 Dec 2026 (4.5: one look, three trailers)
+
+- UI audit after the owner called it "kind of slop": thick offset shadows, 2px boxes, the browser's own video player and the lab dock did not match the opening. `assets/hud.css` (loaded last on every page but `/play/`) now holds the shared look. Put new panel, button and slider styles there.
+- Trailer: new soundtrack (one ElevenLabs take, credited on the page) with a slow fade-in, about -17 LUFS. `assets/player.js` is the player and also fades the volume in on every play.
+- KakiLima trailer cut from its own `docs/clips` and `public/audio` (its old trailer said Jalan Kita and an address that is gone). Mind the Train's is its own, re-encoded. Any button with `data-trailer="kakilima"` or `"mind-the-train"` opens the pop-up.
+- **Open:** the owner to judge the music by ear. The ElevenLabs free plan is for non-commercial use with credit, so keep the credit line.
+
 ## 26 Dec 2026 (new KakiLima clips)
 
 - The five KakiLima clips are re-made from the new 30 fps recordings in `7YMERA/kakilima-my` (`docs/clips`), now 960 px wide, as `assets/clips/kakilima-*-2`. Captions match the new Drive my bus.

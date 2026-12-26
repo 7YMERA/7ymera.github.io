@@ -12,7 +12,7 @@
   function info(k) { var c = d.querySelector('[data-b="' + k + '"]'); $('bd-name').textContent = name(k); $('bd-when').textContent = c.dataset.when; $('bd-text').textContent = c.dataset.text; rideB.hidden = k !== 'rumpun'; cards.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c && !line)); }); }
   function clip(o) { o.traverse(function (m) { if (m.isMesh) m.material.clippingPlanes = [plane]; }); }
   function get(k) { if (objs[k]) return Promise.resolve(objs[k]); return MK.load(k).then(function (g) { var o = new THREE.Group(); o.add(g.scene); clip(o); K.glow(o, nn); objs[k] = o; return o; }); }
-  function setCut(v) { cut = v; var top = line ? 700 : M[id].h; plane.constant = v > .999 ? 1e5 : -3 + v * (top + 4); build.value = Math.round(v * 100); K.gl.shadowMap.needsUpdate = true; dirty = true; }
+  function setCut(v) { cut = v; var top = line ? 700 : M[id].h; plane.constant = v > .999 ? 1e5 : -3 + v * (top + 4); build.value = Math.round(v * 100); build.style.setProperty('--v', build.value + '%'); K.gl.shadowMap.needsUpdate = true; dirty = true; }
   function show(k, quiet) {
     id = k; line = false; ride = null; rideB.textContent = 'Cycle to the roof'; lineB.setAttribute('aria-pressed', 'false'); info(k); var my = ++token; stage.classList.add('busy'); still.src = '/assets/buildings/' + k + '.webp'; still.alt = name(k);
     return get(k).then(function (o) {
@@ -46,7 +46,7 @@
   }
   function wake() { if (vis && !raf && K) { last = 0; dirty = true; raf = requestAnimationFrame(frame); } }
   cards.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.b); try { history.replaceState(null, '', '#' + c.dataset.b); } catch (e) { /* fine */ } var r = stage.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .4) stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }); });
-  build.addEventListener('input', function () { cutGoal = build.value / 100; if (K) setCut(cutGoal); });
+  build.addEventListener('input', function () { cutGoal = build.value / 100; build.style.setProperty('--v', build.value + '%'); if (K) setCut(cutGoal); });
   function night(v) { nGoal = v ? 1 : 0; nightB.setAttribute('aria-pressed', String(!!v)); nightB.textContent = v ? 'Back to day' : 'Switch to night'; wake(); }
   nightB.addEventListener('click', function () { night(!nGoal); }); lineB.addEventListener('click', function () { if (line) show(id); else if (K) lineup(); });
   rideB.addEventListener('click', function () { if (!K || !cur) return; if (ride) { ride = null; rideB.textContent = 'Cycle to the roof'; dirty = true; return; } setCut(1); cutGoal = 1; ride = { u: 0, p: window.ROOF_PATH, l: new THREE.Vector3(), dir: new THREE.Vector3() }; rideB.textContent = 'Get off the bike'; K.cam.near = .4; K.cam.updateProjectionMatrix(); wake(); });

@@ -20,6 +20,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 | Front page (reveal, descent, flight, deck, doors) | `index.html`, `assets/home/` |
 | Recruiter portfolio (the old home page's content) | `portfolio/index.html`, `assets/portfolio/`, day cycle `assets/daycycle.js` |
 | Trailer page and its video | `trailer/index.html`, `assets/trailer.css`, `assets/trailer/` |
+| Shared look of the inner pages (load last), video player and trailer pop-up | `assets/hud.css`, `assets/player.js` |
 | My sites (live sites and both CVs) | `sites/index.html`, `assets/sites.css`, `assets/sites/` |
 | Fix this street (home) and the history page | `assets/home/street.js`, `assets/street.css`; `story/index.html`, `assets/story.css`, `assets/story.js` |
 | Buildings page, Blender models, shared 3D stage | `buildings/index.html`, `assets/buildings.js`, `.css`; `assets/models/`, made by `tools/blender/`; `assets/model-kit.js`, with `assets/lab-reactor-3d.js` and `assets/home/street-3d.js` |
