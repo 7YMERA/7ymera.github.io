@@ -5,8 +5,8 @@
  *   under   darkens the scanned strip on the 2D canvas and clips the lines to it, so the beam seems to draw them
  *   over    renders one WebGL canvas (above the 2D one): night lights and beam (additive, alpha 0) and the satellite (solid)
  * Every point on the ground goes through OrbitStage.project, so it stays on the real map.
- * Timeline (p, the descent's progress): 0-.09 arrival, .1 beam on, .12-.29 scan north to south, .29-.38 the beam closes on KL, .42-.6 the satellite passes
- * overhead. Past .72 the context is freed. Model: assets/models/gpm-lite.glb (NASA 3D Resources, simplified). Light maps: assets/lab-orbit/ (NASA).
+ * Timeline (p, the descent's progress): 0-.21 we fly up to the satellite and past it (it never moves; the owner did not want it stuck to the screen), .1 beam on,
+ * .12-.29 scan north to south, the beam now coming from above and behind us, .29-.38 it closes on KL, .42-.6 we fall down it. Past .72 the context is freed. Model: assets/models/gpm-lite.glb (NASA 3D Resources, simplified). Light maps: assets/lab-orbit/ (NASA).
  * No WebGL, no textures or Save-Data: SatScan.on stays false and the descent draws itself the way it used to. */
 (function () {
   'use strict';
@@ -16,10 +16,17 @@
   function ss(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
   function mix(a, b, k) { return a + (b - a) * k; }
   function cue(n) { try { d.dispatchEvent(new CustomEvent('sfx-cue', { detail: { name: n } })); } catch (e) { /* no sound */ } }
-  var X = window.SatScan = { on: false, pct: 0 }, T, cv, gl, img = [], root = null, ground, beam, ring, sat, scene, cam, flat, fcam, W = 0, H = 0, t0 = 0, born = 0, dead = 0, lastP = 0, scr = { x: 0, y: 0, r: 1 }, U, mats = [];
+  var X = window.SatScan = { on: false, pct: 0 }, T, cv, gl, img = [], root = null, ground, beam, ring, sat, scene, cam, flat, fcam, W = 0, H = 0, t0 = 0, born = 0, dead = 0, lastP = 0, scr = { x: 0, y: 0, r: 1 }, U, tip, AX;
 
   /* where the beam's front is: latitude from north to south */
   function front(p) { return calm ? (p > .12 ? LA0 : LA1) : mix(LA1, LA0, clamp((p - .12) / .17, 0, 1)); }
+  var PATH = [[0, 3.1, 1.9, -13], [.05, 2.35, 1.15, -8.2], [.1, 1.65, .5, -4.3], [.14, 1.4, .22, -2.5], [.175, 1.45, .3, -1.25], [.21, 1.6, .8, .3], [.25, 1.9, 1.8, 2]];
+  function where(p) {   // Catmull-Rom through PATH, so the pass has no corners
+    var n = PATH.length, i = 0; p = clamp(p, 0, PATH[n - 1][0]); while (i < n - 2 && p > PATH[i + 1][0]) i++;
+    var a = PATH[Math.max(0, i - 1)], b = PATH[i], c = PATH[i + 1], e = PATH[Math.min(n - 1, i + 2)], d1 = c[0] - b[0], t = (p - b[0]) / d1;
+    function v(j) { var m0 = (c[j] - a[j]) / (c[0] - a[0]) * d1, m1 = (e[j] - b[j]) / (e[0] - b[0]) * d1, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * b[j] + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * c[j] + (t3 - t2) * m1; }
+    return { x: v(1), y: v(2), z: v(3) };
+  }
   X.fade = function (p) { return 1 - ss(.5, .64, p); };
 
   /* ---- load: the light maps first (the scan works with those alone), then the model ---- */
@@ -99,7 +106,7 @@
       'float a=e*(.10+.16*r*(1.-uC)+.10*uC)*mix(1.3,.8,u.y)+smoothstep(.86,.985,s)*smoothstep(1.,.985,s)*.55+pulse*.09*e;gl_FragColor=vec4(vec3(.26,.70,1.)*a*uK,0.);}', { uK: { value: 0 }, uC: { value: 0 } }));
     beam.frustumCulled = false; flat.add(beam);
     // the satellite
-    scene = new T.Scene(); cam = new T.PerspectiveCamera(30, 1, .1, 60); cam.position.z = 6.6; sat = new T.Group(); scene.add(sat); if (root) sat.add(root);
+    scene = new T.Scene(); cam = new T.PerspectiveCamera(40, 1, .05, 60); tip = new T.Quaternion(); AX = new T.Vector3(1, 0, 0); sat = new T.Group(); scene.add(sat); if (root) sat.add(root);
     var key = new T.DirectionalLight(0xfff0dc, 1.7), rim = new T.DirectionalLight(0x5aa8ff, 1.5), up = new T.DirectionalLight(0x3f78ff, .45); key.position.set(-3.2, 3.4, 4); rim.position.set(4.2, -.6, -3.4); up.position.set(-.5, -4, 2); scene.add(key, rim, up);
     try { var P = new T.PMREMGenerator(gl), room = new T.Scene(); room.background = new T.Color('#070d1e'); [['#fff1da', 7, 4, 4, -7, 6, 5], ['#6fb2ff', 5, 1.5, 9, 9, 1, -4], ['#2f64d8', 2.4, 14, .6, 0, -7, 0]].forEach(function (b) { var m = new T.Mesh(new T.BoxGeometry(b[2], b[3], 4), new T.MeshBasicMaterial({ color: new T.Color(b[0]).multiplyScalar(b[1]) })); m.position.set(b[4], b[5], b[6]); room.add(m); }); scene.environment = P.fromScene(room, .03).texture; P.dispose(); } catch (e) { /* the lights alone */ }
     W = 0; dead = 0; return true;
@@ -134,10 +141,11 @@
     if (lastP < .1 && p >= .1) cue('sat-xray'); if (lastP < .37 && p >= .37) cue('sat-on'); lastP = p;
     var kl = S.project(KL[0], KL[1]), kd = S.project(KL[0], KL[1] + .1), deg = Math.max(.1, Math.hypot(kd.x - kl.x, kd.y - kl.y) * 10);
 
-    // the satellite's place: in from the right, over the country's shoulder, then up past the camera as we fall
-    var seen = root ? (calm ? 1 : ss(0, 1300, now - born)) : 0, come = calm ? 1 : ss(-.02, .085, p + (1 - seen) * -.1), go = ss(.4, .6, p), sc = phone ? Math.min(W * .4, H * .22) : Math.min(W * .235, H * .37);
-    var tx = phone ? .66 : .735, ty = phone ? .25 : .32;
-    scr.x = W * (tx + (1 - come) * .5 - .1 * go * (phone ? .5 : 1)) - (calm ? 0 : mx * 14); scr.y = H * (ty - (1 - come) * .16 - go * 1.0) + (calm ? 0 : Math.sin(t * .55) * 5 - my * 10); scr.r = sc * (1 - .16 * ss(.1, .3, p) + 1.5 * go * go);
+    // the satellite hangs still in space and the camera flies past it: PATH is where it is seen from the camera (x right, y up, -z ahead)
+    var seen = root ? (calm ? 1 : ss(0, 1300, now - born)) : 0, c = where(calm ? .07 : p), k = Math.tan(cam.fov * Math.PI / 360), near = Math.max(.9, -c.z);
+    c.x = c.x * (phone ? .37 : 1) - (calm ? 0 : mx * .22); c.y += calm ? 0 : my * .14;
+    scr.x = clamp(W * (.5 + c.x / (near * k * cam.aspect) * .5), 0, W * 1.2); scr.y = clamp(H * (.5 - c.y / (near * k) * .5), -H * .9, H); scr.r = H / 2 / (near * k) * (phone ? .6 : 1);
+    var fall = ss(.4, .58, p); scr.x = mix(scr.x, W * .5, fall);   // we are inside the beam by then: it comes from straight above
 
     // the ground, only as wide as the screen needs
     var gk = ss(.1, .13, p) * X.fade(p); ground.visible = gk > .003;
@@ -149,23 +157,25 @@
     }
 
     // the beam's foot: the front line while it scans, a ring round KL once it has locked
-    var bk = on * (1 - ss(.5, .6, p)) * come; beam.visible = bk > .003 && !(calm && lock < .5);
+    var bk = on * (1 - ss(.5, .6, p)); beam.visible = bk > .003 && !(calm && lock < .5);
     if (beam.visible) {
-      var B = beam.geometry.attributes.position, M = beam.geometry.userData.m, rr = 46 + 300 * ss(.42, .6, p), open = ss(.1, .125, p), ox = scr.x, oy = scr.y + scr.r * .1, last = null;
+      var B = beam.geometry.attributes.position, M = beam.geometry.userData.m, rr = 46 + 300 * ss(.42, .6, p), open = ss(.1, .125, p), ox = scr.x, oy = scr.y, mouth = Math.min(scr.r * .22, 60), last = null;
       for (i = 0; i <= M; i++) {
         var u = i / M, lon = mix(97.5, 119.5, .5 + (u - .5) * open); q = S.project(f, lon); if (!q.visible && last) q = last; last = q;
         var an = Math.PI * (1 - u), fx = mix(q.x, kl.x + Math.cos(an) * rr, lock), fy = mix(q.y, kl.y + Math.sin(an) * rr * .5, lock);
-        B.setXYZ(i * 2, ox + (u - .5) * scr.r * .22, oy, 0); B.setXYZ(i * 2 + 1, fx, fy, 0);
+        B.setXYZ(i * 2, ox + (u - .5) * mouth, oy, 0); B.setXYZ(i * 2 + 1, fx, fy, 0);
       }
       B.needsUpdate = true; beam.material.uniforms.uK.value = bk; beam.material.uniforms.uC.value = lock;
     }
     X.foot = beam.visible ? lock : 0;
 
     if (root) {
-      var hh = Math.tan(cam.fov * Math.PI / 360) * cam.position.z, aim = ss(.08, .14, p);
-      sat.visible = seen > .01 && scr.y > -scr.r * 1.4; sat.position.set((scr.x / W * 2 - 1) * hh * cam.aspect, (1 - scr.y / H * 2) * hh, 0); sat.scale.setScalar(scr.r / (H / 2) * hh);
-      var sw = calm ? 0 : t, yaw = X.yaw != null ? X.yaw : .85, pit = X.pit != null ? X.pit : .3, rol = X.rol != null ? X.rol : .3;
-      sat.rotation.set(pit + aim * .22 + Math.sin(sw * .21) * .05 + my * .08 + go * .5, yaw + (1 - come) * 1.1 + Math.sin(sw * .16) * .18 + mx * .16 + mix(.12, -.14, ss(.12, .29, p)) * aim, rol + Math.sin(sw * .13) * .04, 'YXZ');
+      sat.visible = seen > .01 && c.z < .9 && !(calm && p > .12);
+      if (sat.visible) {
+        sat.position.set(c.x, c.y, c.z); sat.scale.setScalar((phone ? .6 : 1) * (.6 + .4 * seen));
+        // its own attitude never changes; only our view of it does, as the camera tips down towards the ground
+        sat.rotation.set(.3, .85, .3, 'YXZ'); tip.setFromAxisAngle(AX, 1.05 * ss(0, .5, clamp((p - .05) / .8, 0, 1) * 1.35)); sat.quaternion.premultiply(tip);
+      }
     }
     gl.clear(); gl.render(flat, fcam); gl.clearDepth(); if (root && sat.visible) gl.render(scene, cam);
   };
