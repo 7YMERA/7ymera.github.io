@@ -41,7 +41,7 @@ any agent working on this repo, kept short on purpose so it costs little context
 | Flight on its own (view and debug) | `/flight/`: `flight/index.html`, panel on **H**. Keep its `#enter` block in step with `index.html`. |
 | Notes reading aids (progress, contents, zoom) | `assets/reader.js`, styles under the READER banner at the end of `site.css` |
 | Search and feeds (hand-written: update when you add a note) | `sitemap.xml`, `feed.xml`, `robots.txt` |
-| 404 page, icons | `404.html` (root-absolute URLs only), `assets/icons/` (`tools/make-icons.py`) |
+| 404 page, icons | `404.html` (root-absolute URLs only), `assets/icons/logo-*`, made from the logo `tools/logo-source.webp` by `tools/make-icons.py` |
 | Smoke test (pages, then SEO, accessibility and link rules; `--static` for the rules alone) | `tools/check.js` |
 
 ## Rules that bite

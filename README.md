@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://7ymera.github.io"><img src="assets/icons/logo-readme.webp" alt="The 7YMERA logo: a glass \7 over the Earth, with the sun catching both edges" width="200"></a>
+</p>
+
 # 7ymera.github.io
 
 Portfolio and notes of **Muhammad Alif Najmi**, business analyst at [axrail.ai](https://axrail.ai) and Computer Science graduate of Universiti Teknologi PETRONAS. Live at **<https://7ymera.github.io>**.
@@ -631,7 +635,7 @@ assets/
   join-atlas.js / .css   the Join Atlas on the Jom Al-Quran note (its own file, every rule scoped under .ja)
   db/                    the two SQLite databases (personal data replaced with fake values),
                          plus jom-al-quran-drift.json (report attributes vs the built tables)
-  icons/                 favicon and touch icons, made from the avatar by tools/make-icons.py
+  icons/                 the logo at every size (logo-*), made from tools/logo-source.webp by tools/make-icons.py
   me/                    photos
   notes/                 note images, covers, diagrams
   slb-screens/           the SLB click-through

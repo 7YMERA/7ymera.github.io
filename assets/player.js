@@ -42,14 +42,14 @@
   Array.prototype.forEach.call(d.querySelectorAll('.vp'), dress);
 
   var LIST = {
-    kakilima: ['KakiLima', 42, 'https://kakilima-my.vercel.app', 'Visit site', 'The KakiLima trailer: a jammed road turns into a street with a bus lane, safe crossings, a garden and a public square. Music only, no speech.'],
+    kakilima: ['KakiLima', 38, 'https://kakilima-my.vercel.app', 'Visit site', 'The KakiLima trailer: a bus sits in a 2026 traffic jam, a yellow line sweeps past, shophouses spelling KakiLima light up, and the ideas for 2036 follow. Music only, no speech.', 'kakilima-2'],
     'mind-the-train': ['Mind the Train', 40, 'https://mindthetrain-my.vercel.app', 'Visit site', 'The Mind the Train trailer: a yellow train flies through the clouds, then along six imagined railways across Malaysia. Music only, no speech.']
   }, dlg;
   function open(k) {
     var m = LIST[k]; if (!m) return;
     if (!dlg) { dlg = d.createElement('dialog'); dlg.className = 'vp-dlg'; d.body.appendChild(dlg); dlg.addEventListener('close', function () { var v = dlg.querySelector('video'); if (v) { v._stop(); v.removeAttribute('src'); v.load(); } dlg.innerHTML = ''; }); dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); }
     dlg.setAttribute('aria-label', m[0] + ' trailer');
-    dlg.innerHTML = '<div class="vp-top"><b>' + m[0] + '</b><a href="' + m[2] + '" target="_blank" rel="noopener">' + m[3] + ' <span aria-hidden="true">&nearr;</span></a><button type="button" class="vp-x">Close</button></div><div class="vp" data-len="' + m[1] + '"><video playsinline preload="metadata" width="1280" height="720" poster="/assets/trailer/' + k + '.webp" src="/assets/trailer/' + k + '.mp4" aria-label="' + m[4] + '"></video></div>';
+    dlg.innerHTML = '<div class="vp-top"><b>' + m[0] + '</b><a href="' + m[2] + '" target="_blank" rel="noopener">' + m[3] + ' <span aria-hidden="true">&nearr;</span></a><button type="button" class="vp-x">Close</button></div><div class="vp" data-len="' + m[1] + '"><video playsinline preload="metadata" width="1280" height="720" poster="/assets/trailer/' + (m[5] || k) + '.webp" src="/assets/trailer/' + (m[5] || k) + '.mp4" aria-label="' + m[4] + '"></video></div>';
     dlg.querySelector('.vp-x').addEventListener('click', function () { dlg.close(); });
     dress(dlg.querySelector('.vp')); dlg.showModal(); dlg.querySelector('video')._go();
   }

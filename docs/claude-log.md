@@ -7,6 +7,13 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 27 Dec 2026 · New logo, and KakiLima's own trailer
+
+- The owner's new logo (a clear glass `\7` over the Earth) is the header mark, tab icon, home screen icon and README logo. Source: `tools/logo-source.webp`; `tools/make-icons.py` crops closer as the icon gets smaller. The old `7ymera-glass-*` and `favicon-*` files stay, in case another site links to them.
+- KakiLima's trailer is now the one from its own site (38 s, `assets/trailer/kakilima-2.*`). The words in it are the owner's.
+- 4.6 and 4.7 went live through the owner's own merge on GitHub.
+- Open: halcyon becomes the fourth main site once the owner says the new version is live. Its files come from a private repo: push nothing of it here before that.
+
 ## 26 Dec 2026 · 4.7, taking things away (with 4.6)
 
 - **Home ends on one screen.** Project deck, *Fix this street*, buildings door and the doors are gone; `#next` (`assets/home/finale.js`) has five names over a film. The street lives at `/buildings/#street`; old hashes redirect. `project-deck.*` deleted (git history has it).
