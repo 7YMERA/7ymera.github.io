@@ -7,12 +7,17 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 27 Dec 2026 · 4.8: halcyon is the fourth main site
+
+- halcyon's new version is live at `halcyon-xy.vercel.app`; the old `halcyon-xmr` address is a 404, so every link moved. It is on the portfolio, the My sites ride (4th stop), the front page's last screen, `/trailer/` and `/story/`. Clip and trailer come from its repo (commit `d2be376`).
+- The name is always lowercase: halcyon.
+- Open: halcyon's session made a second 3D `\7` icon (Blender). The owner has not chosen it; the glass logo stays until he says otherwise.
+
 ## 27 Dec 2026 · New logo, and KakiLima's own trailer
 
 - The owner's new logo (a clear glass `\7` over the Earth) is the header mark, tab icon, home screen icon and README logo. Source: `tools/logo-source.webp`; `tools/make-icons.py` always uses the whole picture (the owner asked for no cropping, only a soft round edge). The old `7ymera-glass-*` and `favicon-*` files stay, in case another site links to them.
 - KakiLima's trailer is now the one from its own site (38 s, `assets/trailer/kakilima-2.*`). The words in it are the owner's.
 - 4.6 and 4.7 went live through the owner's own merge on GitHub.
-- Open: halcyon becomes the fourth main site once the owner says the new version is live. Its files come from a private repo: push nothing of it here before that.
 
 ## 26 Dec 2026 · 4.7, taking things away (with 4.6)
 

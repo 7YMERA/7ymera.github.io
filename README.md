@@ -26,9 +26,9 @@ My ideas for safer streets in Malaysia, with Jalan Kita, the plan to get there b
 
 Six railways Malaysia could have. Independent concepts, not official projects.
 
-### [halcyon](https://halcyon-xmr.vercel.app)
+### [halcyon](https://halcyon-xy.vercel.app)
 
-[![A kingfisher beside a train in the rain](assets/clips/halcyon-flight.webp)](https://halcyon-xmr.vercel.app)
+[![A kingfisher beside a train in the rain](assets/clips/halcyon-flight.webp)](https://halcyon-xy.vercel.app)
 
 My lab: one flight behind a kingfisher, from orbit to a nest at sunrise.
 
@@ -85,7 +85,7 @@ The REQ-001 card and the teal-and-gold palette survived. (The "I write the spec.
 
 ## Version history
 
-**Current version: 4.7.** Numbering: the first number changes when the site changes character (1.0 was a static page, 2.0 became the 3D city). The second number goes up for a major overhaul or a notable new feature. Small fixes and tweaks do not get a number; they live in [`docs/claude-log.md`](docs/claude-log.md). Dates come from the work log. Commit ids are on `main`: `git show <id>`.
+**Current version: 4.8.** Numbering: the first number changes when the site changes character (1.0 was a static page, 2.0 became the 3D city). The second number goes up for a major overhaul or a notable new feature. Small fixes and tweaks do not get a number; they live in [`docs/claude-log.md`](docs/claude-log.md). Dates come from the work log. Commit ids are on `main`: `git show <id>`.
 
 ### Early versions (1.x): one flat page, October to early November 2026
 
@@ -164,6 +164,7 @@ The site splits into a front page, a recruiter portfolio and a play page. The ci
 | **4.5** | 26 Dec | **One look, and three trailers.** `assets/hud.css` brings the opening's glass, thin rims and corner ticks to every inner page except the arcade. New lab console, own video player (`assets/player.js`), a softer trailer soundtrack that fades in, and trailers for KakiLima and Mind the Train on the portfolio. | `git log -- assets/hud.css` |
 | **4.6** | 26 Dec | **The satellite finds my home.** The front page's descent is now a scan: you fly past NASA's GPM, its beam draws Malaysia's night lights, coast and rail lines, locks on Kuala Lumpur, and the page falls down the beam (`assets/home/sat-scan.js`). | `git log -- assets/home/sat-scan.js` |
 | **4.7** | 26 Dec | **Taking things away.** The front page ends on one screen, *Where to next?* (`assets/home/finale.js`); *Fix this street* moved to `/buildings/`. The satellite now passes on the left, at the lab's angle. My sites is a 3D night ride down the west coast (`assets/sites-line.js`). `/story/` covers every version from 1.0, with pictures taken from the old commits. | `git log -- assets/home/finale.js` |
+| **4.8** | 27 Dec | **A new logo and halcyon.** The owner's glass `\7` over the Earth is the logo everywhere (`tools/logo-source.webp`). halcyon becomes the fourth main site: portfolio, the last stop of the night ride, the front page's last screen and the trailer page. KakiLima's own trailer. | `git log -- tools/logo-source.webp` |
 
 Tried and dropped along the way (still in git history): a clothes-rail project gallery (`5c68a02`), a ring and then a conveyor of floating screens, a Masjid Negara you could fly into, and a 5 second phone loading screen. The longer story of the 3D city is in *The 3D city and the flight* below.
 
@@ -218,7 +219,7 @@ Photos of the owner: a deck in the hero (`#pf-deck`, tap to flip), the `#photos`
 
 ### `/sites/` · My sites (`sites/index.html`, `assets/sites.css`)
 
-Both CVs, then the owner's three main sites as stations on the line (7ymera.github.io, KakiLima, Mind the Train), then everything else as small rows under *Side projects* (`.sp`). He chose the three on 26 Dec 2026: don't promote another without asking. To add a side project: copy a row, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is the plan inside KakiLima (`/jalan-kita`), not a site of its own; the Mind the Train lines are labelled independent concepts.
+Both CVs, then the owner's four main sites as stops on the ride (7ymera.github.io, KakiLima, Mind the Train, halcyon), then everything else as small rows under *Side projects* (`.sp`). He chose the first three on 26 Dec 2026 and halcyon on 27 Dec: don't promote another without asking. To add a side project: copy a row, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is the plan inside KakiLima (`/jalan-kita`), not a site of its own; the Mind the Train lines are labelled independent concepts.
 
 ### `/play/` · the games (`play/index.html`, `assets/play/`)
 
