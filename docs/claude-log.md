@@ -7,6 +7,10 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 27 Dec 2026 · halcyon's newer trailer
+
+- `assets/trailer/halcyon-2.*` is the new 62 s trailer from halcyon's own site. The card loop `assets/clips/halcyon-flight-2.*` is cut from it, because the loop it came with was too compressed.
+
 ## 27 Dec 2026 · Satellite back on the right, shorter beam
 
 - The satellite passes on the right again (the path and angle of `3ffe80a`), still fixed in space. The *408 km up* caption is back on the left.

@@ -28,7 +28,7 @@ Six railways Malaysia could have. Independent concepts, not official projects.
 
 ### [halcyon](https://halcyon-xy.vercel.app)
 
-[![A kingfisher beside a train in the rain](assets/clips/halcyon-flight.webp)](https://halcyon-xy.vercel.app)
+[![A kingfisher beside a train in the rain](assets/clips/halcyon-flight-2.webp)](https://halcyon-xy.vercel.app)
 
 My lab: one flight behind a kingfisher, from orbit to a nest at sunrise.
 
