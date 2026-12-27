@@ -131,7 +131,6 @@ html.flying .rail { opacity: 0; pointer-events: none; }
 .fn-go a { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(18px, 2.4vw, 40px); padding: clamp(4px, .9svh, 10px) 0; color: #fff; text-decoration: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .fn-go b { font: 200 clamp(2.5rem, min(6.8vw, 7.8svh), 6.6rem)/1 var(--f-body); letter-spacing: .005em; text-transform: uppercase; opacity: .52; transition: opacity .35s; white-space: nowrap; }
 .fn-go span { max-width: 24ch; font: 400 clamp(1rem, 1.3vw, 1.1875rem)/1.4 var(--f-body); color: #e6efff; opacity: 0; transform: translateX(-14px); transition: opacity .35s, transform .5s cubic-bezier(.2, .8, .2, 1); }
-.fn-go .lc { text-transform: none; }
 .fn-go em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .fn-go a::before { content: ""; position: absolute; left: 0; top: 50%; width: 34px; height: 3px; margin-top: -1px; background: #ffd27a; box-shadow: 0 0 18px #ffd27a; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .fn-go .on { transform: translateX(54px); } .fn-go .on::before { transform: translateX(-54px); } .fn-go .on b, .fn-go .on span { opacity: 1; } .fn-go .on span { transform: none; }

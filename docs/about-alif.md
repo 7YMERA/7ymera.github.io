@@ -16,7 +16,7 @@ This repo is public: keep private details out, and add only things he has said h
 
 ## His four main websites
 
-7ymera.github.io, kakilima-my.vercel.app, mindthetrain-my.vercel.app (his choice, 26 Dec 2026) and halcyon-xy.vercel.app (27 Dec 2026; the name is always lowercase). Everything else he has built is a side project: list it, but smaller and after these.
+7ymera.github.io, kakilima-my.vercel.app, mindthetrain-my.vercel.app (his choice, 26 Dec 2026) and halcyon-xy.vercel.app (27 Dec 2026; the name is lowercase, except in all-caps lists). Everything else he has built is a side project: list it, but smaller and after these.
 
 ## Where it shows on the site
 
