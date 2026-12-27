@@ -7,6 +7,11 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 27 Dec 2026 · Satellite back on the right, shorter beam
+
+- The satellite passes on the right again (the path and angle of `3ffe80a`), still fixed in space. The *408 km up* caption is back on the left.
+- After the scan the beam closes on KL, drains into the city and is gone before the *Kuala Lumpur* title. The target ring and brackets stay. It used to widen and hang over the map ("stuffy").
+
 ## 27 Dec 2026 · 4.8: halcyon is the fourth main site
 
 - halcyon's new version is live at `halcyon-xy.vercel.app`; the old `halcyon-xmr` address is a 404, so every link moved. It is on the portfolio, the My sites ride (4th stop), the front page's last screen, `/trailer/` and `/story/`. Clip and trailer come from its repo (commit `d2be376`).

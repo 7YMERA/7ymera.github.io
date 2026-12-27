@@ -84,7 +84,6 @@ html.flying .rail { opacity: 0; pointer-events: none; }
 .ds-chap { position: absolute; left: 24px; top: 92px; }
 .ds-ph { position: absolute; left: clamp(20px, 6vw, 96px); bottom: clamp(104px, 17svh, 170px); max-width: min(640px, 86vw); opacity: var(--o, 0); transform: translate3d(0, var(--y, 18px), 0); pointer-events: none; }
 /* the satellite passes on the left, so the first caption stands on the right, above the readout */
-@media (min-width: 901px) { .ds-ph.ds-r { left: auto; right: clamp(64px, 7vw, 120px); width: min(560px, 40vw); bottom: clamp(190px, 27svh, 260px); } .ds-ph.ds-r h2 { font-size: clamp(2.5rem, 7.4vw, 7rem); } }
 .ds-ph h2 { margin: 10px 0 14px; font: 200 clamp(2.5rem, 9.5vw, 8.5rem)/.95 var(--f-body); letter-spacing: .02em; text-transform: uppercase; color: #fff; text-wrap: balance; }
 .ds-ph p:not(.cap) { margin: 0; max-width: 40ch; font: 400 clamp(.9rem, 1.15vw, 1.0625rem)/1.55 var(--f-body); color: #b8cbe8; }
 .ds-b h2, .ds-b p:not(.cap) { color: var(--ink); } .ds-b .cap, .ds-b .cap span { color: var(--capc2, #1559c9); }

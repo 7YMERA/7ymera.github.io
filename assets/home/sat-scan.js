@@ -1,12 +1,12 @@
 /* sat-scan.js: the satellite act of the descent (front page, chapter 01). A NASA satellite (GPM) glides in over the Earth, fires a scan beam, and
- * Malaysia's night lights, coast and rail lines appear only where the beam has passed. Then it locks on Kuala Lumpur and the page falls down the beam.
+ * Malaysia's night lights, coast and rail lines appear only where the beam has passed. Then it locks on Kuala Lumpur, the light drains into the city, and we fall.
  *
  * It has no loop and no scroll listener of its own: descent.js calls SatScan.under(ctx, p, ...) before its map lines and SatScan.over(p, ...) after them.
  *   under   darkens the scanned strip on the 2D canvas and clips the lines to it, so the beam seems to draw them
  *   over    renders one WebGL canvas (above the 2D one): night lights and beam (additive, alpha 0) and the satellite (solid)
  * Every point on the ground goes through OrbitStage.project, so it stays on the real map.
  * Timeline (p, the descent's progress): 0-.21 we fly up to the satellite and past it (it never moves; the owner did not want it stuck to the screen), .1 beam on,
- * .12-.29 scan north to south, the beam now coming from above and behind us, .29-.38 it closes on KL, .42-.6 we fall down it. Past .72 the context is freed. Model: assets/models/gpm-lite.glb (NASA 3D Resources, simplified). Light maps: assets/lab-orbit/ (NASA).
+ * .12-.29 scan north to south, the beam now coming from above and behind us, .29-.36 it closes on KL, .345-.41 it drains into the city, .42-.6 we fall. Past .72 the context is freed. Model: assets/models/gpm-lite.glb (NASA 3D Resources, simplified). Light maps: assets/lab-orbit/ (NASA).
  * No WebGL, no textures or Save-Data: SatScan.on stays false and the descent draws itself the way it used to. */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
 
   /* where the beam's front is: latitude from north to south */
   function front(p) { return calm ? (p > .12 ? LA0 : LA1) : mix(LA1, LA0, clamp((p - .12) / .17, 0, 1)); }
-  var PATH = [[0, -3.3, 1.7, -13], [.05, -2.5, .95, -8.4], [.1, -1.72, .3, -4.6], [.14, -1.42, .06, -2.8], [.175, -1.42, .16, -1.4], [.21, -1.6, .7, .3], [.25, -1.9, 1.7, 2]];   // it passes the left shoulder (the owner's choice, 26 Dec)
+  var PATH = [[0, 3.1, 1.9, -13], [.05, 2.35, 1.15, -8.2], [.1, 1.65, .5, -4.3], [.14, 1.4, .22, -2.5], [.175, 1.45, .3, -1.25], [.21, 1.6, .8, .3], [.25, 1.9, 1.8, 2]];   // it passes on the right (the owner tried the left and went back, 27 Dec)
   function where(p) {   // Catmull-Rom through PATH, so the pass has no corners
     var n = PATH.length, i = 0; p = clamp(p, 0, PATH[n - 1][0]); while (i < n - 2 && p > PATH[i + 1][0]) i++;
     var a = PATH[Math.max(0, i - 1)], b = PATH[i], c = PATH[i + 1], e = PATH[Math.min(n - 1, i + 2)], d1 = c[0] - b[0], t = (p - b[0]) / d1;
@@ -62,7 +62,7 @@
     };
     m.extensions = { derivatives: true };
   }
-  X.cell = 22; X.att = [.28, 2.88, .42];   // the lab's own angle: panels out to the left, dish towards Malaysia
+  X.cell = 22; X.att = [.3, .85, .3];   // both panels and the dish in view as it goes by on the right
 
   /* ---- the canvas ---- */
   var ADD = { transparent: true, depthTest: false, depthWrite: false };
@@ -136,7 +136,7 @@
     if (p > .72) { if (gl) { cv.style.visibility = 'hidden'; if (!dead) dead = setTimeout(free, 2500); } lastP = p; return; }
     if (!gl && !build()) { X.on = false; return; }
     if (dead) { clearTimeout(dead); dead = 0; } cv.style.visibility = 'visible'; size(w, h);
-    var S = OrbitStage, t = now / 1000, phone = W < 720, f = front(p), on = ss(.095, .13, p), lock = ss(.29, .385, p), i, q; U.uT.value = calm ? 0 : t % 1000;
+    var S = OrbitStage, t = now / 1000, phone = W < 720, f = front(p), on = ss(.095, .13, p), lock = ss(.29, .36, p), i, q; U.uT.value = calm ? 0 : t % 1000;
     if (!born && root) born = now;
     if (lastP < .1 && p >= .1) cue('sat-xray'); if (lastP < .37 && p >= .37) cue('sat-on'); lastP = p;
     var kl = S.project(KL[0], KL[1]), kd = S.project(KL[0], KL[1] + .1), deg = Math.max(.1, Math.hypot(kd.x - kl.x, kd.y - kl.y) * 10);
@@ -144,8 +144,7 @@
     // the satellite hangs still in space and the camera flies past it: PATH is where it is seen from the camera (x right, y up, -z ahead)
     var seen = root ? (calm ? 1 : ss(0, 1300, now - born)) : 0, c = where(calm ? .07 : p), k = Math.tan(cam.fov * Math.PI / 360), near = Math.max(.9, -c.z);
     c.x = c.x * (phone ? .37 : 1) - (calm ? 0 : mx * .22); c.y += calm ? 0 : my * .14;
-    scr.x = clamp(W * (.5 + c.x / (near * k * cam.aspect) * .5), -W * .2, W); scr.y = clamp(H * (.5 - c.y / (near * k) * .5), -H * .9, H); scr.r = H / 2 / (near * k) * (phone ? .6 : 1);
-    var fall = ss(.4, .58, p); scr.x = mix(scr.x, W * .5, fall);   // we are inside the beam by then: it comes from straight above
+    scr.x = clamp(W * (.5 + c.x / (near * k * cam.aspect) * .5), 0, W * 1.2); scr.y = clamp(H * (.5 - c.y / (near * k) * .5), -H * .9, H); scr.r = H / 2 / (near * k) * (phone ? .6 : 1);
 
     // the ground, only as wide as the screen needs
     var gk = ss(.1, .13, p) * X.fade(p); ground.visible = gk > .003;
@@ -157,9 +156,10 @@
     }
 
     // the beam's foot: the front line while it scans, a ring round KL once it has locked
-    var bk = on * (1 - ss(.5, .6, p)); beam.visible = bk > .003 && !(calm && lock < .5);
+    var drain = ss(.345, .405, p), bk = on * (1 - ss(.375, .41, p));   // then the light drains down into KL and is gone before the title (the owner found the long beam stuffy, 27 Dec)
+    beam.visible = bk > .003 && !(calm && lock < .5);
     if (beam.visible) {
-      var B = beam.geometry.attributes.position, M = beam.geometry.userData.m, rr = 46 + 300 * ss(.42, .6, p), open = ss(.1, .125, p), ox = scr.x, oy = scr.y, mouth = Math.min(scr.r * .22, 60), last = null;
+      var B = beam.geometry.attributes.position, M = beam.geometry.userData.m, rr = 46, open = ss(.1, .125, p), ox = mix(scr.x, kl.x, drain), oy = mix(scr.y, kl.y, drain), mouth = Math.min(scr.r * .22, 60), last = null;
       for (i = 0; i <= M; i++) {
         var u = i / M, lon = mix(97.5, 119.5, .5 + (u - .5) * open); q = S.project(f, lon); if (!q.visible && last) q = last; last = q;
         var an = Math.PI * (1 - u), fx = mix(q.x, kl.x + Math.cos(an) * rr, lock), fy = mix(q.y, kl.y + Math.sin(an) * rr * .5, lock);

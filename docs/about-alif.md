@@ -35,7 +35,7 @@ This repo is public: keep private details out, and add only things he has said h
 - Reuse what he already built (Jalan Kita has a big set of Blender models) before making it again.
 - 3D in Blender beats flat drawings. A 2D train on My sites was "cringy" next to the rest.
 - The front page ends on the important things only. No old-school stacks of sections after the film.
-- Objects in space stay where they are and the camera moves past them. The satellite goes by on the left.
+- Objects in space stay where they are and the camera moves past them. The satellite goes by on the right (he tried the left and went back). Light and effects should leave quickly once they have done their job: a long beam felt stuffy.
 - Reuse the model the site already has (one Merdeka 118, not two).
 - The high jingle from the old hyperdrive intro is his favourite sound on the site. Keep it, and keep the music and the opening button up at its pitch.
 - Fact-check him. He asked for it.
