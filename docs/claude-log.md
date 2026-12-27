@@ -7,6 +7,10 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 27 Dec 2026 · My sites is one scene
+
+- The title, both CVs, the links and the trailer now sit inside the night ride (`.nr-in` in `sites/index.html`), so the light cards no longer stop dead at a black block. They scroll away while the train pulls into the first stop, and the end fades to a blue dawn. `sites-line.js`: progress runs -1 to 0 over the opening (`--lead`), then 0 to 1 over the four stops. The header is dark while the ride is on screen (`html.lo-top`, shared with the lab).
+
 ## 27 Dec 2026 · halcyon's newer trailer
 
 - `assets/trailer/halcyon-2.*` is the new 62 s trailer from halcyon's own site. The card loop `assets/clips/halcyon-flight-2.*` is cut from it, because the loop it came with was too compressed.

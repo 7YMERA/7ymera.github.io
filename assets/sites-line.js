@@ -8,16 +8,21 @@
   try { var t0 = d.createElement('canvas'), g0 = t0.getContext('webgl'); if (!g0) return; var lose = g0.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); } catch (e) { return; }
   var stops = [].slice.call(box.querySelectorAll('.nr-stop')), jump = [].slice.call(box.querySelectorAll('.nr-nav a')), cv = box.querySelector('canvas'), hit = box.querySelector('.nr-hit'), N = stops.length;
   box.classList.add('fly');
-  var AT = stops.map(function (_, i) { return 120 + i * 230; }), LEN = AT[N - 1] + 420, cur = -1, seen = false, raf = 0, W = null, s = AT[0] - 95, v = 0, last = 0;
+  var AT = stops.map(function (_, i) { return 120 + i * 230; }), LEN = AT[N - 1] + 420, cur = -1, seen = false, raf = 0, W = null, s = AT[0] - 175, v = 0, intro = box.querySelector('.nr-in'), lead = 0, bar = d.querySelector('.top'), hh = 61, last = 0;
   function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10); }
-  function prog() { var r = box.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); }
+  // the opening scrolls away over the first `lead` pixels (prog runs -1 to 0 there), then the four stops share the rest (0 to 1)
+  function measure() { hh = bar ? Math.ceil(bar.getBoundingClientRect().height) : 0; box.style.setProperty('--hh', hh + 'px'); lead = intro.offsetHeight; box.style.setProperty('--lead', lead + 'px'); }
+  function prog() { var r = box.getBoundingClientRect(), y = hh - r.top; return y < lead ? Math.max(-1, y / lead - 1) : Math.min(1, (y - lead) / Math.max(1, r.height - innerHeight + hh - lead)); }
+  function night() { var r = box.getBoundingClientRect(); d.documentElement.classList.toggle('lo-top', r.bottom > hh); }
   // the ride: each stop holds for part of the scroll, and the run between two stops fills the rest
-  function want(p) { var u = p * (N - 1), i = Math.min(N - 2, Math.floor(u)), f = u - i; return AT[i] + (AT[i + 1] - AT[i]) * ease((f - .26) / .48); }
+  function want(p) { if (p < 0) return AT[0] - 175 * ease(-p); var u = p * (N - 1), i = Math.min(N - 2, Math.floor(u)), f = u - i; return AT[i] + (AT[i + 1] - AT[i]) * ease((f - .26) / .48); }
   function mark(p) {
-    var u = p * (N - 1), i = Math.round(u), near = Math.abs(u - i) < .37; box.classList.toggle('run', !near);
+    box.classList.toggle('intro', p < -.22); p = Math.max(0, p); var u = p * (N - 1), i = Math.round(u), near = Math.abs(u - i) < .37; box.classList.toggle('run', !near);
     if (i !== cur) { cur = i; stops.forEach(function (e, k) { e.classList.toggle('at', k === i); }); jump.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); if (W) W.screen(i); try { if (window.SFX && SFX.on && seen) SFX.tick(); } catch (e) { /* fine */ } }
   }
-  jump.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); var r = box.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * i / (N - 1), behavior: 'smooth' }); }); });
+  jump.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); var r = box.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - hh + lead + (r.height - innerHeight + hh - lead) * i / (N - 1), behavior: 'smooth' }); }); });
+  box.querySelector('.ni-go').addEventListener('click', function (e) { e.preventDefault(); jump[0].click(); });
+  measure(); if (window.ResizeObserver) new ResizeObserver(measure).observe(intro);
 
   function build() {
     var T = THREE, r = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }), sc = new T.Scene(), cam = new T.PerspectiveCamera(46, 1, .5, 3200), tall = false;
@@ -89,7 +94,7 @@
     function view(m) { var f = {}; if (tall) { f.p = at(m - 6, -9, 9); f.l = at(m + 60, 5, 6.5); } else { f.p = at(m - 4, -11, 6.2); f.l = at(m + 50, 8, 5.6); } return f; }
     var play = null;
     W = {
-      size: function () { var bar = d.querySelector('.top'); if (bar) box.style.setProperty('--hh', Math.ceil(bar.getBoundingClientRect().height) + 'px'); var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; tall = w / h < .9; r.setPixelRatio(Math.min(devicePixelRatio || 1, w < 700 ? 1.75 : 1.5)); r.setSize(w, h, false); cam.aspect = w / h; place(); },
+      size: function () { measure(); var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; tall = w / h < .9; r.setPixelRatio(Math.min(devicePixelRatio || 1, w < 700 ? 1.75 : 1.5)); r.setSize(w, h, false); cam.aspect = w / h; place(); },
       screen: function (i) {
         scr.forEach(function (q, k) { if (k !== i && q.v) { q.v.pause(); } }); var q = scr[i]; if (!q || !q.base) { play = null; return; } play = q;
         if (!q.v) { var e = q.v = d.createElement('video'); e.muted = e.loop = e.playsInline = true; e.setAttribute('playsinline', ''); e.src = q.base + (e.canPlayType('video/mp4; codecs="avc1.42E01E"') ? '.mp4' : '.webm');
@@ -125,6 +130,6 @@
   new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting && !asked) { asked = true; MK.ready().then(build).then(go).catch(function (e) { console.warn('line:', e); box.classList.remove('fly', 'ready'); }); } }, { rootMargin: '120% 0px' }).observe(box);
   new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) { go(); if (W) W.wake(); } else if (W) W.rest(); }).observe(box);
   var hush = box.querySelector('.nr-pause'); hush.addEventListener('click', function () { var h = box.classList.toggle('hush'); hush.setAttribute('aria-pressed', String(h)); hush.textContent = h ? 'Play the videos' : 'Pause the videos'; if (W) { if (h) W.rest(); else W.wake(); } });
-  addEventListener('resize', function () { if (W) W.size(); }); d.addEventListener('visibilitychange', go); mark(prog());
+  addEventListener('resize', function () { if (W) W.size(); }); d.addEventListener('visibilitychange', go); addEventListener('scroll', night, { passive: true }); night(); mark(prog());
   window.SitesLine = { at: function () { return { cv: [cv.clientHeight, cv.height, cv.getBoundingClientRect().top, cv.parentNode.getBoundingClientRect().height], s: s, v: v, cur: cur, ready: !!W }; } };
 })();

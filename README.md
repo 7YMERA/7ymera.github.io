@@ -219,7 +219,7 @@ Photos of the owner: a deck in the hero (`#pf-deck`, tap to flip), the `#photos`
 
 ### `/sites/` · My sites (`sites/index.html`, `assets/sites.css`)
 
-Both CVs, then the owner's four main sites as stops on the ride (7ymera.github.io, KakiLima, Mind the Train, halcyon), then everything else as small rows under *Side projects* (`.sp`). He chose the first three on 26 Dec 2026 and halcyon on 27 Dec: don't promote another without asking. To add a side project: copy a row, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is the plan inside KakiLima (`/jalan-kita`), not a site of its own; the Mind the Train lines are labelled independent concepts.
+The opening (`.nr-in`: both CVs, every link, the trailer) rides over the same 3D night scene and scrolls away as the train reaches the first stop. Then the owner's four main sites as stops on the ride (7ymera.github.io, KakiLima, Mind the Train, halcyon), then everything else as small rows under *Side projects* (`.sp`). He chose the first three on 26 Dec 2026 and halcyon on 27 Dec: don't promote another without asking. To add a side project: copy a row, put a 1280 x 800 WebP in `assets/sites/`, add it to the page's JSON-LD and to both palettes (`assets/palette.js`, `assets/portfolio/portfolio.js`). Check that it loads first. Jalan Kita is the plan inside KakiLima (`/jalan-kita`), not a site of its own; the Mind the Train lines are labelled independent concepts.
 
 ### `/play/` · the games (`play/index.html`, `assets/play/`)
 

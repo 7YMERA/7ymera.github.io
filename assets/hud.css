@@ -6,18 +6,18 @@
 :root:root[data-theme="dark"] { --lit: rgba(255, 255, 255, .12); --lift: 0 28px 60px -36px rgba(0, 0, 0, .9); }
 
 /* panels: a hairline and four corner ticks, no thick border, no block shadow */
-.ms-head, .ni-head, .ni-sec-head, #notes .nb-head.nb-head, main.wrap > .post, .lk { border: 1px solid var(--rim) !important; border-radius: 3px !important; background: var(--ticks), color-mix(in srgb, var(--bg) 90%, transparent) !important; box-shadow: inset 0 1px 0 var(--lit), var(--lift) !important; }
+.ni-head, .ni-sec-head, #notes .nb-head.nb-head, main.wrap > .post, .lk { border: 1px solid var(--rim) !important; border-radius: 3px !important; background: var(--ticks), color-mix(in srgb, var(--bg) 90%, transparent) !important; box-shadow: inset 0 1px 0 var(--lit), var(--lift) !important; }
 
 /* cards: thin rim, light on the top edge, the rim brightens on hover */
-.ms-card, .ms-cv, .mw-card, .mw-all, .lk a, .bd-pick, .ms-trailer, .ms-foot { border: 1px solid var(--rim); border-radius: 10px; box-shadow: inset 0 1px 0 var(--lit), var(--lift); transition: transform .22s, border-color .22s, background-color .22s; }
-.ms-card:hover, .ms-cv:hover, .mw-card:hover, .mw-all:hover, .lk a:hover, .bd-pick:hover { border-color: var(--hud, #2aa6e8); }
+.ms-card, .mw-card, .mw-all, .lk a, .bd-pick, .ms-foot { border: 1px solid var(--rim); border-radius: 10px; box-shadow: inset 0 1px 0 var(--lit), var(--lift); transition: transform .22s, border-color .22s, background-color .22s; }
+.ms-card:hover, .mw-card:hover, .mw-all:hover, .lk a:hover, .bd-pick:hover { border-color: var(--hud, #2aa6e8); }
 .ms-card img, .ms-card video { border-bottom: 1px solid var(--rim); }
 .ms-top svg { border-radius: 8px; background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--rim); }
 .ms-card:hover .ms-top svg { background: var(--accent); color: var(--accent-ink); }
 
 /* main buttons */
-.ms-cv.main, .mw-t em, .ni-jump, .tl-go .on { border: 1px solid color-mix(in srgb, var(--accent) 70%, #fff); border-radius: 8px; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, #fff), var(--accent) 60%); color: var(--accent-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 14px 28px -18px var(--accent); }
-.ni-jump:hover, .ms-cv.main:hover { background: var(--accent); }
+.mw-t em, .ni-jump, .tl-go .on { border: 1px solid color-mix(in srgb, var(--accent) 70%, #fff); border-radius: 8px; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, #fff), var(--accent) 60%); color: var(--accent-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 14px 28px -18px var(--accent); }
+.ni-jump:hover { background: var(--accent); }
 .clip-tabs button { border: 1px solid var(--rim); border-radius: 8px; } .clip-btn { border: 1px solid rgba(255, 255, 255, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
 
 /* dark consoles: the departure board, the end of the line, the buildings controls, the lab's opening */
