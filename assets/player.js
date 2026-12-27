@@ -42,6 +42,7 @@
   Array.prototype.forEach.call(d.querySelectorAll('.vp'), dress);
 
   var LIST = {
+    halcyon: ['halcyon', 62, 'https://halcyon-xmr.vercel.app', 'Visit site', 'The halcyon trailer: a kingfisher falls from orbit, flies through a storm over Kuala Lumpur, past a train and a nuclear plant, dives into the sea and comes up at sunrise. Music only, no speech.'],
     kakilima: ['KakiLima', 38, 'https://kakilima-my.vercel.app', 'Visit site', 'The KakiLima trailer: a bus sits in a 2026 traffic jam, a yellow line sweeps past, shophouses spelling KakiLima light up, and the ideas for 2036 follow. Music only, no speech.', 'kakilima-2'],
     'mind-the-train': ['Mind the Train', 40, 'https://mindthetrain-my.vercel.app', 'Visit site', 'The Mind the Train trailer: a yellow train flies through the clouds, then along six imagined railways across Malaysia. Music only, no speech.']
   }, dlg;

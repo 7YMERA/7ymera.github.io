@@ -6,7 +6,7 @@
 
 Portfolio and notes of **Muhammad Alif Najmi**, business analyst at [axrail.ai](https://axrail.ai) and Computer Science graduate of Universiti Teknologi PETRONAS. Live at **<https://7ymera.github.io>**.
 
-## My three main websites
+## My four main websites
 
 ### [7ymera.github.io](https://7ymera.github.io)
 
@@ -26,7 +26,13 @@ My ideas for safer streets in Malaysia, with Jalan Kita, the plan to get there b
 
 Six railways Malaysia could have. Independent concepts, not official projects.
 
-Side projects: [Halcyon](https://halcyon-xmr.vercel.app), [MyLokalEvent](https://mylokalevent.vercel.app), [TaskMatch](https://taskmatch-umber.vercel.app).
+### [halcyon](https://halcyon-xmr.vercel.app)
+
+[![A kingfisher beside a train in the rain](assets/clips/halcyon-flight.webp)](https://halcyon-xmr.vercel.app)
+
+My lab: one flight behind a kingfisher, from orbit to a nest at sunrise.
+
+Side projects: [MyLokalEvent](https://mylokalevent.vercel.app), [TaskMatch](https://taskmatch-umber.vercel.app).
 
 Plain HTML, CSS and JavaScript, served by GitHub Pages. There is no framework, no build step and nothing to install: edit a file, push to `main`, and the site updates in a minute or two.
 
