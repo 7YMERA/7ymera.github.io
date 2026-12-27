@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://7ymera.github.io"><img src="assets/icons/logo-readme.webp" alt="The 7YMERA logo: a glass \7 over the Earth, with the sun catching both edges" width="200"></a>
+  <a href="https://7ymera.github.io"><img src="assets/icons/logo-readme.webp" alt="The 7YMERA logo: a glass \7 over the Earth, with the sun catching both edges" width="320"></a>
 </p>
 
 # 7ymera.github.io
