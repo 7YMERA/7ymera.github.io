@@ -11,7 +11,7 @@ where the last chat stopped without re-reading everything.
 
 - halcyon's new version is live at `halcyon-xy.vercel.app`; the old `halcyon-xmr` address is a 404, so every link moved. It is on the portfolio, the My sites ride (4th stop), the front page's last screen, `/trailer/` and `/story/`. Clip and trailer come from its repo (commit `d2be376`).
 - The name is always lowercase: halcyon.
-- Open: halcyon's session made a second 3D `\7` icon (Blender). The owner has not chosen it; the glass logo stays until he says otherwise.
+- halcyon's session made a second 3D `\7` icon (Blender). The owner said no to it: the glass logo stays.
 
 ## 27 Dec 2026 · New logo, and KakiLima's own trailer
 
