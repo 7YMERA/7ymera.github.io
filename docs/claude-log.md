@@ -7,6 +7,13 @@ where the last chat stopped without re-reading everything.
 
 ---
 
+## 28 Dec 2026 · Notes, Story and Portfolio get the My sites treatment (`passionate-pages` branch)
+
+- **`/notes/` (Night Street & Blueprint Archive):** `assets/notes-ride.js` + `assets/notes-index.css`. Title, field index and Story link now ride inside a 3D Malaysian shophouse night street (reusing Jalan Kita's Blender `shophouse_row`, `kopitiam`, `rain_tree`, `lamp_post`, `bus` and elevated `lrt`), stopping at four glowing drafting boards for featured notes, with a live **Blueprint X-Ray** toggle before lifting into the glass folders and 14-note archive.
+- **`/story/` (Skyway of Versions):** `assets/story-skyway.js` + `assets/story.css`. Title and chronicle manifest ride inside a 3D night skyway over Malaysia's lights, stopping at the four eras (`1.x`–`4.x`) with real Blender monuments (`m118` with golden orbital rings, `gpm-lite` satellite, `sas` + `reactor` + `bus`) and a **Golden Hour / Night** switch, lifting into the HUD-styled version dial and all 31 chapters.
+- **`/portfolio/` (Skydeck HUD & 3D Flagship Showcase):** `assets/portfolio/portfolio-showcase.js` + `assets/portfolio/portfolio.css`. Hero upgraded to a dark-glass Skydeck HUD with a **KL Express Transit Rail** mapping sections to the city's landmarks; `#websites` turned into a full-bleed midnight cinema stage with a draggable **3D Blender artifact pedestal** + Blueprint X-Ray for each flagship site; lower panels aligned with `hud.css`.
+- Cache key bumped to `v=20261228a`.
+
 ## 27 Dec 2026 · My sites is one scene
 
 - The title, both CVs, the links and the trailer now sit inside the night ride (`.nr-in` in `sites/index.html`), so the light cards no longer stop dead at a black block. They scroll away while the train pulls into the first stop, and the end fades to a blue dawn. `sites-line.js`: progress runs -1 to 0 over the opening (`--lead`), then 0 to 1 over the four stops. The header is dark while the ride is on screen (`html.lo-top`, shared with the lab).

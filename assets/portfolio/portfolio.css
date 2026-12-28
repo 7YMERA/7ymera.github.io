@@ -491,3 +491,198 @@ html.pf-brief #photos { display: none !important; }
 @media (min-width: 1024px) { .pf-portrait.pf-id { max-width: min(440px, 54svh); justify-self: center; } .pf-intro { gap: clamp(14px, 2.2svh, 26px); padding-block: clamp(24px, 4.6svh, 56px); } .pf-hero { padding-block: clamp(14px, 3svh, 40px); } .pf-lede { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); } }
 @media (max-width: 760px) { .pf-deck img[data-k="1"] { transform: translate3d(3%, -2%, 0) rotate(3deg); } .pf-deck img[data-k="2"] { transform: translate3d(-3%, -1%, 0) rotate(-3deg); } }
 @media (min-width: 1024px) and (max-width: 1599px) { .pf-portrait.pf-id { justify-self: start; } .pf-hero-in { gap: clamp(28px, 3.4vw, 52px); } }
+
+/* ==========================================================================
+   Dec 2026 Passionate Rework: Skydeck HUD Hero, KL Express Transit Rail,
+   Midnight 3D Flagship Showcase (#websites), and unified HUD-glass polish.
+   ========================================================================== */
+body.pf { overflow-x: clip; }
+
+/* ---------- Skydeck Hero: dark-glass HUD over the live 3D KL skyline ---------- */
+.pf-hero { flex-direction: column; justify-content: center; gap: 22px; }
+.pf-hero .pf-card.pf-intro {
+  background: var(--ticks, none), linear-gradient(165deg, rgba(6, 16, 40, .86), rgba(3, 8, 23, .92));
+  border: 1px solid rgba(143, 211, 255, .38);
+  border-radius: 10px;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(215, 232, 255, .28), 0 32px 72px -34px rgba(3, 8, 23, .85);
+}
+.pf-hero .pf-kicker { color: #9fc2eb; }
+.pf-hero .pf-kicker a { color: #fff; text-decoration-color: #ffd27a; }
+.pf-hero .pf-dot { background: #ffd27a; box-shadow: 0 0 0 5px rgba(255, 210, 122, .22); }
+.pf-hero .pf-ticker { background: rgba(143, 211, 255, .1); border-color: rgba(143, 211, 255, .28); }
+.pf-hero .pf-ticker-tag { background: #ffd27a; color: #1b1305; }
+.pf-hero .pf-ticker-tag i, .pf-hero .pf-ticker-tag i::after { background: #1b1305; }
+.pf-hero .pf-ticker-body { color: #b9cdee; }
+.pf-hero .pf-ticker-num { color: #fff; }
+.pf-hero .pf-intro h1 { color: #fff; }
+.pf-hero .pf-intro h1 em { color: #ffd27a; }
+.pf-hero .pf-lede { color: #dbe8ff; }
+.pf-hero .pf-btn { background: rgba(12, 27, 62, .76); border: 1px solid rgba(143, 211, 255, .38); border-radius: 8px; color: #fff; }
+.pf-hero .pf-btn:hover { border-color: #ffd27a; color: #ffd27a; background: rgba(18, 40, 88, .9); }
+.pf-hero .pf-btn.primary { background: #ffd27a; color: #1b1305; border-color: #ffd27a; }
+.pf-hero .pf-btn.primary .pf-roll-fill { background: #fff; }
+.pf-hero .pf-btn.primary .pf-roll-tile { color: #1b1305; }
+.pf-hero .pf-btn.primary:hover { color: #1b1305; }
+.pf-hero .pf-brief-go { border: 1px solid rgba(143, 211, 255, .36); border-radius: 8px; background: rgba(143, 211, 255, .08); color: #dbe8ff; }
+.pf-hero .pf-brief-go:hover { border-color: #ffd27a; background: rgba(255, 210, 122, .12); color: #fff; }
+.pf-hero .pf-brief-i { background: #ffd27a; color: #1b1305; }
+.pf-hero .pf-portrait.pf-id .pf-deck img { border: 3px solid rgba(143, 211, 255, .48); border-radius: 14px; }
+.pf-hero .pf-portrait.pf-id figcaption { background: rgba(4, 11, 30, .9); border: 1px solid rgba(143, 211, 255, .38); border-radius: 10px; color: #fff; }
+.pf-hero .pf-id-name { color: #fff; }
+.pf-hero .pf-id-role { color: #b9cdee; }
+.pf-hero .pf-deck-go { background: #ffd27a; color: #1b1305; border-radius: 8px; }
+.pf-hero .pf-deck-go:hover { background: #fff; }
+
+/* ---------- KL Express Transit Rail (.pf-rail) ---------- */
+.pf-rail {
+  width: 100%; padding: 14px 20px 16px; border-radius: 10px;
+  border: 1px solid rgba(143, 211, 255, .34);
+  background: rgba(4, 11, 30, .88);
+  box-shadow: inset 0 1px 0 rgba(215, 232, 255, .24), 0 22px 48px -28px rgba(3, 8, 23, .8);
+  color: #fff;
+}
+.pf-rail-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-bottom: 12px; }
+.pf-rail-code { font: 700 .72rem var(--f-mono); letter-spacing: .14em; color: #ffd27a; }
+.pf-rail-hint { font: 500 .8125rem var(--f-body); color: #9fc2eb; }
+.pf-rail-track { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.pf-rail-line { position: absolute; left: 16px; right: 16px; top: 13px; height: 2px; background: rgba(143, 211, 255, .24); pointer-events: none; }
+.pf-rail-fill { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #8fd3ff, #ffd27a); transform-origin: 0 50%; transform: scaleX(0); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.pf-rail-track a { position: relative; z-index: 1; display: grid; justify-items: start; gap: 6px; padding: 0 4px 2px; text-decoration: none; color: #b9cdee; transition: color .2s; }
+.pf-rail-track b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #071630; border: 2px solid rgba(143, 211, 255, .5); font: 700 .7rem var(--f-mono); color: #8fd3ff; transition: background-color .2s, border-color .2s, color .2s, transform .2s; }
+.pf-rail-track span { font: 600 .8125rem/1.2 var(--f-body); }
+.pf-rail-track a:hover { color: #fff; }
+.pf-rail-track a:hover b { border-color: #ffd27a; color: #ffd27a; transform: scale(1.08); }
+.pf-rail-track a.is-at b { border-color: #ffd27a; color: #ffd27a; }
+.pf-rail-track a.is-now b { background: #ffd27a; color: #1b1305; box-shadow: 0 0 16px rgba(255, 210, 122, .65); }
+.pf-rail-track a.is-now { color: #fff; }
+.pf-rail-track a:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- Full-Bleed Midnight 3D Flagship Showcase (.mw-night) ---------- */
+.mw-night {
+  position: relative; margin: 28px calc(50% - 50vw) 140px; padding: clamp(52px, 7vw, 88px) 0 clamp(48px, 6vw, 76px);
+  background: #030817; color: #fff;
+  border-top: 1px solid rgba(143, 211, 255, .28);
+}
+.mw-night::after {
+  content: ""; display: block; position: absolute; left: 0; right: 0; top: 100%; height: 150px; pointer-events: none;
+  background: linear-gradient(#030817, rgba(11, 42, 107, .62) 38%, rgba(62, 120, 205, .25) 72%, transparent);
+}
+.mw-inner { width: min(calc(100% - 32px), var(--pf-w)); margin: 0 auto; display: grid; gap: 30px; }
+.mw-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 36px; }
+.mw-eyebrow { margin: 0 0 8px; font: 500 .78rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #ffd27a; }
+.mw-top h2 { margin: 0; font: 200 clamp(2.4rem, 5.2vw, 4.4rem)/.98 var(--f-body); letter-spacing: -.025em; color: #fff; }
+.mw-sub { margin: 12px 0 0; max-width: 48ch; color: #b9cdee; font-size: 1.0625rem; line-height: 1.5; }
+.mw-all-night {
+  display: inline-flex; align-items: center; gap: 18px; min-height: 62px; padding: 12px 20px;
+  border-radius: 10px; border: 1px solid rgba(143, 211, 255, .38); background: rgba(10, 24, 56, .8);
+  color: #fff; text-decoration: none; transition: border-color .2s, background-color .2s, transform .2s;
+}
+.mw-all-night b { display: block; font: 700 1.0625rem/1.2 var(--f-body); color: #fff; }
+.mw-all-night small { display: block; margin-top: 3px; color: #9fc2eb; font-size: .875rem; }
+.mw-all-night i { font-style: normal; font-size: 1.45rem; color: #ffd27a; }
+.mw-all-night:hover { border-color: #ffd27a; background: rgba(16, 36, 82, .95); transform: translateY(-2px); }
+
+.mw-deck { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, .82fr); gap: 24px; align-items: stretch; }
+.mw-screen-col { display: grid; gap: 20px; align-content: start; }
+.mw-screen { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid rgba(143, 211, 255, .42); background: #071228; box-shadow: 0 28px 70px -32px rgba(42, 166, 232, .45); }
+.mw-screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.mw-copy { display: grid; gap: 8px; }
+.mw-tag { margin: 0; font: 500 .78rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #8fd3ff; }
+.mw-copy h3 { margin: 0; font: 200 clamp(2rem, 3.8vw, 3.1rem)/1.02 var(--f-body); color: #fff; }
+.mw-copy > p:not(.mw-tag) { margin: 2px 0 0; max-width: 56ch; color: #dbe8ff; font-size: 1.0313rem; line-height: 1.55; }
+.mw-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.mw-go {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px; border-radius: 8px;
+  background: #ffd27a; color: #1b1305; font: 700 1.0313rem var(--f-body); text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); transition: background-color .2s, transform .2s;
+}
+.mw-go svg { width: 20px; height: 20px; }
+.mw-go:hover { background: #fff; transform: translateY(-1px); }
+.mw-tr {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 18px 0 10px;
+  border: 1px solid rgba(143, 211, 255, .42); border-radius: 8px; background: rgba(12, 28, 64, .75);
+  color: #fff; font: 600 .9688rem var(--f-body); text-decoration: none; cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.mw-tr svg { width: 34px; height: 34px; padding: 8px 7px 8px 9px; border-radius: 50%; background: #ffc65c; color: #0a1330; flex: none; }
+.mw-tr small { font: 500 .875rem var(--f-mono); color: #b9cdec; }
+.mw-tr:hover { border-color: #ffd27a; background: rgba(18, 42, 92, .9); }
+.mw-tr[hidden] { display: none !important; }
+
+/* 3D Blender Artifact Pedestal */
+.mw-pedestal {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 18px;
+  border-radius: 10px; border: 1px solid rgba(143, 211, 255, .36);
+  background: radial-gradient(circle at 50% 45%, rgba(28, 66, 138, .42), rgba(4, 11, 30, .94) 70%);
+  box-shadow: inset 0 1px 0 rgba(215, 232, 255, .24);
+}
+.mw-ped-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mw-ped-k { font: 500 .72rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #8fd3ff; }
+.mw-xray {
+  min-height: 36px; padding: 0 12px; border: 1px solid rgba(143, 211, 255, .42); border-radius: 6px;
+  background: rgba(3, 8, 23, .78); color: #dbe8ff; font: 600 .8125rem var(--f-body); cursor: pointer;
+}
+.mw-xray:hover { border-color: #8fd3ff; color: #fff; }
+.mw-xray[aria-pressed="true"] { background: #8fd3ff; border-color: #8fd3ff; color: #030817; }
+.mw-ped-stage { position: relative; min-height: 320px; border-radius: 8px; overflow: hidden; cursor: grab; }
+.mw-ped-stage:active { cursor: grabbing; }
+.mw-ped-stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+.mw-ped-stage canvas.on { opacity: 1; }
+.mw-ped-cap { margin: 0; font: 500 .875rem var(--f-mono); color: #ffd27a; text-align: center; }
+
+/* 4-Station Switcher Bar (matching /sites/ .nr-nav) */
+.mw-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.mw-bar button {
+  position: relative; display: grid; gap: 2px; text-align: left; padding: 14px 12px 10px;
+  border: 0; border-top: 2px solid rgba(143, 211, 255, .28); border-radius: 0 0 8px 8px;
+  background: rgba(10, 24, 54, .35); color: #a9bddb; cursor: pointer; transition: color .25s, background-color .25s;
+}
+.mw-bar button::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px;
+  background: #ffd27a; box-shadow: 0 0 14px #ffc65c;
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+.mw-bar button small { font: 600 .72rem var(--f-mono); color: #8fd3ff; }
+.mw-bar button b { font: 700 1.0625rem/1.25 var(--f-body); color: #dbe8ff; }
+.mw-bar button span { font-size: .84rem; color: #8da5c8; }
+.mw-bar button:hover { background: rgba(16, 36, 82, .55); color: #fff; }
+.mw-bar button.is-on { background: rgba(16, 36, 82, .72); color: #fff; }
+.mw-bar button.is-on::before { transform: none; }
+.mw-bar button.is-on small, .mw-bar button.is-on b { color: #ffd27a; }
+.mw-night a:focus-visible, .mw-night button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
+
+/* ---------- Unified HUD-Glass Polish for Lower Sections ---------- */
+html body.pf main > section.pf-s.block:not(.side-l):not(.side-r):not(.tree-split):not(#notes) {
+  background: var(--ticks, none), color-mix(in srgb, var(--bg) 90%, transparent);
+  border: 1px solid var(--rim, var(--line));
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 var(--lit, rgba(255, 255, 255, .7)), var(--lift, var(--pf-shadow));
+}
+.pf-sim {
+  border-radius: 10px; border: 1px solid var(--rim, var(--line));
+  box-shadow: inset 0 1px 0 var(--lit, rgba(255, 255, 255, .7)), var(--lift, var(--pf-shadow));
+}
+.pf-sim-col { position: relative; border-radius: 8px; border: 1px solid var(--rim, var(--line)); }
+.pf-sim-col::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 8px 8px 0 0; background: linear-gradient(90deg, var(--accent), transparent); opacity: .75; }
+.pf-cred li > a, .pf-cred li.pf-cv, .pf-fly-card { border-radius: 10px; }
+
+@media (max-width: 980px) {
+  .pf-rail-track { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; }
+  .pf-rail-line { display: none; }
+  .mw-deck { grid-template-columns: minmax(0, 1fr); }
+  .mw-ped-stage { min-height: 250px; }
+  .mw-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .pf-rail { padding: 12px 14px; }
+  .pf-rail-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pf-rail-track a { grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 8px; }
+  .mw-night { margin-bottom: 100px; }
+  .mw-bar { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mw-bar button { padding: 10px 10px 8px; }
+  .mw-bar button b { font-size: .95rem; }
+  .mw-bar button span { font-size: .78rem; }
+  .mw-all-night { width: 100%; justify-content: space-between; }
+}
+

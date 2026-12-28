@@ -20,18 +20,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/logo-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/logo-apple.png">
 <link rel="manifest" href="/site.webmanifest">
-<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('lo-top')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261227e">
-<link rel="stylesheet" href="/assets/scene.css?v=20261227e">
-<link rel="stylesheet" href="/assets/fx.css?v=20261227e">
-<link rel="stylesheet" href="/assets/cursor.css?v=20261227e">
-<link rel="stylesheet" href="/assets/story.css?v=20261227e">
-<link rel="stylesheet" href="/assets/liquid-water.css?v=20261227e">
-<link rel="stylesheet" href="/assets/palette.css?v=20261227e">
-<link rel="stylesheet" href="/assets/hud.css?v=20261227e">
+<link rel="stylesheet" href="/assets/site.css?v=20261228a">
+<link rel="stylesheet" href="/assets/scene.css?v=20261228a">
+<link rel="stylesheet" href="/assets/fx.css?v=20261228a">
+<link rel="stylesheet" href="/assets/cursor.css?v=20261228a">
+<link rel="stylesheet" href="/assets/story.css?v=20261228a">
+<link rel="stylesheet" href="/assets/liquid-water.css?v=20261228a">
+<link rel="stylesheet" href="/assets/palette.css?v=20261228a">
+<link rel="stylesheet" href="/assets/hud.css?v=20261228a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The story so far", "description": "How this website went from one static page to a 3D Kuala Lumpur: every version, where the ideas came from, and what got thrown away.", "datePublished": "2026-12-25", "author": {"@type": "Person", "name": "Muhammad Alif Najmi"}, "url": "https://7ymera.github.io/story/", "image": "https://7ymera.github.io/assets/og-daynight.jpg"}</script>
 </head>
 <body>
@@ -58,7 +58,92 @@
 </header>
 
 <main id="main" class="sy">
-  <div class="sy-hero"><div class="sy-in"><h1>The story so far</h1><p>Two months, one website, and a lot of things that did not survive. This is every version from 1.0 to 4.8, with real pictures of each. The small ones share a chapter.</p></div></div>
+  <section class="sr" id="story-ride" aria-labelledby="sy-h1">
+    <div class="sr-in">
+      <div class="sr-me">
+        <p class="sr-kicker">v1.0 to v4.8 · Oct – Dec 2026</p>
+        <h1 id="sy-h1">The story so far</h1>
+        <p class="sr-lede">Two months, one website, 31 chapters, and a lot of things that did not survive. Fly through the four eras past the real 3D monuments I built along the way.</p>
+        <div class="sr-acts">
+          <a class="nr-open sr-go" href="#stops">Fly through the four eras<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="nr-open ghost" href="#chronicle">Read all 31 chapters</a>
+        </div>
+      </div>
+      <section class="sr-panel" aria-labelledby="sr-idx-h">
+        <h2 id="sr-idx-h">Chronicle manifest</h2>
+        <ul>
+          <li><a href="#v1-0"><em>1.x</em><span><b>One flat page</b>25 Oct – 10 Nov · REQ-001 &amp; 21st.dev</span></a></li>
+          <li><a href="#v2-0"><em>2.x</em><span><b>The city is the site</b>10 – 20 Nov · Towers, trains &amp; sound</span></a></li>
+          <li><a href="#v3-0"><em>3.x</em><span><b>A short film</b>21 Nov – 24 Dec · Six doors &amp; orbit</span></a></li>
+          <li><a href="#v4-0"><em>4.x</em><span><b>What I care about</b>24 – 27 Dec · Streets, reactor, halcyon</span></a></li>
+          <li><a href="#cut"><em>11</em><span><b>The cutting room</b>Built, worked, and deleted</span></a></li>
+          <li><a href="#ideas"><em>08</em><span><b>Where ideas came from</b>KL, NASA, TRON &amp; KTM</span></a></li>
+        </ul>
+        <a class="sr-cmp-link" href="#compare"><img src="/assets/notes/site/2026-10-first-version.webp" alt="" width="640" height="400" decoding="async"><span><b>October against December</b>Drag the line between day one and today</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </section>
+    </div>
+
+    <div class="sr-stage">
+      <canvas class="sr-cv" aria-hidden="true"></canvas>
+      <a class="sr-hit" aria-label="Jump to this era in the story" href="#v1-0" tabindex="-1" aria-hidden="true"></a>
+      <ol class="sr-stops" id="stops">
+        <li class="sr-stop">
+          <div class="sr-pic"><img src="/assets/notes/site/2026-10-first-version.webp" alt="Version 1.0 of the website, a teal and gold single page" width="1200" height="750" decoding="async"></div>
+          <div class="sr-say">
+            <p class="sr-tag">Era 1.x · 25 Oct – 10 Nov</p>
+            <h2>One flat page</h2>
+            <p>It began as a plain teal-and-gold static page with a user story called REQ-001: Hire Alif. Then came a photo curtain, glass folders, live SQL, and a hidden low-poly KL skyline.</p>
+            <p class="sr-st">Monument · The first wireframe card</p>
+            <a class="nr-open" href="#v1-0">Jump to 1.x chapters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
+        </li>
+        <li class="sr-stop">
+          <div class="sr-pic"><img src="/assets/story/v2-12-night.webp" alt="The Kuala Lumpur skyline at night after relighting every tower" width="1100" height="687" decoding="async"></div>
+          <div class="sr-say">
+            <p class="sr-tag">Era 2.x · 10 – 20 Nov</p>
+            <h2>The city is the site</h2>
+            <p>The side experiment took over. Real Petronas Towers, Merdeka 118 with gyroscope rings, named train stations, an arcade, and a live Web Audio score written from scratch.</p>
+            <p class="sr-st">Monument · Merdeka 118 &amp; orbital rings</p>
+            <a class="nr-open" href="#v2-0">Jump to 2.x chapters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
+        </li>
+        <li class="sr-stop">
+          <div class="sr-pic"><img src="/assets/notes/site/v3-flight-golden.webp" alt="The 3D Kuala Lumpur skyline at golden hour" width="1300" height="800" decoding="async"></div>
+          <div class="sr-say">
+            <p class="sr-tag">Era 3.x · 21 Nov – 24 Dec</p>
+            <h2>A short film, and three rooms</h2>
+            <p>One page was doing too much, so it split into a short film, a recruiter portfolio, and an arcade. Six tries at the front door, a fall through clouds, and a NASA satellite overhead.</p>
+            <p class="sr-st">Monument · NASA GPM satellite</p>
+            <a class="nr-open" href="#v3-0">Jump to 3.x chapters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
+        </li>
+        <li class="sr-stop">
+          <div class="sr-pic"><img src="/assets/story/v4-7-ride.webp" alt="A silver train at night beside a glowing screen on My sites" width="1100" height="687" decoding="async"></div>
+          <div class="sr-say">
+            <p class="sr-tag">Era 4.x · 24 – 27 Dec</p>
+            <h2>The things I care about</h2>
+            <p>Something was missing: me. In came safe streets, nine Malaysian buildings in Blender, a nuclear plant by the sea, a night maglev ride, and a kingfisher named halcyon.</p>
+            <p class="sr-st">Monument · Sultan Abdul Samad, the reactor &amp; bus</p>
+            <a class="nr-open" href="#v4-0">Jump to 4.x chapters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
+        </li>
+      </ol>
+      <div class="sr-bar">
+        <nav class="sr-nav" aria-label="Jump to an era">
+          <a href="#story-ride">1.x Flat page</a>
+          <a href="#story-ride">2.x The city</a>
+          <a href="#story-ride">3.x Short film</a>
+          <a href="#story-ride">4.x Passions</a>
+        </nav>
+        <div class="sr-ctrls">
+          <button class="sr-sky" type="button" aria-pressed="false">Golden Hour</button>
+          <a class="sr-all" href="#chronicle">All 31 chapters &darr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sy-chronicle" id="chronicle">
   <div class="sy-dial"><div class="sy-in"><b id="sy-v" aria-hidden="true">1.0</b><input id="sy-range" type="range" min="0" max="30" value="0" step="1" aria-label="Travel to a version"><span id="sy-d">25 October</span></div></div>
   <div class="sy-era"><div class="sy-in"><b>1.x</b><span>One flat page</span></div></div>
   <section class="sy-ch" id="v1-0" data-v="1.0" data-d="25 October" style="--ca:#137d74"><div class="sy-in">
@@ -215,6 +300,7 @@
   <section class="sy-src" id="ideas"><div class="sy-in"><h2>Where the ideas came from</h2><dl><div><dt>Kuala Lumpur itself</dt><dd>Photos of the real towers at night set the colours and the windows. The streets started from OpenStreetMap.</dd></div><div><dt>21st.dev</dt><dd>Folders, coverflow, image stream, liquid glass, the project deck. Rewritten without React, one by one.</dd></div><div><dt>Mirage</dt><dd>Taught me that sound, small reactions and restraint are what make a page feel alive.</dd></div><div><dt>0z5a.github.io</dt><dd>The flat three-tone shading, the haze and the paper grain on the city.</dd></div><div><dt>NASA</dt><dd>The Earth and the satellites are built from NASA images and models.</dd></div><div><dt>TRON and Blade Runner</dt><dd>The music in the lab.</dd></div><div><dt>My day job</dt><dd>User stories, scope creep, specs. The games are basically a Tuesday.</dd></div><div><dt>KTM, LRT and MRT</dt><dd>The station chimes, the rail map, the trains and the whole of My sites.</dd></div></dl></div></section>
   <section class="sy-how" id="how"><div class="sy-in"><h2>How it gets made</h2><ol><li><b>I say what bothers me</b><p>"The roads just end." "The city looks ugly." It starts with a complaint, not a design.</p></li><li><b>We build it</b><p>I work with AI agents. I decide what it should be and what is wrong with it. They write most of the code.</p></li><li><b>We try to break it</b><p>Every page is opened at desktop and phone width and checked for errors, broken pictures and sideways scroll.</p></li><li><b>I look at it</b><p>On my own phone. This is where most ideas die.</p></li><li><b>We write it down</b><p>What changed, why, and what was dropped. That log is where this page came from.</p></li></ol>
   <div class="sy-end"><a href="/buildings/#street">Fix a street <span aria-hidden="true">&rarr;</span></a><a href="/sites/">Ride My sites <span aria-hidden="true">&rarr;</span></a><a href="https://github.com/7YMERA/7ymera.github.io" target="_blank" rel="noopener">See the code <span aria-hidden="true">&rarr;</span></a></div></div></section>
+  </div>
 </main>
 
 <script>
@@ -229,13 +315,15 @@
   });
 })();
 </script>
-<script src="/assets/compare.js?v=20261227e" defer></script>
-<script src="/assets/story.js?v=20261227e" defer></script>
-<script src="/assets/sfx.js?v=20261227e" defer></script>
-<script src="/assets/fx.js?v=20261227e" defer></script>
-<script src="/assets/cursor.js?v=20261227e" defer></script>
-<script src="/assets/passport.js?v=20261227e" defer></script>
-<script src="/assets/palette.js?v=20261227e" defer></script>
-<script src="/assets/night-bell.js?v=20261227e" defer></script>
+<script src="/assets/model-kit.js?v=20261228a" defer></script>
+<script src="/assets/story-skyway.js?v=20261228a" defer></script>
+<script src="/assets/compare.js?v=20261228a" defer></script>
+<script src="/assets/story.js?v=20261228a" defer></script>
+<script src="/assets/sfx.js?v=20261228a" defer></script>
+<script src="/assets/fx.js?v=20261228a" defer></script>
+<script src="/assets/cursor.js?v=20261228a" defer></script>
+<script src="/assets/passport.js?v=20261228a" defer></script>
+<script src="/assets/palette.js?v=20261228a" defer></script>
+<script src="/assets/night-bell.js?v=20261228a" defer></script>
 </body>
 </html>
