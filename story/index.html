@@ -58,90 +58,54 @@
 </header>
 
 <main id="main" class="sy">
-  <section class="sr" id="story-ride" aria-labelledby="sy-h1">
-    <div class="sr-in">
-      <div class="sr-me">
-        <p class="sr-kicker">v1.0 to v4.8 · Oct – Dec 2026</p>
-        <h1 id="sy-h1">The story so far</h1>
-        <p class="sr-lede">Two months, one website, 31 chapters, and a lot of things that did not survive. Fly through the four eras past the real 3D monuments I built along the way.</p>
-        <div class="sr-acts">
-          <a class="nr-open sr-go" href="#stops">Fly through the four eras<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-          <a class="nr-open ghost" href="#chronicle">Read all 31 chapters</a>
-        </div>
-      </div>
-      <section class="sr-panel" aria-labelledby="sr-idx-h">
-        <h2 id="sr-idx-h">Chronicle manifest</h2>
-        <ul>
-          <li><a href="#v1-0"><em>1.x</em><span><b>One flat page</b>25 Oct – 10 Nov · REQ-001 &amp; 21st.dev</span></a></li>
-          <li><a href="#v2-0"><em>2.x</em><span><b>The city is the site</b>10 – 20 Nov · Towers, trains &amp; sound</span></a></li>
-          <li><a href="#v3-0"><em>3.x</em><span><b>A short film</b>21 Nov – 24 Dec · Six doors &amp; orbit</span></a></li>
-          <li><a href="#v4-0"><em>4.x</em><span><b>What I care about</b>24 – 27 Dec · Streets, reactor, halcyon</span></a></li>
-          <li><a href="#cut"><em>11</em><span><b>The cutting room</b>Built, worked, and deleted</span></a></li>
-          <li><a href="#ideas"><em>08</em><span><b>Where ideas came from</b>KL, NASA, TRON &amp; KTM</span></a></li>
-        </ul>
-        <a class="sr-cmp-link" href="#compare"><img src="/assets/notes/site/2026-10-first-version.webp" alt="" width="640" height="400" decoding="async"><span><b>October against December</b>Drag the line between day one and today</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </section>
-    </div>
+  <div class="sts-wrap">
+    <section class="sts" id="story-studio" aria-labelledby="sy-h1">
+      <canvas class="sts-cv" id="st-cv" role="img" aria-label="An interactive 3D diorama of Kuala Lumpur that physically constructs itself from version 1.0 to version 4.8 as you scrub time. Drag to orbit."></canvas>
 
-    <div class="sr-stage">
-      <canvas class="sr-cv" aria-hidden="true"></canvas>
-      <a class="sr-hit" aria-label="Jump to this era in the story" href="#v1-0" tabindex="-1" aria-hidden="true"></a>
-      <ol class="sr-stops" id="stops">
-        <li class="sr-stop">
-          <div class="sr-pic"><img src="/assets/notes/site/2026-10-first-version.webp" alt="Version 1.0 of the website, a teal and gold single page" width="1200" height="750" decoding="async"></div>
-          <div class="sr-say">
-            <p class="sr-tag">Era 1.x · 25 Oct – 10 Nov</p>
-            <h2>One flat page</h2>
-            <p>It began as a plain teal-and-gold static page with a user story called REQ-001: Hire Alif. Then came a photo curtain, glass folders, live SQL, and a hidden low-poly KL skyline.</p>
-            <p class="sr-st">Monument · The first wireframe card</p>
-            <a class="nr-open" href="#v1-0">Jump to 1.x chapters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <div class="sts-top">
+        <div class="sts-brand">
+          <p class="sts-kicker">Interactive 3D Timelapse · v1.0 &rarr; v4.8</p>
+          <h1 id="sy-h1">The story so far</h1>
+          <p class="sts-lede">Drag the scrubber back to October and watch this entire website build itself piece by piece — from one flat teal card to towers, trains, a satellite, a reactor and a kingfisher.</p>
+          <p class="sts-ghost-msg" role="status">Cutting room ghosts active: v2.5 light dragon &amp; v2.2 orbiting screen ring</p>
+        </div>
+
+        <aside class="sts-snap" aria-label="Selected version snapshot">
+          <img id="st-thumb" src="/assets/story/v4-8-halcyon.webp" alt="Night lights & a kingfisher" width="640" height="400" decoding="async">
+          <div class="sts-snap-meta">
+            <div class="sts-snap-k"><b id="st-ver">v4.8</b><span id="st-date">27 Dec 2026</span></div>
+            <h2 id="st-title">Night lights &amp; a kingfisher</h2>
           </div>
-        </li>
-        <li class="sr-stop">
-          <div class="sr-pic"><img src="/assets/story/v2-12-night.webp" alt="The Kuala Lumpur skyline at night after relighting every tower" width="1100" height="687" decoding="async"></div>
-          <div class="sr-say">
-            <p class="sr-tag">Era 2.x · 10 – 20 Nov</p>
-            <h2>The city is the site</h2>
-            <p>The side experiment took over. Real Petronas Towers, Merdeka 118 with gyroscope rings, named train stations, an arcade, and a live Web Audio score written from scratch.</p>
-            <p class="sr-st">Monument · Merdeka 118 &amp; orbital rings</p>
-            <a class="nr-open" href="#v2-0">Jump to 2.x chapters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <p class="sts-snap-desc" id="st-desc">Night falls over KL, windows glow gold, and halcyon's kingfisher arcs past the cooling towers and skyline.</p>
+          <a class="sts-snap-go" id="st-jump" href="#v4-8"><span>Jump to this chapter</span><span aria-hidden="true">&darr;</span></a>
+        </aside>
+      </div>
+
+      <div class="sts-dock">
+        <div class="sts-dock-in">
+          <div class="sts-bar-top">
+            <div class="sts-btns">
+              <button class="sts-btn gold" id="st-play" type="button" aria-pressed="false">Play evolution</button>
+              <button class="sts-btn ghost-btn" id="st-ghosts" type="button" aria-pressed="false">Show cut ideas</button>
+              <a class="sts-btn" href="#compare">Oct vs Dec</a>
+              <a class="sts-btn" href="#chronicle">All 31 chapters &darr;</a>
+            </div>
           </div>
-        </li>
-        <li class="sr-stop">
-          <div class="sr-pic"><img src="/assets/notes/site/v3-flight-golden.webp" alt="The 3D Kuala Lumpur skyline at golden hour" width="1300" height="800" decoding="async"></div>
-          <div class="sr-say">
-            <p class="sr-tag">Era 3.x · 21 Nov – 24 Dec</p>
-            <h2>A short film, and three rooms</h2>
-            <p>One page was doing too much, so it split into a short film, a recruiter portfolio, and an arcade. Six tries at the front door, a fall through clouds, and a NASA satellite overhead.</p>
-            <p class="sr-st">Monument · NASA GPM satellite</p>
-            <a class="nr-open" href="#v3-0">Jump to 3.x chapters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <div class="sts-scrubber">
+            <input id="st-range" type="range" min="0" max="100" value="100" step="1" aria-label="Scrub through the site's 3D evolution from v1.0 to v4.8">
+            <div class="sts-stages" role="group" aria-label="Jump to a milestone">
+              <button type="button" data-stage="0" aria-pressed="false"><small>v1.0</small><b>Flat page</b></button>
+              <button type="button" data-stage="1" aria-pressed="false"><small>v1.6</small><b>Merdeka 118</b></button>
+              <button type="button" data-stage="2" aria-pressed="false"><small>v2.7</small><b>Rings &amp; LRT</b></button>
+              <button type="button" data-stage="3" aria-pressed="false"><small>v3.7</small><b>Golden &amp; GPM</b></button>
+              <button type="button" data-stage="4" aria-pressed="false"><small>v4.2</small><b>Reactor &amp; Street</b></button>
+              <button type="button" data-stage="5" aria-pressed="true" class="is-on"><small>v4.8</small><b>Night &amp; halcyon</b></button>
+            </div>
           </div>
-        </li>
-        <li class="sr-stop">
-          <div class="sr-pic"><img src="/assets/story/v4-7-ride.webp" alt="A silver train at night beside a glowing screen on My sites" width="1100" height="687" decoding="async"></div>
-          <div class="sr-say">
-            <p class="sr-tag">Era 4.x · 24 – 27 Dec</p>
-            <h2>The things I care about</h2>
-            <p>Something was missing: me. In came safe streets, nine Malaysian buildings in Blender, a nuclear plant by the sea, a night maglev ride, and a kingfisher named halcyon.</p>
-            <p class="sr-st">Monument · Sultan Abdul Samad, the reactor &amp; bus</p>
-            <a class="nr-open" href="#v4-0">Jump to 4.x chapters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-          </div>
-        </li>
-      </ol>
-      <div class="sr-bar">
-        <nav class="sr-nav" aria-label="Jump to an era">
-          <a href="#story-ride">1.x Flat page</a>
-          <a href="#story-ride">2.x The city</a>
-          <a href="#story-ride">3.x Short film</a>
-          <a href="#story-ride">4.x Passions</a>
-        </nav>
-        <div class="sr-ctrls">
-          <button class="sr-sky" type="button" aria-pressed="false">Golden Hour</button>
-          <a class="sr-all" href="#chronicle">All 31 chapters &darr;</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <div class="sy-chronicle" id="chronicle">
   <div class="sy-dial"><div class="sy-in"><b id="sy-v" aria-hidden="true">1.0</b><input id="sy-range" type="range" min="0" max="30" value="0" step="1" aria-label="Travel to a version"><span id="sy-d">25 October</span></div></div>
@@ -316,7 +280,7 @@
 })();
 </script>
 <script src="/assets/model-kit.js?v=20261228a" defer></script>
-<script src="/assets/story-skyway.js?v=20261228a" defer></script>
+<script src="/assets/story-timelapse.js?v=20261228a" defer></script>
 <script src="/assets/compare.js?v=20261228a" defer></script>
 <script src="/assets/story.js?v=20261228a" defer></script>
 <script src="/assets/sfx.js?v=20261228a" defer></script>

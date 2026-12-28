@@ -7,12 +7,12 @@ where the last chat stopped without re-reading everything.
 
 ---
 
-## 28 Dec 2026 · Notes, Story and Portfolio get the My sites treatment (`passionate-pages` branch)
+## 28 Dec 2026 · Notes, Story and Portfolio redesigned (`passionate-pages` branch)
 
-- **`/notes/` (Night Street & Blueprint Archive):** `assets/notes-ride.js` + `assets/notes-index.css`. Title, field index and Story link now ride inside a 3D Malaysian shophouse night street (reusing Jalan Kita's Blender `shophouse_row`, `kopitiam`, `rain_tree`, `lamp_post`, `bus` and elevated `lrt`), stopping at four glowing drafting boards for featured notes, with a live **Blueprint X-Ray** toggle before lifting into the glass folders and 14-note archive.
-- **`/story/` (Skyway of Versions):** `assets/story-skyway.js` + `assets/story.css`. Title and chronicle manifest ride inside a 3D night skyway over Malaysia's lights, stopping at the four eras (`1.x`–`4.x`) with real Blender monuments (`m118` with golden orbital rings, `gpm-lite` satellite, `sas` + `reactor` + `bus`) and a **Golden Hour / Night** switch, lifting into the HUD-styled version dial and all 31 chapters.
-- **`/portfolio/` (Skydeck HUD & 3D Flagship Showcase):** `assets/portfolio/portfolio-showcase.js` + `assets/portfolio/portfolio.css`. Hero upgraded to a dark-glass Skydeck HUD with a **KL Express Transit Rail** mapping sections to the city's landmarks; `#websites` turned into a full-bleed midnight cinema stage with a draggable **3D Blender artifact pedestal** + Blueprint X-Ray for each flagship site; lower panels aligned with `hud.css`.
-- Cache key bumped to `v=20261228a`.
+- **`/notes/` (The Architect's Table):** `assets/notes-table.js` + `assets/notes-index.css`. Interactive 3D drafting light table with 6 clickable scale models (`m118`, Malaysian shophouse street + `bus` + `lrt` + `rain_tree`, SQL rings, SMK/SLB glass stack, TaskMatch prisms, `sas`), sliding Architect's Spec Sheet drawer, **Blueprint UV** wireframe toggle, **Explode layers** range lever, and **Pick one for me** spotlight roulette.
+- **`/story/` (The Living 3D City Timelapse):** `assets/story-timelapse.js` + `assets/story.css`. Interactive 3D KL circular diorama that physically constructs itself from v1.0 (one flat teal card) through Merdeka 118, golden gyroscope rings + circling LRT, Golden Hour + NASA GPM satellite, Sultan Abdul Samad + street + coastal nuclear reactor with steam, to KL Night + halcyon kingfisher trail (v4.8) — with **Play evolution** and a **Show cut ideas** toggle that summons the deleted v2.5 light dragon and v2.2 ghost screen ring.
+- **`/portfolio/` (Skydeck HUD & 3D Flagship Showcase):** `assets/portfolio/portfolio-showcase.js` + `assets/portfolio/portfolio.css`. Dark-glass Skydeck HUD with **KL Express Transit Rail** mapping sections to the city's landmarks; `#websites` turned into a full-bleed midnight cinema stage with a draggable **3D Blender artifact pedestal** + Blueprint X-Ray for each flagship site.
+- Cache key `v=20261228a`.
 
 ## 27 Dec 2026 · My sites is one scene
 

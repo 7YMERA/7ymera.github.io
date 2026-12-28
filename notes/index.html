@@ -58,91 +58,55 @@
 </header>
 
 <main id="main" class="ni">
-  <section class="nt" id="notes-ride" aria-labelledby="ni-h1">
-    <div class="nt-in">
-      <div class="nt-me">
-        <a class="nt-back" href="/portfolio/#notes">&larr; Back to the portfolio</a>
-        <h1 id="ni-h1">Notes</h1>
-        <p class="nt-lede">Fourteen write-ups across ten projects: the diagrams, the mistakes, and the systems that survived. Ride the night street or flip on Blueprint X-Ray to see the frame underneath.</p>
-        <div class="nt-acts">
-          <a class="nr-open nt-go" href="#stops">Ride the night archive<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-          <button class="nr-open ghost" id="ni-pick" type="button">Pick one for me</button>
-        </div>
-        <p class="nt-read" id="ni-read" hidden></p>
-      </div>
-      <section class="nt-panel" aria-labelledby="nt-idx-h">
-        <h2 id="nt-idx-h">Field index · 14 notes</h2>
-        <ul>
-          <li><a href="#pinned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span><b>Pinned folders</b>The three I show first</span></a></li>
-          <li><a href="#all-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>All 10 projects</b>Glass folders, newest first</span></a></li>
-          <li><a href="#every-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><b>Every note</b>Filter all 14 by topic</span></a></li>
-          <li><a href="/notes/jom-al-quran.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span><b>Live SQL labs</b>56 &amp; 49 tables in browser</span></a></li>
-          <li><a href="/notes/slb-screens.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg><span><b>SLB Power App</b>Click through 26 screens</span></a></li>
-          <li><a href="/notes/smk-dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span><b>SMK Subang</b>150 teachers use it daily</span></a></li>
-        </ul>
-        <a class="nt-story-card" href="/story/"><img src="/assets/notes/site/v3-flight-golden.webp" alt="" width="640" height="400" decoding="async"><span><b>The story so far</b>31 versions of this site, from one page to a 3D Kuala Lumpur</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </section>
-    </div>
+  <div class="nts-wrap">
+    <section class="nts" id="notes-studio" aria-labelledby="ni-h1">
+      <canvas class="nts-cv" id="nt-cv" role="img" aria-label="An interactive 3D architect's light table holding six physical scale models representing Alif's projects. Click any model or drag to orbit."></canvas>
 
-    <div class="nt-stage">
-      <canvas class="nt-cv" aria-hidden="true"></canvas>
-      <a class="nt-hit" aria-label="Open the note on the board" href="/notes/portfolio-site.html" tabindex="-1" aria-hidden="true"></a>
-      <ol class="nt-stops" id="stops">
-        <li class="nt-stop">
-          <div class="nt-pic"><img src="/assets/notes/site/v3-flight-golden.webp" alt="The 3D Kuala Lumpur skyline at golden hour" width="1200" height="750" decoding="async"></div>
-          <div class="nt-say">
-            <p class="nt-tag">Stop 01 · Side project</p>
-            <h2>Building this site</h2>
-            <p>From a single static page to a 3D Kuala Lumpur with trains, satellites, a reactor and a live score — with no framework and no build step.</p>
-            <p class="nt-st">22 Nov 2026 · Architecture &amp; Three.js</p>
-            <a class="nr-open" href="/notes/portfolio-site.html">Read the write-up<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
-        </li>
-        <li class="nt-stop">
-          <div class="nt-pic"><img src="/assets/tm-dashboard-v2.webp" alt="TaskMatch v2 dashboard showing team workload and match trends" width="1200" height="750" decoding="async"></div>
-          <div class="nt-say">
-            <p class="nt-tag">Stop 02 · FYP, rebuilt</p>
-            <h2>TaskMatch v2</h2>
-            <p>Taking my final year project out of student mode: transparent 100-point fit scoring, self-tuning weights, 14 releases, pytest CI and a zero-login demo.</p>
-            <p class="nt-st">5 Nov 2026 · Next.js, FastAPI &amp; Supabase</p>
-            <a class="nr-open" href="/notes/taskmatch-v2.html">Read the rebuild<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
-        </li>
-        <li class="nt-stop">
-          <div class="nt-pic"><img src="/assets/smk.webp" alt="SMK Subang school data dashboard used by 150 teachers" width="1200" height="750" decoding="async"></div>
-          <div class="nt-say">
-            <p class="nt-tag">Stop 03 · In real use</p>
-            <h2>150 teachers open it</h2>
-            <p>Replacing a school's broken link page and messy spreadsheet with one mobile-first hub — totals in public, teacher names behind login and row-level security.</p>
-            <p class="nt-st">6 Nov 2026 · Privacy-first civic software</p>
-            <a class="nr-open" href="/notes/smk-dashboard.html">Read how it shipped<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
-        </li>
-        <li class="nt-stop">
-          <div class="nt-pic"><img src="/assets/notes/convocation-cover-2.webp" alt="Alif Najmi graduating at Universiti Teknologi PETRONAS" width="1200" height="750" decoding="async"></div>
-          <div class="nt-say">
-            <p class="nt-tag">Stop 04 · UTP · Nov 2026</p>
-            <h2>Four years, one walk</h2>
-            <p>Forty-two subjects, ten semesters, an eight-month internship in Kemaman, and finally walking across the stage at UTP.</p>
-            <p class="nt-st">3 Nov 2026 · Life &amp; reflection</p>
-            <a class="nr-open" href="/notes/convocation-2026.html">Read the note<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
-        </li>
-      </ol>
-      <div class="nt-bar">
-        <nav class="nt-nav" aria-label="Jump to a featured note">
-          <a href="#notes-ride">This site</a>
-          <a href="#notes-ride">TaskMatch</a>
-          <a href="#notes-ride">SMK Subang</a>
-          <a href="#notes-ride">Graduation</a>
-        </nav>
-        <div class="nt-ctrls">
-          <button class="nt-xray" type="button" aria-pressed="false">Blueprint X-Ray</button>
-          <button class="nt-pause" type="button" aria-pressed="false">Pause street</button>
+      <div class="nts-top">
+        <div class="nts-brand">
+          <a class="nts-back" href="/portfolio/#notes">&larr; Back to the portfolio</a>
+          <h1 id="ni-h1">The Architect's Table</h1>
+          <p class="nts-status" id="nt-status" role="status">14 notes · 10 projects. Click any 3D scale model on the desk, drag to orbit, or pull the Explode lever.</p>
+          <p class="nts-read" id="ni-read" hidden></p>
+        </div>
+        <div class="nts-tools">
+          <button class="nts-btn gold" id="ni-pick" type="button">Pick one for me</button>
+          <button class="nts-btn" id="nt-uv" type="button" aria-pressed="false">Blueprint UV</button>
+          <a class="nts-btn" href="#every-note">All 14 notes &darr;</a>
         </div>
       </div>
-    </div>
-  </section>
+
+      <aside class="nts-sheet" id="nt-sheet" aria-label="Selected project spec sheet">
+        <div class="nts-sh-top">
+          <div class="nts-sh-k"><span id="nt-sh-num">MODEL 01</span><span id="nt-sh-tag">Side project · Three.js</span></div>
+          <button class="nts-sh-x" id="nt-sh-close" type="button" aria-label="Close spec sheet">&times;</button>
+        </div>
+        <h2 id="nt-sh-title">This site</h2>
+        <img id="nt-sh-img" src="/assets/notes/site/v3-flight-golden.webp" alt="This site" width="1200" height="750" decoding="async">
+        <p id="nt-sh-desc">From one flat static page to a 3D Kuala Lumpur with trains, satellites, a coastal reactor and a live Web Audio score.</p>
+        <a class="nts-sh-go" id="nt-sh-primary" href="/notes/portfolio-site.html"><span>Read: Building this site</span><span aria-hidden="true">&rarr;</span></a>
+        <div class="nts-sh-links" id="nt-sh-links"></div>
+      </aside>
+
+      <div class="nts-dock">
+        <div class="nts-dock-in">
+          <div class="nts-models" role="group" aria-label="Inspect a 3D scale model on the table">
+            <button type="button" data-model="0" aria-pressed="false"><small>01 · Tower</small><b>This site</b></button>
+            <button type="button" data-model="1" aria-pressed="false"><small>02 · Street</small><b>KakiLima</b></button>
+            <button type="button" data-model="2" aria-pressed="false"><small>03 · 105 tbls</small><b>SQL Labs</b></button>
+            <button type="button" data-model="3" aria-pressed="false"><small>04 · 150 users</small><b>SMK &amp; SLB</b></button>
+            <button type="button" data-model="4" aria-pressed="false"><small>05 · Rebuilds</small><b>TaskMatch</b></button>
+            <button type="button" data-model="5" aria-pressed="false"><small>06 · UTP</small><b>Grad &amp; AWS</b></button>
+          </div>
+          <label class="nts-lever">
+            <span>Explode layers</span>
+            <output id="nt-explode-out" aria-hidden="true">0%</output>
+            <input id="nt-explode" type="range" min="0" max="100" value="0" step="1" aria-label="Explode 3D scale models into layers">
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <section class="ni-sec" id="pinned" aria-labelledby="ni-pin">
     <div class="ni-sec-head"><span class="ni-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg></span><h2 id="ni-pin">Pinned</h2><p>The three folders I would open first: my final year project, rebuilt properly, this site, and the day I graduated.</p></div>
@@ -157,7 +121,7 @@
   <section class="ni-sec ni-list" id="every-note" aria-labelledby="ni-every">
     <div class="ni-sec-head">
       <h2 id="ni-every">Every note</h2>
-      <p id="ni-count">All fourteen, newest first. Tap a topic to slide the liquid lens.</p>
+      <p id="ni-count">All fourteen, newest first. Tap a topic to filter the archive.</p>
       <div class="ni-filter-wrap">
         <div class="ni-filter" id="ni-filter" role="group" aria-label="Filter notes by category">
           <button type="button" data-ncat="all" aria-pressed="true">All 14</button>
@@ -245,14 +209,13 @@
 })();
 </script>
 <script src="/assets/model-kit.js?v=20261228a" defer></script>
-<script src="/assets/notes-ride.js?v=20261228a" defer></script>
+<script src="/assets/notes-table.js?v=20261228a" defer></script>
 <script src="/assets/folders.js?v=20261228a" defer></script>
-<script src="/assets/liquid-water.js?v=20261228a" defer></script>
 <script src="/assets/sfx.js?v=20261228a" defer></script>
 <script src="/assets/fx.js?v=20261228a" defer></script>
 <script src="/assets/cursor.js?v=20261228a" defer></script>
 <script>
-/* notes you have finished get a tick (reader.js writes 'notes-read'); "Pick one for me" opens one you have not read */
+/* notes you have finished get a tick (reader.js writes 'notes-read') */
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.ni-list .note-card')), read = [];
   try { read = JSON.parse(localStorage.getItem('notes-read') || '[]'); } catch (e) {}
@@ -260,7 +223,6 @@
   var done = cards.filter(function (c) { return read.indexOf(id(c)) >= 0; });
   done.forEach(function (c) { c.classList.add('is-read'); });
   if (done.length) { var p = document.getElementById('ni-read'); p.hidden = false; p.textContent = done.length === cards.length ? 'You have read all ' + cards.length + '. Thank you.' : 'You have read ' + done.length + ' of ' + cards.length + '.'; }
-  document.getElementById('ni-pick').addEventListener('click', function () { var l = cards.filter(function (c) { return done.indexOf(c) < 0; }); if (!l.length) l = cards; location.href = l[Math.floor(Math.random() * l.length)].href; });
 })();
 </script>
 <script src="../assets/reader.js?v=20261228a" defer></script>
@@ -273,36 +235,8 @@ window.addEventListener('DOMContentLoaded', function () {
   var countEl = document.getElementById('ni-count');
   if (!bar || !cards.length) return;
   var btns = Array.prototype.slice.call(bar.querySelectorAll('[data-ncat]'));
-  var root = document.documentElement;
-  var wl = null;
-  if (window.LiquidWater && window.LiquidWater.Waterline) {
-    bar.classList.add('wl-host');
-    wl = window.LiquidWater.Waterline(bar, {
-      tone: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
-      panelRim: false,
-      cardRadius: 24,
-      zIndex: 2,
-      canvasClass: 'wl-water',
-      getTarget: function () {
-        var act = bar.querySelector('button[aria-pressed="true"]');
-        return wl ? wl.relOf(act, 'pill', 1) : null;
-      }
-    });
-    wl.snap();
-    bar.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var r = bar.getBoundingClientRect();
-      wl.pointer(e.clientX - r.left + wl.PAD, e.clientY - r.top + wl.PAD, true);
-    });
-    bar.addEventListener('pointerleave', function () { wl.pointer(0, 0, false); });
-    if ('MutationObserver' in window) {
-      new MutationObserver(function () {
-        wl.setTone(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-      }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    }
-  }
   btns.forEach(function (b) {
-    b.addEventListener('click', function (e) {
+    b.addEventListener('click', function () {
       var cat = b.dataset.ncat;
       btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       var shown = 0;
@@ -313,15 +247,8 @@ window.addEventListener('DOMContentLoaded', function () {
         if (hit) shown++;
       });
       if (countEl) countEl.textContent = cat === 'all'
-        ? 'All ' + shown + ' notes, newest first. Tap a topic to slide the liquid lens.'
+        ? 'All ' + shown + ' notes, newest first. Tap a topic to filter the archive.'
         : 'Showing ' + shown + (shown === 1 ? ' note' : ' notes') + ' in ' + b.textContent + '.';
-      if (wl) {
-        requestAnimationFrame(function () {
-          wl.flow(80);
-          var r = bar.getBoundingClientRect();
-          wl.ripple(e.clientX - r.left + wl.PAD, e.clientY - r.top + wl.PAD, 0.8);
-        });
-      }
       if (window.SFX && window.SFX.tick) { try { window.SFX.tick(); } catch (err) {} }
     });
   });
