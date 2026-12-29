@@ -1,0 +1,191 @@
+/* Three views of KL, using the site's existing type and HUD palette. */
+.night {
+  --gold: #ffcf80;
+  --rim-blue: #98caff59;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #f8fbff;
+  background: #071225;
+}
+.night [hidden] { display: none !important }
+.night a { color: inherit; text-decoration: none }
+.night button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0 }
+.night :focus-visible { outline: 3px solid #7eeaff; outline-offset: 3px }
+.night-in, .reel {
+  width: min(89%, 1220px);
+  margin: auto;
+  display: grid;
+}
+.night-in {
+  grid-template-columns: 44% 36%;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(55px, 9vh, 118px) 0;
+}
+.night .code {
+  display: block;
+  font: 600 clamp(11px, 1vw, 14px)/1.55 var(--f-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.night h1 {
+  font: 800 clamp(64px, 9vw, 144px)/.89 var(--f-display);
+  letter-spacing: -.065em;
+  margin: .2em 0;
+  color: inherit;
+}
+.night h1 span, #mw-h span { color: var(--gold) }
+.night-in p { max-width: 35ch; margin: 0; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.5; color: #deeaff }
+.actions, .advance, .switches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.actions { margin-top: 28px }
+.actions > *, .actions button, .advance button, .switches button {
+  background: #09152bd9;
+  border: 1px solid var(--rim-blue);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font: 650 15px/1.4 var(--f-body);
+}
+.actions a:first-child, .night .actions > :hover, .advance button:hover,
+.switches button[aria-pressed=true], .switches button:hover {
+  background: var(--gold);
+  color: #09152b;
+}
+.platform {
+  background: radial-gradient(ellipse at 52% 82%, #ff9d69, #885884 23%, #233565 52%, #071125 86%);
+}
+.platform .night-in { min-height: clamp(620px, 88svh, 890px); padding-bottom: 105px }
+.horizon, .cinema::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #051027fa 0%, #071329eb 26%, #07132988 42%, transparent 48%, transparent 60%, #08122a8c),
+    url(kl-evening.svg) center bottom / cover no-repeat,
+    radial-gradient(#fff9 .7px, transparent 1px) 0 0 / 79px 113px;
+}
+.platform h1 { font-size: clamp(78px, 11vw, 158px) }
+#ni-read { color: var(--gold); margin-top: 14px; font-size: 16px }
+.print {
+  padding: 12px;
+  border: 1px solid #bad4ff70;
+  border-radius: 12px;
+  background: #091630f5;
+  box-shadow: 0 32px 65px #0007, 8px -8px #29385a, 15px -15px #6679a0;
+  transform: rotate(2deg);
+}
+#proof { display: block }
+#proof img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 5px }
+#proof .code { margin: 18px 10px 6px }
+#proof b, .cue b { display: block; font: 750 clamp(22px, 2.1vw, 32px)/1.12 var(--f-display); letter-spacing: -.025em }
+#proof b { margin: 0 10px 16px; min-height: 2.24em }
+#proof b::after, .cue b::after { content: " ↗"; color: var(--gold) }
+#proof:hover b, .cue:hover b { color: var(--gold) }
+.advance { justify-content: space-between; border-top: 1px dashed var(--rim-blue); padding-top: 10px; font: 14px var(--f-mono) }
+.advance button { font-size: 21px; padding: 6px 16px }
+.viaduct {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 39px;
+  border-top: 4px double #8ca2bc;
+  background: repeating-linear-gradient(90deg, transparent 0 94px, #03081a 94px 128px), linear-gradient(#040818 14px, transparent 14px);
+}
+.viaduct i {
+  position: absolute;
+  bottom: 100%;
+  width: min(24vw, 280px);
+  height: 26px;
+  border-radius: 8px 32px 4px 4px;
+  border-block: 5px solid #b6c9df;
+  border-bottom-color: #ffa654;
+  background: repeating-linear-gradient(90deg, #233658 0 6px, #fff0bc 6px 17px, #feb867 17px 20px);
+  translate: -50% 0;
+  box-shadow: 10px 0 22px #ffbc5780;
+}
+@media (prefers-reduced-motion: no-preference) { .viaduct i { transition: left .8s ease-in-out } }
+
+/* A film strip with a single projected frame. */
+.projection { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2 }
+.cinema::before { content: ""; background: linear-gradient(90deg,#040b19 0%,#041126d9 25%,transparent 80%), linear-gradient(transparent 32%, #060e21 82%) }
+.cinema .night-in { min-height: 63svh; padding-bottom: 40px }
+.cinema h1 { font-size: clamp(64px, 8vw, 120px) }
+.cue { align-self: end; padding: 16px 0; border-top: 1px solid var(--rim-blue) }
+.cue b { margin-top: 6px }
+.reel {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+  padding: 20px 0;
+  margin-bottom: 32px;
+  background: repeating-linear-gradient(90deg,#68748c 0 9px,transparent 9px 20px) top / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg,#68748c 0 9px,transparent 9px 20px) bottom / 100% 6px no-repeat;
+}
+.reel > * { position: relative; padding: 0; overflow: hidden; text-align: left }
+.reel img { width: 100%; height: clamp(100px,10vw,164px); object-fit: cover; opacity: .63; display: block }
+.reel span { position: absolute; inset: auto 0 0; padding: 32px 12px 12px; background: linear-gradient(transparent,#020919); font: 600 14px var(--f-mono) }
+.reel :is([aria-pressed=true], :hover) img { opacity: 1 }
+.reel [aria-pressed=true]::after { content:""; position:absolute; inset:0; border: 3px solid var(--gold) }
+#chronicle { scroll-margin-top: 80px }
+
+/* Portrait deck and the three site previews. */
+.pf .pf-intro {
+  border-radius: 12px;
+  border: 1px solid var(--rim);
+  background: var(--ticks), color-mix(in srgb,var(--bg) 89%,transparent);
+  backdrop-filter: blur(15px);
+}
+.pf .pf-intro h1 { font-size: clamp(50px,7.1vw,108px) }
+.pf .pf-id figcaption { border-radius: 10px }
+#websites.night { background: radial-gradient(ellipse at 15% 65%,#254c74,#071225 70%); padding-block: clamp(42px,6vw,92px) }
+#websites .wrap { background: none; box-shadow: none; border: 0; padding-block: 0 }
+.departures { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 30px }
+#mw-h { color: white; margin: 10px 0 0; font: 750 clamp(36px,4vw,70px)/1 var(--f-display); letter-spacing: -.045em }
+#websites .mw-grid { display: grid; grid-template-columns: minmax(0,1fr) }
+#websites .mw-card { display: grid; grid-template-columns: 60% 1fr; background: #061023a6; align-items: center }
+#websites .mw-t { padding: clamp(20px,3vw,42px); color: #d3e2f9; gap: 14px }
+#websites .mw-t b { color: white; font-size: clamp(32px,3vw,54px) }
+#websites .mw-t em { background: var(--gold); color: #061023; border: none }
+#websites .mw-all { color: var(--ink) }
+@media(max-width: 900px) {
+  #websites .mw-card { grid-template-columns: 100% }
+  .night-in { width: 90%; grid-template-columns: 47% 42% }
+  .actions > *, .switches button { padding: 12px; font-size: 14px }
+}
+@media(max-width: 720px) {
+  .night-in { grid-template-columns: minmax(0,1fr); gap: 35px; padding-top: 40px }
+  .platform .night-in { padding-bottom: 92px }
+  .platform { background: linear-gradient(#071225,#334370 40%,#df846c 68%,#0b1731) }
+  .horizon { background: url(kl-evening.svg) 51% 93% / auto 69% no-repeat }
+  .print { width: min(89%,340px); justify-self: center; transform: rotate(1deg); margin-top: 110px }
+  #proof img { aspect-ratio: 2.2 }
+  #proof b { min-height: 0 }
+  .cinema::before { background: linear-gradient(#041126e8 14%, #04112699 42%, #060e21 72%) }
+  .reel { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  .reel span { font-size: 12px; padding: 25px 7px 8px }
+  .actions, .switches { gap: 6px }
+  .actions > *, .switches button { padding: 12px 9px; font-size: 13px }
+  .pf .pf-intro h1 { font-size: clamp(40px,11vw,66px) }
+}
+
+@media (min-width:721px) and (max-width:1000px) {
+  .platform .night-in { grid-template-columns: 41% 42% }
+  .platform .night-in p { text-shadow: 0 1px 5px #000 }
+  .platform .horizon { background-position: center, 46% bottom, center }
+}
+@media (max-width:760px) {
+  .pf .pf-hero-in { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .pf .pf-portrait.pf-id {
+    display: grid;
+    grid-template-columns: 32% minmax(0,1fr);
+    width: calc(100% - 24px);
+    max-width: 480px;
+    justify-self: center;
+    margin: 0;
+    gap: 12px;
+  }
+  .pf .pf-id figcaption { display: grid; gap: 9px; padding: 10px 12px }
+  .pf .pf-id .pf-deck { width: 100%; aspect-ratio: 4/5 }
+  .pf .pf-id .pf-deck-go { min-height: 44px; padding: 0 8px }
+  .pf .pf-intro { padding: 22px 18px }
+  .night .actions button { font-size: 13px; padding: 12px 9px }
+}

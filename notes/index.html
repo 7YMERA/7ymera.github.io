@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/logo-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/logo-apple.png">
 <link rel="manifest" href="/site.webmanifest">
-<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('lo-top')})()</script>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -29,10 +29,12 @@
 <link rel="stylesheet" href="../assets/scene.css?v=20261228a">
 <link rel="stylesheet" href="/assets/fx.css?v=20261228a">
 <link rel="stylesheet" href="/assets/cursor.css?v=20261228a">
-<link rel="stylesheet" href="/assets/notes-index.css?v=20261228a">
+<link rel="stylesheet" href="/assets/notes-index.css?v=20261230a">
 <link rel="stylesheet" href="/assets/liquid-water.css?v=20261228a">
 <link rel="stylesheet" href="/assets/palette.css?v=20261228a">
 <link rel="stylesheet" href="/assets/hud.css?v=20261228a">
+<link rel="stylesheet" href="/assets/after-hours.css?v=1">
+<script defer src="/assets/after-hours.js?v=1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to the notes</a>
@@ -58,70 +60,44 @@
 </header>
 
 <main id="main" class="ni">
-  <div class="nts-wrap">
-    <section class="nts" id="notes-studio" aria-labelledby="ni-h1">
-      <canvas class="nts-cv" id="nt-cv" role="img" aria-label="An interactive 3D architect's light table holding six physical scale models representing Alif's projects. Click any model or drag to orbit."></canvas>
-
-      <div class="nts-top">
-        <div class="nts-brand">
-          <a class="nts-back" href="/portfolio/#notes">&larr; Back to the portfolio</a>
-          <h1 id="ni-h1">The Architect's Table</h1>
-          <p class="nts-status" id="nt-status" role="status">14 notes · 10 projects. Click any 3D scale model on the desk, drag to orbit, or pull the Explode lever.</p>
-          <p class="nts-read" id="ni-read" hidden></p>
-        </div>
-        <div class="nts-tools">
-          <button class="nts-btn gold" id="ni-pick" type="button">Pick one for me</button>
-          <button class="nts-btn" id="nt-uv" type="button" aria-pressed="false">Blueprint UV</button>
-          <a class="nts-btn" href="#every-note">All 14 notes &darr;</a>
-        </div>
+  
+  <section class="night platform" id="notes-studio" aria-labelledby="ni-h1">
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="night-in">
+      <div>
+        <span class="code">Kuala Lumpur &nbsp; / &nbsp; Project archive</span>
+        <h1 id="ni-h1">Notes<span>.</span></h1>
+        <p>Diagrams, decisions and the things I had to rebuild. Fourteen notes from ten projects.</p>
+        <div class="actions"><a href="#every-note">All notes ↓</a><a href="#pinned">Folders ↓</a><button id="ni-pick" type="button">Surprise me</button></div>
+        <p id="ni-read" hidden></p>
       </div>
-
-      <aside class="nts-sheet" id="nt-sheet" aria-label="Selected project spec sheet">
-        <div class="nts-sh-top">
-          <div class="nts-sh-k"><span id="nt-sh-num">MODEL 01</span><span id="nt-sh-tag">Side project · Three.js</span></div>
-          <button class="nts-sh-x" id="nt-sh-close" type="button" aria-label="Close spec sheet">&times;</button>
-        </div>
-        <h2 id="nt-sh-title">This site</h2>
-        <img id="nt-sh-img" src="/assets/notes/site/v3-flight-golden.webp" alt="This site" width="1200" height="750" decoding="async">
-        <p id="nt-sh-desc">From one flat static page to a 3D Kuala Lumpur with trains, satellites, a coastal reactor and a live Web Audio score.</p>
-        <a class="nts-sh-go" id="nt-sh-primary" href="/notes/portfolio-site.html"><span>Read: Building this site</span><span aria-hidden="true">&rarr;</span></a>
-        <div class="nts-sh-links" id="nt-sh-links"></div>
-      </aside>
-
-      <div class="nts-dock">
-        <div class="nts-dock-in">
-          <div class="nts-models" role="group" aria-label="Inspect a 3D scale model on the table">
-            <button type="button" data-model="0" aria-pressed="false"><small>01 · Tower</small><b>This site</b></button>
-            <button type="button" data-model="1" aria-pressed="false"><small>02 · Street</small><b>KakiLima</b></button>
-            <button type="button" data-model="2" aria-pressed="false"><small>03 · 105 tbls</small><b>SQL Labs</b></button>
-            <button type="button" data-model="3" aria-pressed="false"><small>04 · 150 users</small><b>SMK &amp; SLB</b></button>
-            <button type="button" data-model="4" aria-pressed="false"><small>05 · Rebuilds</small><b>TaskMatch</b></button>
-            <button type="button" data-model="5" aria-pressed="false"><small>06 · UTP</small><b>Grad &amp; AWS</b></button>
-          </div>
-          <label class="nts-lever">
-            <span>Explode layers</span>
-            <output id="nt-explode-out" aria-hidden="true">0%</output>
-            <input id="nt-explode" type="range" min="0" max="100" value="0" step="1" aria-label="Explode 3D scale models into layers">
-          </label>
-        </div>
+      <div class="print">
+        <a href="portfolio-site.html" id="proof" aria-live="polite">
+          <img src="/assets/notes/site/v3-flight-golden.webp" alt="" width="720" height="450">
+          <span class="code">Featured note</span><b>Building this site</b>
+        </a>
+        <div class="advance" hidden><button aria-label="Previous note">←</button><output></output><button aria-label="Next note">→</button></div>
       </div>
-    </section>
-  </div>
+    </div>
+    <div class="viaduct" aria-hidden="true"><i></i></div>
+  </section>
+
+
 
   <section class="ni-sec" id="pinned" aria-labelledby="ni-pin">
-    <div class="ni-sec-head"><span class="ni-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg></span><h2 id="ni-pin">Pinned</h2><p>The three folders I would open first: my final year project, rebuilt properly, this site, and the day I graduated.</p></div>
+    <div class="ni-sec-head"><span class="ni-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg></span><h2 id="ni-pin">Pinned</h2><p>The three I would show first: my final year project, rebuilt properly, this site, and the day I graduated.</p></div>
     <div class="fd-grid ni-grid ni-grid--pinned" data-folders='[{"label": "This site", "kicker": "Pinned · Side project", "cover": "/assets/notes/site/v3-flight-golden.webp", "files": [{"name": "Source on GitHub", "meta": "Repo", "href": "https://github.com/7YMERA/7ymera.github.io"}, {"name": "Fly the drone view", "meta": "Live", "href": "/#enter"}, {"name": "The play room", "meta": "Live", "href": "/play/"}, {"name": "Building this site", "meta": "Note", "href": "/notes/portfolio-site.html"}]}, {"label": "TaskMatch", "kicker": "Pinned · FYP, rebuilt", "cover": "/assets/tm-dashboard-v2.webp", "files": [{"name": "FYP version", "meta": "Repo", "href": "https://github.com/7YMERA/taskmatch-v1-utp"}, {"name": "v2 source", "meta": "Repo", "href": "https://github.com/7YMERA/taskmatch-v2"}, {"name": "Live demo", "meta": "No login", "href": "https://taskmatch-umber.vercel.app", "img": "/assets/tm-landing-v2.webp"}, {"name": "Rebuilding my FYP properly", "meta": "Note", "href": "/notes/taskmatch-v2.html", "img": "/assets/tm-dashboard-v2.webp"}]}, {"label": "Graduation", "kicker": "Pinned · UTP · Nov 2026", "cover": "/assets/notes/convocation-cover-2.webp", "files": [{"name": "Four years, one walk", "meta": "Note", "href": "/notes/convocation-2026.html", "img": "/assets/notes/convocation-cover-2.webp"}]}]'></div>
   </section>
 
   <section class="ni-sec" id="all-projects" aria-labelledby="ni-all">
-    <div class="ni-sec-head"><h2 id="ni-all">Every project</h2><p>Newest first. Click any glass folder to fan out its demos, diagrams and code.</p></div>
+    <div class="ni-sec-head"><h2 id="ni-all">Every project</h2><p>Newest first.</p></div>
     <div class="fd-grid ni-grid" data-folders='[{"label": "IT Asset Disposal", "kicker": "SLB internship", "cover": "/assets/slb-track-v2.webp", "files": [{"name": "Source on GitHub", "meta": "Repo", "href": "https://github.com/7YMERA/it-asset-disposal-app-v1"}, {"name": "Click through the app", "meta": "26 screens", "href": "/notes/slb-screens.html", "img": "/assets/slb-screens/022-000.webp"}, {"name": "Charts & data model", "meta": "Note", "href": "/notes/slb-design.html", "img": "/assets/notes/slb/charts/mvp-flow.webp"}, {"name": "From reply-all to Power Apps", "meta": "Note", "href": "/notes/slb-power-apps.html", "img": "/assets/slb-track-v2.webp"}]}, {"label": "Databases", "kicker": "UTP · SQL playgrounds", "cover": "/assets/notes/db/cover.webp", "files": [{"name": "Jom Al-Quran, 56 tables", "meta": "Playground", "href": "/notes/jom-al-quran.html", "img": "/assets/notes/db/jom-cover.webp"}, {"name": "A company in 49 tables", "meta": "Playground", "href": "/notes/database.html", "img": "/assets/notes/db/cover.webp"}]}, {"label": "SMK Subang dashboard", "kicker": "In real use", "cover": "/assets/smk.webp", "files": [{"name": "Source on GitHub", "meta": "Repo", "href": "https://github.com/7YMERA/dashboard-smksubang-portfolio"}, {"name": "150 teachers actually open it", "meta": "Note", "href": "/notes/smk-dashboard.html", "img": "/assets/smk.webp"}]}, {"label": "MyLokalEvent", "kicker": "Coursework, rebuilt", "cover": "/assets/mle-home-v2.webp", "files": [{"name": "Coursework version", "meta": "Repo", "href": "https://github.com/7YMERA/mylokalevent-v1-utp"}, {"name": "v2 source", "meta": "Repo", "href": "https://github.com/7YMERA/mylokalevent-v2"}, {"name": "Live site", "meta": "BM / EN", "href": "https://mylokalevent.vercel.app", "img": "/assets/mle-events-v2.webp"}, {"name": "From coursework to trust", "meta": "Note", "href": "/notes/mylokalevent-v2.html", "img": "/assets/mle-home-v2.webp"}]}, {"label": "KakiLima", "kicker": "Side project", "cover": "/assets/kaki.webp", "files": [{"name": "Source on GitHub", "meta": "Repo", "href": "https://github.com/7YMERA/kakilima-my"}, {"name": "Live site", "meta": "Safer streets", "href": "https://kakilima-my.vercel.app", "img": "/assets/sites/kakilima-2.webp"}, {"name": "Accessible first", "meta": "Note on the first version", "href": "/notes/kakilima.html", "img": "/assets/kaki.webp"}]}, {"label": "JumaatFinder", "kicker": "Side project", "cover": "/assets/notes/jumaat-cover.webp", "files": [{"name": "Source on GitHub", "meta": "Repo", "href": "https://github.com/7YMERA/jumaat-finder-app"}, {"name": "Where can I solat Jumaat?", "meta": "Note", "href": "/notes/jumaatfinder.html", "img": "/assets/notes/jumaat-cover.webp"}]}, {"label": "AWS", "kicker": "UTP · Cloud", "cover": "/assets/notes/aws/cover-2.webp", "files": [{"name": "Cloud Foundations badge", "meta": "AWS", "href": "https://skillsprofile.skillbuilder.aws/user/najmi/certification-badges"}, {"name": "One VPC, two departments", "meta": "Note", "href": "/notes/aws-two-departments.html", "img": "/assets/notes/aws/cover-2.webp"}]}]'></div>
   </section>
 
   <section class="ni-sec ni-list" id="every-note" aria-labelledby="ni-every">
     <div class="ni-sec-head">
       <h2 id="ni-every">Every note</h2>
-      <p id="ni-count">All fourteen, newest first. Tap a topic to filter the archive.</p>
+      <p id="ni-count">All fourteen, newest first. Choose a topic to filter the archive.</p>
       <div class="ni-filter-wrap">
         <div class="ni-filter" id="ni-filter" role="group" aria-label="Filter notes by category">
           <button type="button" data-ncat="all" aria-pressed="true">All 14</button>
@@ -133,66 +109,65 @@
         </div>
       </div>
     </div>
-    <div class="notes-index">
-      <a class="note-card" href="mirage-study.html">
-        <img src="../assets/og-daynight.jpg" alt="" width="96" height="96" loading="lazy">
-        <div><span>27 Nov 2026 · Study</span><b>Mirage: a virtual terminal for AI agents</b><span class="note-sub">What I learned from strukto-ai's Mirage: profiles, mounts and a shell that can't do the wrong thing.</span></div>
-      </a>
-      <a class="note-card" href="portfolio-site.html">
-        <img src="../assets/notes/site/v3-flight-golden.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>22 Nov 2026 · Side project</span><b>Building this site</b><span class="note-sub">From one static page to a 3D Kuala Lumpur, with no framework and no build step.</span></div>
-      </a>
-      <a class="note-card" href="slb-screens.html">
-        <img src="../assets/slb-screens/022-000.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>10 Nov 2026 · Internship</span><b>Try the IT Asset Disposal app</b><span class="note-sub">Click through all 26 screens of the Power App, in the order a case moves through it.</span></div>
-      </a>
-      <a class="note-card" href="jom-al-quran.html">
-        <img src="../assets/notes/db/jom-cover.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>7 Nov 2026 · Coursework</span><b>Jom Al-Quran: 56 tables, back from Oracle</b><span class="note-sub">A tuition business database, rebuilt and runnable, with the original diagram, a join map and a critical review.</span></div>
-      </a>
-      <a class="note-card" href="slb-design.html">
-        <img src="../assets/notes/slb/charts/erd-normalised.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>6 Nov 2026 · Internship</span><b>Nine charts before one screen</b><span class="note-sub">The flowcharts, ERDs and data model behind the SLB disposal app.</span></div>
-      </a>
-      <a class="note-card" href="smk-dashboard.html">
-        <img src="../assets/smk.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>6 Nov 2026 · Side project</span><b>A dashboard 150 teachers actually open</b><span class="note-sub">Replacing a school's link page and spreadsheet, with privacy at every layer.</span></div>
-      </a>
-      <a class="note-card" href="mylokalevent-v2.html">
-        <img src="../assets/mle-home-v2.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>6 Nov 2026 · Rebuild</span><b>From coursework to something people could trust</b><span class="note-sub">Security, payments, a design system and BM first.</span></div>
-      </a>
-      <a class="note-card" href="kakilima.html">
-        <img src="../assets/kaki.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>6 Nov 2026 · Side project</span><b>Accessible first, in four languages</b><span class="note-sub">Text size, high contrast and one set of tokens for every theme.</span></div>
-      </a>
-      <a class="note-card" href="jumaatfinder.html">
-        <img src="../assets/jumaat.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>6 Nov 2026 · Side project</span><b>Where can I solat Jumaat from here?</b><span class="note-sub">565 official places, prayer times and a leave-by time.</span></div>
-      </a>
-      <a class="note-card" href="database.html">
-        <img src="../assets/notes/db/cover.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>6 Nov 2026 · Coursework</span><b>A whole company in 49 tables</b><span class="note-sub">A company database from the CEO down, with a live SQL playground.</span></div>
-      </a>
-      <a class="note-card" href="aws-two-departments.html">
-        <img src="../assets/notes/aws/cover-2.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>6 Nov 2026 · Coursework</span><b>One VPC, two departments, $56</b><span class="note-sub">Where my AWS started: three layers of isolation in a $100 credit.</span></div>
-      </a>
-      <a class="note-card" href="taskmatch-v2.html">
-        <img src="../assets/tm-dashboard-v2.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>5 Nov 2026 · Rebuild</span><b>Rebuilding my FYP properly</b><span class="note-sub">TaskMatch, from final year project to production standard.</span></div>
-      </a>
-      <a class="note-card" href="slb-power-apps.html">
-        <img src="../assets/slb-track-v2.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>4 Nov 2026 · Internship</span><b>From reply-all to Power Apps</b><span class="note-sub">Replacing an Excel and email-chain process at SLB.</span></div>
-      </a>
-      <a class="note-card" href="convocation-2026.html">
-        <img src="../assets/me/walk-out.webp" alt="" width="96" height="96" loading="lazy">
-        <div><span>3 Nov 2026 · Life</span><b>Four years, one walk across the stage</b><span class="note-sub">Graduating from UTP.</span></div>
-      </a>
+<div class="notes-index">
+        <a class="note-card" href="mirage-study.html">
+          <img src="../assets/og-daynight.jpg" alt="" width="96" height="96" loading="lazy">
+          <div><span>27 Nov 2026 · Study</span><b>Mirage: a virtual terminal for AI agents</b><span class="note-sub">What I learned from strukto-ai's Mirage: profiles, mounts and a shell that can't do the wrong thing.</span></div>
+        </a>
+        <a class="note-card" href="portfolio-site.html">
+          <img src="../assets/notes/site/v3-flight-golden.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>22 Nov 2026 · Side project</span><b>Building this site</b><span class="note-sub">From one static page to a 3D Kuala Lumpur, with no framework and no build step.</span></div>
+        </a>
+        <a class="note-card" href="slb-screens.html">
+          <img src="../assets/slb-screens/022-000.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>10 Nov 2026 · Internship</span><b>Try the IT Asset Disposal app</b><span class="note-sub">Click through all 26 screens of the Power App, in the order a case moves through it.</span></div>
+        </a>
+        <a class="note-card" href="jom-al-quran.html">
+          <img src="../assets/notes/db/jom-cover.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>7 Nov 2026 · Coursework</span><b>Jom Al-Quran: 56 tables, back from Oracle</b><span class="note-sub">A tuition business database, rebuilt and runnable, with the original diagram, a join map and a critical review.</span></div>
+        </a>
+        <a class="note-card" href="slb-design.html">
+          <img src="../assets/notes/slb/charts/erd-normalised.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>6 Nov 2026 · Internship</span><b>Nine charts before one screen</b><span class="note-sub">The flowcharts, ERDs and data model behind the SLB disposal app.</span></div>
+        </a>
+        <a class="note-card" href="smk-dashboard.html">
+          <img src="../assets/smk.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>6 Nov 2026 · Side project</span><b>A dashboard 150 teachers actually open</b><span class="note-sub">Replacing a school's link page and spreadsheet, with privacy at every layer.</span></div>
+        </a>
+        <a class="note-card" href="mylokalevent-v2.html">
+          <img src="../assets/mle-home-v2.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>6 Nov 2026 · Rebuild</span><b>From coursework to something people could trust</b><span class="note-sub">Security, payments, a design system and BM first.</span></div>
+        </a>
+        <a class="note-card" href="kakilima.html">
+          <img src="../assets/kaki.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>6 Nov 2026 · Side project</span><b>Accessible first, in four languages</b><span class="note-sub">Text size, high contrast and one set of tokens for every theme.</span></div>
+        </a>
+        <a class="note-card" href="jumaatfinder.html">
+          <img src="../assets/jumaat.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>6 Nov 2026 · Side project</span><b>Where can I solat Jumaat from here?</b><span class="note-sub">565 official places, prayer times and a leave-by time.</span></div>
+        </a>
+        <a class="note-card" href="database.html">
+          <img src="../assets/notes/db/cover.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>6 Nov 2026 · Coursework</span><b>A whole company in 49 tables</b><span class="note-sub">A company database from the CEO down, with a live SQL playground.</span></div>
+        </a>
+        <a class="note-card" href="aws-two-departments.html">
+          <img src="../assets/notes/aws/cover-2.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>6 Nov 2026 · Coursework</span><b>One VPC, two departments, $56</b><span class="note-sub">Where my AWS started: three layers of isolation in a $100 credit.</span></div>
+        </a>
+        <a class="note-card" href="taskmatch-v2.html">
+          <img src="../assets/tm-dashboard-v2.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>5 Nov 2026 · Rebuild</span><b>Rebuilding my FYP properly</b><span class="note-sub">TaskMatch, from final year project to production standard.</span></div>
+        </a>
+        <a class="note-card" href="slb-power-apps.html">
+          <img src="../assets/slb-track-v2.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>4 Nov 2026 · Internship</span><b>From reply-all to Power Apps</b><span class="note-sub">Replacing an Excel and email-chain process at SLB.</span></div>
+        </a>
+        <a class="note-card" href="convocation-2026.html">
+          <img src="../assets/me/walk-out.webp" alt="" width="96" height="96" loading="lazy">
+          <div><span>3 Nov 2026 · Life</span><b>Four years, one walk across the stage</b><span class="note-sub">Graduating from UTP.</span></div>
+        </a>
     </div>
   </section>
-
   <a class="ni-story" href="/story/"><span><b>The story so far</b>How this website went from one page to a city: every version, the ideas, and what I threw away.</span><i aria-hidden="true">&rarr;</i></a>
 </main>
 
@@ -208,14 +183,14 @@
   });
 })();
 </script>
-<script src="/assets/model-kit.js?v=20261228a" defer></script>
-<script src="/assets/notes-table.js?v=20261228a" defer></script>
+
 <script src="/assets/folders.js?v=20261228a" defer></script>
+<script src="/assets/liquid-water.js?v=20261228a" defer></script>
 <script src="/assets/sfx.js?v=20261228a" defer></script>
 <script src="/assets/fx.js?v=20261228a" defer></script>
 <script src="/assets/cursor.js?v=20261228a" defer></script>
 <script>
-/* notes you have finished get a tick (reader.js writes 'notes-read') */
+/* notes you have finished get a tick (reader.js writes 'notes-read'); "Pick one for me" opens one you have not read */
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.ni-list .note-card')), read = [];
   try { read = JSON.parse(localStorage.getItem('notes-read') || '[]'); } catch (e) {}
@@ -223,6 +198,7 @@
   var done = cards.filter(function (c) { return read.indexOf(id(c)) >= 0; });
   done.forEach(function (c) { c.classList.add('is-read'); });
   if (done.length) { var p = document.getElementById('ni-read'); p.hidden = false; p.textContent = done.length === cards.length ? 'You have read all ' + cards.length + '. Thank you.' : 'You have read ' + done.length + ' of ' + cards.length + '.'; }
+  document.getElementById('ni-pick').addEventListener('click', function () { var l = cards.filter(function (c) { return done.indexOf(c) < 0; }); if (!l.length) l = cards; location.href = l[Math.floor(Math.random() * l.length)].href; });
 })();
 </script>
 <script src="../assets/reader.js?v=20261228a" defer></script>
@@ -235,8 +211,36 @@ window.addEventListener('DOMContentLoaded', function () {
   var countEl = document.getElementById('ni-count');
   if (!bar || !cards.length) return;
   var btns = Array.prototype.slice.call(bar.querySelectorAll('[data-ncat]'));
+  var root = document.documentElement;
+  var wl = null;
+  if (window.LiquidWater && window.LiquidWater.Waterline) {
+    bar.classList.add('wl-host');
+    wl = window.LiquidWater.Waterline(bar, {
+      tone: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+      panelRim: false,
+      cardRadius: 24,
+      zIndex: 2,
+      canvasClass: 'wl-water',
+      getTarget: function () {
+        var act = bar.querySelector('button[aria-pressed="true"]');
+        return wl ? wl.relOf(act, 'pill', 1) : null;
+      }
+    });
+    wl.snap();
+    bar.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = bar.getBoundingClientRect();
+      wl.pointer(e.clientX - r.left + wl.PAD, e.clientY - r.top + wl.PAD, true);
+    });
+    bar.addEventListener('pointerleave', function () { wl.pointer(0, 0, false); });
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        wl.setTone(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+      }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  }
   btns.forEach(function (b) {
-    b.addEventListener('click', function () {
+    b.addEventListener('click', function (e) {
       var cat = b.dataset.ncat;
       btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       var shown = 0;
@@ -247,8 +251,15 @@ window.addEventListener('DOMContentLoaded', function () {
         if (hit) shown++;
       });
       if (countEl) countEl.textContent = cat === 'all'
-        ? 'All ' + shown + ' notes, newest first. Tap a topic to filter the archive.'
+        ? 'All ' + shown + ' notes, newest first. Choose a topic to filter the archive.'
         : 'Showing ' + shown + (shown === 1 ? ' note' : ' notes') + ' in ' + b.textContent + '.';
+      if (wl) {
+        requestAnimationFrame(function () {
+          wl.flow(80);
+          var r = bar.getBoundingClientRect();
+          wl.ripple(e.clientX - r.left + wl.PAD, e.clientY - r.top + wl.PAD, 0.8);
+        });
+      }
       if (window.SFX && window.SFX.tick) { try { window.SFX.tick(); } catch (err) {} }
     });
   });

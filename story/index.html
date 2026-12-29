@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/logo-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/logo-apple.png">
 <link rel="manifest" href="/site.webmanifest">
-<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('lo-top')})()</script>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -28,11 +28,13 @@
 <link rel="stylesheet" href="/assets/scene.css?v=20261228a">
 <link rel="stylesheet" href="/assets/fx.css?v=20261228a">
 <link rel="stylesheet" href="/assets/cursor.css?v=20261228a">
-<link rel="stylesheet" href="/assets/story.css?v=20261228a">
+<link rel="stylesheet" href="/assets/story.css?v=20261230a">
 <link rel="stylesheet" href="/assets/liquid-water.css?v=20261228a">
 <link rel="stylesheet" href="/assets/palette.css?v=20261228a">
 <link rel="stylesheet" href="/assets/hud.css?v=20261228a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The story so far", "description": "How this website went from one static page to a 3D Kuala Lumpur: every version, where the ideas came from, and what got thrown away.", "datePublished": "2026-12-25", "author": {"@type": "Person", "name": "Muhammad Alif Najmi"}, "url": "https://7ymera.github.io/story/", "image": "https://7ymera.github.io/assets/og-daynight.jpg"}</script>
+<link rel="stylesheet" href="/assets/after-hours.css?v=1">
+<script defer src="/assets/after-hours.js?v=1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to the story</a>
@@ -58,57 +60,25 @@
 </header>
 
 <main id="main" class="sy">
-  <div class="sts-wrap">
-    <section class="sts" id="story-studio" aria-labelledby="sy-h1">
-      <canvas class="sts-cv" id="st-cv" role="img" aria-label="An interactive 3D diorama of Kuala Lumpur that physically constructs itself from version 1.0 to version 4.8 as you scrub time. Drag to orbit."></canvas>
-
-      <div class="sts-top">
-        <div class="sts-brand">
-          <p class="sts-kicker">Interactive 3D Timelapse · v1.0 &rarr; v4.8</p>
-          <h1 id="sy-h1">The story so far</h1>
-          <p class="sts-lede">Drag the scrubber back to October and watch this entire website build itself piece by piece — from one flat teal card to towers, trains, a satellite, a reactor and a kingfisher.</p>
-          <p class="sts-ghost-msg" role="status">Cutting room ghosts active: v2.5 light dragon &amp; v2.2 orbiting screen ring</p>
-        </div>
-
-        <aside class="sts-snap" aria-label="Selected version snapshot">
-          <img id="st-thumb" src="/assets/story/v4-8-halcyon.webp" alt="Night lights & a kingfisher" width="640" height="400" decoding="async">
-          <div class="sts-snap-meta">
-            <div class="sts-snap-k"><b id="st-ver">v4.8</b><span id="st-date">27 Dec 2026</span></div>
-            <h2 id="st-title">Night lights &amp; a kingfisher</h2>
-          </div>
-          <p class="sts-snap-desc" id="st-desc">Night falls over KL, windows glow gold, and halcyon's kingfisher arcs past the cooling towers and skyline.</p>
-          <a class="sts-snap-go" id="st-jump" href="#v4-8"><span>Jump to this chapter</span><span aria-hidden="true">&darr;</span></a>
-        </aside>
+  <section class="night cinema" id="story-studio" aria-labelledby="sy-h1">
+    <img class="projection" src="/assets/story/v4-8-halcyon.webp" alt="">
+    <div class="night-in">
+      <div>
+        <span class="code">7YMERA &nbsp; / &nbsp; October – December 2026</span>
+        <h1 id="sy-h1">The story<br>so far<span>.</span></h1>
+        <p>It started with a job application. Two months later, you could fly through Kuala Lumpur.</p>
+        <div class="actions"><a href="#v1-0">Start at 1.0 ↓</a><a href="#chronicle">All 31 chapters</a></div>
       </div>
-
-      <div class="sts-dock">
-        <div class="sts-dock-in">
-          <div class="sts-bar-top">
-            <div class="sts-btns">
-              <button class="sts-btn gold" id="st-play" type="button" aria-pressed="false">Play evolution</button>
-              <button class="sts-btn ghost-btn" id="st-ghosts" type="button" aria-pressed="false">Show cut ideas</button>
-              <a class="sts-btn" href="#compare">Oct vs Dec</a>
-              <a class="sts-btn" href="#chronicle">All 31 chapters &darr;</a>
-            </div>
-          </div>
-          <div class="sts-scrubber">
-            <input id="st-range" type="range" min="0" max="100" value="100" step="1" aria-label="Scrub through the site's 3D evolution from v1.0 to v4.8">
-            <div class="sts-stages" role="group" aria-label="Jump to a milestone">
-              <button type="button" data-stage="0" aria-pressed="false"><small>v1.0</small><b>Flat page</b></button>
-              <button type="button" data-stage="1" aria-pressed="false"><small>v1.6</small><b>Merdeka 118</b></button>
-              <button type="button" data-stage="2" aria-pressed="false"><small>v2.7</small><b>Rings &amp; LRT</b></button>
-              <button type="button" data-stage="3" aria-pressed="false"><small>v3.7</small><b>Golden &amp; GPM</b></button>
-              <button type="button" data-stage="4" aria-pressed="false"><small>v4.2</small><b>Reactor &amp; Street</b></button>
-              <button type="button" data-stage="5" aria-pressed="true" class="is-on"><small>v4.8</small><b>Night &amp; halcyon</b></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="sy-chronicle" id="chronicle">
-  <div class="sy-dial"><div class="sy-in"><b id="sy-v" aria-hidden="true">1.0</b><input id="sy-range" type="range" min="0" max="30" value="0" step="1" aria-label="Travel to a version"><span id="sy-d">25 October</span></div></div>
+      <a class="cue" href="#v4-8" aria-live="polite"><span class="code">Version 4.8</span><b>Read the latest chapter</b></a>
+    </div>
+    <div class="reel" aria-label="Preview a chapter" role="group">
+      <a href="#v1-0"><img alt="" src="/assets/notes/site/2026-10-first-version.webp"><span>01 / First draft</span></a>
+      <a href="#v2-7"><img alt="" src="/assets/story/v2-7-chase.webp"><span>02 / The trains</span></a>
+      <a href="#v3-0"><img alt="" src="/assets/story/v3-flight-day.webp"><span>03 / City flight</span></a>
+      <a href="#v4-8"><img alt="" src="/assets/story/v4-8-halcyon.webp"><span>04 / Kingfisher</span></a>
+    </div>
+  </section>
+  <div class="sy-dial" id="chronicle"><div class="sy-in"><b id="sy-v" aria-hidden="true">1.0</b><input id="sy-range" type="range" min="0" max="30" value="0" step="1" aria-label="Travel to a version"><span id="sy-d">25 October</span></div></div>
   <div class="sy-era"><div class="sy-in"><b>1.x</b><span>One flat page</span></div></div>
   <section class="sy-ch" id="v1-0" data-v="1.0" data-d="25 October" style="--ca:#137d74"><div class="sy-in">
     <div class="sy-txt"><div class="sy-when">1.0 · 25 October</div><h2>One page and a job application</h2><p>It started as a single static page in teal and gold: who I am, three case studies and a timeline. The odd part was a user-story card called REQ-001, "Hire Alif", with acceptance criteria. I am a business analyst, so I wrote myself up as a requirement.</p><p class="kept"><b>What stayed:</b> the REQ-001 idea, and plain HTML, CSS and JavaScript with nothing to install.</p></div>
@@ -264,7 +234,6 @@
   <section class="sy-src" id="ideas"><div class="sy-in"><h2>Where the ideas came from</h2><dl><div><dt>Kuala Lumpur itself</dt><dd>Photos of the real towers at night set the colours and the windows. The streets started from OpenStreetMap.</dd></div><div><dt>21st.dev</dt><dd>Folders, coverflow, image stream, liquid glass, the project deck. Rewritten without React, one by one.</dd></div><div><dt>Mirage</dt><dd>Taught me that sound, small reactions and restraint are what make a page feel alive.</dd></div><div><dt>0z5a.github.io</dt><dd>The flat three-tone shading, the haze and the paper grain on the city.</dd></div><div><dt>NASA</dt><dd>The Earth and the satellites are built from NASA images and models.</dd></div><div><dt>TRON and Blade Runner</dt><dd>The music in the lab.</dd></div><div><dt>My day job</dt><dd>User stories, scope creep, specs. The games are basically a Tuesday.</dd></div><div><dt>KTM, LRT and MRT</dt><dd>The station chimes, the rail map, the trains and the whole of My sites.</dd></div></dl></div></section>
   <section class="sy-how" id="how"><div class="sy-in"><h2>How it gets made</h2><ol><li><b>I say what bothers me</b><p>"The roads just end." "The city looks ugly." It starts with a complaint, not a design.</p></li><li><b>We build it</b><p>I work with AI agents. I decide what it should be and what is wrong with it. They write most of the code.</p></li><li><b>We try to break it</b><p>Every page is opened at desktop and phone width and checked for errors, broken pictures and sideways scroll.</p></li><li><b>I look at it</b><p>On my own phone. This is where most ideas die.</p></li><li><b>We write it down</b><p>What changed, why, and what was dropped. That log is where this page came from.</p></li></ol>
   <div class="sy-end"><a href="/buildings/#street">Fix a street <span aria-hidden="true">&rarr;</span></a><a href="/sites/">Ride My sites <span aria-hidden="true">&rarr;</span></a><a href="https://github.com/7YMERA/7ymera.github.io" target="_blank" rel="noopener">See the code <span aria-hidden="true">&rarr;</span></a></div></div></section>
-  </div>
 </main>
 
 <script>
@@ -279,8 +248,6 @@
   });
 })();
 </script>
-<script src="/assets/model-kit.js?v=20261228a" defer></script>
-<script src="/assets/story-timelapse.js?v=20261228a" defer></script>
 <script src="/assets/compare.js?v=20261228a" defer></script>
 <script src="/assets/story.js?v=20261228a" defer></script>
 <script src="/assets/sfx.js?v=20261228a" defer></script>

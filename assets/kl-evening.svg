@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640">
+<defs>
+  <pattern id="offices" width="21" height="35" patternUnits="userSpaceOnUse">
+    <path fill="#101939" d="M0 0h21v35H0z"/>
+    <path stroke="#465b89" stroke-width="2" d="M2 3h4m3 0h4m3 0h3M3 9h3m3 0h3M2 21h4m10 6h3M9 33h4"/>
+    <path stroke="#ffaa65" stroke-width="2" d="M2 15h4m3 0h4m-4 12h4"/>
+  </pattern>
+  <pattern id="steel" width="42" height="7" patternUnits="userSpaceOnUse">
+    <path fill="#354974" d="M0 0h42v7H0z"/>
+    <path stroke="#98bee3" stroke-width="2" d="M0 2h42"/>
+    <path stroke="#ffe6a0" stroke-width="2" d="M3 2h10m4 0h4"/>
+  </pattern>
+  <g id="twin">
+    <path fill="url(#steel)" d="M-24 530V358h5v-60h4v-35h5v-23h5v-14h3l2-47 2 47h3v14h5v23h5v35h4v60h5v172z"/>
+    <path fill="#0e193a" opacity=".58" d="M2 236l14 80v52h5v160H2z"/>
+    <circle cy="179" r="2" fill="#ff7869"/>
+  </g>
+  <g id="blocks" fill="url(#offices)">
+    <path d="M0 640V460h30v-37h24v54h23V365h31v86h29v-23h39v67h20V388h45v80h25v-25h50v-22h23v102h21v117Z"/>
+  </g>
+</defs>
+<circle cx="740" cy="130" r="39" fill="#ffedcb"/>
+<path fill="#354372" d="M0 391L180 306l65 52 145-48 118 88 97-36 84 58 135-48 152 28 121-77 128 68 215-70v319H0z"/>
+<g opacity=".57"><use href="#blocks"/><use href="#blocks" x="360"/><use href="#blocks" x="720"/><use href="#blocks" x="1080"/></g>
+<use href="#twin" x="662"/><use href="#twin" x="727"/>
+<path stroke="#b5d9fc" fill="none" stroke-width="4" d="M678 358h33m-34 27 17-27 17 27"/>
+<path fill="#172649" d="M520 512l13-184-12-18-4-17h42l-4 17-11 18 12 184z"/>
+<path stroke="#ffcb93" stroke-width="4" d="M518 298h40m-38 9h36m-18-14v-73"/>
+<path fill="#152043" stroke="#82bad3" d="M827 511V291l32-26 2-96 5 110 15 36v196z"/>
+<path fill="#43517a" d="M827 291l36 26-36 122zm54 24-17 3 17 116z"/>
+<g transform="translate(0 137) scale(1 .92)"><use href="#blocks"/><use href="#blocks" x="360"/><use href="#blocks" x="720"/><use href="#blocks" x="1080"/></g>
+<path fill="#090f23" d="M0 640v-81h160v21h220v-27h100v33h290v-24h83v17h240v-33h150v19h197v75z"/>
+</svg>

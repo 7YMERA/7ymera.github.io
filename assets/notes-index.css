@@ -1,168 +1,48 @@
-/* notes-index.css (/notes/): The Architect's Light Table — a full-viewport 3D drafting studio
- * with clickable scale models, an Explode Layers lever, Blueprint UV X-Ray, and a sliding Spec Sheet drawer.
- * Below the dawn lift sit the glass folders and the full 14-note archive. */
-body:has(> .ni) { overflow-x: clip; }
-.ni { --ni-w: min(calc(100% - 32px), calc(var(--col, 1160px) - 32px)); padding-bottom: 84px; }
-
-/* ---------- The 3D Architect's Light Table Studio (.nts) ---------- */
-.nts {
-  position: relative; min-height: calc(100svh - 61px); background: #071022; color: #fff;
-  overflow: hidden; display: grid;
-}
-.nts-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; cursor: grab; }
-.nts-cv:active { cursor: grabbing; }
-.nts.ready .nts-cv { opacity: 1; }
-.nts::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background:
-    linear-gradient(to bottom, rgba(4, 10, 24, .78), transparent 22%),
-    linear-gradient(to top, rgba(4, 10, 24, .88), transparent 26%);
-}
-
-/* Top bar floating over the studio table */
-.nts-top {
-  position: relative; z-index: 3; pointer-events: none;
-  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 28px;
-  padding: clamp(18px, 3svh, 30px) max(20px, calc(50vw - 600px)) 0;
-}
-.nts-top > * { pointer-events: auto; }
-.nts-brand { display: grid; gap: 6px; max-width: 34rem; }
-.nts-back { display: inline-flex; align-items: center; gap: 6px; color: #9fc2eb; font: 600 .875rem var(--f-body); text-decoration: none; justify-self: start; }
-.nts-back:hover { color: #ffd27a; }
-.nts-brand h1 { margin: 0; font: 200 clamp(2.6rem, 5.4vw, 4.4rem)/.94 var(--f-body); letter-spacing: -.025em; color: #fff; }
-.nts-brand p.nts-status { margin: 4px 0 0; color: #cfe0ff; font: 500 .9375rem/1.4 var(--f-body); }
-.nts-read { margin: 2px 0 0; color: #ffd27a; font: 600 .84rem var(--f-mono); }
-
-.nts-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.nts-btn {
-  display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px;
-  border: 1px solid rgba(143, 211, 255, .42); border-radius: 8px;
-  background: rgba(5, 13, 32, .84); color: #dbe8ff; font: 600 .9375rem var(--f-body);
-  text-decoration: none; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .18s;
-}
-.nts-btn:hover { border-color: #8fd3ff; color: #fff; background: #0d224f; }
-.nts-btn.gold { background: #ffd27a; border-color: #ffd27a; color: #1b1305; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
-.nts-btn.gold:hover { background: #fff; border-color: #fff; transform: translateY(-1px); }
-.nts-btn[aria-pressed="true"] { background: #7cc4ff; border-color: #7cc4ff; color: #030817; box-shadow: 0 0 24px rgba(124, 196, 255, .55); }
-
-/* Sliding Architect's Spec Sheet Drawer */
-.nts-sheet {
-  position: absolute; z-index: 4; top: clamp(86px, 13svh, 124px); right: max(20px, calc(50vw - 600px));
-  width: min(390px, calc(100vw - 32px)); max-height: calc(100% - 210px); overflow-y: auto;
-  padding: 20px; border-radius: 10px;
-  border: 1px solid rgba(143, 211, 255, .44);
-  background: rgba(5, 13, 32, .94);
-  box-shadow: inset 0 1px 0 rgba(215, 232, 255, .26), 0 32px 72px -28px rgba(0, 0, 0, .85);
-  display: grid; gap: 12px;
-  opacity: 0; visibility: hidden; transform: translate3d(24px, 0, 0);
-  transition: opacity .32s, transform .42s cubic-bezier(.2, .8, .2, 1), visibility 0s .32s;
-}
-.nts-sheet.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.nts-sh-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.nts-sh-k { display: flex; align-items: center; gap: 10px; font: 600 .72rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #ffd27a; }
-.nts-sh-k span:last-child { color: #8fd3ff; }
-.nts-sh-x {
-  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px;
-  border: 1px solid rgba(143, 211, 255, .36); background: rgba(143, 211, 255, .1);
-  color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer;
-}
-.nts-sh-x:hover { border-color: #ffd27a; color: #ffd27a; }
-.nts-sheet h2 { margin: 0; font: 200 clamp(1.7rem, 3vw, 2.2rem)/1.05 var(--f-body); color: #fff; }
-.nts-sheet img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; border: 1px solid rgba(143, 211, 255, .34); }
-.nts-sheet p { margin: 0; color: #dbe8ff; font-size: .9688rem; line-height: 1.5; }
-.nts-sh-go {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 18px;
-  border-radius: 8px; background: #ffd27a; color: #1b1305; font: 700 .9688rem var(--f-body); text-decoration: none;
-}
-.nts-sh-go:hover { background: #fff; }
-.nts-sh-links { display: grid; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(143, 211, 255, .2); }
-.nts-sh-links a { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 6px; color: #b9cdee; font: 500 .875rem var(--f-body); text-decoration: none; background: rgba(143, 211, 255, .06); }
-.nts-sh-links a:hover { background: rgba(143, 211, 255, .16); color: #ffd27a; }
-.nts-sh-links a::after { content: "\2192"; color: #8fd3ff; }
-
-/* Docked Bottom Architect's Console Bar */
-.nts-dock {
-  position: relative; z-index: 3; align-self: end; pointer-events: none;
-  padding: 0 max(20px, calc(50vw - 600px)) 20px;
-}
-.nts-dock-in {
-  pointer-events: auto;
-  display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 14px 20px; align-items: center;
-  padding: 12px 16px; border-radius: 12px;
-  border: 1px solid rgba(143, 211, 255, .36);
-  background: linear-gradient(180deg, rgba(14, 30, 64, .88), rgba(4, 10, 26, .94));
-  box-shadow: inset 0 1px 0 rgba(215, 232, 255, .3), 0 26px 60px -24px rgba(0, 0, 0, .9);
-}
-.nts-models { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-.nts-models button {
-  display: grid; gap: 2px; text-align: left; padding: 9px 10px; border-radius: 8px;
-  border: 1px solid rgba(143, 211, 255, .24); background: rgba(143, 211, 255, .06);
-  color: #b9cdee; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s;
-}
-.nts-models button small { font: 600 .68rem var(--f-mono); color: #8fd3ff; }
-.nts-models button b { font: 600 .875rem/1.2 var(--f-body); color: #e6f0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nts-models button:hover { border-color: #8fd3ff; background: rgba(143, 211, 255, .15); }
-.nts-models button.is-on { border-color: #ffd27a; background: rgba(255, 210, 122, .16); }
-.nts-models button.is-on small, .nts-models button.is-on b { color: #ffd27a; }
-
-.nts-lever { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding-left: 16px; border-left: 1px solid rgba(143, 211, 255, .24); }
-.nts-lever span { font: 600 .76rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #b9cdee; }
-.nts-lever output { font: 600 .88rem var(--f-mono); color: #ffd27a; font-variant-numeric: tabular-nums; }
-.nts-lever input { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: transparent; cursor: grab; }
-.nts-lever input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #7cc4ff, #ffd27a) 0 / var(--v, 0%) 100% no-repeat, rgba(140, 185, 255, .26); }
-.nts-lever input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #7cc4ff, #ffd27a) 0 / var(--v, 0%) 100% no-repeat, rgba(140, 185, 255, .26); }
-.nts-lever input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 28px; margin-top: -12px; border: 1px solid #fff; border-radius: 4px; background: linear-gradient(90deg, #ffe7b4, #ffc65c 50%, #f0a93a); box-shadow: 0 0 18px rgba(255, 198, 92, .75); }
-.nts-lever input::-moz-range-thumb { width: 14px; height: 28px; border: 1px solid #fff; border-radius: 4px; background: linear-gradient(90deg, #ffe7b4, #ffc65c 50%, #f0a93a); box-shadow: 0 0 18px rgba(255, 198, 92, .75); }
-.nts a:focus-visible, .nts button:focus-visible, .nts input:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
-
-/* Dawn gradient transition into the archive below */
-.nts-wrap { position: relative; }
-.nts-wrap::after { content: ""; display: block; position: absolute; left: 0; right: 0; top: 100%; height: 220px; pointer-events: none; background: linear-gradient(#071022, #0b2a6b 28%, rgba(62, 120, 205, .58) 62%, rgba(150, 195, 240, .2) 85%, transparent); }
-:root[data-theme="dark"] .nts-wrap::after { background: linear-gradient(#071022, transparent); }
-.nts-wrap + .ni-sec { position: relative; z-index: 1; margin-top: 120px; }
-
-/* ---------- Lower Archive Sections (Glass Folders + 14 Notes) ---------- */
-.ni-sec { width: var(--ni-w); margin: 64px auto 0; scroll-margin-top: 86px; }
-.ni-sec-head { display: grid; justify-items: center; text-align: center; gap: 8px; margin-bottom: 26px; padding: 20px 24px 22px; background: color-mix(in srgb, var(--bg) 92%, transparent); border: 1px solid var(--rim, var(--line)); border-radius: 6px; }
-.ni-sec-head h2 { margin: 0; font: 800 clamp(1.85rem, 3.6vw, 2.7rem)/1 var(--f-display); letter-spacing: -.02em; color: var(--ink); }
-.ni-sec-head p { margin: 0; color: var(--muted); max-width: 42em; }
+/* The notes index (/notes/): one centre axis. Every block (hero card, image stream, section heads, folder grids, the note list) is centred on the page and shares one container width, so the page reads as a single column down the middle. */
+.ni { --ni-w: min(calc(100% - 32px), calc(var(--col, 1160px) - 32px)); padding-bottom: 72px; }
+.ni-hero { position: relative; display: grid; justify-items: center; gap: 36px; padding: 40px 0 0; }
+.ni-head { position: relative; z-index: 2; display: grid; gap: 14px; justify-items: center; text-align: center; width: min(var(--ni-w), 46rem); box-sizing: border-box; padding: 30px 32px 32px; background: color-mix(in srgb, var(--bg) 90%, transparent); border: 2px solid var(--fx); border-radius: 16px; box-shadow: 6px 6px 0 var(--hard); }
+.ni-head h1 { margin: 0; font: 800 clamp(3.6rem, 9vw, 7rem)/.9 var(--f-display); letter-spacing: -.04em; color: var(--ink); }
+.ni-head .meta { margin: 0; color: var(--muted); font-size: 1.0625rem; max-width: 30em; }
+.ni-jump { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; background: var(--ink); color: var(--bg); font: 600 1rem var(--f-body); text-decoration: none; }
+.ni-jump:hover { background: var(--accent); }
+/* the stream: a flat band, full width, the wall centred on the page so it runs the same distance either side of the middle (image-stream.js is untouched; only the wall and the keyframes change) */
+.ni-hero .ni-stream { width: 100%; height: 210px; perspective: none; overflow: hidden; -webkit-mask-image: none; mask-image: none; }
+.ni-hero .ni-stream .stream-wall { left: 50%; top: 0; width: 0; height: 100%; margin: 0 0 0 -1310px; transform: none; }
+.ni-hero .ni-stream .stream-panel { width: 250px; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 20px 40px -22px rgba(10, 20, 40, .45); animation-name: niFlow; }
+.ni-hero .ni-stream .stream-panel img { object-position: center top; }
+@keyframes niFlow { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 6% { opacity: 1; } 94% { opacity: 1; } 100% { transform: translate3d(2400px, 0, 0); opacity: 0; } }
+.ni-sec { width: var(--ni-w); margin: 56px auto 0; }
+.ni-sec-head { display: grid; justify-items: center; text-align: center; gap: 8px; margin-bottom: 26px; padding: 18px 22px 20px; background: color-mix(in srgb, var(--bg) 92%, transparent); border: 2px solid var(--fx); border-radius: 14px; box-shadow: 5px 5px 0 var(--hard); }
+.ni-sec-head h2 { margin: 0; font: 800 clamp(1.8rem, 3.6vw, 2.6rem)/1 var(--f-display); letter-spacing: -.02em; color: var(--ink); }
+.ni-sec-head p { margin: 0; color: var(--muted); max-width: 40em; }
 .ni-filter-wrap { margin-top: 8px; max-width: 100%; overflow: hidden; padding: 10px 6px; }
 .ni-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 4px; border-radius: 24px; }
-.ni-filter button { position: relative; z-index: 3; appearance: none; min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 600 .84rem var(--f-body); cursor: pointer; }
+.ni-filter button { appearance: none; min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 600 .84rem var(--f-body); cursor: pointer; }
 .ni-filter button:hover { border-color: var(--accent); }
 .ni-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
 .ni-list .note-card[hidden] { display: none !important; }
-.ni-pin { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--accent-ink, #fff); }
+.ni-pin { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--accent-ink, #fff); }
 .ni-pin svg { width: 22px; height: 22px; }
+/* folders: wrap and centre, so a short last row sits on the middle line too */
 .ni-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 96px 40px; margin-top: 36px; }
 .ni-grid .fd { flex: 0 1 330px; width: auto; min-width: 0; }
 .ni-list .notes-index { max-width: none; margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* an odd last note sits on the middle line */
 .ni-list .note-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); box-sizing: border-box; }
-.ni-list .note-card.is-read b::after { content: "Read"; display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 99px; background: var(--accent); color: var(--accent-ink, #fff); font: 600 .75rem/1.5 var(--f-body); vertical-align: 2px; }
-.ni-story { width: var(--ni-w); box-sizing: border-box; margin: 56px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 30px; border-radius: 12px; background: #071225; color: #b6cbea; text-decoration: none; font-size: 1.0625rem; line-height: 1.5; border: 1px solid rgba(143, 211, 255, .36); box-shadow: inset 0 1px 0 rgba(215, 232, 255, .2); }
-.ni-story b { display: block; margin-bottom: 6px; color: #fff; font: 800 clamp(1.7rem, 3.8vw, 2.6rem)/1 var(--f-display); }
-.ni-story i { flex: none; font: 800 2.4rem/1 var(--f-display); color: #ffd27a; }
-.ni-story:hover { border-color: #ffd27a; }
-.ni-story:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-
-@media (max-width: 1020px) {
-  .nts-dock-in { grid-template-columns: minmax(0, 1fr); }
-  .nts-models { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nts-lever { padding-left: 0; padding-top: 10px; border-left: 0; border-top: 1px solid rgba(143, 211, 255, .22); }
-}
 @media (max-width: 980px) {
   .ni-list .note-card:last-child:nth-child(odd) { width: 100%; }
   .ni-list .notes-index { grid-template-columns: 1fr; }
 }
-@media (max-width: 680px) {
-  .nts { min-height: calc(100svh - 54px); }
-  .nts-top { padding: 16px 14px 0; gap: 12px; }
-  .nts-tools { width: 100%; }
-  .nts-btn { flex: 1; justify-content: center; padding: 0 10px; min-height: 42px; font-size: .84rem; }
-  .nts-sheet { top: auto; bottom: 186px; left: 12px; right: 12px; width: auto; max-height: 54svh; padding: 16px; }
-  .nts-dock { padding: 0 12px 12px; }
-  .nts-models { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .nts-models button { padding: 7px 8px; }
+@media (max-width: 640px) {
+  .ni-hero { padding-top: 24px; gap: 28px; }
+  .ni-head { padding: 24px 18px 26px; }
+  .ni-hero .ni-stream { height: 150px; }
+  .ni-hero .ni-stream .stream-panel { width: 200px; }
   .ni-grid { gap: 72px 40px; }
-  .ni-story { padding: 20px 18px; }
 }
+
+/* 4.0: pick one for me, ticks on finished notes, the door to the story */
+.ni-jumps { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; } .ni-pick { border: 0; cursor: pointer; background: var(--accent); color: var(--accent-ink, #fff); } .ni-pick:hover { background: var(--ink); color: var(--bg); } .ni-read { margin: 0; font-weight: 600; color: var(--accent); }
+.ni-list .note-card.is-read b::after { content: "Read"; display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 99px; background: var(--accent); color: var(--accent-ink, #fff); font: 600 .75rem/1.5 var(--f-body); vertical-align: 2px; }
+.ni-story { width: var(--ni-w); box-sizing: border-box; margin: 48px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 30px; border-radius: 18px; background: #071225; color: #b6cbea; text-decoration: none; font-size: 1.0625rem; line-height: 1.5; border: 2px solid #1d3a6b; } .ni-story b { display: block; margin-bottom: 6px; color: #fff; font: 800 clamp(1.8rem, 4vw, 2.8rem)/1 var(--f-display); } .ni-story i { flex: none; font: 800 2.6rem/1 var(--f-display); color: #ffd27a; } .ni-story:hover { border-color: #ffd27a; } .ni-story:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
