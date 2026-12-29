@@ -25,7 +25,7 @@
     }
   }
 
-  const frames = all('.reel a');
+  const frames = all('.sy-frames a');
   if (frames.length) {
     const cue = one('.cue');
     const buttons = frames.map(link => {
